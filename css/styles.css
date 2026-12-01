@@ -1,0 +1,732 @@
+/* ============================================================
+   1. Paleta de marca y base tipográfica
+   ============================================================ */
+:root {
+    --msg-blue: #19608E;
+    --msg-blue-dark: #124A70;
+    --msg-blue-deep: #0b1f3a;
+    --msg-teal: #4A9AA9;
+    --msg-sky: #AFC5D3;
+    --msg-ink: #20252B;
+    --msg-muted: #5A6874;
+    --msg-soft: #F5F8FA;
+    --msg-line: #DDE7ED;
+    /* Integración con utilidades de Bootstrap (text-primary, links, focus) */
+    --bs-primary-rgb: 25, 96, 142;
+    --bs-link-color-rgb: 25, 96, 142;
+    --bs-link-color: #19608E;
+    --bs-link-hover-color: #0b1f3a;
+}
+
+body {
+    /* Body — Texto normal: 16–18px */
+    font-family: "Figtree", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--msg-ink);
+    background: #fff;
+    overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Archivo", "Figtree", sans-serif;
+    letter-spacing: -.02em;
+}
+
+/* ------------------------------------------------------------
+   Escala tipográfica (base 16px). Fluida entre 400px y 1200px
+   de ancho de viewport; se mantiene fija fuera de ese rango.
+   ------------------------------------------------------------ */
+h1 {
+    /* H1 — Título principal: 40–56px */
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+h2 {
+    /* H2 — Títulos de sección: 28–36px */
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.18;
+}
+
+h3 {
+    /* H3 — Subtítulos: 22–28px */
+    font-size: clamp(1.375rem, 1.1875rem + .75vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h4 {
+    /* H4 — Títulos secundarios: 18–22px */
+    font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.lead-copy {
+    /* Body (límite superior): texto normal destacado, 18px */
+    font-size: 1.125rem;
+    line-height: 1.55;
+}
+
+small,
+.small {
+    /* Small — Texto complementario: 12–14px */
+    font-size: .8125rem;
+    line-height: 1.45;
+}
+
+::selection {
+    background: var(--msg-blue);
+    color: #fff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[id],
+header[id] {
+    /* Ligado a la altura del navbar (logo .brand-logo + padding). Si cambiás
+       la altura del logo, ajustá este valor para que el scroll no tape las secciones. */
+    scroll-margin-top: 110px;
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Utilidades de marca */
+.bg-soft {
+    background-color: var(--msg-soft);
+}
+
+.section-pad {
+    padding-block: clamp(3.4rem, 2.2rem + 3vw, 6rem);
+}
+
+.h-section {
+    /* H2 — Títulos de sección: 28–36px */
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.18;
+}
+
+/* Etiqueta de sección (kicker) */
+.kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    font-family: "Archivo";
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--msg-blue);
+}
+
+.kicker::before {
+    content: "";
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--msg-teal);
+}
+
+.kicker.k-center::after {
+    content: "";
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--msg-teal);
+}
+
+.kicker.on-dark {
+    color: var(--msg-sky);
+}
+
+.kicker.on-dark::before,
+.kicker.on-dark.k-center::after {
+    background: var(--msg-sky);
+}
+
+/* ============================================================
+   2. Botones (sobrescritos con las variables CSS de Bootstrap)
+   ============================================================ */
+.btn {
+    border-radius: .55rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    --bs-btn-bg: #19608E;
+    --bs-btn-border-color: #19608E;
+    --bs-btn-hover-bg: #124A70;
+    --bs-btn-hover-border-color: #124A70;
+    --bs-btn-active-bg: #0E3A58;
+    --bs-btn-active-border-color: #0E3A58;
+    --bs-btn-focus-shadow-rgb: 25, 96, 142;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #19608E;
+    --bs-btn-border-color: #B9CDD9;
+    --bs-btn-hover-bg: #19608E;
+    --bs-btn-hover-border-color: #19608E;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #0E3A58;
+    --bs-btn-active-border-color: #0E3A58;
+    --bs-btn-active-color: #fff;
+}
+
+/* ============================================================
+   3. Navbar
+   ============================================================ */
+.navbar-msg {
+    background: var(--msg-blue-deep);
+    box-shadow: 0 6px 18px -12px rgba(14, 58, 88, .55);
+    transition: padding .3s ease;
+}
+
+/* Al hacer scroll (clase agregada por js/main.js) el navbar se compacta un poco */
+.navbar-msg.is-scrolled {
+    padding-top: .3rem;
+    padding-bottom: .3rem;
+}
+
+/* El logo del navbar achica de 80px a 50px con un movimiento suave al scrollear.
+   Si hay que ajustar los tamaños, tocar "height" en .brand-logo y
+   .navbar-msg.is-scrolled .brand-logo (y el equivalente en .site-footer .brand-logo). */
+.brand-logo {
+    height: 80px;
+    width: auto;
+    display: block;
+    transition: height .3s ease;
+}
+
+.navbar-msg.is-scrolled .brand-logo {
+    height: 50px;
+}
+
+.brand-name {
+    font-family: "Archivo";
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.1;
+}
+
+.brand-name strong {
+    font-weight: 800;
+}
+
+.navbar-msg .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.navbar-msg .nav-link {
+    position: relative;
+    color: rgba(255, 255, 255, .78);
+    font-weight: 500;
+    padding-inline: .9rem;
+}
+
+.navbar-msg .nav-link:hover,
+.navbar-msg .nav-link.active {
+    color: #fff;
+}
+
+.navbar-msg .nav-link::after {
+    content: "";
+    position: absolute;
+    left: .9rem;
+    right: .9rem;
+    bottom: .42rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--msg-sky);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+
+.navbar-msg .nav-link:hover::after,
+.navbar-msg .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.navbar-msg .navbar-toggler {
+    border-color: rgba(255, 255, 255, .3);
+}
+
+.navbar-msg .navbar-toggler:focus {
+    box-shadow: 0 0 0 .2rem rgba(255, 255, 255, .2);
+}
+
+.navbar-msg .btn-light {
+    --bs-btn-color: #124A70;
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #fff;
+    --bs-btn-hover-bg: #E7F0F5;
+    --bs-btn-hover-color: #0E3A58;
+    --bs-btn-active-bg: #DCE9F0;
+    --bs-btn-active-color: #0E3A58;
+}
+
+/* ============================================================
+   4. Hero
+   ============================================================ */
+.hero-title {
+    /* H1 — Título principal: 40–56px */
+    font-family: "Archivo";
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.07;
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+}
+
+.hero-lead {
+    /* Body (límite superior): 18px */
+    font-size: 1.125rem;
+    color: var(--msg-muted);
+    max-width: 34rem;
+}
+
+.author-name {
+    font-family: "Archivo";
+    font-weight: 700;
+    font-size: 1.02rem;
+}
+
+.avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #EAF2F6;
+    border: 1px solid #D6E4EB;
+    color: var(--msg-blue);
+    display: grid;
+    place-items: center;
+    font-family: "Archivo";
+    font-weight: 800;
+    font-size: .95rem;
+    letter-spacing: .03em;
+    flex: 0 0 auto;
+}
+
+.trust {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.trust li {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .875rem;
+    color: var(--msg-muted);
+    font-weight: 500;
+}
+
+.trust .bi {
+    color: var(--msg-teal);
+}
+
+.hero-art {
+    width: 100%;
+    height: auto;
+    max-width: 560px;
+    margin-inline: auto;
+    display: block;
+}
+
+/* Textos del diagrama SVG */
+.art-label {
+    font-family: "Figtree";
+    font-size: 15px;
+    font-weight: 600;
+    fill: #20252B;
+}
+
+.art-chip-t {
+    font-family: "Figtree";
+    font-size: 14px;
+    font-weight: 600;
+    fill: #20252B;
+}
+
+.art-chip-s {
+    font-family: "Figtree";
+    font-size: 11px;
+    font-weight: 500;
+    fill: #5A6874;
+}
+
+.art-brand {
+    font-family: "Archivo";
+    font-size: 30px;
+    font-weight: 800;
+    fill: #fff;
+    letter-spacing: 2px;
+}
+
+.art-brand-sub {
+    font-family: "Figtree";
+    font-size: 9.5px;
+    font-weight: 600;
+    fill: #AFC5D3;
+    letter-spacing: 2.2px;
+}
+
+.art-mini {
+    font-family: "Figtree";
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: #35434E;
+}
+
+/* Flujo sutil de datos en los conectores */
+.flow {
+    stroke: #4A9AA9;
+    stroke-width: 2;
+    fill: none;
+    stroke-dasharray: 5 7;
+    animation: dashmove 1.4s linear infinite;
+}
+
+@keyframes dashmove {
+    to {
+        stroke-dashoffset: -24;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .flow {
+        animation: none;
+    }
+}
+
+/* ============================================================
+   5. Nosotros (propuestas de valor)
+   ============================================================ */
+.value-ico {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    color: var(--msg-blue);
+    background: #fff;
+    border: 1px solid var(--msg-line);
+}
+
+@media (min-width:768px) {
+    .values .col-md-4:not(:first-child) .value-item {
+        border-left: 1px solid var(--msg-line);
+        padding-left: 2.2rem;
+    }
+
+    .values .col-md-4:not(:last-child) .value-item {
+        padding-right: 2.2rem;
+    }
+}
+
+/* ============================================================
+   6. Servicios
+   ============================================================ */
+.service-cat {
+    border: 1px solid var(--msg-line);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 4px 14px -10px rgba(14, 58, 88, .12);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.service-cat:hover {
+    transform: translateY(-3px);
+    border-color: #BFD3DE;
+    box-shadow: 0 16px 30px -18px rgba(14, 58, 88, .28);
+}
+
+.cat-ico {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: #fff;
+    background: var(--msg-blue);
+    flex: 0 0 auto;
+}
+
+.service-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.service-list li {
+    display: flex;
+    gap: .85rem;
+    align-items: flex-start;
+    padding: .8rem .7rem;
+    border-radius: .6rem;
+    transition: background .15s ease;
+}
+
+.service-list li+li {
+    border-top: 1px solid var(--msg-line);
+}
+
+.service-list li:hover {
+    background: var(--msg-soft);
+}
+
+.s-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    color: var(--msg-blue);
+    background: #EAF2F6;
+    flex: 0 0 auto;
+    transition: all .15s ease;
+}
+
+.service-list li:hover .s-ico {
+    background: var(--msg-blue);
+    color: #fff;
+}
+
+.s-title {
+    /* H4 — Título secundario (componente): 18–22px */
+    font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: .2rem;
+}
+
+.s-desc {
+    font-size: .86rem;
+    color: var(--msg-muted);
+}
+
+.badge-free {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #1F7A87;
+    background: rgba(74, 154, 169, .16);
+    border: 1px solid rgba(74, 154, 169, .35);
+    border-radius: .4rem;
+    padding: .14rem .45rem;
+    vertical-align: middle;
+    margin-left: .35rem;
+}
+
+.s-featured {
+    background: rgba(25, 96, 142, .055);
+}
+
+/* ============================================================
+   7. Banda de diagnóstico (CTA principal)
+   ============================================================ */
+.cta-band {
+    background: var(--msg-blue);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-band p {
+    color: rgba(255, 255, 255, .85);
+}
+
+.cta-band .btn-light {
+    --bs-btn-color: #124A70;
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #fff;
+    --bs-btn-hover-bg: #E7F0F5;
+    --bs-btn-hover-color: #0E3A58;
+    --bs-btn-active-bg: #DCE9F0;
+    --bs-btn-active-color: #0E3A58;
+}
+
+.cta-dots {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 40%;
+    min-width: 280px;
+    pointer-events: none;
+}
+
+/* ============================================================
+   8. Contacto
+   ============================================================ */
+.panel {
+    background: #fff;
+    border: 1px solid var(--msg-line);
+    border-radius: 1.25rem;
+    box-shadow: 0 16px 40px -30px rgba(14, 58, 88, .35);
+}
+
+.contact-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    background: #fff;
+    border: 1px solid var(--msg-line);
+    border-radius: 1rem;
+    text-decoration: none;
+    color: var(--msg-ink);
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.contact-option:hover {
+    border-color: var(--msg-teal);
+    box-shadow: 0 10px 24px -16px rgba(14, 58, 88, .25);
+    color: var(--msg-ink);
+}
+
+.co-ico {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    flex: 0 0 auto;
+}
+
+.co-wa {
+    color: #1DA851;
+    background: rgba(37, 211, 102, .12);
+}
+
+.co-mail {
+    color: var(--msg-blue);
+    background: rgba(25, 96, 142, .09);
+}
+
+.contact-option strong {
+    font-family: "Archivo";
+    display: block;
+    font-size: 1rem;
+}
+
+.contact-option small {
+    color: var(--msg-muted);
+    font-size: .85rem;
+}
+
+.contact-option .bi-arrow-right {
+    margin-left: auto;
+    color: var(--msg-teal);
+    transition: transform .15s ease;
+}
+
+.contact-option:hover .bi-arrow-right {
+    transform: translateX(4px);
+}
+
+.form-control,
+.form-select {
+    border-color: #CBD9E2;
+    border-radius: .55rem;
+    padding: .55rem .85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--msg-teal);
+    box-shadow: 0 0 0 .25rem rgba(74, 154, 169, .16);
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: .875rem;
+}
+
+.alert-ok {
+    --bs-alert-color: #14606B;
+    --bs-alert-bg: #E9F5F6;
+    --bs-alert-border-color: #BFE2E4;
+    border-radius: .6rem;
+}
+
+/* ============================================================
+   9. Footer
+   ============================================================ */
+.site-footer {
+    background: #132B3D;
+    color: rgba(255, 255, 255, .75);
+}
+
+.foot-title {
+    font-family: "Archivo";
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.foot-link {
+    color: rgba(255, 255, 255, .7);
+    text-decoration: none;
+    padding-block: .22rem;
+    font-size: .95rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.foot-link:hover {
+    color: #fff;
+}
+
+.social {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .22);
+    display: inline-grid;
+    place-items: center;
+    color: rgba(255, 255, 255, .8);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all .15s ease;
+}
+
+.social:hover {
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    border-color: rgba(255, 255, 255, .4);
+}
+
+.footer-hr {
+    border-color: rgba(255, 255, 255, .12);
+    opacity: 1;
+}
