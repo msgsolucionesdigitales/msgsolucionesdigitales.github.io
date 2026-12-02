@@ -1,5 +1,0 @@
-# TODO: reemplazá el dominio placeholder de abajo por el dominio real de producción
-User-agent: *
-Allow: /
-
-Sitemap: https://www.msgsolucionesdigitales.com/sitemap.xml
