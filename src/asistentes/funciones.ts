@@ -338,6 +338,7 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
         })();
         const msg = `Hola MSG Soluciones Digitales, quiero presupuesto de: ${ultimoPresupuesto.items.join(', ')} (referencia ${pesos(min)} a ${pesos(max)}).`;
         ofrecer({ texto: 'Pedir presupuesto por WhatsApp', href: whatsappLink(msg), unaVez: true });
+        ofrecer({ texto: 'Por e-mail', href: gmailPara(VENTAS_EMAIL, 'Presupuesto - MSG Soluciones Digitales', msg), unaVez: true });
         return (
           precios.map((s) => `• ${s.servicio}: ${s.max ? `${pesos(s.min)} a ${pesos(s.max)}` : 'gratis'}`).join('\n') +
           `\nTotal de referencia: ${pesos(min)} a ${pesos(max)}.` +
@@ -579,9 +580,10 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
         const texto = (p['mensaje'] ?? '').trim();
         const msg = `Hola MSG Soluciones Digitales, ${texto && !/^(hablar con alguien|contactar|escribir|escribirle a ventas)$/i.test(texto) ? texto : 'quiero hacer una consulta.'}`;
         ofrecer({ texto: 'Escribir por WhatsApp', href: whatsappLink(msg), unaVez: true });
+        ofrecer({ texto: `✉️ ${VENTAS_EMAIL}`, href: gmailPara(VENTAS_EMAIL, 'Consulta desde la web - MSG Soluciones Digitales', msg), unaVez: true });
         return texto
           ? `Listo, tu mensaje: «${msg}». Tocá el botón y se abre WhatsApp para mandarlo; te respondo yo.`
-          : 'Escribime por WhatsApp. Tocá el botón y se abre el chat con tu mensaje.';
+          : `Escribime por WhatsApp o a **${VENTAS_EMAIL}**. Tocá el botón que prefieras.`;
       },
     }),
 

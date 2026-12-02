@@ -340,6 +340,15 @@ export const ContactSection: React.FC = () => {
                   <span>Enviar por WhatsApp</span>
                 </button>
 
+                <button
+                  type="button"
+                  onClick={handleSendFormEmail}
+                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  title="Abre Gmail con tu nombre, e-mail y consulta pre-cargados"
+                >
+                  <Send className="w-4 h-4 fill-slate-950" />
+                  <span>Enviar por e-mail</span>
+                </button>
               </div>
             </div>
 
@@ -353,6 +362,19 @@ export const ContactSection: React.FC = () => {
               </p>
             )}
 
+            <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-slate-400 lg:pr-24">
+              <span>O escribile directo a ventas:</span>
+              <a
+                href={mailtoLink(VENTAS_EMAIL, 'Consulta para ventas - MSG Soluciones Digitales', '')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 font-mono text-slate-300 hover:text-white transition-colors"
+                title="Escribir un e-mail a ventas"
+              >
+                <Mail className="w-3.5 h-3.5 text-cyan-400" />
+                <span>{VENTAS_EMAIL}</span>
+              </a>
+            </div>
 
           </form>
         </div>

@@ -269,6 +269,16 @@ export const Arrepentimiento: React.FC = () => {
 
           <div className="sm:col-span-2 mt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <a
+              href={completo ? mailto : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-disabled={!completo}
+              onClick={(e) => (completo ? setEnviado(true) : e.preventDefault())}
+              className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-sm ${completo ? 'bg-gradient-to-r from-cyan-400 to-cyan-300 text-slate-950 cursor-pointer' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}`}
+            >
+              <Mail className="w-4 h-4" /> Enviar por e-mail
+            </a>
+            <a
               href={completo ? whatsappLink(`${asunto}\n\n${cuerpo}`) : undefined}
               target="_blank"
               rel="noopener noreferrer"

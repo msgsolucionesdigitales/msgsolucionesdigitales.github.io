@@ -14,10 +14,12 @@ export const REDES = {
   instagram: 'https://www.instagram.com/msgsolucionesdigitales/',
 };
 
-// Todavía no hay casilla de mail: el contacto es por WhatsApp. Cuando la haya, se carga acá.
-export const HAY_MAIL = false;
-export const VENTAS_EMAIL = '';
-export const SOPORTE_EMAIL = '';
+// Ventas y soporte usan la misma casilla.
+export const HAY_MAIL = true;
+export const VENTAS_EMAIL = 'msgsolucionesdigitales@yahoo.com';
+export const SOPORTE_EMAIL = 'msgsolucionesdigitales@yahoo.com';
+// «Trabajá con nosotros»: abre un mail a la misma casilla.
+export const TRABAJA_MAILTO = `mailto:${VENTAS_EMAIL}?subject=${encodeURIComponent('Quiero trabajar con MSG Soluciones Digitales')}&body=${encodeURIComponent('Hola, me gustaría sumarme al equipo. Les cuento sobre mí: ')}`;
 
 // Soporte para quienes ya son clientes: va aparte de ventas.
 // Por ahora usa los mismos números; si hay un número exclusivo de soporte, va acá.

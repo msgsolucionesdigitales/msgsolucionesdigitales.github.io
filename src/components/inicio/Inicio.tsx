@@ -359,6 +359,14 @@ export const ContactoRapido: React.FC = () => (
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
+        <a
+          href={ventasMailto('Consulta desde MSG Soluciones Digitales', 'Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold"
+        >
+          <Mail className="w-4 h-4 text-cyan-300" /> {VENTAS_EMAIL}
+        </a>
       </div>
       <a href="/contacto" className="mt-3 py-1 inline-block text-sm text-cyan-300 underline underline-offset-4">Prefiero personalizar mi mensaje en el formulario</a>
     </div>

@@ -7,6 +7,7 @@ import React, { Suspense, lazy } from 'react';
 import { propsVideo } from '../../videos';
 import { ArrowLeft, ArrowRight, BriefcaseBusiness, Headphones, Menu, PlayCircle, Unlock } from 'lucide-react';
 import { EVENTO_SECCIONES } from './ListaSecciones';
+import { TRABAJA_MAILTO } from '../../data/contact';
 import { TecnorosLogo } from '../TecnorosLogo';
 import { BotonesRedes } from '../Redes';
 import { abrirSoporte, irA, navegar, useRuta } from '../../rutas';
@@ -38,7 +39,6 @@ export const ResumenCelu: React.FC = () => (
 const RobotStudioSection = lazy(() => import('../robotics/RobotStudioSection').then((m) => ({ default: m.RobotStudioSection })));
 
 /** Formulario para sumarse al equipo. */
-export const FORM_TRABAJA = 'https://docs.google.com/forms/d/14fCeZQQUTWNRL49S7M3b43FPkncQ5XzUzvOhABXoVTg/viewform';
 
 /** Cabecera mínima: el logo y Soporte técnico (para clientes). */
 export const CabeceraSimple: React.FC = () => {
@@ -98,6 +98,17 @@ export const CabeceraSimple: React.FC = () => {
           >
             <Headphones className="w-4 h-4" /> <span className="hidden sm:inline">Soporte técnico</span>
           </button>
+          {/* Trabajá con nosotros: a la vista, igual que Soporte técnico */}
+          <a
+            href={TRABAJA_MAILTO}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Trabajá con nosotros"
+            title="Trabajá con nosotros"
+            className="inline-flex items-center gap-1.5 px-2 min-[400px]:px-2.5 sm:px-4 py-2 rounded-xl border border-cyan-400/50 bg-cyan-400/10 text-cyan-300 text-sm font-bold hover:bg-cyan-400/20"
+          >
+            <BriefcaseBusiness className="w-4 h-4" /> <span className="hidden md:inline">Trabajá con nosotros</span>
+          </a>
         </div>
       </div>
     </header>
