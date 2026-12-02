@@ -299,7 +299,7 @@ export const EquipoCorto: React.FC = () => (
       <Titulo
         chip="Quiénes somos"
         titulo="Quién está detrás"
-        bajada="Análisis funcional y QA manual, desde Rosario y en remoto."
+        bajada="La fundadora de MSG Soluciones Digitales, desde Rosario."
       />
       <EquipoAreas />
     </div>

@@ -18,7 +18,7 @@ import { CartelProximamente } from '../ProductosPropios';
 const BREVE: { titulo: string; linea: string; ir: () => void }[] = [
   { titulo: 'Nuestros productos', linea: 'Golondrina Automatización, Golondrina Personal, CHAJÁ y Mostrador.', ir: () => navegar('/productos') },
   { titulo: 'Qué ofrecemos', linea: 'Automatizaciones, bots de WhatsApp, e-commerce, apps, CRM, ciberseguridad y robots.', ir: () => navegar('/servicios') },
-  { titulo: 'Quiénes somos', linea: 'María Sofía Genta: análisis funcional y QA manual, desde Rosario.', ir: () => irA('nacimos-en-rosario') },
+  { titulo: 'Quiénes somos', linea: 'María Sofía Genta, fundadora. Técnica Superior en Análisis Funcional de Sistemas Informáticos.', ir: () => irA('nacimos-en-rosario') },
   { titulo: 'Qué hacemos', linea: 'Automatizamos tareas, cuidamos tu información y creamos software y robots.', ir: () => irA('sobre-nosotros') },
 ];
 export const ResumenCelu: React.FC = () => (

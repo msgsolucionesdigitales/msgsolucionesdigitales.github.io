@@ -37,7 +37,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           <p id="nacimos-en-rosario" className="scroll-mt-28 text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
-            Soy <strong className="text-white">María Sofía Genta</strong>, Técnica Superior en Análisis Funcional de Sistemas Informáticos y <strong className="text-white">QA manual</strong>. Desde Rosario relevo cómo trabaja cada negocio, defino qué tiene que hacer el sistema y lo pruebo antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
+            Soy <strong className="text-white">María Sofía Genta</strong>, fundadora de MSG Soluciones Digitales y <strong className="text-white">Técnica Superior en Análisis Funcional de Sistemas Informáticos</strong>. Desde Rosario relevo cómo trabaja cada negocio, defino qué tiene que hacer el sistema y lo pruebo antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
           </p>
 
           {/* Quién está detrás */}
