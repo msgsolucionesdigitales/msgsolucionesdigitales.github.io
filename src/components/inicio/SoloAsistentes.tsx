@@ -63,12 +63,9 @@ export const CabeceraSimple: React.FC = () => {
           }}
           className="flex items-center gap-1.5 min-[400px]:gap-2.5 sm:gap-3 min-w-0"
         >
-          <TecnorosLogo className="w-7 h-7 min-[400px]:w-9 min-[400px]:h-9 sm:w-11 sm:h-11 shrink-0 drop-shadow-[0_0_14px_rgba(0,210,243,0.4)]" />
+          <TecnorosLogo className="w-10 h-10 min-[400px]:w-12 min-[400px]:h-12 sm:w-14 sm:h-14 shrink-0 drop-shadow-[0_0_14px_rgba(0,210,243,0.4)]" />
           {/* En celus de menos de 400 px (iPhone SE/mini, Android chicos) el nombre quedaba debajo de
               «Sin permanencia»: ahí se muestra solo el escudo. */}
-          <span className="hidden min-[400px]:inline min-[400px]:text-lg sm:text-2xl font-black tracking-tight text-white leading-none">
-            <span className="text-[#00D2F3]">Soluciones Digitales</span>
-          </span>
         </a>
         </div>
         <div className="flex items-center gap-1 min-[400px]:gap-1.5 sm:gap-2 shrink-0">

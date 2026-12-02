@@ -200,12 +200,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
               className="flex items-center gap-2.5 sm:gap-3.5 group py-1"
             >
               <div className="relative group-hover:scale-105 transition-transform duration-200 shrink-0">
-                <TecnorosLogo className="w-11 h-11 sm:w-12 sm:h-12 drop-shadow-[0_0_14px_rgba(0,210,243,0.4)]" />
+                <TecnorosLogo className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-[0_0_14px_rgba(0,210,243,0.4)]" />
               </div>
               <div className="flex flex-col justify-center">
-                <span className="text-2xl sm:text-[1.75rem] font-black tracking-tight text-white leading-none">
-                  <span className="text-[#00D2F3]">Soluciones Digitales</span>
-                </span>
               </div>
             </a>
           </div>

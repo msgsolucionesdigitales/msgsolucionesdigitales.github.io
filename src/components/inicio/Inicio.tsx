@@ -147,7 +147,7 @@ export const QueHacemos: React.FC = () => (
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[420px] h-[220px] bg-cyan-500/10 blur-3xl rounded-full pointer-events-none" />
         <div className="relative">
           <div className="flex items-center gap-3 px-1">
-            <TecnorosLogo className="w-8 h-9 shrink-0" />
+            <TecnorosLogo className="w-10 h-10 shrink-0" />
             <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-400">Qué hacemos</span>
             <span className="ml-auto hidden sm:block text-xs text-slate-500">Pasá el mouse por una tarjeta para ver de qué se trata</span>
           </div>
