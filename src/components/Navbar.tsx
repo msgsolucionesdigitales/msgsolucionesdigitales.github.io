@@ -28,7 +28,7 @@ interface NavLink {
 const MENU_MOVIL: { ruta: Ruta; titulo: string; linea: string; hash?: string }[] = [
   { ruta: '/', titulo: 'Inicio', linea: 'Quiénes somos y qué hacemos' },
   { ruta: '/servicios', titulo: 'Servicios', linea: 'Todo lo que hacemos y cómo trabajamos' },
-  { ruta: '/productos', titulo: 'Productos y demos', linea: 'Golondrina, CHAJÁ y TERO' },
+  { ruta: '/productos', titulo: 'Productos y demos', linea: 'Golondrina, Mostrador y CHAJÁ' },
   { ruta: '/robotica', titulo: 'Diseñá tu robot', linea: 'Armalo y probalo en 3D' },
   { ruta: '/proyectos', titulo: 'Proyectos', linea: 'Sistemas funcionando' },
   { ruta: '/presupuesto', titulo: 'Presupuesto', linea: 'Calculá cuánto cuesta' },
@@ -204,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               </div>
               <div className="flex flex-col justify-center">
                 <span className="text-2xl sm:text-[1.75rem] font-black tracking-tight text-white leading-none">
-                  MSG<span className="text-[#00D2F3]"> Soluciones Digitales</span>
+                  <span className="text-[#00D2F3]">Soluciones Digitales</span>
                 </span>
               </div>
             </a>

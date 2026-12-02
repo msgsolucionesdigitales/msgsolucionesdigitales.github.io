@@ -1,5 +1,5 @@
 // Precios de referencia para el presupuestador.
-// Precios en pesos argentinos. Solo TERO Security se cotiza en dólares.
+// Precios en pesos argentinos. 
 // Los abonos mensuales son servicios recurrentes opcionales y NO incluyen el aparato físico.
 
 export interface Precio {
@@ -23,17 +23,6 @@ export const DISPOSITIVOS_HARDWARE: Precio[] = [
     min: 280_000, max: 280_000, precioUsd: 230, tipo: 'hardware',
     badge: 'Dispositivo Físico · $280.000',
     notaHardware: 'No incluye voz hablada (es un plan mensual opcional). Precio de referencia por equipo.',
-  },
-  {
-    id: 'dispositivo-tero',
-    servicio: 'TERO Security (próximamente)',
-    incluye: 'Producto en investigación y desarrollo. Todavía no disponible para compra o instalación. Consultá por novedades.',
-    min: 360_000,
-    max: 360_000,
-    precioUsd: 300,
-    tipo: 'hardware',
-    badge: 'Próximamente · No disponible para compra',
-    notaHardware: 'TERO Security no está disponible para venta. Las especificaciones y precios son preliminares.',
   },
   {
     id: 'dispositivo-golondrina',
@@ -85,15 +74,6 @@ export interface Abono {
 
 export const ABONOS: Abono[] = [
   {
-    id: 'tero',
-    nombre: 'TERO Security (Ciberseguridad IDS/IPS & Reglas Continuas)',
-    detalle: 'Ciberseguridad para la red de tu empresa. (Próximamente).',
-    mensual: 300_000,
-    mensualUsd: 250,
-    proximamente: true,
-    esServicioParaHardware: true,
-  },
-  {
     id: 'golondrina',
     nombre: 'Golondrina Automatización • Software Cloud & Alertas Contextuales',
     detalle: 'Monitoreo en la nube y avisos por WhatsApp de lo que pasa en tu planta.',
@@ -120,7 +100,7 @@ export const pesos = (n: number): string =>
 export const dolares = (n: number): string =>
   'USD ' + n.toLocaleString('en-US');
 
-// Opcional de filamento que SOLO se muestra si se selecciona al menos un dispositivo físico (TERO o Golondrina)
+// Opcional de filamento que SOLO se muestra si se selecciona al menos un dispositivo físico (Golondrina o CHAJÁ)
 export interface OpcionFilamento {
   id: string;
   servicio: string;

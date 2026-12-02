@@ -123,21 +123,6 @@ export const PRODUCTOS: ProductoPropio[] = [
     ]
   },
   {
-    id: 'software-ciberseguridad',
-    icon: ShieldCheck,
-    title: 'TERO Security',
-    tagline: 'Sistema de ciberseguridad (Próximamente).',
-    description: 'Sistema de ciberseguridad (Próximamente). En fase de investigación y desarrollo en nuestro laboratorio.',
-    priceUsd: 0,
-    priceArs: 0,
-    category: 'Ciberseguridad (Próximamente)',
-    specs: [
-      'Sistema de ciberseguridad',
-      'Próximamente disponible en MSG Soluciones Digitales',
-      'Actualmente en fase de I+D en laboratorio'
-    ]
-  },
-  {
     id: 'mostrador-chatbot',
     icon: MessageSquare,
     title: 'Mostrador • Chatbot con IA para tu negocio',
@@ -333,9 +318,6 @@ export const ProductosPropios: React.FC = () => {
     if (id === 'colibri-micro-hub') {
       setSelectedSystem('colibri');
       irA('hardware-studio-3d');
-    } else if (id === 'software-ciberseguridad') {
-      setSelectedSystem('tero');
-      irA('hardware-studio-3d');
     } else if (id === 'golondrina-automatizacion') {
       setSelectedSystem('golondrina');
       irA('hardware-studio-3d');
@@ -404,26 +386,9 @@ export const ProductosPropios: React.FC = () => {
           </p>
         </div>
 
-        {/* Arriba de todo: TERO Security (próximamente) */}
-        <div id="tero-proximamente" className="scroll-mt-28 mb-4">
-          <CartelProximamente />
-        {/* Aviso de lanzamiento de TERO Security (único producto próximamente) */}
-        <div className="-mt-6 mb-12 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <a
-            href={whatsappLink('Hola MSG Soluciones Digitales, quiero enterarme cuando lancen TERO Security')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all"
-          >
-            <BellRing className="w-4 h-4" />
-            Mantenete informado
-          </a>
-          <span className="text-sm text-slate-400">Te contamos las novedades por WhatsApp.</span>
-        </div>
-        </div>
 
 
-        {/* Tarjetas de Productos Propios (vigentes a demanda; TERO va aparte en el cartel Próximamente) */}
+        {/* Tarjetas de Productos Propios (vigentes a demanda) */}
         <div className="flex items-center gap-2 mb-4 text-xs font-mono font-bold tracking-widest text-emerald-300">
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
           <span>DISPONIBLES A DEMANDA</span>

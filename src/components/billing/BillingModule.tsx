@@ -39,7 +39,7 @@ export const BillingModule: React.FC = () => {
   const [cantidadChaja, setCantidadChaja] = useState(1);
   const [cantidadVoz, setCantidadVoz] = useState(0);
   const [planVoz, setPlanVoz] = useState<'esencial' | 'profesional' | 'industrial'>('profesional');
-  // Precios en pesos (solo TERO Security se cotiza en dólares)
+  // Precios en pesos 
   const planesVoz = { esencial: { ars: 35_000, alertas: 500 }, profesional: { ars: 60_000, alertas: 2000 }, industrial: { ars: 95_000, alertas: 5000 } };
   const chajaSeleccionado = hardwareElegidos.includes('dispositivo-chaja');
   const precioVoz = planesVoz[planVoz];
@@ -224,10 +224,10 @@ export const BillingModule: React.FC = () => {
               </div>
 
               <p className="text-base text-slate-300 mb-5">
-                <strong className="text-white">Golondrina Automatización y CHAJÁ ya están disponibles</strong>, a pedido. TERO Security sale próximamente.
+                <strong className="text-white">Golondrina Automatización y CHAJÁ ya están disponibles</strong>, a pedido.
               </p>
 
-              {/* Lista de precios: Golondrina Automatización, TERO Security y CHAJÁ (en ese orden) */}
+              {/* Lista de precios: Golondrina Automatización y CHAJÁ (en ese orden) */}
               <ul className="space-y-3">
                 {[
                   {
@@ -238,15 +238,6 @@ export const BillingModule: React.FC = () => {
                     equipo: pesos(228_000),
                     extra: 'Puesta en marcha: $300.000 a $500.000 (una vez)',
                     servicio: '$80.000 a $120.000 por mes',
-                  },
-                  {
-                    id: 'dispositivo-tero',
-                    nombre: 'TERO Security',
-                    estado: 'Próximamente',
-                    color: 'violet',
-                    equipo: `${dolares(300)} de implementación`,
-                    extra: 'Todavía no está a la venta. Tocá "Mantenete informado" en Productos para enterarte cuando salga.',
-                    servicio: `${dolares(250)} por mes`,
                   },
                   {
                     id: 'dispositivo-chaja',

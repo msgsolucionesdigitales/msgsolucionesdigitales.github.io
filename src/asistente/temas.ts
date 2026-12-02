@@ -91,7 +91,6 @@ export const TEMAS: Tema[] = [
       fr('copia de seguridad', 4), ex('backup', 3), pre('backups', 3),
       pre('contrasena', 3), pre('clave', 2), pre('proteg', 2), pre('riesgo', 2),
       pre('auditor', 3), pre('pentest', 5), pre('firewall', 4), ex('datos', 1),
-      ex('tero', 4),
     ],
     respuesta:
       'Revisamos tus sistemas y equipos, te decimos qué riesgos tienen con un informe claro, ordenamos quién accede a qué y protegemos los datos de tu negocio y de tus clientes.',
@@ -219,9 +218,9 @@ export const TEMAS: Tema[] = [
       ex('mostrador', 6),
     ],
     respuesta:
-      'Nuestros productos propios: Golondrina (controlador de riel DIN + nube, para monitorear y automatizar máquinas, silos o cadena de frío; también instalamos los sensores), Mostrador (chatbot con IA para tu web, que responde 24/7 con la información real de tu negocio), CHAJÁ (micro-hub industrial con Edge AI y ciberseguridad) y TERO Security (appliance de ciberseguridad, todavía en desarrollo).',
+      'Nuestros productos propios: Golondrina (controlador de riel DIN + nube, para monitorear y automatizar máquinas, silos o cadena de frío; también instalamos los sensores), Mostrador (chatbot con IA para tu web, que responde 24/7 con la información real de tu negocio) y CHAJÁ (micro-hub industrial con Edge AI y ciberseguridad).',
     seccion: 'productos',
-    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por sus productos propios (Golondrina, Mostrador, CHAJÁ o TERO).',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por sus productos propios (Golondrina, Mostrador o CHAJÁ).',
     relacionados: ['ciberseguridad', 'automatizacion', 'precio'],
   },
   {

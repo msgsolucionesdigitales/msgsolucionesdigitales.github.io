@@ -29,7 +29,6 @@ const PALABRAS_TEMA: [string, string[]][] = [
   ['diagnostico', ['diagnóstico', 'diagnostico', 'no sé qué', 'no se que']],
   ['producto-golondrina', ['golondrina', 'máquina', 'maquina', 'planta', 'cámara de frío', 'camara de frio', 'sensor']],
   ['producto-chaja', ['chajá', 'chaja']],
-  ['producto-tero', ['tero']],
   ['presupuesto', ['presupuesto', 'precio', 'cuánto cuesta', 'cuanto cuesta', 'cotiz']],
 ];
 

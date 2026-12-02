@@ -347,7 +347,7 @@ export const USE_CASE_TEMPLATES: UseCaseTemplate[] = [
     description: 'Prototipo cuadrúpedo compacto para investigación académica y sorteo de obstáculos de mesa, zanjas pequeñas y escalones.',
     promptText: 'Necesitamos una plataforma cuadrúpeda de tamaño de mesa para proyectos de investigación en cinemática y control.',
     suggestedConfig: {
-      robotName: 'TERO-WALKER-MINI',
+      robotName: 'WALKER-MINI',
       robotModelId: 'micro_walker',
       chassisType: 'quadruped',
       missionModule: 'sensor_dome',

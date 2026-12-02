@@ -6,7 +6,7 @@ import {
   ArrowRight, BookOpen, Target, Globe, Globe2, Palette, ShoppingCart, Megaphone, Compass, Search, Eye, MapPin, Package, KeyRound, CreditCard, Smile, Headset, Unlock, Smartphone, Contact, ExternalLink, Flag, Instagram, Linkedin, Workflow, Bot, ShieldCheck, Code2, Cpu, MessageCircle, Mail, Layers, Lock, Boxes, FolderKanban, Calculator, ChevronRight, Camera,
   MessageSquare,
 } from 'lucide-react';
-import { GolondrinaLogo, TeroLogo } from '../LogosProductos';
+import { GolondrinaLogo } from '../LogosProductos';
 import { TecnorosLogo } from '../TecnorosLogo';
 import { EquipoAreas } from '../EquipoAreas';
 import { irA, navegar } from '../../rutas';
@@ -244,7 +244,6 @@ const PRODUCTOS_CORTOS: { logo: React.ElementType; nombre: string; linea: string
   { logo: GolondrinaLogo, nombre: 'Golondrina Personal', linea: 'Le decís qué avisarte, por voz o texto. Sin aprender nada.', boton: 'Probar la demo', ir: 'golondrina-personal-demo', estado: 'Disponible', color: 'emerald' },
   { logo: MessageSquare, nombre: 'Mostrador', linea: 'Chatbot con IA que atiende a tus clientes 24/7 con la información real de tu negocio.', boton: 'Verlo funcionando', ir: 'mostrador-demo', estado: 'Disponible', color: 'violet' },
   { logo: Cpu, nombre: 'CHAJÁ', linea: 'Un equipo chiquito que cuida tu red y tus equipos, y te avisa si algo cambia.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'colibri', estado: 'A demanda', color: 'cyan' },
-  { logo: TeroLogo, nombre: 'TERO Security', linea: 'Ciberseguridad para pymes. Implementación USD 300 y servicio USD 250 por mes.', boton: 'Mantenete informado', ir: 'tero-proximamente', estado: 'Próximamente', color: 'violet' },
 ];
 
 const CHIP: Record<string, string> = {

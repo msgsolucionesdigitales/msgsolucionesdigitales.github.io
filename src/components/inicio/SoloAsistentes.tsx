@@ -67,7 +67,7 @@ export const CabeceraSimple: React.FC = () => {
           {/* En celus de menos de 400 px (iPhone SE/mini, Android chicos) el nombre quedaba debajo de
               «Sin permanencia»: ahí se muestra solo el escudo. */}
           <span className="hidden min-[400px]:inline min-[400px]:text-lg sm:text-2xl font-black tracking-tight text-white leading-none">
-            MSG<span className="text-[#00D2F3]"> Soluciones Digitales</span>
+            <span className="text-[#00D2F3]">Soluciones Digitales</span>
           </span>
         </a>
         </div>
@@ -187,12 +187,5 @@ export const InicioSoloAsistentes: React.FC = () => (
     </Suspense>
     <VideosProductos />
     <HowWeWorkSection />
-    <section className="py-14 sm:py-16 border-t border-slate-800/50">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div id="tero-inicio" className="scroll-mt-24">
-          <CartelProximamente />
-        </div>
-      </div>
-    </section>
   </>
 );

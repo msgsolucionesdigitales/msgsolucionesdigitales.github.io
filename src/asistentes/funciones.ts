@@ -77,7 +77,7 @@ export const ASISTENTES: Asistente[] = [
     color: 'violet',
     degrade: 'from-violet-400 to-fuchsia-500',
     rol: 'Te muestro y te hago probar nuestros productos',
-    saludo: 'Te muestro Golondrina, Golondrina Personal, Mostrador, CHAJÁ y TERO Security. Preguntame qué hace cada uno o pedime «probar Golondrina».',
+    saludo: 'Te muestro Golondrina, Golondrina Personal, Mostrador y CHAJÁ. Preguntame qué hace cada uno o pedime «probar Golondrina».',
     paginas: ['/productos'],
   },
   {
@@ -247,7 +247,6 @@ const DEMO_DE: Record<string, { id: string; demo: string; nombre: string }> = {
   personal: { id: 'golondrina-personal', demo: 'golondrina-personal-demo', nombre: 'Golondrina Personal' },
   mostrador: { id: 'mostrador-chatbot', demo: 'mostrador-demo', nombre: 'Mostrador' },
   chaja: { id: 'colibri-micro-hub', demo: 'hardware-studio-3d', nombre: 'CHAJÁ' },
-  tero: { id: 'software-ciberseguridad', demo: 'tero-proximamente', nombre: 'TERO Security' },
 };
 const productoDe = (frase: string) => {
   const t = normalizar(frase);
@@ -255,7 +254,6 @@ const productoDe = (frase: string) => {
   if (contiene(t, 'golondrina', 'maquina', 'planta', 'heladera', 'frio', 'sensor')) return DEMO_DE.golondrina;
   if (contiene(t, 'mostrador', 'chatbot', 'chat')) return DEMO_DE.mostrador;
   if (contiene(t, 'chaja', 'red', 'micro')) return DEMO_DE.chaja;
-  if (contiene(t, 'tero', 'ciber', 'seguridad')) return DEMO_DE.tero;
   return null;
 };
 
@@ -433,13 +431,10 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
       ejecutar: (p: Parametros) => {
         const prod = productoDe(p['producto'] ?? '');
         if (!prod) {
-          // TERO Security todavía no se puede probar (es próximamente): no aparece en «Probar».
           Object.values(DEMO_DE)
-            .filter((x) => x !== DEMO_DE.tero)
             .forEach((x) => ofrecer({ texto: x.nombre, alHacer: () => pedirA('productos', 'probar-producto', { producto: x.nombre }, `Probar ${x.nombre}`) }));
           return '¿Qué producto querés probar? Elegí uno.';
         }
-        if (prod === DEMO_DE.tero) return 'TERO Security sale próximamente: todavía no se puede probar. Si querés, te aviso cuando esté listo desde Contacto.';
         irA(prod.demo);
         if (prod === DEMO_DE.golondrina) {
           // La prueba la hace el asistente: aprieta "Simular corte de luz" y se ve llegar la alerta.
