@@ -3,6 +3,7 @@ import { Instagram, Linkedin } from 'lucide-react';
 import { REDES } from '../data/contact';
 
 export const LISTA_REDES = [
+  { nombre: 'Instagram', href: REDES.instagram, icon: Instagram, color: 'text-pink-400' },
   { nombre: 'LinkedIn', href: REDES.linkedin, icon: Linkedin, color: 'text-[#4DA3FF]' },
 ];
 

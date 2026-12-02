@@ -10,7 +10,8 @@ export const whatsappLink = (message: string): string => {
 // Casillas del dominio (Cloudflare Email Routing las reenvía al Gmail).
 // Redes de MSG Soluciones Digitales
 export const REDES = {
-  linkedin: 'https://www.linkedin.com/in/mariiasof%C3%ADagenta/',
+  linkedin: 'https://www.linkedin.com/in/msg-soluciones-digitales-b44301453/',
+  instagram: 'https://www.instagram.com/msgsolucionesdigitales/',
 };
 
 // Todavía no hay casilla de mail: el contacto es por WhatsApp. Cuando la haya, se carga acá.

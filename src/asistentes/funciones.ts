@@ -562,7 +562,7 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
           window.setTimeout(() => el.classList.remove('asistente-senalado'), 4500);
         });
         FOUNDERS.forEach((x) => x.linkedin && ofrecer({ texto: `LinkedIn de ${x.name}`, href: x.linkedin }));
-        return `Detrás de MSG Soluciones Digitales está ${FOUNDERS[0].name}, ${FOUNDERS[0].specialty}, desde Rosario.`;
+        return `MSG Soluciones Digitales la fundó ${FOUNDERS[0].name}, ${FOUNDERS[0].specialty}, y trabaja con un equipo formado por profesionales, desde Rosario.`;
       },
     }),
 
