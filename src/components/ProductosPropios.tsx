@@ -133,7 +133,7 @@ export const PRODUCTOS: ProductoPropio[] = [
     category: 'Ciberseguridad (Próximamente)',
     specs: [
       'Sistema de ciberseguridad',
-      'Próximamente disponible en TecnoRosario',
+      'Próximamente disponible en MSG Soluciones Digitales',
       'Actualmente en fase de I+D en laboratorio'
     ]
   },
@@ -372,10 +372,10 @@ export const ProductosPropios: React.FC = () => {
       : '';
 
     const text = selectedSystem === 'colibri'
-      ? `¡Hola tecnoros.ar! Quiero cotizar el micro-dispositivo *CHAJÁ Micro-Hub • Edge AI & Ciberseguridad* (Dispositivo diminuto con pantalla para reemplazar PC en planta):${filamentoMsg}\n\n¿Podemos coordinar una demo técnica para configurarlo con 1 solo clic en nuestra empresa?`
+      ? `¡Hola MSG Soluciones Digitales! Quiero cotizar el micro-dispositivo *CHAJÁ Micro-Hub • Edge AI & Ciberseguridad* (Dispositivo diminuto con pantalla para reemplazar PC en planta):${filamentoMsg}\n\n¿Podemos coordinar una demo técnica para configurarlo con 1 solo clic en nuestra empresa?`
       : selectedSystem === 'golondrina'
-      ? `¡Hola tecnoros.ar! Quiero cotizar el módulo físico y software *Golondrina Automatización* (Setup inicial y abono mensual SaaS):${filamentoMsg}\n\n¿Podemos coordinar una reunión de diagnóstico para aplicarlo en nuestra empresa?`
-      : `¡Hola tecnoros.ar! Me interesa conocer más sobre el próximo sistema de ciberseguridad *TERO Security* (En fase I+D):\n\n¿Tienen una lista de espera o novedades de avance técnico para cuando esté disponible la prueba de concepto?`;
+      ? `¡Hola MSG Soluciones Digitales! Quiero cotizar el módulo físico y software *Golondrina Automatización* (Setup inicial y abono mensual SaaS):${filamentoMsg}\n\n¿Podemos coordinar una reunión de diagnóstico para aplicarlo en nuestra empresa?`
+      : `¡Hola MSG Soluciones Digitales! Me interesa conocer más sobre el próximo sistema de ciberseguridad *TERO Security* (En fase I+D):\n\n¿Tienen una lista de espera o novedades de avance técnico para cuando esté disponible la prueba de concepto?`;
 
     window.open(whatsappLink(text), '_blank', 'noopener');
   };
@@ -410,7 +410,7 @@ export const ProductosPropios: React.FC = () => {
         {/* Aviso de lanzamiento de TERO Security (único producto próximamente) */}
         <div className="-mt-6 mb-12 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <a
-            href={whatsappLink('Hola tecnoros.ar, quiero enterarme cuando lancen TERO Security')}
+            href={whatsappLink('Hola MSG Soluciones Digitales, quiero enterarme cuando lancen TERO Security')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all"
@@ -546,7 +546,7 @@ export const ProductosPropios: React.FC = () => {
                   Probar online <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href={whatsappLink('Hola tecnoros.ar, quiero consultar por Mostrador, el chatbot con IA para mi negocio. Les cuento: ')}
+                  href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por Mostrador, el chatbot con IA para mi negocio. Les cuento: ')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-400/10 border border-cyan-400/40 text-sm font-bold text-cyan-300 hover:bg-cyan-400/20"
@@ -583,7 +583,7 @@ export const ProductosPropios: React.FC = () => {
                 </div>
                 <div className="flex flex-wrap gap-2 shrink-0">
                   <a
-                    href={whatsappLink(`Hola tecnoros.ar, quiero consultar por ${x.consulta}. Les cuento: `)}
+                    href={whatsappLink(`Hola MSG Soluciones Digitales, quiero consultar por ${x.consulta}. Les cuento: `)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-400/10 border border-cyan-400/40 text-sm font-bold text-cyan-300 hover:bg-cyan-400/20"
@@ -591,7 +591,7 @@ export const ProductosPropios: React.FC = () => {
                     Consultar
                   </a>
                   <a
-                    href={whatsappLink('Hola tecnoros.ar, quiero sumar Golondrina Automatización a mi sistema. Les cuento: ')}
+                    href={whatsappLink('Hola MSG Soluciones Digitales, quiero sumar Golondrina Automatización a mi sistema. Les cuento: ')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-sm font-bold text-emerald-300 hover:bg-emerald-500/20"
@@ -877,7 +877,7 @@ export const ProductosPropios: React.FC = () => {
               </p>
             </div>
             <a
-              href={whatsappLink('Hola TecnoRosario, quiero consultar por la instalación en planta ($300.000-$500.000 ARS) y el abono mensual ($80.000-$120.000 ARS/mes) de Golondrina Automatización.')}
+              href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por la instalación en planta ($300.000-$500.000 ARS) y el abono mensual ($80.000-$120.000 ARS/mes) de Golondrina Automatización.')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 shrink-0"
@@ -925,7 +925,7 @@ export const ProductosPropios: React.FC = () => {
                 </div>
               </div>
               <a
-                href={whatsappLink('Hola tecnoros.ar, quiero contratar el *Setup y puesta en marcha* de Golondrina Automatización (instalación en planta, pago único de $300.000 a $500.000). ¿Coordinamos el diagnóstico?')}
+                href={whatsappLink('Hola MSG Soluciones Digitales, quiero contratar el *Setup y puesta en marcha* de Golondrina Automatización (instalación en planta, pago único de $300.000 a $500.000). ¿Coordinamos el diagnóstico?')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
@@ -972,7 +972,7 @@ export const ProductosPropios: React.FC = () => {
                 </div>
               </div>
               <a
-                href={whatsappLink('Hola tecnoros.ar, quiero contratar el *Monitoreo 24/7 y nube* de Golondrina Automatización (abono mensual de $80.000 a $120.000 por máquina o cámara). ¿Cómo lo activamos?')}
+                href={whatsappLink('Hola MSG Soluciones Digitales, quiero contratar el *Monitoreo 24/7 y nube* de Golondrina Automatización (abono mensual de $80.000 a $120.000 por máquina o cámara). ¿Cómo lo activamos?')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors"

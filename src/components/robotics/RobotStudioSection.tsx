@@ -192,7 +192,7 @@ export const RobotStudioSection: React.FC = () => {
     };
 
     const userNeed = customNeedText ? `\n- Necesidad del software / algoritmo: "${customNeedText}"` : '';
-    const text = `¡Hola tecnoros.ar! Probé el simulador 3D del cerebro robótico en la web:\n\n- Arquitectura de Simulación: ${robotConfig.robotName} (${robotConfig.robotModelId})\n- Cinemática / Tracción simulada: ${chassisLabels[robotConfig.chassisType]}\n- Tarea del software: ${moduleLabels[robotConfig.missionModule]}\n- Módulos de percepción: LiDAR (${robotConfig.hasLidar ? 'Sí' : 'No'}), Láser SIL2 (${robotConfig.hasSafetyLaser ? 'Sí' : 'No'}), Visión Estéreo (${robotConfig.hasStereoVision ? 'Sí' : 'No'}), Telemetría (${robotConfig.hasTelemetry5G ? 'Sí' : 'No'})${userNeed}\n\n¿Podemos coordinar una reunión para evaluar primero el desarrollo del cerebro/software robótico y la viabilidad técnica para incorporar y fabricar el cuerpo físico para nuestra empresa?`;
+    const text = `¡Hola MSG Soluciones Digitales! Probé el simulador 3D del cerebro robótico en la web:\n\n- Arquitectura de Simulación: ${robotConfig.robotName} (${robotConfig.robotModelId})\n- Cinemática / Tracción simulada: ${chassisLabels[robotConfig.chassisType]}\n- Tarea del software: ${moduleLabels[robotConfig.missionModule]}\n- Módulos de percepción: LiDAR (${robotConfig.hasLidar ? 'Sí' : 'No'}), Láser SIL2 (${robotConfig.hasSafetyLaser ? 'Sí' : 'No'}), Visión Estéreo (${robotConfig.hasStereoVision ? 'Sí' : 'No'}), Telemetría (${robotConfig.hasTelemetry5G ? 'Sí' : 'No'})${userNeed}\n\n¿Podemos coordinar una reunión para evaluar primero el desarrollo del cerebro/software robótico y la viabilidad técnica para incorporar y fabricar el cuerpo físico para nuestra empresa?`;
 
     return text;
   };

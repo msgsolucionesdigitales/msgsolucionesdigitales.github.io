@@ -138,9 +138,9 @@ export interface RobotColorOption {
 
 export const COLOR_PALETTES: { category: string; colors: RobotColorOption[] }[] = [
   {
-    category: 'Firma TecnoRosario & Alta Tecnología',
+    category: 'Firma MSG Soluciones Digitales & Alta Tecnología',
     colors: [
-      { id: 'cyber-cyan', name: 'Cyber Cyan TecnoRosario', hex: '#06b6d4', roughness: 0.25, metalness: 0.85, badge: 'Anodizado' },
+      { id: 'cyber-cyan', name: 'Cyber Cyan MSG Soluciones Digitales', hex: '#06b6d4', roughness: 0.25, metalness: 0.85, badge: 'Anodizado' },
       { id: 'electric-blue', name: 'Azul Eléctrico Cobalto', hex: '#2563eb', roughness: 0.2, metalness: 0.8, badge: 'Metálico' },
       { id: 'neon-violet', name: 'Violeta Quantum', hex: '#8b5cf6', roughness: 0.3, metalness: 0.75, badge: 'Perlado' },
       { id: 'deep-emerald', name: 'Esmeralda Biónico', hex: '#059669', roughness: 0.25, metalness: 0.7, badge: 'Tecnológico' },

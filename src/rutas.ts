@@ -5,16 +5,16 @@ import { useEffect, useState } from 'react';
 // Cada ruta tiene su propio HTML generado al compilar (scripts/generar-paginas.ts) para que el
 // servidor responda 200; cualquier otra dirección cae en 404.html y acá se muestra "no encontrada".
 
-export type Ruta = '/' | '/servicios' | '/productos' | '/robotica' | '/proyectos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog' | '/encuentros';
+export type Ruta = '/' | '/servicios' | '/productos' | '/robotica' | '/proyectos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
 
-export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/robotica', '/proyectos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog', '/encuentros'];
+export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/robotica', '/proyectos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
 
 // Una dirección que no existe. Antes se mostraba la portada y la URL pasaba a "/",
 // así que un link roto parecía andar y nadie se enteraba.
 export const NO_ENCONTRADA = 'no-encontrada';
 export type RutaVista = Ruta | typeof NO_ENCONTRADA;
 
-// Direcciones cortas para compartir por WhatsApp, Instagram o un QR (tecnoros.ar/golondrina, etc.).
+// Direcciones cortas para compartir por WhatsApp, Instagram o un QR (msgsolucionesdigitales.github.io/golondrina, etc.).
 // Al entrar se cambian por la página real y se baja a la sección.
 export const ATAJOS: Record<string, [Ruta, string]> = {
   '/golondrina': ['/productos', 'aplicaciones-golondrina'],
@@ -29,7 +29,6 @@ export const ATAJOS: Record<string, [Ruta, string]> = {
   '/soporte': ['/', 'soporte'],
   '/combos': ['/presupuesto', 'combos'],
   '/precios': ['/presupuesto', ''],
-  '/fotos': ['/encuentros', ''],
   '/equipo': ['/nosotros', ''],
 };
 
@@ -53,7 +52,7 @@ const PAGINA_DE: Record<string, Ruta> = {
   'aplicaciones-golondrina': '/productos', 'aviso-seguridad': '/productos', 'tero-proximamente': '/productos', 'tablero-golondrina': '/productos', 'precios-golondrina': '/productos',
   'robotica-3d': '/robotica', 'robot-creacion': '/robotica',
   facturacion: '/presupuesto', combos: '/presupuesto',
-  'por-que-elegirnos': '/', 'combos-inicio': '/', 'videos-productos': '/', asistentes: '/', 'mapa-equipo': '/', blog: '/blog', encuentros: '/nosotros',
+  'por-que-elegirnos': '/', 'combos-inicio': '/', 'videos-productos': '/', asistentes: '/', 'mapa-equipo': '/', blog: '/blog',
   stack: '/tecnologias',
   'sobre-nosotros': '/nosotros', 'nacimos-en-rosario': '/nosotros',
 };

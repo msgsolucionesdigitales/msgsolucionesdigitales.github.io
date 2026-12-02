@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Logos de los productos propios: mismo escudo de tecnoros.ar y la inicial
+// Logos de los productos propios: mismo escudo de MSG Soluciones Digitales y la inicial
 // dibujada como circuito (T de TERO Security, G de Golondrina).
 const ESCUDO = 'M 50 6 L 89 19 C 89 62 80 92 50 110 C 20 92 11 62 11 19 Z';
 

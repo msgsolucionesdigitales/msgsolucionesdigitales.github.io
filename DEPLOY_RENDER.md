@@ -1,4 +1,4 @@
-# Despliegue de TecnoRosario.AR en Render
+# Despliegue de MSG Soluciones Digitales en Render
 
 El proyecto está 100% optimizado y listo para desplegarse en **Render** (como *Static Site* gratuito o *Web Service*).
 

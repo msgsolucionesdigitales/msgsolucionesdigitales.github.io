@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
             <TecnorosLogo className="w-10 h-10 drop-shadow-[0_0_10px_rgba(0,210,243,0.35)] shrink-0" />
             <div className="flex flex-col justify-center min-w-0">
               <span className="text-2xl font-black tracking-tight text-white leading-none">
-                tecnoros<span className="text-[#00D2F3]">.ar</span>
+                MSG<span className="text-[#00D2F3]"> Soluciones Digitales</span>
               </span>
             </div>
           </div>
@@ -64,7 +64,7 @@ export const Footer: React.FC = () => {
           <a href="/politica-de-privacidad.pdf" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-cyan-300 underline underline-offset-4 py-1">Política de privacidad</a>
         </div>
 
-        {/* Redes de tecnoros.ar */}
+        {/* Redes de MSG Soluciones Digitales */}
         <div className="mt-8 pt-8 border-t border-slate-800/70 flex flex-col items-center gap-4">
           <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500">Seguinos</span>
           <BotonesRedes />
@@ -72,7 +72,7 @@ export const Footer: React.FC = () => {
 
         {/* Créditos */}
         <div className="mt-8 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center font-mono text-xs sm:text-xs text-slate-500">
-          <span>© {new Date().getFullYear()} tecnoros<span className="text-cyan-400">.ar</span> · Todos los derechos reservados</span>
+          <span>© {new Date().getFullYear()} MSG<span className="text-cyan-400"> Soluciones Digitales</span> · Todos los derechos reservados</span>
           <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1.5">
             Hecho con

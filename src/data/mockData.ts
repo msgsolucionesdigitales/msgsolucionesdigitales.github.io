@@ -96,7 +96,7 @@ export const INITIAL_POS_PRODUCTS: POSProduct[] = [
   {
     id: 'prod-3',
     code: '779123456783',
-    name: 'Licencia Anual Sistema Cloud TecnoRosario',
+    name: 'Licencia Anual Sistema Cloud MSG Soluciones Digitales',
     category: 'Servicios Digitales',
     price: 145000,
     stock: 999,
@@ -259,7 +259,7 @@ export const INITIAL_INVOICES: OfficialInvoice[] = [
     fechaEmision: '2026-10-01',
     fechaVencimientoPago: '2026-10-15',
     emisor: {
-      razonSocial: 'TECNOROSARIO AR S.R.L.',
+      razonSocial: 'MSG SOLUCIONES DIGITALES AR S.R.L.',
       cuit: '30-71829402-8',
       domicilio: 'Pellegrini 1840 Piso 4, Rosario (2000), Santa Fe',
       condicionIva: 'IVA Responsable Inscripto',
@@ -298,7 +298,7 @@ export const INITIAL_INVOICES: OfficialInvoice[] = [
     fechaEmision: '2026-10-03',
     fechaVencimientoPago: '2026-10-18',
     emisor: {
-      razonSocial: 'TECNOROSARIO AR S.R.L.',
+      razonSocial: 'MSG SOLUCIONES DIGITALES AR S.R.L.',
       cuit: '30-71829402-8',
       domicilio: 'Pellegrini 1840 Piso 4, Rosario (2000), Santa Fe',
       condicionIva: 'IVA Responsable Inscripto',
@@ -337,7 +337,7 @@ export const INITIAL_INVOICES: OfficialInvoice[] = [
     fechaEmision: '2026-10-04',
     fechaVencimientoPago: '2026-10-04',
     emisor: {
-      razonSocial: 'TECNOROSARIO AR S.R.L.',
+      razonSocial: 'MSG SOLUCIONES DIGITALES AR S.R.L.',
       cuit: '30-71829402-8',
       domicilio: 'Pellegrini 1840 Piso 4, Rosario (2000), Santa Fe',
       condicionIva: 'IVA Responsable Inscripto',
@@ -386,7 +386,7 @@ export const SUCCESS_CASES: SuccessCase[] = [
     ],
     techStack: ['React PWA', 'Node.js', 'PostgreSQL', 'WebSockets', 'AFIP WSFE'],
     testimonial: {
-      quote: 'Antes tardábamos hasta 25 minutos en armar un pedido grande y facturarlo. Con el sistema de TecnoRosario el personal escanea los bultos en segundos y el cliente se va con su factura en mano.',
+      quote: 'Antes tardábamos hasta 25 minutos en armar un pedido grande y facturarlo. Con el sistema de MSG Soluciones Digitales el personal escanea los bultos en segundos y el cliente se va con su factura en mano.',
       author: 'Martín Barrenechea',
       role: 'Gerente de Logística y Operaciones'
     }
@@ -426,7 +426,7 @@ export const SUCCESS_CASES: SuccessCase[] = [
     ],
     techStack: ['TypeScript', 'PWA Offline', 'Geocoding', 'Redis Pub/Sub', 'TimescaleDB'],
     testimonial: {
-      quote: 'En plena época de cosecha, cada minuto que un camión espera en la cola cuesta dinero. TecnoRosario nos dio una solución sólida que nunca se cae, incluso con mala señal en la ruta.',
+      quote: 'En plena época de cosecha, cada minuto que un camión espera en la cola cuesta dinero. MSG Soluciones Digitales nos dio una solución sólida que nunca se cae, incluso con mala señal en la ruta.',
       author: 'Ing. Lucas Vignati',
       role: 'Jefe de Logística Portuaria'
     }
@@ -441,7 +441,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Norte Industrial S.A.',
     city: 'Rosario, Santa Fe',
     avatarText: 'IF',
-    quote: 'Lo que distingue a TecnoRosario es que no te venden humo: te muestran el sistema funcionando antes de que pongas un peso. Su módulo de facturación nos resolvió el dolor de cabeza de AFIP.',
+    quote: 'Lo que distingue a MSG Soluciones Digitales es que no te venden humo: te muestran el sistema funcionando antes de que pongas un peso. Su módulo de facturación nos resolvió el dolor de cabeza de AFIP.',
     serviceCategory: 'ERP & Facturación AFIP',
     date: 'Hace 3 semanas',
     metric: 'Facturación en 1.5s'
@@ -483,7 +483,7 @@ export const FAQS: FaqItem[] = [
     id: 'faq-2',
     category: 'desarrollo',
     question: '¿Qué significa que el portafolio tiene sistemas que se pueden probar en vivo?',
-    answer: 'En TecnoRosario creemos en la transparencia total. En lugar de mostrar capturas estáticas o videos editados, en esta misma web podés probar directamente micro-aplicaciones funcionales de nuestros sistemas (Punto de Venta con código de barras, Chatbot con IA y Monitor de Logística) con datos reales simulados para que compruebes la velocidad, usabilidad y calidad del código.'
+    answer: 'En MSG Soluciones Digitales creemos en la transparencia total. En lugar de mostrar capturas estáticas o videos editados, en esta misma web podés probar directamente micro-aplicaciones funcionales de nuestros sistemas (Punto de Venta con código de barras, Chatbot con IA y Monitor de Logística) con datos reales simulados para que compruebes la velocidad, usabilidad y calidad del código.'
   },
   {
     id: 'faq-3',

@@ -16,7 +16,6 @@ import { Asistente } from './components/Asistente';
 import { Arrepentimiento } from './components/Arrepentimiento';
 import { Combos } from './components/extra/Combos';
 import { Blog } from './components/extra/Blog';
-import { Encuentros } from './components/extra/Encuentros';
 import { FondoColor } from './components/FondoColor';
 import { HeroCorto, CierrePagina } from './components/inicio/Inicio';
 import { CabeceraSimple, InicioSoloAsistentes, PieSimple } from './components/inicio/SoloAsistentes';
@@ -49,9 +48,8 @@ const CONTENIDO: Record<Exclude<Ruta, '/'>, React.ReactNode> = {
   '/tecnologias': <StackSection />,
   // Quiénes somos incluye Cómo trabajamos.
   // Quiénes somos: qué hacemos, cómo trabajamos y las fotos (Encuentros), una debajo de la otra.
-  '/nosotros': <><AboutSection /><HowWeWorkSection /><Encuentros /></>,
+  '/nosotros': <><AboutSection /><HowWeWorkSection /></>,
   '/contacto': <ContactSection />,
-  '/encuentros': <Encuentros />,
   '/blog': <Blog />,
 };
 

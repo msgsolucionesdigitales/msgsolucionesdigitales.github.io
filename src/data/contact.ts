@@ -1,26 +1,27 @@
 // Datos de contacto compartidos por las secciones que abren WhatsApp.
-export const WHATSAPP_NUMBERS = ['5493413130336', '5491125079568'];
+export const WHATSAPP_NUMBERS = ['5493413130336'];
 
-// Reparte las consultas entre los dos números de ventas.
+// Todas las consultas van al mismo número.
 export const whatsappLink = (message: string): string => {
   const number = WHATSAPP_NUMBERS[Math.floor(Math.random() * WHATSAPP_NUMBERS.length)];
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 };
 
 // Casillas del dominio (Cloudflare Email Routing las reenvía al Gmail).
-// Redes de tecnoros.ar
+// Redes de MSG Soluciones Digitales
 export const REDES = {
-  linkedin: 'https://www.linkedin.com/in/tecnoros-ar-794698445/',
-  instagram: 'https://www.instagram.com/tecnoros_ar/',
+  linkedin: 'https://www.linkedin.com/in/mariiasof%C3%ADagenta/',
 };
 
-export const VENTAS_EMAIL = 'ventas@tecnoros.ar';
-export const SOPORTE_EMAIL = 'soporte@tecnoros.ar';
+// Todavía no hay casilla de mail: el contacto es por WhatsApp. Cuando la haya, se carga acá.
+export const HAY_MAIL = false;
+export const VENTAS_EMAIL = '';
+export const SOPORTE_EMAIL = '';
 
 // Soporte para quienes ya son clientes: va aparte de ventas.
 // Por ahora usa los mismos números; si hay un número exclusivo de soporte, va acá.
 export const SOPORTE_WHATSAPP = WHATSAPP_NUMBERS[0];
-export const soporteWhatsappLink = (mensaje = 'Hola tecnoros.ar, soy cliente y necesito soporte técnico.'): string =>
+export const soporteWhatsappLink = (mensaje = 'Hola MSG Soluciones Digitales, soy cliente y necesito soporte técnico.'): string =>
   `https://wa.me/${SOPORTE_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 // Consultas y presupuestos van a ventas.
 export const CONTACT_EMAIL = VENTAS_EMAIL;

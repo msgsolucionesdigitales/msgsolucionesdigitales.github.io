@@ -166,7 +166,7 @@ export const BillingModule: React.FC = () => {
   }
 
   const mensaje = [
-    'Hola tecnoros.ar, coticé en el presupuestador web y me interesa:',
+    'Hola MSG Soluciones Digitales, coticé en el presupuestador web y me interesa:',
     '',
     ...itemsMensaje,
     '',
@@ -504,7 +504,7 @@ export const BillingModule: React.FC = () => {
                 <span>Ticket de Presupuesto</span>
               </div>
               <span className="text-xs sm:text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-slate-800">
-                tecnoros<span className="text-cyan-400">.ar</span>
+                MSG<span className="text-cyan-400"> Soluciones Digitales</span>
               </span>
             </div>
 
@@ -623,7 +623,7 @@ export const BillingModule: React.FC = () => {
 
             <div className="mt-6 space-y-2.5">
               <a
-                href={whatsappLink(tieneSeleccion ? mensaje : 'Hola tecnoros.ar, quiero pedir el diagnóstico inicial gratuito y un presupuesto.')}
+                href={whatsappLink(tieneSeleccion ? mensaje : 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all cursor-pointer"
@@ -632,7 +632,7 @@ export const BillingModule: React.FC = () => {
                 Pedir presupuesto formal por WhatsApp
               </a>
               <a
-                href={ventasMailto('Presupuesto de ingeniería - tecnoros.ar', tieneSeleccion ? mensaje : 'Hola tecnoros.ar, quiero pedir el diagnóstico inicial gratuito y un presupuesto.')}
+                href={ventasMailto('Presupuesto de ingeniería - MSG Soluciones Digitales', tieneSeleccion ? mensaje : 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-700 hover:border-cyan-400 text-slate-200 font-semibold text-sm transition-colors cursor-pointer hover:bg-slate-800/50"

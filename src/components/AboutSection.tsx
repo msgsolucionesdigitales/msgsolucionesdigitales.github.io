@@ -20,7 +20,7 @@ export const AboutSection: React.FC = () => {
         <div className="mb-4">
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono text-cyan-400 mb-1.5">
             <Users className="w-3.5 h-3.5" />
-            <span><span className="text-slate-200">Equipo · tecnoros</span>.ar</span>
+            <span><span className="text-slate-200">Equipo · MSG Soluciones Digitales</span></span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Quiénes somos y qué hacemos
@@ -33,36 +33,19 @@ export const AboutSection: React.FC = () => {
           
           <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-4">
             <MapPin className="w-4 h-4 text-cyan-400" />
-            <span>Nacimos en Rosario · equipo remoto en todo LATAM</span>
+            <span>Rosario, Argentina · trabajo remoto</span>
           </div>
 
           <p id="nacimos-en-rosario" className="scroll-mt-28 text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
-            Nacimos en Rosario: los fundadores nos conocimos en 2026 como voluntarios en los <strong className="text-white">Juegos Suramericanos</strong> y decidimos emprender juntos. Sumamos <strong className="text-white">seguridad informática, análisis funcional, QA, automatización, electrónica y machine learning</strong> para resolver problemas reales de negocios. Desde entonces se fue sumando gente de todo LATAM, y hoy somos <strong className="text-white">{FOUNDERS.length} personas</strong> trabajando en remoto: desarrollo backend, frontend y full stack, DevOps, QA, diseño UX/UI, diseño gráfico, ventas, electrónica y robótica, operaciones, recursos humanos, administración y asesoría legal en tecnología.
+            Soy <strong className="text-white">María Sofía Genta</strong>, Técnica Superior en Análisis Funcional de Sistemas Informáticos y <strong className="text-white">QA manual</strong>. Desde Rosario relevo cómo trabaja cada negocio, defino qué tiene que hacer el sistema y lo pruebo antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
           </p>
 
-          {/* Nuestra historia en fotos: link a Encuentros */}
-          <a href="/nosotros#encuentros" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200 underline-offset-4 hover:underline">
-            Mirá nuestra historia en fotos: comienzos, equipo y jornadas <ArrowRight className="w-4 h-4" />
-          </a>
-
-          {/* En el mismo bloque: los fundadores, «Ver organigrama completo» y el mundo */}
+          {/* Quién está detrás */}
           <div className="mt-6 pt-6 border-t border-slate-800/80">
             <EquipoAreas />
           </div>
         </div>
 
-        {/* Al final: ¿Te interesa sumarte? */}
-        <div id="trabaja-con-nosotros" className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-cyan-500/40 bg-cyan-500/10 p-5">
-          <p className="text-base sm:text-lg font-bold text-white">¿Te interesa sumarte al equipo? <span className="block text-sm font-normal text-slate-300">Dejanos tus datos y te contactamos.</span></p>
-          <a
-            href="https://docs.google.com/forms/d/14fCeZQQUTWNRL49S7M3b43FPkncQ5XzUzvOhABXoVTg/viewform"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/60 bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-300"
-          >
-            Trabajá con nosotros <ExternalLink className="w-4 h-4" />
-          </a>
-        </div>
       </div>
     </section>
   );

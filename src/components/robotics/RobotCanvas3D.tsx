@@ -94,7 +94,7 @@ function createBenchPlatformTexture(): THREE.CanvasTexture {
   ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
   ctx.font = 'bold 13px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('TECNOROSARIO • BANCO DE PRUEBAS DE ROBÓTICA DE PRECISIÓN', 512, 475);
+  ctx.fillText('MSG SOLUCIONES DIGITALES • BANCO DE PRUEBAS DE ROBÓTICA DE PRECISIÓN', 512, 475);
   ctx.fillStyle = '#06b6d4';
   ctx.font = 'bold 11px monospace';
   ctx.fillText('ZONA DE ENSAYO RESTRINGIDA • DIÁMETRO Ø 1.70 M', 512, 550);

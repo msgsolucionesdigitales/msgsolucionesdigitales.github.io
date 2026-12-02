@@ -88,7 +88,6 @@ const Items: React.FC<{ alElegir?: () => void }> = ({ alElegir }) => {
                 {[
                   ['Qué hacemos', 'sobre-nosotros'],
                   ['Cómo trabajamos', 'como-trabajamos'],
-                  ['Encuentros', 'encuentros'],
                 ].map(([t, id], k) => (
                   <React.Fragment key={id}>
                     <button

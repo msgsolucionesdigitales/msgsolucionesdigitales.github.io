@@ -16,7 +16,7 @@ services:
       - path: /*
         name: Cache-Control
         value: public, max-age=0, must-revalidate
-      # Sólo HTTPS durante un año, también en subdominios (todos los de tecnoros.ar ya van por Cloudflare con HTTPS).
+      # Sólo HTTPS durante un año, también en subdominios (todos los de MSG Soluciones Digitales ya van por Cloudflare con HTTPS).
       - path: /*
         name: Strict-Transport-Security
         value: max-age=31536000; includeSubDomains

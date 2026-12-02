@@ -267,7 +267,7 @@ export const GolondrinaPersonalDemo: React.FC = () => {
       <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs text-slate-400">Es una demo: no se conecta a tus cuentas ni guarda nada.</p>
         <a
-          href={whatsappLink('Hola tecnoros.ar, quiero Golondrina Personal: que aprenda mi contexto y me avise donde yo le dé permiso.')}
+          href={whatsappLink('Hola MSG Soluciones Digitales, quiero Golondrina Personal: que aprenda mi contexto y me avise donde yo le dé permiso.')}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 font-bold text-sm"

@@ -434,7 +434,7 @@ export const AsistentesPorFuncion: React.FC = () => {
   );
 };
 
-/** Escenario 3D con los asistentes girando alrededor del logo de tecnoros (es lo primero que se ve en la web). */
+/** Escenario 3D con los asistentes girando alrededor del logo de MSG (es lo primero que se ve en la web). */
 export const EscenarioAsistentes: React.FC<{ alto?: string }> = ({ alto }) => (
   <Suspense fallback={<div className={`${alto ?? 'h-[420px] sm:h-[480px]'} rounded-3xl bg-slate-900/60 border border-slate-800 animate-pulse`} />}>
     <Escenario3D alto={alto} />

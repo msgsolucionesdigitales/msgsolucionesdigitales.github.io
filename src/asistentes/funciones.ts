@@ -1,4 +1,4 @@
-// Un asistente para cada funcionalidad de tecnoros.ar.
+// Un asistente para cada funcionalidad de MSG Soluciones Digitales.
 // La idea: quien entra a la web no tiene que aprender a usarla; habla con el asistente de lo que
 // quiere hacer y el asistente se lo muestra (lo lleva a la parte justa y la resalta) o lo hace.
 //
@@ -10,7 +10,7 @@ import { PRODUCTOS } from '../components/ProductosPropios';
 import { PROJECTS_DATA } from '../components/PortfolioSection';
 import { COMBOS, ahorro } from '../data/combos';
 import { SERVICIOS_SOFTWARE } from '../data/precios';
-import { FOUNDERS, URL_ORGANIGRAMA } from '../data/equipo';
+import { FOUNDERS } from '../data/equipo';
 import { VENTAS_EMAIL, gmailPara, soporteWhatsappLink, whatsappLink } from '../data/contact';
 import { abrirSoporte, irA as irAPagina, navegar } from '../rutas';
 import { escribir, esperar, tocar, volarA } from './manos';
@@ -107,7 +107,7 @@ export const ASISTENTES: Asistente[] = [
     color: 'pink',
     degrade: 'from-pink-400 to-rose-500',
     rol: 'Te cuento quiénes somos y cómo trabajamos',
-    saludo: 'Te cuento quiénes somos, de dónde y cómo trabajamos. Pedime «ver el organigrama» o «quiénes son los fundadores».',
+    saludo: 'Te cuento quién está detrás de MSG Soluciones Digitales y cómo trabajo. Pedime «quiénes son».',
     paginas: ['/nosotros'],
   },
   {
@@ -162,7 +162,7 @@ export const pedirA = (asistente: string, accion: string, parametros: Record<str
 
 /** Una sola Golondrina para todos: así aprende también el recorrido entre funciones. */
 export const golondrina = new Golondrina({
-  app: 'tecnoros-asistentes',
+  app: 'msg-asistentes',
   acciones: [],
   minRepeticiones: 2,
   // Si la frase no coincide con ninguna acción, la toma la función principal del asistente
@@ -175,7 +175,7 @@ export const golondrina = new Golondrina({
       productos: [/prob|demo|3d|mostra/.test(t) ? 'probar-producto' : 'explicar-producto', 'producto'],
       robot: ['disenar-robot', 'uso'],
       proyectos: ['ver-proyectos', 'rubro'],
-      equipo: [/organigrama|completo|todos/.test(t) ? 'ver-organigrama' : 'quienes-somos', 'pregunta'],
+      equipo: ['quienes-somos', 'pregunta'],
       contacto: ['escribir-ventas', 'mensaje'],
       soporte: ['pedir-soporte', 'problema'],
     };
@@ -338,9 +338,8 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
             mostrar('presupuesto', porTexto('#combos h3', combo.nombre).then((h) => h?.closest('li, article, div[class*="rounded"]') as HTMLElement | null), `Ahorrás ${ahorro(combo)}%`);
           } else mostrar('presupuesto', esperar('[data-servicio][aria-pressed="true"]'), 'Te lo marqué');
         })();
-        const msg = `Hola tecnoros.ar, quiero presupuesto de: ${ultimoPresupuesto.items.join(', ')} (referencia ${pesos(min)} a ${pesos(max)}).`;
+        const msg = `Hola MSG Soluciones Digitales, quiero presupuesto de: ${ultimoPresupuesto.items.join(', ')} (referencia ${pesos(min)} a ${pesos(max)}).`;
         ofrecer({ texto: 'Pedir presupuesto por WhatsApp', href: whatsappLink(msg), unaVez: true });
-        ofrecer({ texto: 'Por e-mail', href: gmailPara(VENTAS_EMAIL, 'Presupuesto - tecnoros.ar', msg), unaVez: true });
         return (
           precios.map((s) => `• ${s.servicio}: ${s.max ? `${pesos(s.min)} a ${pesos(s.max)}` : 'gratis'}`).join('\n') +
           `\nTotal de referencia: ${pesos(min)} a ${pesos(max)}.` +
@@ -392,10 +391,9 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
       frases: ['mandar presupuesto', 'enviar presupuesto', 'quiero contratar', 'pedir presupuesto formal'],
       ejecutar: () => {
         const msg = ultimoPresupuesto
-          ? `Hola tecnoros.ar, quiero presupuesto de: ${ultimoPresupuesto.items.join(', ')} (referencia ${pesos(ultimoPresupuesto.min)} a ${pesos(ultimoPresupuesto.max)}).`
-          : 'Hola tecnoros.ar, quiero pedir un presupuesto.';
+          ? `Hola MSG Soluciones Digitales, quiero presupuesto de: ${ultimoPresupuesto.items.join(', ')} (referencia ${pesos(ultimoPresupuesto.min)} a ${pesos(ultimoPresupuesto.max)}).`
+          : 'Hola MSG Soluciones Digitales, quiero pedir un presupuesto.';
         ofrecer({ texto: 'Mandar por WhatsApp', href: whatsappLink(msg), unaVez: true });
-        ofrecer({ texto: 'Mandar por e-mail', href: gmailPara(VENTAS_EMAIL, 'Presupuesto - tecnoros.ar', msg), unaVez: true });
         return `Te dejé el mensaje listo: «${msg}». Tocá cómo querés mandarlo.`;
       },
     }),
@@ -558,7 +556,7 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
       grupo: 'Equipo',
       menu: '¿Quiénes son?',
       titulo: 'Quiénes somos',
-      frases: ['quiénes son', 'quienes somos', 'fundadores', 'quién está detrás', 'de dónde son'],
+      frases: ['quiénes son', 'quienes somos', 'quién está detrás', 'de dónde son', 'equipo'],
       ejecutar: () => {
         // Se cierra el asistente y te lleva a «Nacimos en Rosario» en Quiénes somos.
         cerrarAsistentes();
@@ -568,20 +566,8 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
           el.classList.add('asistente-senalado');
           window.setTimeout(() => el.classList.remove('asistente-senalado'), 4500);
         });
-        const f = FOUNDERS.filter((x) => x.area === 'cofundadores' || x.fundador);
-        f.forEach((x) => x.linkedin && ofrecer({ texto: `LinkedIn de ${x.name}`, href: x.linkedin }));
-        return `Nacimos en Rosario y hoy somos ${FOUNDERS.length} personas trabajando en remoto desde todo LATAM.\nNos fundaron ${f.map((x) => x.name).join(' y ')}.`;
-      },
-    }),
-    de('equipo', {
-      id: 'ver-organigrama',
-      grupo: 'Equipo',
-      menu: 'Ver el organigrama',
-      titulo: 'Ver organigrama',
-      frases: ['organigrama', 'ver organigrama', 'equipo completo', 'todo el equipo'],
-      ejecutar: () => {
-        ofrecer({ texto: 'Abrir organigrama completo', href: URL_ORGANIGRAMA });
-        return `Somos ${FOUNDERS.length} personas en distintas áreas. Abrí el organigrama completo acá abajo.`;
+        FOUNDERS.forEach((x) => x.linkedin && ofrecer({ texto: `LinkedIn de ${x.name}`, href: x.linkedin }));
+        return `Detrás de MSG Soluciones Digitales está ${FOUNDERS[0].name}, ${FOUNDERS[0].specialty}, desde Rosario.`;
       },
     }),
 
@@ -596,12 +582,11 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
       parametros: [{ nombre: 'mensaje', libre: true, completo: true, memorizable: false }],
       ejecutar: (p: Parametros) => {
         const texto = (p['mensaje'] ?? '').trim();
-        const msg = `Hola tecnoros.ar, ${texto && !/^(hablar con alguien|contactar|escribir|escribirle a ventas)$/i.test(texto) ? texto : 'quiero hacer una consulta.'}`;
-        // Directo al e-mail de ventas: al tocarlo se abre Gmail con el mensaje para el equipo de ventas.
-        ofrecer({ texto: `✉️ ${VENTAS_EMAIL}`, href: gmailPara(VENTAS_EMAIL, 'Consulta desde la web - tecnoros.ar', msg), unaVez: true });
+        const msg = `Hola MSG Soluciones Digitales, ${texto && !/^(hablar con alguien|contactar|escribir|escribirle a ventas)$/i.test(texto) ? texto : 'quiero hacer una consulta.'}`;
+        ofrecer({ texto: 'Escribir por WhatsApp', href: whatsappLink(msg), unaVez: true });
         return texto
-          ? `Listo, tu mensaje para ventas: «${msg}». Tocá el botón y se abre Gmail para mandárselo a **${VENTAS_EMAIL}**; te responde una persona del equipo.`
-          : `Escribile al equipo de ventas a **${VENTAS_EMAIL}**. Tocá el botón y se abre Gmail para mandarle tu mensaje; te responde una persona del equipo.`;
+          ? `Listo, tu mensaje: «${msg}». Tocá el botón y se abre WhatsApp para mandarlo; te respondo yo.`
+          : 'Escribime por WhatsApp. Tocá el botón y se abre el chat con tu mensaje.';
       },
     }),
 
@@ -616,7 +601,7 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
       parametros: [{ nombre: 'problema', libre: true, completo: true, memorizable: false }],
       ejecutar: (p: Parametros) => {
         const problema = (p['problema'] ?? '').trim();
-        const msg = `Hola tecnoros.ar, soy cliente y necesito soporte técnico${problema ? `: ${problema}` : '.'}`;
+        const msg = `Hola MSG Soluciones Digitales, soy cliente y necesito soporte técnico${problema ? `: ${problema}` : '.'}`;
         ofrecer({ texto: 'WhatsApp de soporte', href: soporteWhatsappLink(msg) });
         ofrecer({ texto: 'Ver opciones de soporte', alHacer: () => { abrirSoporte(); mostrar('soporte', esperar('#panel-soporte'), 'Elegí cómo'); } });
         return 'Te dejé el mensaje listo para soporte técnico. Si podés, sumá una captura de lo que ves: así lo resolvemos más rápido.';

@@ -1,9 +1,9 @@
 import React from 'react';
 
-// Marcio, la mascota de tecnoros.ar: mitad marciano, mitad astronauta, con el escudo de la marca en el pecho.
+// Marcio, la mascota de MSG Soluciones Digitales: mitad marciano, mitad astronauta, con el escudo de la marca en el pecho.
 // `saludando` mueve el brazo; las animaciones se apagan con "reducir movimiento".
 export const Marcianito: React.FC<{ className?: string; saludando?: boolean }> = ({ className, saludando = true }) => (
-  <svg viewBox="0 0 120 140" className={className} role="img" aria-label="Asistente de tecnoros.ar">
+  <svg viewBox="0 0 120 140" className={className} role="img" aria-label="Asistente de MSG Soluciones Digitales">
     <style>{`
       @keyframes marci-saludo { 0%,100% { transform: rotate(0deg); } 20% { transform: rotate(-30deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-26deg); } 80% { transform: rotate(4deg); } }
       @keyframes marci-parpadeo { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
@@ -52,18 +52,9 @@ export const Marcianito: React.FC<{ className?: string; saludando?: boolean }> =
       <circle cx="60" cy="50" r="33" fill="rgba(103,232,249,0.16)" stroke="#E2E8F0" strokeWidth="5" />
       <path d="M38 34 Q46 22 60 21" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.8" />
       <rect x="40" y="78" width="40" height="7" rx="3.5" fill="#22D3EE" />
-      {/* escudo de tecnoros.ar en el pecho (chico, centrado en el traje), con los nodos que se prenden */}
+      {/* escudo de MSG Soluciones Digitales en el pecho (chico, centrado en el traje), con los nodos que se prenden */}
       <g transform="translate(48.5 87) scale(0.23)">
-        <path d="M 50 6 L 89 19 C 89 62 80 92 50 110 C 20 92 11 62 11 19 Z" fill="#0B1220" stroke="#00D2F3" strokeWidth="7" strokeLinejoin="round" />
-        <g stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="31" y1="38" x2="69" y2="38" />
-          <line x1="50" y1="38" x2="50" y2="78" />
-          <path d="M 50 56 L 61 56 L 69 64" />
-        </g>
-        <circle cx="31" cy="38" r="7" fill="#00D2F3" className="marci-nodo" />
-        <circle cx="69" cy="38" r="7" fill="#00D2F3" className="marci-nodo" style={{ animationDelay: '.3s' }} />
-        <circle cx="69" cy="64" r="6.5" fill="#00D2F3" className="marci-nodo" style={{ animationDelay: '.6s' }} />
-        <circle cx="50" cy="78" r="7" fill="#00D2F3" className="marci-nodo" style={{ animationDelay: '.9s' }} />
+        <path d="M26 14H74A18 18 0 0 1 92 32V64A18 18 0 0 1 74 82H45L24 101V82A18 18 0 0 1 8 64V32A18 18 0 0 1 26 14Z" fill="#3B7BFF"/><path d="M18 39L27 48L18 57" fill="none" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round"/><text x="33" y="57.5" fontFamily="Arial, Helvetica, sans-serif" fontWeight="800" fontSize="25" fill="#FFFFFF" textLength="52" lengthAdjust="spacingAndGlyphs">MSG</text>
       </g>
       {/* brazo que saluda */}
       <g className="marci-brazo">

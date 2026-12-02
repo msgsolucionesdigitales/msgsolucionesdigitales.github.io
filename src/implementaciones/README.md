@@ -1,4 +1,4 @@
-# Guía de Implementación en Planta: Golondrina Automatización (TecnoRosario)
+# Guía de Implementación en Planta: Golondrina Automatización (MSG Soluciones Digitales)
 
 Este directorio contiene el **código de implementación real y autónomo** para desplegar los sistemas de Golondrina Automatización en clientes reales (cámaras frigoríficas, líneas de producción y silos).
 
@@ -58,7 +58,7 @@ Para hacer la instalación real en una cámara frigorífica o máquina:
 * **Para Silos:**
   * Se instala un sensor ToF láser o ultrasónico (0-5m o 0-10m) en la boca superior del silo conectado por 4-20mA o RS-485 Modbus.
 
-### Opción C: Con el Módulo Físico Propio Golondrina (TecnoRosario)
+### Opción C: Con el Módulo Físico Propio Golondrina (MSG Soluciones Digitales)
 * El cliente adquiere el **Controlador Riel DIN Golondrina** (el gabinete negro con conectores dorados y pantalla OLED).
 * Se monta en el riel DIN del tablero eléctrico.
 * Conecta las sondas directamente a sus terminales de tornillo dorados (borneras industriales) y se enlaza por cable Ethernet o Wi-Fi directo al software.

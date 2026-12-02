@@ -71,7 +71,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Si la leche no desciende a 4°C dentro de las 2 horas del ordeñe o si el motor agitador se paró a medianoche.',
     riesgoEvitado: 'Evita la acidificación y decomiso de 5.000 a 25.000 litros de leche cruda por la usina láctea.',
     presetTab: 'lacteos',
-    whatsappConsulta: 'Hola TecnoRosario, me interesa implementar Golondrina en tambos y tanques de leche.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, me interesa implementar Golondrina en tambos y tanques de leche.'
   },
   {
     id: 'silos-granos',
@@ -84,7 +84,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Gradientes anómalos de temperatura (fermentación o autocombustión) y cálculo exacto de horas antes de quiebre de stock.',
     riesgoEvitado: 'Protege miles de toneladas de cereal y permite solicitar camiones tolva antes del cierre logístico.',
     presetTab: 'silos',
-    whatsappConsulta: 'Hola TecnoRosario, quiero consultar por Golondrina para silos de granos y tolvas.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, quiero consultar por Golondrina para silos de granos y tolvas.'
   },
   {
     id: 'criaderos-aves-cerdos',
@@ -97,7 +97,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Caída de extractores en días de calor extremo (estrés térmico fatal en menos de 40 min) o corte en líneas de agua.',
     riesgoEvitado: 'Previene mortandades masivas y asfixia en galpones intensivos durante la noche.',
     presetTab: 'avicola',
-    whatsappConsulta: 'Hola TecnoRosario, me interesa Golondrina para galpones avícolas y criaderos de cerdos.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, me interesa Golondrina para galpones avícolas y criaderos de cerdos.'
   },
   {
     id: 'bombas-riego',
@@ -110,7 +110,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Caída súbita de presión por rotura de mangueras principales o sobrepresión y marcha en seco por pozo deprimido.',
     riesgoEvitado: 'Evita fundir bombas sumergibles de alto costo y derrochar millones de litros de agua y electricidad.',
     presetTab: 'riego',
-    whatsappConsulta: 'Hola TecnoRosario, quiero implementar Golondrina en estaciones de bombeo y riego.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, quiero implementar Golondrina en estaciones de bombeo y riego.'
   },
   {
     id: 'frigorificos-camaras',
@@ -123,7 +123,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Corte eléctrico nocturno con curva acelerada de calentamiento y puertas de cámara abiertas más de 10 min.',
     riesgoEvitado: 'Protege mercadería de altísimo valor y cumple normativas SENASA sin necesidad de planillas manuales.',
     presetTab: 'frio',
-    whatsappConsulta: 'Hola TecnoRosario, quiero cotizar Golondrina para cámaras frigoríficas y carnes/helados.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, quiero cotizar Golondrina para cámaras frigoríficas y carnes/helados.'
   },
   {
     id: 'fermentadores-cerveza',
@@ -136,7 +136,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Desvío de 0.5°C durante fermentación primaria o aumento descontrolado de presión antes del alivio.',
     riesgoEvitado: 'Garantiza calidad organoléptica y elimina el riesgo de perder lotes enteros de cerveza o vino.',
     presetTab: 'fermentador',
-    whatsappConsulta: 'Hola TecnoRosario, me interesa Golondrina para fermentadores de cerveza y bodegas.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, me interesa Golondrina para fermentadores de cerveza y bodegas.'
   },
   {
     id: 'inyectoras-prensas',
@@ -149,7 +149,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Máquina detenida por más de 5 minutos, ritmo de ciclo por debajo del estándar o falta de granza.',
     riesgoEvitado: 'Elimina tiempos muertos ocultos y clasifica el motivo de parada en 1 solo clic del operario.',
     presetTab: 'oee',
-    whatsappConsulta: 'Hola TecnoRosario, quiero consultar por Golondrina para inyectoras plásticas y prensas.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, quiero consultar por Golondrina para inyectoras plásticas y prensas.'
   },
   {
     id: 'motores-rodamientos',
@@ -162,7 +162,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Vibraciones anómalas por rozamiento o desbalanceo entre 15 y 20 días antes de que el rodamiento se clave.',
     riesgoEvitado: 'Ahorra paradas intempestivas de planta que frenan toda la línea durante días con costos millonarios.',
     presetTab: 'vibracion',
-    whatsappConsulta: 'Hola TecnoRosario, me interesa Golondrina para mantenimiento predictivo de motores y rodamientos.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, me interesa Golondrina para mantenimiento predictivo de motores y rodamientos.'
   },
   {
     id: 'compresores-aire',
@@ -175,7 +175,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Ciclos de encendido continuos en horarios no productivos (fugas en cañerías del taller) o sobrecalentamiento de tornillo.',
     riesgoEvitado: 'Las fugas neumáticas representan hasta el 35% del costo eléctrico de una fábrica; detectarlas ahorra sumas enormes.',
     presetTab: 'compresor',
-    whatsappConsulta: 'Hola TecnoRosario, quiero implementar Golondrina en compresores de aire y detección de fugas.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, quiero implementar Golondrina en compresores de aire y detección de fugas.'
   },
   {
     id: 'generadores-diesel',
@@ -188,7 +188,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Batería descargada antes del corte y nivel insuficiente de gasoil para cubrir turnos críticos.',
     riesgoEvitado: 'Garantiza que el generador realmente arranque en la emergencia y avisa en vivo cuánto combustible le queda.',
     presetTab: 'generador',
-    whatsappConsulta: 'Hola TecnoRosario, quiero consultar por Golondrina para grupos electrógenos y tanques de gasoil.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, quiero consultar por Golondrina para grupos electrógenos y tanques de gasoil.'
   },
   {
     id: 'heladeras-vacunas',
@@ -201,7 +201,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Desvíos de temperatura, puertas entreabiertas o corte de energía con proyección de tiempo de seguridad.',
     riesgoEvitado: 'Cumplimiento normativo y cero descarte de vacunas o medicamentos biológicos de alto costo.',
     presetTab: 'vacunas',
-    whatsappConsulta: 'Hola TecnoRosario, quiero cotizar Golondrina para heladeras de vacunas y farmacias.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, quiero cotizar Golondrina para heladeras de vacunas y farmacias.'
   },
   {
     id: 'cisternas-edificios',
@@ -214,7 +214,7 @@ export const LUGARES_IMPLEMENTACION: GolondrinaLugar[] = [
     queDetecta: 'Cisterna perdiendo nivel antes del horario pico de uso o bomba pluvial trabada antes de inundación en subsuelos.',
     riesgoEvitado: 'Protege edificios, hoteles y fábricas contra desabastecimiento hídrico e inundaciones mecánicas.',
     presetTab: 'cisterna',
-    whatsappConsulta: 'Hola TecnoRosario, me interesa Golondrina para cisternas de agua y salas de máquinas.'
+    whatsappConsulta: 'Hola MSG Soluciones Digitales, me interesa Golondrina para cisternas de agua y salas de máquinas.'
   }
 ];
 
@@ -1292,7 +1292,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
           {/* Botón Directo para el Cliente B2B */}
           <div className="mt-3">
             <a
-              href={whatsappLink(`Hola TecnoRosario, probé el simulador de Golondrina Automatización en la web para ${companyName.trim()} y quiero coordinar una prueba piloto de 7 días.`)}
+              href={whatsappLink(`Hola MSG Soluciones Digitales, probé el simulador de Golondrina Automatización en la web para ${companyName.trim()} y quiero coordinar una prueba piloto de 7 días.`)}
               onClick={(e) => {
                 if (!companyName.trim()) {
                   e.preventDefault();
@@ -1433,7 +1433,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
           </div>
         </div>
         <a
-          href={whatsappLink('Hola TecnoRosario, tengo un proceso específico en mi empresa y quiero saber si lo puedo monitorear con Golondrina.')}
+          href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proceso específico en mi empresa y quiero saber si lo puedo monitorear con Golondrina.')}
           target="_blank"
           rel="noopener noreferrer"
           className="shrink-0 px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-emerald-500/20"

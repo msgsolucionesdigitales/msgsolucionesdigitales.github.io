@@ -27,7 +27,7 @@ export interface GrupoMenu {
   items: (Boton & { apagado?: boolean; ayuda?: string })[]
 }
 
-// La "G" de Golondrina (escudo con la G), la misma marca que en los demás sistemas de tecnoros.ar.
+// La "G" de Golondrina (escudo con la G), la misma marca que en los demás sistemas de MSG Soluciones Digitales.
 const SILUETA = `
 <svg viewBox="0 0 100 115" aria-hidden="true" class="silueta">
   <path d="M50 6L89 19C89 62 80 92 50 110C20 92 11 62 11 19Z" fill="#0B1220" stroke="#22D3EE" stroke-width="6" stroke-linejoin="round"/>

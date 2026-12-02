@@ -58,7 +58,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Conectamos tus planillas, sistemas y procesos para que las tareas repetitivas se hagan solas: datos que se cargan solos, recordatorios automáticos y reportes sin armarlos a mano.',
     seccion: 'servicio-automatizacion',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por automatizaciones para mi negocio.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por automatizaciones para mi negocio.',
     precioId: 'automatizacion',
     relacionados: ['bots', 'crm', 'precio'],
   },
@@ -76,7 +76,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Armamos bots de WhatsApp que responden las consultas de siempre, toman pedidos y turnos a toda hora, y te pasan el chat a una persona cuando hace falta.',
     seccion: 'servicio-bots-whatsapp',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por un bot de WhatsApp.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por un bot de WhatsApp.',
     precioId: 'bots-whatsapp',
     relacionados: ['automatizacion', 'crm', 'precio'],
   },
@@ -96,7 +96,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Revisamos tus sistemas y equipos, te decimos qué riesgos tienen con un informe claro, ordenamos quién accede a qué y protegemos los datos de tu negocio y de tus clientes.',
     seccion: 'servicio-ciberseguridad',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por ciberseguridad para mi negocio.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por ciberseguridad para mi negocio.',
     precioId: 'ciberseguridad',
     relacionados: ['productos', 'diagnostico', 'precio'],
   },
@@ -114,7 +114,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Armamos tu tienda online: catálogo, carrito y cobros, conectada con tu stock y con tu WhatsApp para que no se te pase ningún pedido.',
     seccion: 'servicio-ecommerce',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por una tienda online.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por una tienda online.',
     precioId: 'ecommerce',
     relacionados: ['web', 'marketing', 'precio'],
   },
@@ -132,7 +132,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Hacemos tu web desde cero: una página rápida, que se ve bien en el celular, pensada para que te encuentren en Google y para que el visitante termine escribiéndote. Si además querés vender, se arma como tienda online.',
     seccion: 'servicio-paginas-web',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por una página web para mi negocio.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por una página web para mi negocio.',
     precioId: 'ecommerce',
     relacionados: ['ecommerce', 'marketing', 'identidad'],
   },
@@ -149,7 +149,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Hacemos aplicaciones móviles a medida de tu negocio, para Android y iPhone: para tus clientes o para tu propio equipo en la calle.',
     seccion: 'servicio-aplicaciones-moviles',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por una aplicación móvil.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por una aplicación móvil.',
     precioId: 'aplicaciones-moviles',
     relacionados: ['crm', 'web', 'precio'],
   },
@@ -168,7 +168,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Armamos un CRM con todos tus clientes, ventas y seguimientos en un solo lugar: quién te escribió, en qué quedaron, qué hay que hacer hoy y qué se está por cerrar.',
     seccion: 'servicio-crm',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por un CRM para mi negocio.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por un CRM para mi negocio.',
     precioId: 'crm',
     relacionados: ['automatizacion', 'apps', 'precio'],
   },
@@ -185,7 +185,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       '¡Como yo! 😄 Creamos un personaje ilustrado y animado para tu web o tu sistema: saluda, guía a tus clientes, responde lo de siempre y los pasa con una persona cuando hace falta.',
     seccion: 'servicio-asistentes',
-    whatsapp: 'Hola tecnoros.ar, quiero un asistente para mi web o sistema.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero un asistente para mi web o sistema.',
     precioId: 'asistentes',
     relacionados: ['bots', 'identidad', 'precio'],
   },
@@ -202,7 +202,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Diseñamos robots chicos a medida: primero el cerebro y la simulación en 3D para que lo veas funcionando, y si es viable cotizamos aparte la fabricación del cuerpo físico. En la sección Robótica podés armar uno y girarlo.',
     seccion: 'robotica-3d',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por un robot a medida.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por un robot a medida.',
     precioId: 'robotica-a-medida',
     relacionados: ['productos', 'proyectos', 'precio'],
   },
@@ -221,7 +221,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Nuestros productos propios: Golondrina (controlador de riel DIN + nube, para monitorear y automatizar máquinas, silos o cadena de frío; también instalamos los sensores), Mostrador (chatbot con IA para tu web, que responde 24/7 con la información real de tu negocio), CHAJÁ (micro-hub industrial con Edge AI y ciberseguridad) y TERO Security (appliance de ciberseguridad, todavía en desarrollo).',
     seccion: 'productos',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por sus productos propios (Golondrina, Mostrador, CHAJÁ o TERO).',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por sus productos propios (Golondrina, Mostrador, CHAJÁ o TERO).',
     relacionados: ['ciberseguridad', 'automatizacion', 'precio'],
   },
   {
@@ -238,7 +238,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Armamos y gestionamos campañas en Meta (Instagram y Facebook) y Google Ads, con el análisis y la estrategia de tu marca detrás, y te pasamos informes de resultados.',
     seccion: 'servicio-campanas-ads',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por campañas y estrategia de marca.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por campañas y estrategia de marca.',
     precioId: 'campanas-ads',
     relacionados: ['identidad', 'web', 'precio'],
   },
@@ -255,7 +255,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Hacemos la identidad visual de tu marca: logo, colores, tipografías y un manual para que todo lo que publiques se vea igual y se reconozca.',
     seccion: 'servicio-identidad-marca',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por la identidad visual de mi marca.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por la identidad visual de mi marca.',
     precioId: 'identidad-marca',
     relacionados: ['marketing', 'web', 'precio'],
   },
@@ -272,7 +272,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Mirá nuestros sistemas funcionando en la sección Productos: Mostrador (chatbot con IA), punto de venta, gestión comercial, reservas de canchas y catálogo de aberturas, cada uno con su video.',
     seccion: 'proyectos',
-    whatsapp: 'Hola tecnoros.ar, vi sus proyectos y quiero hacer una consulta.',
+    whatsapp: 'Hola MSG Soluciones Digitales, vi sus proyectos y quiero hacer una consulta.',
     relacionados: ['diagnostico', 'precio', 'persona'],
   },
   {
@@ -286,9 +286,9 @@ export const TEMAS: Tema[] = [
       fr('que tecnologias', 5),
     ],
     respuesta:
-      'Nacimos en Rosario, Santa Fe, y hoy somos un equipo remoto repartido por todo LATAM. Trabajamos automatización, ciberseguridad, robótica, electrónica y machine learning. En Nosotros está el equipo y en Tecnologías, con qué trabajamos.',
+      'MSG Soluciones Digitales trabaja en remoto desde Rosario, Santa Fe. Trabajamos automatización, ciberseguridad, robótica, electrónica y machine learning. En Nosotros está el equipo y en Tecnologías, con qué trabajamos.',
     seccion: 'sobre-nosotros',
-    whatsapp: 'Hola tecnoros.ar, quiero saber más sobre ustedes y su equipo.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero saber más sobre ustedes y su equipo.',
     relacionados: ['proyectos', 'diagnostico', 'persona'],
   },
   {
@@ -306,7 +306,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'El diagnóstico es 100% gratuito y sin compromiso: nos contás qué te está costando, miramos cómo trabajás hoy y te decimos cómo lo resolveríamos y qué saldría. Si no te cierra, no pasa nada.',
     seccion: 'servicio-analisis-qa',
-    whatsapp: 'Hola tecnoros.ar, quiero agendar el diagnóstico inicial gratuito.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero agendar el diagnóstico inicial gratuito.',
     relacionados: ['precio', 'proyectos', 'persona'],
   },
   {
@@ -323,7 +323,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Depende de lo que necesites. En la sección Presupuesto podés marcar los servicios que te interesan y ver un rango estimado al instante, y también están los combos. El diagnóstico es gratuito y después te pasamos un presupuesto cerrado, sin sorpresas.',
     seccion: 'facturacion',
-    whatsapp: 'Hola tecnoros.ar, quiero pedir el diagnóstico inicial gratuito y un presupuesto.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.',
     relacionados: ['diagnostico', 'persona'],
   },
   {
@@ -338,7 +338,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Depende del tamaño del proyecto. Una automatización o un bot suelen salir en semanas; una tienda, una app o un CRM llevan más. En el diagnóstico te damos un plazo concreto con etapas, así ves resultados antes de que esté todo terminado.',
     seccion: 'como-trabajamos',
-    whatsapp: 'Hola tecnoros.ar, quiero saber en cuánto tiempo estaría listo mi proyecto.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero saber en cuánto tiempo estaría listo mi proyecto.',
     relacionados: ['diagnostico', 'precio', 'persona'],
   },
   {
@@ -354,7 +354,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Después de entregar te acompañamos: hay un abono opcional de soporte y mantenimiento con copias de seguridad, monitoreo y horas para mejoras. No es obligatorio, y si no lo querés el sistema igual queda funcionando y es tuyo.',
     seccion: 'facturacion',
-    whatsapp: 'Hola tecnoros.ar, quiero consultar por el soporte y mantenimiento.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por el soporte y mantenimiento.',
     relacionados: ['precio', 'persona'],
   },
   {
@@ -370,9 +370,9 @@ export const TEMAS: Tema[] = [
       fr('soy cliente', 5),
     ],
     respuesta:
-      'Soporte técnico para clientes 🛠️\nContame qué sistema es (web, bot, CRM, Golondrina, CHAJÁ…) y qué pasa. Escribile directo a soporte por WhatsApp o a soporte@tecnoros.ar y te respondemos lo antes posible.',
+      'Soporte técnico para clientes 🛠️\nContame qué sistema es (web, bot, CRM, Golondrina, CHAJÁ…) y qué pasa. Escribile directo a soporte por WhatsApp.',
     seccion: 'soporte',
-    whatsapp: 'Hola tecnoros.ar, soy cliente y necesito soporte técnico. Sistema: ___ · Qué pasa: ___',
+    whatsapp: 'Hola MSG Soluciones Digitales, soy cliente y necesito soporte técnico. Sistema: ___ · Qué pasa: ___',
     relacionados: ['soporte', 'persona'],
   },
   {
@@ -389,7 +389,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       '¡Claro! Escribinos por WhatsApp o por e-mail y te responde una persona del equipo. Tu consulta no molesta 😉',
     seccion: 'contacto',
-    whatsapp: 'Hola tecnoros.ar, quiero hacerles una consulta.',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero hacerles una consulta.',
     relacionados: ['diagnostico'],
   },
 ];
@@ -431,7 +431,7 @@ export const INTENCIONES: Intencion[] = [
     id: 'quien-sos',
     patrones: [fr('quien sos', 5), fr('sos un bot', 5), fr('sos humano', 5), fr('eres un bot', 5), fr('sos real', 4), fr('como te llamas', 5), fr('quien eres', 5)],
     respuesta:
-      'Soy Marcio, el asistente automático de tecnoros.ar. No soy una persona: respondo con información preparada del sitio. Si querés hablar con alguien del equipo, te paso por WhatsApp o e-mail.',
+      'Soy Marcio, el asistente automático de MSG Soluciones Digitales. No soy una persona: respondo con información preparada del sitio. Si querés hablar con alguien del equipo, te paso por WhatsApp o e-mail.',
   },
   {
     id: 'afirmacion',

@@ -46,7 +46,7 @@ export const HeroCorto: React.FC = () => (
       <div className="order-0">
         <GolondrinaConfigurable />
       </div>
-      {/* Debajo del título: los asistentes girando alrededor del logo de tecnoros, a todo el ancho */}
+      {/* Debajo del título: los asistentes girando alrededor del logo de MSG, a todo el ancho */}
       <div id="asistentes" className="order-2 scroll-mt-24">
         <EscenarioAsistentes alto="h-[300px] sm:h-[360px] lg:h-[370px]" />
       </div>
@@ -60,7 +60,7 @@ export const HeroCorto: React.FC = () => (
           Todo para tu negocio que crece <span className="animate-text-light-sweep">con vos</span>
         </h1>
         <p className="mt-2 sm:mt-3 text-[15px] sm:text-lg text-slate-300 max-w-4xl leading-snug">
-          Somos una agencia remota nacida en Rosario, con equipo en todo LATAM. Automatizamos tareas, cuidamos tu información y creamos el software y los robots que tu negocio necesita.
+          Trabajo en remoto desde Rosario. Automatizamos tareas, cuidamos tu información y creamos el software y los robots que tu negocio necesita.
         </p>
         <p className="hidden sm:block mt-1.5 text-sm sm:text-base text-cyan-200/90 max-w-4xl">
           Tocá un asistente, contale con tus palabras qué necesitás y te lo muestra o lo hace por vos.
@@ -181,7 +181,7 @@ export const QueHacemos: React.FC = () => (
               <p className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
                 Todo para que tu negocio <span className="text-cyan-400">crezca con vos</span>
               </p>
-              <p className="mt-1 text-base sm:text-lg font-extrabold tracking-tight text-white">tecnoros<span className="text-cyan-400">.ar</span></p>
+              <p className="mt-1 text-base sm:text-lg font-extrabold tracking-tight text-white">MSG<span className="text-cyan-400"> Soluciones Digitales</span></p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a
@@ -298,8 +298,8 @@ export const EquipoCorto: React.FC = () => (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <Titulo
         chip="Quiénes somos"
-        titulo="Nuestro equipo"
-        bajada="Nacimos en Rosario y hoy trabajamos en remoto, con gente de todo LATAM. Estos son los fundadores; el equipo completo está en el organigrama."
+        titulo="Quién está detrás"
+        bajada="Análisis funcional y QA manual, desde Rosario y en remoto."
       />
       <EquipoAreas />
     </div>
@@ -315,7 +315,6 @@ const SECCIONES: { icon: React.ElementType; titulo: string; linea: string; ruta:
   { icon: Calculator, titulo: 'Presupuesto', linea: 'Calculá cuánto cuesta lo que necesitás', ruta: '/presupuesto' },
   { icon: Package, titulo: 'Combos', linea: 'Servicios juntos, a mejor precio', ruta: '/presupuesto#combos' },
   { icon: BookOpen, titulo: 'Blog', linea: 'Ideas cortas para tu negocio', ruta: '/blog' },
-  { icon: Camera, titulo: 'Encuentros', linea: 'Nuestra historia en fotos', ruta: '/encuentros' },
 ];
 
 export const SaberMas: React.FC = () => (
@@ -354,20 +353,12 @@ export const ContactoRapido: React.FC = () => (
       <p className="mt-2 text-sm sm:text-base text-slate-400">El diagnóstico es sin costo. Te respondemos en el día.</p>
       <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
         <a
-          href={whatsappLink('Hola tecnoros.ar, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
+          href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 font-bold"
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
-        </a>
-        <a
-          href={ventasMailto('Consulta desde tecnoros.ar', 'Hola tecnoros.ar, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold"
-        >
-          <Mail className="w-4 h-4 text-cyan-300" /> {VENTAS_EMAIL}
         </a>
       </div>
       <a href="/contacto" className="mt-3 py-1 inline-block text-sm text-cyan-300 underline underline-offset-4">Prefiero personalizar mi mensaje en el formulario</a>
@@ -383,7 +374,7 @@ export const CierrePagina: React.FC = () => (
       <p className="mt-2 text-sm sm:text-base text-slate-400">Contanos qué necesitás y te respondemos en el día.</p>
       <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
         <a
-          href={whatsappLink('Hola tecnoros.ar, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
+          href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full sm:w-96 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 font-bold"

@@ -37,7 +37,7 @@ export class WhatsAppGateway {
       '',
       payload.body,
       '',
-      payload.footer ? `_${payload.footer}_` : 'TecnoRosario • Telemetría Activa',
+      payload.footer ? `_${payload.footer}_` : 'MSG Soluciones Digitales • Telemetría Activa',
       payload.buttons && payload.buttons.length > 0
         ? `\nOpciones rápidas:\n${payload.buttons.map((b, i) => `${i + 1}. ${b}`).join('\n')}`
         : ''

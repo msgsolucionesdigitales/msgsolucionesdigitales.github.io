@@ -135,7 +135,7 @@ function getHazardDecalTexture(): THREE.CanvasTexture {
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 22px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('TECNOROSARIO • AMR LAB', 256, 62);
+  ctx.fillText('MSG SOLUCIONES DIGITALES • AMR LAB', 256, 62);
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 13px monospace';
   ctx.fillText('MINI ROBOT DE BANCO • ROS 2', 256, 84);

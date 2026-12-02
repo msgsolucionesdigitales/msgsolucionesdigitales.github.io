@@ -23,7 +23,7 @@ const ENFOCABLES = 'a[href], button:not([disabled]), input:not([disabled]), text
 
 // Botón de arrepentimiento (Ley 24.240 art. 34 y Res. 424/2020) y botón de baja (Res. 316/2018).
 // Se abre desde cualquier link a "#arrepentimiento" o "#baja". No pide registrarse:
-// arma el pedido y lo envía a soporte@ por email o WhatsApp; tecnoros.ar responde con un
+// arma el pedido y lo envía a soporte@ por email o WhatsApp; MSG Soluciones Digitales responde con un
 // código de trámite dentro de las 24 horas.
 type Tipo = 'arrepentimiento' | 'baja';
 
@@ -112,8 +112,8 @@ export const Arrepentimiento: React.FC = () => {
   const asunto = `${titulo} - ${datos.nombre || 'Solicitud'}`;
   const cuerpo = [
     tipo === 'arrepentimiento'
-      ? 'Hola tecnoros.ar, quiero ejercer mi derecho de arrepentimiento (art. 34, Ley 24.240) y revocar la contratación.'
-      : 'Hola tecnoros.ar, quiero dar de baja el servicio contratado.',
+      ? 'Hola MSG Soluciones Digitales, quiero ejercer mi derecho de arrepentimiento (art. 34, Ley 24.240) y revocar la contratación.'
+      : 'Hola MSG Soluciones Digitales, quiero dar de baja el servicio contratado.',
     '',
     `Nombre o empresa: ${datos.nombre}`,
     `e-mail: ${datos.email}`,
@@ -269,16 +269,6 @@ export const Arrepentimiento: React.FC = () => {
 
           <div className="sm:col-span-2 mt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <a
-              href={completo ? mailto : undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-disabled={!completo}
-              onClick={(e) => (completo ? setEnviado(true) : e.preventDefault())}
-              className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-sm ${completo ? 'bg-gradient-to-r from-cyan-400 to-cyan-300 text-slate-950 cursor-pointer' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}`}
-            >
-              <Mail className="w-4 h-4" /> Enviar por e-mail
-            </a>
-            <a
               href={completo ? whatsappLink(`${asunto}\n\n${cuerpo}`) : undefined}
               target="_blank"
               rel="noopener noreferrer"
@@ -290,11 +280,6 @@ export const Arrepentimiento: React.FC = () => {
             </a>
           </div>
           {!completo && <p className="sm:col-span-2 text-xs text-slate-400" aria-live="polite">{aviso}</p>}
-          {completo && (
-            <p className="sm:col-span-2 text-xs text-slate-400">
-              ¿No se abrió Gmail? Escribí directo a {SOPORTE_EMAIL}.
-            </p>
-          )}
           {enviado && (
             <p role="status" className="sm:col-span-2 text-sm text-cyan-300 bg-cyan-950/40 border border-cyan-500/30 rounded-lg p-3">
               Se abrió tu mensaje listo para enviar. Cuando lo mandes, te respondemos con el código de trámite dentro de las 24 horas.

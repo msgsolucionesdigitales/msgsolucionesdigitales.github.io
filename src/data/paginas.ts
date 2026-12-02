@@ -6,9 +6,9 @@ import type { Ruta } from '../rutas';
 
 // Dominio definitivo: sin www, que es a donde redirige el sitio. canonical, og:url,
 // robots.txt y sitemap.xml tienen que usar este mismo.
-export const SITIO = 'https://tecnoros.ar';
+export const SITIO = 'https://msgsolucionesdigitales.github.io';
 
-export const TITULO_INICIO = 'tecnoros.ar | Automatización | Ciberseguridad | Robótica | Electrónica | Machine Learning';
+export const TITULO_INICIO = 'MSG Soluciones Digitales | Automatización | Ciberseguridad | Robótica | Electrónica | Machine Learning';
 export const DESCRIPCION_INICIO = 'Automatización inteligente, ciberseguridad, robótica a medida, electrónica y machine learning para empresas y la agroindustria. Diagnóstico inicial gratuito.';
 
 export const META_PAGINAS: Record<Exclude<Ruta, '/'>, { titulo: string; descripcion: string }> = {
@@ -18,14 +18,13 @@ export const META_PAGINAS: Record<Exclude<Ruta, '/'>, { titulo: string; descripc
   '/proyectos': { titulo: 'Proyectos', descripcion: 'Sistemas reales que hicimos y que ya están funcionando en negocios.' },
   '/presupuesto': { titulo: 'Presupuesto', descripcion: 'Calculá cuánto cuesta lo que necesitás, con precios de referencia y combos.' },
   '/tecnologias': { titulo: 'Tecnologías', descripcion: 'Las tecnologías con las que trabajamos.' },
-  '/nosotros': { titulo: 'Nosotros', descripcion: 'Nacimos en Rosario y trabajamos en remoto con gente de todo LATAM: ciberseguridad, QA, automatización, electrónica y machine learning.' },
+  '/nosotros': { titulo: 'Nosotros', descripcion: 'María Sofía Genta, analista funcional y QA manual, desde Rosario: ciberseguridad, QA, automatización, electrónica y machine learning.' },
   '/contacto': { titulo: 'Contacto', descripcion: 'Contanos qué necesitás por WhatsApp o e-mail. El diagnóstico es sin costo.' },
-  '/encuentros': { titulo: 'Encuentros', descripcion: 'Nuestra historia en fotos: cómo empezamos, el equipo y las jornadas y eventos a los que vamos.' },
   '/blog': { titulo: 'Blog', descripcion: 'Notas cortas y prácticas para tu negocio: automatización, ciberseguridad y más.' },
 };
 
-export const tituloDe = (ruta: Ruta) => (ruta === '/' ? TITULO_INICIO : `${META_PAGINAS[ruta].titulo} · tecnoros.ar`);
+export const tituloDe = (ruta: Ruta) => (ruta === '/' ? TITULO_INICIO : `${META_PAGINAS[ruta].titulo} · MSG Soluciones Digitales`);
 export const descripcionDe = (ruta: Ruta) => (ruta === '/' ? DESCRIPCION_INICIO : META_PAGINAS[ruta].descripcion);
 export const urlDe = (ruta: Ruta) => SITIO + ruta;
 
-export const TITULO_NO_ENCONTRADA = 'Página no encontrada · tecnoros.ar';
+export const TITULO_NO_ENCONTRADA = 'Página no encontrada · MSG Soluciones Digitales';

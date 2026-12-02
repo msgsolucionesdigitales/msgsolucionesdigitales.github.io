@@ -84,7 +84,7 @@ export const VentanaServicio: React.FC = () => {
             ¿Cuánto sale? <ArrowRight className="w-4 h-4" />
           </button>
           <a
-            href={whatsappLink(`Hola tecnoros.ar, quiero consultar por ${nombre}.`)}
+            href={whatsappLink(`Hola MSG Soluciones Digitales, quiero consultar por ${nombre}.`)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold hover:border-cyan-500/50"

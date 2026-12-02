@@ -40,8 +40,7 @@ const contienePalabra = (texto: string, palabra: string) => new RegExp(`(^|[^\\p
 
 const DEFAULT_MESSAGE = "Hola, queremos contarles del problema que tenemos en nuestro negocio para que nos puedan orientar en una solución";
 const WHATSAPP_NUMBERS = [
-  "5493413130336",
-  "5491125079568"
+  "5493413130336"
 ];
 
 // Función para seleccionar al azar uno de los dos números
@@ -143,7 +142,7 @@ export const ContactSection: React.FC = () => {
     const emailStr = email ? `• *Contacto (e-mail o celular):* ${email}\n` : '';
     const msgStr = formData.mensaje.trim() || DEFAULT_MESSAGE;
     
-    const formattedText = `Hola equipo de tecnoros.ar,\n\n${nameStr}${emailStr}• *Consulta:* ${msgStr}`;
+    const formattedText = `Hola equipo de MSG Soluciones Digitales,\n\n${nameStr}${emailStr}• *Consulta:* ${msgStr}`;
     const waUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(formattedText)}`;
     window.open(waUrl, '_blank');
   };
@@ -156,9 +155,9 @@ export const ContactSection: React.FC = () => {
 
     // Solo se incluyen los datos que la persona completó.
     const etiquetaTema = temaPorId(tema)?.etiqueta;
-    const subject = `${etiquetaTema ? `Consulta: ${etiquetaTema}` : 'Consulta desde la web'}${nombre ? ` - ${nombre}` : ''} - tecnoros.ar`;
+    const subject = `${etiquetaTema ? `Consulta: ${etiquetaTema}` : 'Consulta desde la web'}${nombre ? ` - ${nombre}` : ''} - MSG Soluciones Digitales`;
     const datos = [nombre && `Nombre / Empresa: ${nombre}`, email && `Contacto (e-mail o celular): ${email}`].filter(Boolean).join('\n');
-    const bodyText = `Hola equipo de tecnoros.ar,\n\n${datos ? `${datos}\n\n` : ''}${messageText}`;
+    const bodyText = `Hola equipo de MSG Soluciones Digitales,\n\n${datos ? `${datos}\n\n` : ''}${messageText}`;
 
     window.open(mailtoLink(CONTACT_EMAIL, subject, bodyText), '_blank', 'noopener');
     setGmailRespaldo(gmailPara(CONTACT_EMAIL, subject, bodyText));
@@ -342,15 +341,6 @@ export const ContactSection: React.FC = () => {
                   <span>Enviar por WhatsApp</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleSendFormEmail}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
-                  title="Abre Gmail con tu nombre, e-mail y consulta pre-cargados"
-                >
-                  <Send className="w-4 h-4 fill-slate-950" />
-                  <span>Enviar por e-mail</span>
-                </button>
               </div>
             </div>
 
@@ -364,19 +354,6 @@ export const ContactSection: React.FC = () => {
               </p>
             )}
 
-            <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-slate-400 lg:pr-24">
-              <span>O escribile directo a ventas:</span>
-              <a
-                href={mailtoLink(VENTAS_EMAIL, 'Consulta para ventas - tecnoros.ar', '')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 font-mono text-slate-300 hover:text-white transition-colors"
-                title="Escribir un e-mail a ventas"
-              >
-                <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                <span>{VENTAS_EMAIL}</span>
-              </a>
-            </div>
 
           </form>
         </div>

@@ -8,13 +8,13 @@ import { EV_CHAT_MARCIO, EV_ESTADO } from '../asistentes/eventos';
 import { whatsappLink, gmailLink, ventasMailto, soporteWhatsappLink, mailtoLink, gmailPara, SOPORTE_EMAIL } from '../data/contact';
 import { responder, respuestaDeTema, esModificador, temasDeGrilla, temaPorId, hayProveedorIA, type Respuesta, type Tema, type Turno } from '../asistente';
 
-// Asistente guiado de tecnoros.ar. La inteligencia vive en src/asistente:
+// Asistente guiado de MSG Soluciones Digitales. La inteligencia vive en src/asistente:
 // hoy responde con la base de conocimiento local (sin IA ni servicios externos) y
 // ese módulo es el único lugar donde se enchufaría una IA más adelante.
 // Acá sólo queda la pantalla: no guarda nada y deriva a WhatsApp o e-mail.
 
 const SALUDO =
-  '¡Hola! 👋 Soy Marcio, el asistente de tecnoros.ar. Contame qué querés resolver en tu negocio, o elegí una opción:';
+  '¡Hola! 👋 Soy Marcio, el asistente de MSG Soluciones Digitales. Contame qué querés resolver en tu negocio, o elegí una opción:';
 
 interface Mensaje {
   id: number;
@@ -35,13 +35,13 @@ const enlacesDe = (tema: Tema) =>
   tema.canal === 'soporte'
     ? {
         wa: soporteWhatsappLink(tema.whatsapp),
-        mail: mailtoLink(SOPORTE_EMAIL, 'Soporte técnico - tecnoros.ar', tema.whatsapp),
-        gmail: gmailPara(SOPORTE_EMAIL, 'Soporte técnico - tecnoros.ar', tema.whatsapp),
+        mail: mailtoLink(SOPORTE_EMAIL, 'Soporte técnico - MSG Soluciones Digitales', tema.whatsapp),
+        gmail: gmailPara(SOPORTE_EMAIL, 'Soporte técnico - MSG Soluciones Digitales', tema.whatsapp),
       }
     : {
   wa: whatsappLink(tema.whatsapp),
-  mail: ventasMailto('Consulta desde la web - tecnoros.ar', tema.whatsapp),
-  gmail: gmailLink('Consulta desde la web - tecnoros.ar', tema.whatsapp),
+  mail: ventasMailto('Consulta desde la web - MSG Soluciones Digitales', tema.whatsapp),
+  gmail: gmailLink('Consulta desde la web - MSG Soluciones Digitales', tema.whatsapp),
       };
 
 const mensajeDeRespuesta = (r: Respuesta): Mensaje => ({
@@ -361,13 +361,13 @@ const abrirVentanaMarcio = async (lado: Lado | null): Promise<VentanaMarcio | nu
     // Se ubica del lado por el que salió, pegada al borde de esta ventana.
     const x = lado === 'izq' ? window.screenX - ancho : lado === 'der' ? window.screenX + window.outerWidth : window.screenX + window.outerWidth - ancho - 40;
     const y = lado === 'arriba' ? window.screenY - alto : lado === 'abajo' ? window.screenY + window.outerHeight : window.screenY + 120;
-    win = window.open('', 'marcio-tecnoros', `popup=yes,width=${ancho},height=${alto},left=${Math.round(x)},top=${Math.round(y)}`);
+    win = window.open('', 'marcio-msg', `popup=yes,width=${ancho},height=${alto},left=${Math.round(x)},top=${Math.round(y)}`);
     if (!win) return null;
     win.document.open();
-    win.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Marcio · tecnoros.ar</title></head><body></body></html>');
+    win.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Marcio · MSG Soluciones Digitales</title></head><body></body></html>');
     win.document.close();
   }
-  win.document.title = 'Marcio · tecnoros.ar';
+  win.document.title = 'Marcio · MSG Soluciones Digitales';
   copiarEstilos(win.document);
   const b = win.document.body;
   b.style.margin = '0';
@@ -797,7 +797,7 @@ export const Asistente: React.FC = () => {
       setSoporteAbierto(true);
     };
     window.addEventListener(EVENTO_SOPORTE, abrir);
-    // Entró con tecnoros.ar/soporte (o #soporte): abrir el panel apenas carga.
+    // Entró con msgsolucionesdigitales.github.io/soporte (o #soporte): abrir el panel apenas carga.
     if (window.location.hash === '#soporte') abrir();
     return () => window.removeEventListener(EVENTO_SOPORTE, abrir);
   }, []);
@@ -817,7 +817,7 @@ export const Asistente: React.FC = () => {
       {abierto && (
         <div
           role="dialog"
-          aria-label="Asistente de tecnoros.ar"
+          aria-label="Asistente de MSG Soluciones Digitales"
           className="fixed z-[70] bottom-24 sm:bottom-28 [@media(max-height:520px)]:bottom-3 right-3 left-3 sm:left-auto sm:right-6 sm:w-[380px]"
           style={teclado ? { bottom: teclado.abajo } : undefined}
         >
@@ -828,7 +828,7 @@ export const Asistente: React.FC = () => {
               delChat.ref.current = el;
             }}
             {...delChat.handlers}
-            aria-label="Asistente de tecnoros.ar. Tocalo para que haga un truco o arrastralo"
+            aria-label="Asistente de MSG Soluciones Digitales. Tocalo para que haga un truco o arrastralo"
             className={`${teclado ? 'hidden' : ''} ${delChat.pos ? 'fixed' : 'absolute -top-[5.75rem] right-2 sm:right-auto sm:top-4 sm:-left-28 motion-safe:animate-[marcio-sale_0.9s_ease-out]'} z-[60] cursor-grab active:cursor-grabbing select-none touch-none`}
             style={delChat.pos ? { left: delChat.pos.x, top: delChat.pos.y } : undefined}
           >
@@ -906,15 +906,6 @@ export const Asistente: React.FC = () => {
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       WhatsApp
-                    </a>
-                    <a
-                      href={m.enlaces.mail}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold transition-colors"
-                    >
-                      <Mail className="w-3.5 h-3.5" />
-                      e-mail
                     </a>
                     {m.tema.seccion && m.tema.id !== 'persona' && (
                       <button
@@ -1062,7 +1053,7 @@ export const Asistente: React.FC = () => {
           <button
             type="button"
             {...lateral.handlers}
-            aria-label="Asistente de tecnoros.ar. Tocalo para abrir el chat o arrastralo"
+            aria-label="Asistente de MSG Soluciones Digitales. Tocalo para abrir el chat o arrastralo"
             className="relative px-1 cursor-grab active:cursor-grabbing select-none touch-none pointer-events-auto"
           >
             {(oing || lateral.afuera || (lateral.agarrado && !(cansado && trasOing))) && (
@@ -1129,9 +1120,6 @@ export const Asistente: React.FC = () => {
             <a href={enlacesSoporte.wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold">
               <MessageCircle className="w-4 h-4" /> WhatsApp de soporte
             </a>
-            <a href={enlacesSoporte.mail} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-sm font-bold">
-              <Mail className="w-4 h-4" /> e-mail
-            </a>
           </div>
         </div>
       )}
@@ -1197,8 +1185,8 @@ export const Asistente: React.FC = () => {
         type="button"
         onClick={() => (abierto ? cerrarChat() : abrirChat())}
         aria-expanded={abierto}
-        aria-label={abierto ? 'Cerrar asistente' : 'Abrir asistente de tecnoros.ar'}
-        title="Asistente de tecnoros.ar"
+        aria-label={abierto ? 'Cerrar asistente' : 'Abrir asistente de MSG Soluciones Digitales'}
+        title="Asistente de MSG Soluciones Digitales"
         className="fixed bottom-6 right-6 z-[65] p-2.5 sm:p-3 rounded-2xl bg-[#0B1220]/95 hover:bg-[#0E172A] border border-cyan-500/40 shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-400/50 transition-colors duration-300 group flex items-center justify-center backdrop-blur-md cursor-pointer"
       >
         {!abierto && (

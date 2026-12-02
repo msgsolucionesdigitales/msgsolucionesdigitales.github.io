@@ -63,7 +63,7 @@ function createHardwareBenchTexture(): THREE.CanvasTexture {
   ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
   ctx.font = 'bold 12px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('TECNOROSARIO • BANCO DE INSPECCIÓN DE SISTEMAS Y DISPOSITIVOS A MEDIDA', 512, 490);
+  ctx.fillText('MSG SOLUCIONES DIGITALES • BANCO DE INSPECCIÓN DE SISTEMAS Y DISPOSITIVOS A MEDIDA', 512, 490);
   ctx.fillStyle = '#06b6d4';
   ctx.font = 'bold 11px monospace';
   ctx.fillText('PROTOTIPADO RÁPIDO & FABRICACIÓN INDUSTRIAL EN ROSARIO', 512, 535);

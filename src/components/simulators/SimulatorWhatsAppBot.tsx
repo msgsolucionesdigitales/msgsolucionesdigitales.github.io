@@ -6,7 +6,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'm-1',
     sender: 'bot',
-    text: '¡Hola! 👋 Soy el Asistente Inteligente de TecnoRosario.AR. Estoy conectado a nuestro catálogo, base de datos operativa y módulo de AFIP. ¿En qué te puedo asesorar hoy?',
+    text: '¡Hola! 👋 Soy el Asistente Inteligente de MSG Soluciones Digitales. Estoy conectado a nuestro catálogo, base de datos operativa y módulo de AFIP. ¿En qué te puedo asesorar hoy?',
     timestamp: '14:20',
     quickReplies: [
       '¿Cuánto cuesta un software a medida?',
@@ -67,7 +67,7 @@ export const SimulatorWhatsAppBot: React.FC = () => {
 
     // Default intelligent response
     return {
-      text: `Entendido tu consulta: "${userQuery}". Como agente de IA entrenado en TecnoRosario.AR, puedo coordinar con nuestro equipo técnico, emitir cotizaciones preliminares o consultar bases de datos operativas en tiempo real. ¿Querés que agendemos un llamado con un ingeniero?`,
+      text: `Entendido tu consulta: "${userQuery}". Como agente de IA entrenado en MSG Soluciones Digitales, puedo coordinar con nuestro equipo técnico, emitir cotizaciones preliminares o consultar bases de datos operativas en tiempo real. ¿Querés que agendemos un llamado con un ingeniero?`,
       quickReplies: ['Agendar una demo técnica', '¿Cuánto cuesta un software a medida?', '¿Emiten Factura A oficial AFIP?']
     };
   };
@@ -148,7 +148,7 @@ export const SimulatorWhatsAppBot: React.FC = () => {
             </div>
             <div>
               <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                <span>TecnoRosario Bot Oficial</span>
+                <span>MSG Soluciones Digitales Bot Oficial</span>
                 <span className="text-xs sm:text-[10px] text-cyan-400 font-mono">IA v2.4</span>
               </div>
               <div className="text-xs sm:text-[11px] text-emerald-400 flex items-center gap-1 font-mono">
@@ -210,7 +210,7 @@ export const SimulatorWhatsAppBot: React.FC = () => {
           {isTyping && (
             <div className="flex items-center gap-1.5 text-xs text-slate-400 font-mono py-1 px-3 bg-slate-900/70 border border-slate-800 rounded-xl w-fit">
               <Sparkles className="w-3 h-3 text-cyan-400 animate-spin" />
-              <span>TecnoRosario está escribiendo respuesta...</span>
+              <span>MSG Soluciones Digitales está escribiendo respuesta...</span>
             </div>
           )}
 

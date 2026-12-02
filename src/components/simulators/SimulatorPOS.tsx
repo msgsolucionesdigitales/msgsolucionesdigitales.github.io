@@ -110,7 +110,7 @@ export const SimulatorPOS: React.FC = () => {
       vat,
       total,
       paymentMethod,
-      cuitEmisor: '30-71829402-8 (TecnoRosario SRL)',
+      cuitEmisor: '30-71829402-8 (MSG Soluciones Digitales SRL)',
       caeSimulado: `74${Math.floor(100000000000 + Math.random() * 900000000000)}`,
     };
 
@@ -355,7 +355,7 @@ export const SimulatorPOS: React.FC = () => {
             {/* Physical Receipt Simulation */}
             <div className="mt-4 bg-white text-slate-950 p-4 rounded-lg font-mono text-xs sm:text-[11px] leading-tight printable-area shadow-inner">
               <div className="text-center pb-2 border-b border-dashed border-slate-400">
-                <div className="font-extrabold text-xs">TECNOROSARIO AR S.R.L.</div>
+                <div className="font-extrabold text-xs">MSG SOLUCIONES DIGITALES AR S.R.L.</div>
                 <div>CUIT: {issuedTicket.cuitEmisor}</div>
                 <div>IVA Responsable Inscripto</div>
                 <div>Pto. Vta: 0004 · Ticket Factura B</div>

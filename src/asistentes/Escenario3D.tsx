@@ -1,4 +1,4 @@
-// Escenario 3D: el logo de tecnoros en el centro y los asistentes como personajes 3D
+// Escenario 3D: el logo de MSG en el centro y los asistentes como personajes 3D
 // girando siempre a su alrededor, haciendo gestos todo el tiempo (vueltas, saltos, giros, se menean).
 // Todo se puede tocar y arrastrar: tocás un asistente y hace un gesto y te abre su chat; lo arrastrás
 // y después vuelve a su órbita; arrastrando el piso girás todo. Cuando un asistente responde o hace
@@ -11,7 +11,7 @@ import { AUTOMATIZABLE, abrirConfigGolondrina, useConfigGolondrina } from './con
 // Nombre lindo de una parte de la web, para decir adónde te llevó cada tarea.
 const LUGARES: Record<string, string> = {
   '/': 'Inicio', '/servicios': 'Servicios', '/productos': 'Productos', '/robotica': 'Diseñá tu robot', '/proyectos': 'Proyectos',
-  '/presupuesto': 'Presupuesto', '/nosotros': 'Quiénes somos', '/contacto': 'Contacto', '/encuentros': 'Encuentros', '/tecnologias': 'Tecnologías', '/blog': 'Blog',
+  '/presupuesto': 'Presupuesto', '/nosotros': 'Quiénes somos', '/contacto': 'Contacto', '/tecnologias': 'Tecnologías', '/blog': 'Blog',
 };
 const nombreDeLugar = (d: string) => {
   const [camino, hash] = d.split('#');
@@ -46,8 +46,8 @@ const COLOR_HEX: Record<string, number> = {
   lime: 0xa3e635,
 };
 
-// El logo de tecnoros (escudo cian con el circuito en T) como textura del escudo del centro.
-const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 115" width="400" height="460"><path d="M50 6L89 19C89 62 80 92 50 110C20 92 11 62 11 19Z" fill="#0B1220" stroke="#00D2F3" stroke-width="7" stroke-linejoin="round"/><g stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M31 38H69M50 38V78M50 56H61L69 64"/></g><g fill="#00D2F3"><circle cx="31" cy="38" r="6"/><circle cx="69" cy="38" r="6"/><circle cx="69" cy="64" r="5.5"/><circle cx="50" cy="78" r="6"/></g></svg>`;
+// El logo de MSG (escudo cian con el circuito en T) como textura del escudo del centro.
+const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 115" width="400" height="460"><path d="M26 14H74A18 18 0 0 1 92 32V64A18 18 0 0 1 74 82H45L24 101V82A18 18 0 0 1 8 64V32A18 18 0 0 1 26 14Z" fill="#3B7BFF"/><path d="M18 39L27 48L18 57" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="57.5" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="25" fill="#FFFFFF" textLength="52" lengthAdjust="spacingAndGlyphs">MSG</text></svg>`;
 
 export const Escenario3D: React.FC<{ alto?: string }> = ({ alto = 'h-[420px] sm:h-[480px]' }) => {
   const caja = useRef<HTMLDivElement>(null);
@@ -116,7 +116,7 @@ export const Escenario3D: React.FC<{ alto?: string }> = ({ alto = 'h-[420px] sm:
       anillo.computeLineDistances();
       mundo.add(anillo);
 
-      // Centro: el escudo con el logo de tecnoros
+      // Centro: el escudo con el logo de MSG
       const escudo = new THREE.Group();
       escudo.position.y = 1.9;
       mundo.add(escudo);
@@ -513,7 +513,7 @@ export const Escenario3D: React.FC<{ alto?: string }> = ({ alto = 'h-[420px] sm:
   return (
     <div>
       <div ref={caja} className={`relative w-full ${alto} rounded-3xl overflow-hidden bg-gradient-to-b from-slate-900/80 via-[#0a1426] to-[#060b16] border border-cyan-500/20 touch-none select-none`}>
-        {!sin3D && <canvas ref={lienzo} className="absolute inset-0 w-full h-full" aria-label="Escenario 3D con el logo de tecnoros y los asistentes girando alrededor. Tocá uno para hablarle." />}
+        {!sin3D && <canvas ref={lienzo} className="absolute inset-0 w-full h-full" aria-label="Escenario 3D con el logo de MSG y los asistentes girando alrededor. Tocá uno para hablarle." />}
         {/* Nombre de cada asistente sobre su cabeza (también sirve para tocarlo con el teclado) */}
         <div className="absolute inset-0 pointer-events-none">
           {ASISTENTES.map((a) => (

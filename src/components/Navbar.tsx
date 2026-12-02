@@ -35,7 +35,6 @@ const MENU_MOVIL: { ruta: Ruta; titulo: string; linea: string; hash?: string }[]
   { ruta: '/nosotros', titulo: 'Nosotros', linea: 'Historia y equipo' },
   // Estaba en el menú de compu pero no en el del celular
   { ruta: '/blog', titulo: 'Blog', linea: 'Ideas cortas para tu negocio' },
-  { ruta: '/encuentros', titulo: 'Encuentros', linea: 'Nuestra historia en fotos' },
   // Soporte para quienes ya son clientes: abre el panel de soporte técnico del costado
   { ruta: '/contacto', hash: 'soporte', titulo: 'Soporte técnico', linea: '¿Ya sos cliente? Escribinos acá' },
 ];
@@ -48,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const ruta = useRuta();
   const SECCION_DE_PAGINA: Record<string, string> = {
     '/servicios': 'servicios', '/productos': 'productos', '/robotica': 'robotica-3d', '/proyectos': 'proyectos', '/contacto': 'contacto',
-    '/presupuesto': 'facturacion', '/tecnologias': 'stack', '/nosotros': 'sobre-nosotros', '/blog': 'blog', '/encuentros': 'encuentros',
+    '/presupuesto': 'facturacion', '/tecnologias': 'stack', '/nosotros': 'sobre-nosotros', '/blog': 'blog',
   };
   const activeSection = ruta === '/' ? seccionInicio : SECCION_DE_PAGINA[ruta];
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -169,7 +168,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
     { label: 'Presupuesto', href: '#facturacion', id: 'facturacion' },
     { label: 'Nosotros', href: '#sobre-nosotros', id: 'sobre-nosotros' },
     { label: 'Blog', href: '#blog', id: 'blog' },
-    { label: 'Encuentros', href: '#encuentros', id: 'encuentros' },
   ];
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -194,7 +192,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
       <div className="w-full px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 sm:h-[84px] gap-2 sm:gap-4">
 
-          {/* Marca: solo el logo y tecnoros.ar */}
+          {/* Marca: solo el logo y MSG Soluciones Digitales */}
           <div className="flex items-center shrink-0">
             <a
               href="#inicio"
@@ -206,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               </div>
               <div className="flex flex-col justify-center">
                 <span className="text-2xl sm:text-[1.75rem] font-black tracking-tight text-white leading-none">
-                  tecnoros<span className="text-[#00D2F3]">.ar</span>
+                  MSG<span className="text-[#00D2F3]"> Soluciones Digitales</span>
                 </span>
               </div>
             </a>
