@@ -46,7 +46,7 @@ const COLOR_HEX: Record<string, number> = {
   lime: 0xa3e635,
 };
 
-// El logo de MSG (escudo cian con el circuito en T) como textura del escudo del centro.
+// El logo de MSG (globo azul con «>MSG») como textura del globo del centro.
 const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 115" width="400" height="460"><path d="M26 14H74A18 18 0 0 1 92 32V64A18 18 0 0 1 74 82H45L24 101V82A18 18 0 0 1 8 64V32A18 18 0 0 1 26 14Z" fill="#3B7BFF"/><path d="M18 39L27 48L18 57" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="57.5" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="25" fill="#FFFFFF" textLength="52" lengthAdjust="spacingAndGlyphs">MSG</text></svg>`;
 
 export const Escenario3D: React.FC<{ alto?: string }> = ({ alto = 'h-[420px] sm:h-[480px]' }) => {
@@ -116,20 +116,28 @@ export const Escenario3D: React.FC<{ alto?: string }> = ({ alto = 'h-[420px] sm:
       anillo.computeLineDistances();
       mundo.add(anillo);
 
-      // Centro: el escudo con el logo de MSG
+      // Centro: el globo del logo de MSG, con su propia forma
       const escudo = new THREE.Group();
       escudo.position.y = 1.9;
       mundo.add(escudo);
       const forma = new THREE.Shape();
       const p = (x: number, y: number) => [(x - 50) / 30, (57.5 - y) / 30] as const;
-      forma.moveTo(...p(50, 6));
-      forma.lineTo(...p(89, 19));
-      forma.bezierCurveTo(...p(89, 62), ...p(80, 92), ...p(50, 110));
-      forma.bezierCurveTo(...p(20, 92), ...p(11, 62), ...p(11, 19));
+      // La misma silueta del logo: globo de mensaje con las puntas redondeadas y la colita abajo a la izquierda.
+      forma.moveTo(...p(26, 14));
+      forma.lineTo(...p(74, 14));
+      forma.quadraticCurveTo(...p(92, 14), ...p(92, 32));
+      forma.lineTo(...p(92, 64));
+      forma.quadraticCurveTo(...p(92, 82), ...p(74, 82));
+      forma.lineTo(...p(45, 82));
+      forma.lineTo(...p(24, 101));
+      forma.lineTo(...p(24, 82));
+      forma.quadraticCurveTo(...p(8, 82), ...p(8, 64));
+      forma.lineTo(...p(8, 32));
+      forma.quadraticCurveTo(...p(8, 14), ...p(26, 14));
       forma.closePath();
       const cuerpo = new THREE.Mesh(
         new THREE.ExtrudeGeometry(forma, { depth: 0.35, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 3 }),
-        new THREE.MeshStandardMaterial({ color: 0x0b1220, roughness: 0.35, metalness: 0.4, emissive: 0x0e7490, emissiveIntensity: 0.15 }),
+        new THREE.MeshStandardMaterial({ color: 0x3b7bff, roughness: 0.4, metalness: 0.15, emissive: 0x1d4ed8, emissiveIntensity: 0.25 }),
       );
       cuerpo.position.z = -0.2;
       escudo.add(cuerpo);
