@@ -73,7 +73,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Golondrina integrada para consultar ventas o cierres sin navegar menús.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-retailpos-golondrina.mp4?v=5', poster: '/proyectos/demo-retailpos-golondrina.jpg?v=5' },
+    video: { src: '/proyectos/demo-retailpos-golondrina.mp4?v=7', poster: '/proyectos/demo-retailpos-golondrina.jpg?v=7' },
   },
   {
     id: 'gestion-comercial',
@@ -90,7 +90,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Consultas directas a Golondrina para saber quién debe o abrir caja.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-nexopos-golondrina.mp4?v=5', poster: '/proyectos/demo-nexopos-golondrina.jpg?v=5' },
+    video: { src: '/proyectos/demo-nexopos-golondrina.mp4?v=7', poster: '/proyectos/demo-nexopos-golondrina.jpg?v=7' },
   },
   {
     id: 'reservas-canchas',
@@ -107,7 +107,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Confirmación inmediata y panel simple para encargados del complejo.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-andro-golondrina.mp4?v=5', poster: '/proyectos/demo-andro-golondrina.jpg?v=5' },
+    video: { src: '/proyectos/demo-andro-golondrina.mp4?v=7', poster: '/proyectos/demo-andro-golondrina.jpg?v=7' },
   },
   {
     id: 'catalogo-aberturas',
@@ -124,7 +124,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Botón de consulta directa con detalle técnico listo para cotizar.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-catalogo-golondrina.mp4?v=5', poster: '/proyectos/demo-catalogo-golondrina.jpg?v=5' },
+    video: { src: '/proyectos/demo-catalogo-golondrina.mp4?v=7', poster: '/proyectos/demo-catalogo-golondrina.jpg?v=7' },
   },
 ];
 

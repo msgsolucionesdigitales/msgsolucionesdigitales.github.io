@@ -418,16 +418,9 @@ export const Asistente: React.FC = () => {
   const [marcioVisible, setMarcioVisible] = useState(false);
   // Si la persona cierra a Marcio con la X del globo, no vuelve a aparecer solo (en esta visita).
   // Vuelve cuando ella abre el asistente, y desde ahí se queda en la web aunque después cierre el chat.
-  const [marcioOculto, setMarcioOcultoEstado] = useState(() => {
-    try { return sessionStorage.getItem('marcio_oculto') === '1'; } catch { return false; }
-  });
-  const setMarcioOculto = (v: boolean) => {
-    setMarcioOcultoEstado(v);
-    try {
-      if (v) sessionStorage.setItem('marcio_oculto', '1');
-      else sessionStorage.removeItem('marcio_oculto');
-    } catch { /* sin almacenamiento: vale para esta pantalla */ }
-  };
+  // Si la persona lo cierra con la X, se va hasta que recargue o cambie de página: después vuelve.
+  const [marcioOculto, setMarcioOculto] = useState(false);
+  useEffect(() => { try { sessionStorage.removeItem('marcio_oculto'); } catch { /* sin almacenamiento */ } }, []);
   // Marcio (el asistente general) abre su propio chat, como siempre. Los asistentes de cada sección
   // se abren desde la lista de secciones (doble clic) o tocándolos en el inicio.
   const abrirChatPropio = () => {
