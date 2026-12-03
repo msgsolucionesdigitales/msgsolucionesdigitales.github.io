@@ -189,23 +189,6 @@ export const TEMAS: Tema[] = [
     relacionados: ['bots', 'identidad', 'precio'],
   },
   {
-    id: 'robotica',
-    boton: 'Robótica',
-    enGrilla: true,
-    patrones: [
-      pre('robot', 5), pre('robotic', 5), ex('brazo', 3), fr('brazo robotico', 5),
-      pre('automata', 4), ex('jar', 4), fr('challenge jar', 5), ex('ros', 3),
-      pre('servo', 3), pre('actuador', 4), fr('impresion 3d', 4), ex('3d', 1),
-      pre('mecaniz', 3), pre('prototip', 3),
-    ],
-    respuesta:
-      'Diseñamos robots chicos a medida: primero el cerebro y la simulación en 3D para que lo veas funcionando, y si es viable cotizamos aparte la fabricación del cuerpo físico. En la sección Robótica podés armar uno y girarlo.',
-    seccion: 'robotica-3d',
-    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por un robot a medida.',
-    precioId: 'robotica-a-medida',
-    relacionados: ['productos', 'proyectos', 'precio'],
-  },
-  {
     id: 'productos',
     boton: 'Productos propios',
     enGrilla: true,
@@ -285,7 +268,7 @@ export const TEMAS: Tema[] = [
       fr('que tecnologias', 5),
     ],
     respuesta:
-      'MSG Soluciones Digitales trabaja en remoto desde Rosario, Santa Fe. Trabajamos automatización, ciberseguridad, robótica, electrónica y machine learning. En Nosotros está el equipo y en Tecnologías, con qué trabajamos.',
+      'MSG Soluciones Digitales trabaja en remoto desde Rosario, Santa Fe. Trabajamos software a medida, automatización, ciberseguridad y electrónica y machine learning. En Nosotros está el equipo y en Tecnologías, con qué trabajamos.',
     seccion: 'sobre-nosotros',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero saber más sobre ustedes y su equipo.',
     relacionados: ['proyectos', 'diagnostico', 'persona'],

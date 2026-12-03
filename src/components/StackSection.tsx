@@ -66,41 +66,6 @@ const TECH_STACK: TechItem[] = [
   },
 
   // Robótica & IA (Proyecto CARANCHO)
-  {
-    name: 'ROS 2',
-    category: 'robotics',
-    description: 'Framework estándar en robótica para arquitectura modular, comunicación distribuida entre nodos, control de actuadores y telemetría.',
-    badge: 'Robótica Core',
-    badgeColor: 'border-cyan-500/40 text-cyan-300 bg-cyan-950/30',
-  },
-  {
-    name: 'Gazebo',
-    category: 'robotics',
-    description: 'Simulador 3D y de física de alta fidelidad para prototipar robots, evaluar sensores y validar algoritmos cinemáticos en entornos virtuales.',
-    badge: 'Simulación 3D',
-    badgeColor: 'border-orange-500/40 text-orange-300 bg-orange-950/30',
-  },
-  {
-    name: 'Python',
-    category: 'robotics',
-    description: 'Desarrollo de algoritmos de navegación autónoma, procesamiento de señales sensoriales e integración de modelos de inteligencia contextual.',
-    badge: 'Lógica & IA',
-    badgeColor: 'border-yellow-500/40 text-yellow-300 bg-yellow-950/30',
-  },
-  {
-    name: 'Visión Artificial',
-    category: 'robotics',
-    description: 'Detección de objetos, segmentación y seguimiento óptico en tiempo real para reconocimiento contextual del entorno físico.',
-    badge: 'Computer Vision',
-    badgeColor: 'border-sky-500/40 text-sky-300 bg-sky-950/30',
-  },
-  {
-    name: 'Sensores LiDAR',
-    category: 'robotics',
-    description: 'Telemetría láser y escaneo tridimensional para cartografía espacial de alta precisión y navegación simultánea y localización (SLAM).',
-    badge: 'Percepción 3D',
-    badgeColor: 'border-emerald-500/40 text-emerald-300 bg-emerald-950/30',
-  },
 
   // Bases de Datos & Cloud
   {
@@ -155,7 +120,6 @@ const CATEGORIES = [
   { id: 'all', label: 'Todo el Stack', icon: Layers },
   { id: 'frontend', label: 'Frontend', icon: Code2 },
   { id: 'backend', label: 'Automatizaciones', icon: Terminal },
-  { id: 'robotics', label: 'Robótica & IA', icon: Bot },
   { id: 'data-cloud', label: 'Bases de Datos & Cloud', icon: Database },
   { id: 'ciberseguridad', label: 'Ciberseguridad', icon: ShieldCheck },
   { id: 'qa', label: 'QA & Testing', icon: CheckCircle2 },

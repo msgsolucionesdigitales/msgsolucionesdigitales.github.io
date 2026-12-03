@@ -110,7 +110,7 @@ export const SimulatorWhatsAppBot: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#0B101E] rounded-2xl border border-slate-800 p-4 sm:p-6 lg:p-8">
+    <div className="bg-[#081729] rounded-2xl border border-slate-800 p-4 sm:p-6 lg:p-8">
       {/* Simulator Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
         <div>
@@ -162,7 +162,7 @@ export const SimulatorWhatsAppBot: React.FC = () => {
         </div>
 
         {/* Message Thread */}
-        <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#070A12]/60 bg-dots-pattern">
+        <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#081729]/60 bg-dots-pattern">
           {messages.map((msg) => {
             const isBot = msg.sender === 'bot';
 

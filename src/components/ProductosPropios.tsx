@@ -140,25 +140,6 @@ export const PRODUCTOS: ProductoPropio[] = [
       'Derivación a una persona cuando la consulta lo necesita'
     ]
   },
-  {
-    id: 'carancho-robotica',
-    icon: Bot,
-    title: 'Robótica a Medida • Cerebro Digital & Cuerpo Físico',
-    queEs: 'Un robot hecho para una tarea de tu negocio.',
-    queHace: 'Primero programamos el cerebro y lo probás en 3D; si funciona, fabricamos el cuerpo.',
-    tagline: 'Lo primero que se desarrolla es el cerebro del robot; si es viable, también incorporás el cuerpo físico.',
-    description: 'Nos especializamos en el desarrollo de software e inteligencia: lo primero que se diseña y programa es el cerebro del robot (algoritmos, visión artificial, percepción y simulación en computadora). Luego, evaluando la viabilidad técnica y operativa del proyecto, podés pedir e incorporar también el modelo del cuerpo físico (chasis, electrónica, motores y ensamble fabricado a medida).',
-    priceUsd: 0,
-    priceArs: 0,
-    category: 'Robótica a Medida (Viabilidad Técnica)',
-    specs: [
-      'Paso 1: Desarrollo del cerebro robótico (IA, navegación ROS 2, visión y gemelo digital)',
-      'Simulación 3D previa: probás la cinemática e interacción antes de invertir en hardware',
-      'Paso 2: Fabricación del cuerpo físico (chasis, electrónica y sensores) si el proyecto es viable',
-      'Evaluación técnica y comercial individual de factibilidad para cada cliente',
-      'Integración final con tus sistemas de planta o computadoras de control'
-    ]
-  },
 ];
 
 const PALABRA = 'PRÓXIMAMENTE';
@@ -614,7 +595,7 @@ export const ProductosPropios: React.FC = () => {
             ESTUDIO 3D EXCLUSIVO DE SISTEMAS Y HARDWARE A MEDIDA (CHAJÁ Y GOLONDRINA)
             ========================================================================= */}
         <PlegableMovil titulo="Ver los equipos en 3D" resumen="CHAJÁ y Golondrina, con sus botones">
-        <div id="hardware-studio-3d" className="scroll-mt-24 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-slate-900/90 via-slate-950 to-[#070b14] border border-cyan-500/30 shadow-2xl space-y-6">
+        <div id="hardware-studio-3d" className="scroll-mt-24 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-slate-900/90 via-slate-950 to-[#081729] border border-cyan-500/30 shadow-2xl space-y-6">
           
           {/* Header del Laboratorio 3D de Sistemas */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">

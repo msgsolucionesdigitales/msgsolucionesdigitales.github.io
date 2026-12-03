@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react';
 // Cada ruta tiene su propio HTML generado al compilar (scripts/generar-paginas.ts) para que el
 // servidor responda 200; cualquier otra dirección cae en 404.html y acá se muestra "no encontrada".
 
-export type Ruta = '/' | '/servicios' | '/productos' | '/robotica' | '/proyectos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
+export type Ruta = '/' | '/servicios' | '/productos' | '/proyectos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
 
-export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/robotica', '/proyectos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
+export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/proyectos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
 
 // Una dirección que no existe. Antes se mostraba la portada y la URL pasaba a "/",
 // así que un link roto parecía andar y nadie se enteraba.
@@ -23,8 +23,6 @@ export const ATAJOS: Record<string, [Ruta, string]> = {
   '/equipos-3d': ['/productos', 'hardware-studio-3d'],
   '/chaja': ['/productos', 'hardware-studio-3d'],
   '/mostrador': ['/productos', 'mostrador-demo'],
-  '/robot': ['/robotica', ''],
-  '/disena-tu-robot': ['/robotica', ''],
   '/soporte': ['/', 'soporte'],
   '/combos': ['/presupuesto', 'combos'],
   '/precios': ['/presupuesto', ''],
@@ -49,7 +47,6 @@ const PAGINA_DE: Record<string, Ruta> = {
   contacto: '/contacto', 'consulta-directa': '/contacto',
   productos: '/productos', 'golondrina-personal-demo': '/productos', 'mostrador-demo': '/productos', 'punto-de-venta-demo': '/productos', 'gestion-comercial-demo': '/productos', 'reservas-canchas-demo': '/productos', 'catalogo-aberturas-demo': '/productos', 'hardware-studio-3d': '/productos',
   'aplicaciones-golondrina': '/productos', 'aviso-seguridad': '/productos', 'tablero-golondrina': '/productos', 'precios-golondrina': '/productos',
-  'robotica-3d': '/robotica', 'robot-creacion': '/robotica',
   facturacion: '/presupuesto', combos: '/presupuesto',
   'por-que-elegirnos': '/', 'combos-inicio': '/', 'videos-productos': '/', asistentes: '/', 'mapa-equipo': '/', blog: '/blog',
   stack: '/tecnologias',

@@ -44,7 +44,7 @@ const RobotStudioSection = lazy(() => import('../robotics/RobotStudioSection').t
 export const CabeceraSimple: React.FC = () => {
   const ruta = useRuta();
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-[#070A12]/90 backdrop-blur-md border-b border-slate-800/60">
+    <header className="fixed top-0 inset-x-0 z-50 bg-[#081729]/90 backdrop-blur-md border-b border-slate-800/60">
       <div className="w-full max-w-[1300px] mx-auto px-2 min-[400px]:px-3 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-1.5 min-[400px]:gap-3">
         <div className="flex items-center gap-1 min-[400px]:gap-1.5 sm:gap-2 min-w-0">
         <button
@@ -117,7 +117,7 @@ export const CabeceraSimple: React.FC = () => {
 
 /** Pie: solo lo obligatorio (arrepentimiento, contrato, privacidad) y las redes. */
 export const PieSimple: React.FC = () => (
-  <footer className="bg-[#05070D]/85 border-t border-slate-800/80 text-slate-400 text-xs pt-10 pb-28 sm:pb-12">
+  <footer className="bg-[#081729]/85 border-t border-slate-800/80 text-slate-400 text-xs pt-10 pb-28 sm:pb-12">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-6">
       {/* data-sin-asistente: Marcio se corre si queda encima de estos links (los tapaba en el celular). */}
       <div data-sin-asistente className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]">

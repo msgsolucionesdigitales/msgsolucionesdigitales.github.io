@@ -328,7 +328,7 @@ export const AsistentesPorFuncion: React.FC = () => {
           role="dialog"
           data-panel-asistente
           aria-label={asistente ? `Asistente de ${asistente.nombre}` : 'Asistentes'}
-          className={`fixed z-[72] inset-x-2 bottom-3 h-[80dvh] sm:inset-x-auto sm:left-5 lg:left-[16rem] sm:bottom-8 sm:top-24 sm:h-auto sm:w-[400px] flex flex-col rounded-3xl bg-[#06080D]/95 backdrop-blur border border-slate-700 shadow-2xl shadow-black/60 overflow-hidden`}
+          className={`fixed z-[72] inset-x-2 bottom-3 h-[80dvh] sm:inset-x-auto sm:left-5 lg:left-[16rem] sm:bottom-8 sm:top-24 sm:h-auto sm:w-[400px] flex flex-col rounded-3xl bg-[#0B1F3A]/95 backdrop-blur border border-slate-700 shadow-2xl shadow-black/60 overflow-hidden`}
         >
           {/* Cabecera */}
           <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800">

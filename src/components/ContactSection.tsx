@@ -24,7 +24,6 @@ const PALABRAS_TEMA: [string, string[]][] = [
   ['servicio-identidad-marca', ['logo', 'identidad', 'colores de la marca']],
   ['servicio-estrategia-marca', ['marca', 'estrategia', 'posicionamiento']],
   ['servicio-ciberseguridad', ['segur', 'ciberseguridad', 'ciber', 'hacke', 'virus', 'contraseña', 'ataque']],
-  ['servicio-robotica-a-medida', ['robot']],
   ['servicio-automatizacion', ['automat', 'turno', 'reserva', 'planilla', 'excel', 'formulario', 'reporte', 'factura', 'carga de datos', 'integr']],
   ['diagnostico', ['diagnóstico', 'diagnostico', 'no sé qué', 'no se que']],
   ['producto-golondrina', ['golondrina', 'máquina', 'maquina', 'planta', 'cámara de frío', 'camara de frio', 'sensor']],

@@ -17,7 +17,6 @@ export const SECCIONES: Seccion[] = [
   { texto: 'Quiénes somos', ruta: '/nosotros', icono: Users, partes: [['Qué hacemos', 'sobre-nosotros'], ['Cómo trabajamos', 'como-trabajamos']] },
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
   { texto: 'Productos', ruta: '/productos', icono: Package },
-  { texto: 'Diseñá tu robot', ruta: '/robotica', icono: Bot },
   { texto: 'Proyectos', ruta: '/proyectos', icono: FolderOpen },
   { texto: 'Presupuesto', ruta: '/presupuesto', icono: Calculator },
   { texto: 'Blog', ruta: '/blog', icono: Newspaper },
@@ -64,7 +63,7 @@ const Items: React.FC<{ alElegir?: () => void }> = ({ alElegir }) => {
 
 /** Fija a la izquierda en compu. */
 export const ListaSecciones: React.FC = () => (
-  <nav aria-label="Secciones" className="hidden lg:block fixed z-40 left-[max(0px,calc((100vw-1300px)/2))] top-[72px] bottom-0 w-60 border-r border-slate-800/70 bg-[#06080D]/85 backdrop-blur px-3 py-5 overflow-y-auto">
+  <nav aria-label="Secciones" className="hidden lg:block fixed z-40 left-[max(0px,calc((100vw-1300px)/2))] top-[72px] bottom-0 w-60 border-r border-slate-800/70 bg-[#0B1F3A]/85 backdrop-blur px-3 py-5 overflow-y-auto">
     <p className="px-3 mb-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500">Secciones</p>
     <Items />
   </nav>
@@ -88,7 +87,7 @@ export const SeccionesCelu: React.FC = () => {
   return (
     <div className="lg:hidden fixed inset-0 z-[80]" role="dialog" aria-label="Secciones">
       <button type="button" aria-label="Cerrar secciones" onClick={() => setAbierta(false)} className="absolute inset-0 bg-black/60" />
-      <nav className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#06080D] border-r border-slate-700 p-4 overflow-y-auto">
+      <nav className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#0B1F3A] border-r border-slate-700 p-4 overflow-y-auto">
         <div className="flex items-center justify-between mb-3">
           <p className="text-sm font-bold text-white">Secciones</p>
           <button type="button" onClick={() => setAbierta(false)} aria-label="Cerrar" className="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer">

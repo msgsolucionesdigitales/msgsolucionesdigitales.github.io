@@ -268,7 +268,7 @@ function getOledScreenTexture(type: 'tero' | 'golondrina'): THREE.CanvasTexture 
     ctx.font = '10px monospace';
     ctx.fillText('TRAFICO EN VIVO', 365, 185);
   } else {
-    ctx.fillStyle = '#070a12';
+    ctx.fillStyle = '#081729';
     ctx.fillRect(0, 0, 512, 256);
 
     ctx.fillStyle = '#b45309';

@@ -376,7 +376,7 @@ const abrirVentanaMarcio = async (lado: Lado | null): Promise<VentanaMarcio | nu
   copiarEstilos(win.document);
   const b = win.document.body;
   b.style.margin = '0';
-  b.style.background = '#06080D';
+  b.style.background = '#0B1F3A';
   b.style.overflow = 'hidden';
   return win;
 };
@@ -868,7 +868,7 @@ export const Asistente: React.FC = () => {
           </button>
           <div
             style={teclado ? { maxHeight: teclado.alto } : undefined}
-            className="assistant-panel-enter relative max-h-[calc(100dvh-18.5rem)] sm:max-h-[min(600px,calc(100dvh-13rem))] [@media(max-height:520px)]:max-h-[calc(100dvh-4rem)] flex flex-col rounded-2xl bg-[#06080D] border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
+            className="assistant-panel-enter relative max-h-[calc(100dvh-18.5rem)] sm:max-h-[min(600px,calc(100dvh-13rem))] [@media(max-height:520px)]:max-h-[calc(100dvh-4rem)] flex flex-col rounded-2xl bg-[#0B1F3A] border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
           <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800 bg-slate-900/80">
             <TecnorosContactIcon className="assistant-avatar-breathe w-9 h-9 shrink-0" />
             <div className="flex-1 min-w-0">
@@ -1116,7 +1116,7 @@ export const Asistente: React.FC = () => {
           style={posSoporte ?? undefined}
           role="dialog"
           aria-label="Soporte técnico"
-          className={`fixed z-[71] right-3 sm:right-6 top-20 w-[min(20rem,calc(100vw-1.5rem))] rounded-2xl bg-[#06080D] border border-emerald-500/50 shadow-2xl shadow-black/60 p-4 ${soporteAsomo ? '' : 'motion-safe:animate-[soporte-asoma_0.45s_ease-out]'}`}
+          className={`fixed z-[71] right-3 sm:right-6 top-20 w-[min(20rem,calc(100vw-1.5rem))] rounded-2xl bg-[#0B1F3A] border border-emerald-500/50 shadow-2xl shadow-black/60 p-4 ${soporteAsomo ? '' : 'motion-safe:animate-[soporte-asoma_0.45s_ease-out]'}`}
         >
           <div className="flex items-start gap-3">
             <span className="w-9 h-9 rounded-xl bg-emerald-400/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
@@ -1143,7 +1143,7 @@ export const Asistente: React.FC = () => {
 
       {/* Si El asistente está en otra pantalla, acá queda un aviso con una cruz para traerlo de vuelta. */}
       {ventana && (
-        <div className="fixed z-[64] right-4 sm:right-6 bottom-24 sm:bottom-28 flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-full bg-[#06080D]/95 border border-cyan-500/40 shadow-xl text-xs text-slate-200">
+        <div className="fixed z-[64] right-4 sm:right-6 bottom-24 sm:bottom-28 flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-full bg-[#0B1F3A]/95 border border-cyan-500/40 shadow-xl text-xs text-slate-200">
           <MonitorUp className="w-3.5 h-3.5 text-cyan-300" /> El asistente está en otra pantalla
           <button type="button" onClick={() => { volverDeLaVentana(); setMarcioOculto(false); }} aria-label="Traer al asistente de vuelta" title="Traer a Marcio de vuelta" className="p-1 rounded-full bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">
             <X className="w-3.5 h-3.5" />
@@ -1154,7 +1154,7 @@ export const Asistente: React.FC = () => {
       {/* Marcio mudado a su ventanita (para arrastrarla a otro monitor). */}
       {ventana &&
         createPortal(
-          <div className="h-screen w-screen flex flex-col items-center justify-center gap-2 p-3 bg-[#06080D] text-white select-none" style={{ fontFamily: 'system-ui, sans-serif' }}>
+          <div className="h-screen w-screen flex flex-col items-center justify-center gap-2 p-3 bg-[#0B1F3A] text-white select-none" style={{ fontFamily: 'system-ui, sans-serif' }}>
             <style>{KEYFRAMES}</style>
             <p className="text-center text-xs font-semibold text-cyan-200 leading-snug">
               ¡Me mudé! 🖥️ Arrastrá esta ventanita a la otra pantalla.
@@ -1204,7 +1204,7 @@ export const Asistente: React.FC = () => {
         aria-expanded={abierto}
         aria-label={abierto ? 'Cerrar asistente' : 'Abrir asistente de MSG Soluciones Digitales'}
         title="Asistente de MSG Soluciones Digitales"
-        className="fixed bottom-6 right-6 z-[65] p-2.5 sm:p-3 rounded-2xl bg-[#06080D]/95 hover:bg-[#0E172A] border border-cyan-500/40 shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-400/50 transition-colors duration-300 group flex items-center justify-center backdrop-blur-md cursor-pointer"
+        className="fixed bottom-6 right-6 z-[65] p-2.5 sm:p-3 rounded-2xl bg-[#0B1F3A]/95 hover:bg-[#0F2644] border border-cyan-500/40 shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-400/50 transition-colors duration-300 group flex items-center justify-center backdrop-blur-md cursor-pointer"
       >
         {!abierto && (
           <>

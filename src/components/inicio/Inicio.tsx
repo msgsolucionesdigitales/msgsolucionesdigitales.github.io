@@ -1,5 +1,6 @@
 import { EscenarioAsistentes } from '../../asistentes/AsistentesPorFuncion';
 import { GolondrinaConfigurable } from '../../asistentes/GolondrinaConfigurable';
+import { Logo3D } from './Logo3D';
 import React from 'react';
 import { Carrusel } from './Carrusel';
 import {
@@ -38,35 +39,26 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 
 /* ── 1. Hero ───────────────────────────────────────────────────────────── */
 export const HeroCorto: React.FC = () => (
-  <section id="inicio" className="relative pt-[112px] pb-12 sm:pt-[140px] sm:pb-16 overflow-hidden">
-    <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-cyan-600/15 via-violet-600/15 to-transparent blur-3xl pointer-events-none rounded-full" />
-    <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10 flex flex-col gap-4">
-      {/* Título y texto (sin botones): «Todo para tu negocio que crece con vos» va todo junto */}
-      <div className="order-1">
-        <div className="min-w-0">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-300 mb-2 sm:mb-3">
-          De Rosario para todo el mundo <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
-        </span>
-        <h1 className="text-[1.75rem] sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
-          Todo para tu negocio que crece <span className="animate-text-light-sweep">con vos</span>
+  <section id="inicio" className="relative pt-[96px] pb-10 sm:pt-[120px] sm:pb-14 overflow-hidden">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] items-center">
+      <div className="min-w-0">
+        <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl xl:text-[2.75rem] font-bold tracking-tight text-white leading-[1.1] sm:whitespace-nowrap">
+          Todo gran proyecto<br />empieza con un mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-cyan-500 align-baseline" aria-hidden="true" />
         </h1>
-        <p className="mt-2 sm:mt-3 text-[15px] sm:text-lg text-slate-300 max-w-4xl leading-snug">
-          Somos un equipo de profesionales que trabaja en remoto desde Rosario. Automatizamos tareas, cuidamos tu información y creamos el software y los robots que tu negocio necesita.
+        <p className="mt-4 font-mono text-base sm:text-xl text-cyan-200 underline underline-offset-8 decoration-cyan-200/60">&gt; escribinos y lo convertimos en software</p>
+        <p className="mt-6 text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
+          Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
         </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <button type="button" onClick={() => navegar('/servicios')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white font-bold cursor-pointer">
-            Ver servicios <ArrowRight className="w-4 h-4" />
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white font-bold">
+            Escribinos <ArrowRight className="w-4 h-4" />
+          </a>
+          <button type="button" onClick={() => navegar('/servicios')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/40 hover:border-white text-white font-semibold cursor-pointer">
+            Ver servicios
           </button>
-          <button type="button" onClick={() => navegar('/presupuesto')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-600 hover:border-cyan-400 text-white font-semibold cursor-pointer">
-            Pedir presupuesto
-          </button>
-          <button type="button" onClick={() => navegar('/contacto')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-600 hover:border-cyan-400 text-white font-semibold cursor-pointer">
-            Contacto
-          </button>
-        </div>
         </div>
       </div>
+      <Logo3D />
     </div>
   </section>
 );
@@ -129,7 +121,6 @@ export const SERVICIOS: { icon: React.ElementType; titulo: string; linea: string
   { icon: ShoppingCart, titulo: 'E-commerce', linea: 'Tu tienda online con pagos y stock, abierta las 24 horas.', ir: 'servicio-ecommerce' },
   { icon: Smartphone, titulo: 'Apps móviles', linea: 'Tu negocio en el celular de tus clientes.', ir: 'servicio-aplicaciones-moviles' },
   { icon: Contact, titulo: 'CRM', linea: 'Todos tus clientes, consultas y ventas en un solo lugar.', ir: 'servicio-crm' },
-  { icon: Cpu, titulo: 'Robótica', linea: 'Cerebro digital y cuerpo físico para las tareas repetitivas.', ir: 'servicio-robotica-a-medida' },
   { icon: Megaphone, titulo: 'Campañas en Meta y Google Ads', linea: 'Anuncios que llegan a quien ya está buscando lo que vendés.', ir: 'servicio-campanas-ads' },
   { icon: Compass, titulo: 'Estrategia de marca', linea: 'Qué decir, a quién y cómo, para que te elijan.', ir: 'servicio-estrategia-marca' },
   { icon: Palette, titulo: 'Identidad visual', linea: 'Logo, colores y estilo para que te reconozcan al toque.', ir: 'servicio-identidad-marca' },
@@ -143,7 +134,7 @@ export const QueHacemos: React.FC = () => (
   <section id="que-hacemos" className="py-12 sm:py-16 border-t border-slate-800/50 scroll-mt-20">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       {/* Mismo look que la remera: fondo negro, íconos con línea celeste y "con vos" resaltado. */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-black px-4 py-7 sm:px-8 sm:py-9">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 px-4 py-7 sm:px-8 sm:py-9">
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[420px] h-[220px] bg-cyan-500/10 blur-3xl rounded-full pointer-events-none" />
         <div className="relative">
           <div className="flex items-center gap-3 px-1">
@@ -309,7 +300,6 @@ export const EquipoCorto: React.FC = () => (
 const SECCIONES: { icon: React.ElementType; titulo: string; linea: string; ruta: string }[] = [
   { icon: Layers, titulo: 'Servicios', linea: 'Todo lo que hacemos y cómo trabajamos', ruta: '/servicios' },
   { icon: Boxes, titulo: 'Productos y demos', linea: 'Simuladores, equipos en 3D y precios', ruta: '/productos' },
-  { icon: Bot, titulo: 'Diseñá tu robot', linea: 'Armalo y probalo en 3D, en la pantalla', ruta: '/robotica' },
   { icon: FolderKanban, titulo: 'Proyectos', linea: 'Sistemas que ya están funcionando', ruta: '/proyectos' },
   { icon: Calculator, titulo: 'Presupuesto', linea: 'Calculá cuánto cuesta lo que necesitás', ruta: '/presupuesto' },
   { icon: Package, titulo: 'Combos', linea: 'Servicios juntos, a mejor precio', ruta: '/presupuesto#combos' },

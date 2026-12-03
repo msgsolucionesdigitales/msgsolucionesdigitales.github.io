@@ -160,18 +160,6 @@ export const SERVICES: ServiceItem[] = [
     ]
   },
   {
-    id: 'robotica-a-medida',
-    icon: Cpu,
-    badge: 'Robótica',
-    badgeColor: 'border-cyan-500/40 text-cyan-300 bg-cyan-950/30',
-    title: 'Robótica: cerebro digital y cuerpo físico',
-    description: 'Primero el cerebro del robot en 3D; si funciona, el cuerpo.',
-    bullets: [
-      'Robots de tamaño chico',
-      'Lo probás antes de fabricarlo'
-    ]
-  },
-  {
     id: 'campanas-ads',
     icon: Megaphone,
     badge: 'Campañas',

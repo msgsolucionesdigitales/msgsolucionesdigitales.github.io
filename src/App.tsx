@@ -26,9 +26,7 @@ import { useRuta, NO_ENCONTRADA, type Ruta } from './rutas';
 import { META_PAGINAS, TITULO_NO_ENCONTRADA, tituloDe, descripcionDe, urlDe } from './data/paginas';
 import { VentanaServicio } from './asistentes/VentanaServicio';
 
-// El estudio de robótica arrastra three.js: se descarga sólo al entrar a /robotica
 // para que el inicio cargue rápido en el celular.
-const RobotStudioSection = lazy(() => import('./components/robotics/RobotStudioSection').then((m) => ({ default: m.RobotStudioSection })));
 
 const Cargando: React.FC = () => (
   <div className="min-h-[70vh] flex items-center justify-center" role="status" aria-live="polite">
@@ -42,7 +40,6 @@ const Cargando: React.FC = () => (
 const CONTENIDO: Record<Exclude<Ruta, '/'>, React.ReactNode> = {
   '/servicios': <ServicesSection />,
   '/productos': <ProductosPropios />,
-  '/robotica': <RobotStudioSection />,
   '/proyectos': <PortfolioSection />,
   '/presupuesto': <><BillingModule /><Combos /></>,
   '/tecnologias': <StackSection />,

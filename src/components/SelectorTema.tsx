@@ -132,7 +132,7 @@ export const SelectorTema: React.FC<{
           tabIndex={-1}
           aria-labelledby={id}
           aria-activedescendant={idOpcion(activo)}
-          className="absolute left-0 right-0 top-full mt-2 z-30 max-h-72 overflow-y-auto overscroll-contain rounded-xl bg-[#06080D] border border-slate-700 shadow-2xl shadow-black/60 p-1.5 focus:outline-none"
+          className="absolute left-0 right-0 top-full mt-2 z-30 max-h-72 overflow-y-auto overscroll-contain rounded-xl bg-[#0B1F3A] border border-slate-700 shadow-2xl shadow-black/60 p-1.5 focus:outline-none"
         >
           {opcion(planas[0])}
           {grupos.map(([grupo, lista]) => (

@@ -125,10 +125,10 @@
   --color-pink-800: #40527D;
   --color-pink-900: #2D3A5A;
   --color-pink-950: #1A2238;
-  --color-slate-950: #05070B;
-  --color-slate-900: #0A0E16;
-  --color-slate-800: #131926;
-  --color-slate-700: #212A3A;
+  --color-slate-950: #081729;
+  --color-slate-900: #0F2644;
+  --color-slate-800: #1C3557;
+  --color-slate-700: #2B4770;
 }
 
 @layer base {
@@ -142,7 +142,7 @@
   }
   body {
     font-family: var(--font-sans);
-    background-color: #06080D;
+    background-color: #0B1F3A;
     color: #F8FAFC;
   }
   code, pre, .font-mono, [class*="font-mono"] {
@@ -186,7 +186,7 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070A12;
+  background: #081729;
 }
 ::-webkit-scrollbar-thumb {
   background: #1E293B;

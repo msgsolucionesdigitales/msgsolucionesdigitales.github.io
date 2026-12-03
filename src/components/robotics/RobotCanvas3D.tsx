@@ -23,13 +23,13 @@ function createBenchPlatformTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d')!;
 
   // Superficie circular antiestática ESD gris oscura
-  ctx.fillStyle = '#070b14';
+  ctx.fillStyle = '#081729';
   ctx.fillRect(0, 0, 1024, 1024);
 
   // Círculo principal de la plataforma
   ctx.beginPath();
   ctx.arc(512, 512, 490, 0, Math.PI * 2);
-  ctx.fillStyle = '#06080D';
+  ctx.fillStyle = '#0B1F3A';
   ctx.fill();
 
   // Borde exterior con franja de seguridad rayada en amarillo y negro

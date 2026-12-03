@@ -30,7 +30,6 @@ const MENU_MOVIL: { ruta: Ruta; titulo: string; linea: string; hash?: string }[]
   { ruta: '/', titulo: 'Inicio', linea: 'Quiénes somos y qué hacemos' },
   { ruta: '/servicios', titulo: 'Servicios', linea: 'Todo lo que hacemos y cómo trabajamos' },
   { ruta: '/productos', titulo: 'Productos y demos', linea: 'Golondrina, Mostrador y CHAJÁ' },
-  { ruta: '/robotica', titulo: 'Diseñá tu robot', linea: 'Armalo y probalo en 3D' },
   { ruta: '/proyectos', titulo: 'Proyectos', linea: 'Sistemas funcionando' },
   { ruta: '/presupuesto', titulo: 'Presupuesto', linea: 'Calculá cuánto cuesta' },
   { ruta: '/nosotros', titulo: 'Nosotros', linea: 'Historia y equipo' },
@@ -47,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const [seccionInicio, setActiveSection] = useState('inicio');
   const ruta = useRuta();
   const SECCION_DE_PAGINA: Record<string, string> = {
-    '/servicios': 'servicios', '/productos': 'productos', '/robotica': 'robotica-3d', '/proyectos': 'proyectos', '/contacto': 'contacto',
+    '/servicios': 'servicios', '/productos': 'productos', '/proyectos': 'proyectos', '/contacto': 'contacto',
     '/presupuesto': 'facturacion', '/tecnologias': 'stack', '/nosotros': 'sobre-nosotros', '/blog': 'blog',
   };
   const activeSection = ruta === '/' ? seccionInicio : SECCION_DE_PAGINA[ruta];
@@ -133,11 +132,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
       })),
     },
     {
-      label: 'Diseñá tu robot',
-      href: '#robotica-3d',
-      id: 'robotica-3d',
-    },
-    {
       label: 'Productos propios',
       href: '#productos',
       id: 'productos',
@@ -186,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled || openMenu
-          ? 'bg-[#070A12]/95 backdrop-blur-md shadow-lg shadow-black/30'
+          ? 'bg-[#081729]/95 backdrop-blur-md shadow-lg shadow-black/30'
           : 'bg-transparent'
       }`}
     >
@@ -201,7 +195,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
               className="flex items-center gap-2.5 sm:gap-3.5 group py-1"
             >
               <div className="relative group-hover:scale-105 transition-transform duration-200 shrink-0">
-                <LogoMSG className="h-12 sm:h-14 w-auto" />
               </div>
               <div className="flex flex-col justify-center">
               </div>
@@ -255,7 +248,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                       id={panelId}
                       // Con muchas opciones (Servicios) el panel va en dos columnas, así entra entero sin tener que alejar el zoom.
                       // Si igual la pantalla es baja, el panel se desplaza por dentro en vez de quedar cortado.
-                      className={`absolute top-full mt-4 rounded-2xl bg-[#06080D] border border-slate-700/80 shadow-2xl shadow-black/50 p-2 max-h-[calc(100vh-6.5rem)] overflow-y-auto overscroll-contain ${
+                      className={`absolute top-full mt-4 rounded-2xl bg-[#0B1F3A] border border-slate-700/80 shadow-2xl shadow-black/50 p-2 max-h-[calc(100vh-6.5rem)] overflow-y-auto overscroll-contain ${
                         link.items.length > 8 ? 'left-0 w-[640px]' : 'left-1/2 -translate-x-1/2 w-[340px]'
                       }`}
                     >
@@ -311,7 +304,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               </button>
               {contactoAbierto && (
                 <div className="absolute right-0 top-full pt-2 w-64 z-50">
-                  <div className="rounded-xl bg-[#06080D] border border-slate-700 shadow-2xl shadow-black/50 p-1.5 flex flex-col">
+                  <div className="rounded-xl bg-[#0B1F3A] border border-slate-700 shadow-2xl shadow-black/50 p-1.5 flex flex-col">
                     <a
                       href="#contacto"
                       onClick={(e) => { setContactoAbierto(false); handleLinkClick(e, '#contacto'); }}
@@ -358,7 +351,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
       {/* Menú del celular: una lista simple de páginas, cada una con una línea que dice qué hay */}
       {false && mobileMenuOpen && (
-        <nav id="menu-movil" aria-label="Menú principal" className="xl:hidden bg-[#06080D] border-b border-slate-800 px-4 pt-3 pb-6 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
+        <nav id="menu-movil" aria-label="Menú principal" className="xl:hidden bg-[#0B1F3A] border-b border-slate-800 px-4 pt-3 pb-6 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
           <ul className="space-y-1">
             {MENU_MOVIL.map(({ ruta: r, titulo, linea, hash }) => (
               <li key={r + (hash ?? '')}>

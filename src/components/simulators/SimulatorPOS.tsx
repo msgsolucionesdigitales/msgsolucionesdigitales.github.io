@@ -120,7 +120,7 @@ export const SimulatorPOS: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#0B101E] rounded-2xl border border-slate-800 p-4 sm:p-6 lg:p-8">
+    <div className="bg-[#081729] rounded-2xl border border-slate-800 p-4 sm:p-6 lg:p-8">
       {/* Simulator Banner / Explainer */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
         <div>

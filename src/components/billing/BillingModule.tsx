@@ -488,7 +488,7 @@ export const BillingModule: React.FC = () => {
 
           {/* Columna Derecha: Ticket de Inversión Fijo */}
           {/* data-sin-asistente: Marcio se corre si queda encima del ticket (tapaba el botón de pedir presupuesto) */}
-          <div id="ticket-presupuesto" data-sin-asistente className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scroll-mt-24 p-6 rounded-3xl bg-gradient-to-br from-[#06080D] via-slate-900 to-cyan-950/50 border border-cyan-500/40 shadow-2xl">
+          <div id="ticket-presupuesto" data-sin-asistente className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scroll-mt-24 p-6 rounded-3xl bg-gradient-to-br from-[#0B1F3A] via-slate-900 to-cyan-950/50 border border-cyan-500/40 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono">
                 <Sparkles className="w-4 h-4" />
@@ -640,7 +640,7 @@ export const BillingModule: React.FC = () => {
         </div>
       </div>
       {aviso && (
-        <div role="status" className="fixed z-[66] left-1/2 -translate-x-1/2 bottom-24 lg:bottom-8 px-4 py-2.5 rounded-xl bg-[#06080D]/95 border border-emerald-400/60 text-sm font-semibold text-emerald-200 shadow-2xl">
+        <div role="status" className="fixed z-[66] left-1/2 -translate-x-1/2 bottom-24 lg:bottom-8 px-4 py-2.5 rounded-xl bg-[#0B1F3A]/95 border border-emerald-400/60 text-sm font-semibold text-emerald-200 shadow-2xl">
           {aviso}
         </div>
       )}
@@ -649,7 +649,7 @@ export const BillingModule: React.FC = () => {
         <button
           type="button"
           onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          className="lg:hidden fixed z-[60] left-3 right-24 bottom-4 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#06080D]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
+          className="lg:hidden fixed z-[60] left-3 right-24 bottom-4 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
         >
           <span className="text-left leading-tight">
             <span className="block text-[11px] font-mono text-cyan-300">Tu presupuesto</span>
