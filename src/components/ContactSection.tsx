@@ -7,9 +7,10 @@ import {
   Check, 
   Sparkles,
   CornerRightDown,
-  Linkedin
+  Linkedin,
+  Instagram
 } from 'lucide-react';
-import { CONTACT_EMAIL, VENTAS_EMAIL, gmailPara, mailtoLink } from '../data/contact';
+import { CONTACT_EMAIL, VENTAS_EMAIL, REDES, whatsappLink, gmailPara, mailtoLink } from '../data/contact';
 import { temas, temaPorId, tomarTemaPendiente, EVENTO_TEMA } from '../consulta';
 import { enfocarPrimero, limpiarNombre, nombreValido, MENSAJE_NOMBRE_INVALIDO, contactoValido, MENSAJE_CONTACTO_INVALIDO } from '../validacion';
 
@@ -163,42 +164,53 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="contacto" className="scroll-mt-12 sm:scroll-mt-16 py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
-      {/* Luces sutiles de fondo */}
-      <div className="absolute top-1/3 left-10 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Cabecera */}
-        <div className="max-w-full lg:max-w-6xl mb-4">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono text-cyan-400 mb-1.5">
-            <Mail className="w-3.5 h-3.5" />
-            <span>Canales de Contacto Directo</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-            ¿Tenés un problema en tu negocio?{' '}
-            <span className="inline-flex items-center gap-2">
-              <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent font-extrabold tracking-tight">
-                Hablemos
-              </span>
-              <CornerRightDown className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-400 stroke-[2.5] animate-bounce drop-shadow-[0_0_12px_rgba(59,123,255,0.8)] inline-block ml-1 translate-y-1.5 sm:translate-y-2" />
-            </span>
-          </h1>
-          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-snug max-w-2xl sm:max-w-3xl">
-            Escribinos directamente para contarnos qué situación querés resolver.<br />Te orientamos sin costo en el diseño y arquitectura de la solución adecuada.
-          </p>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-10 items-start">
 
-        {/* Formulario integrado en pantalla para redactar y enviar */}
-        <div id="consulta-directa" className="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/60 to-slate-950 border border-slate-800 shadow-2xl scroll-mt-24 sm:scroll-mt-28">
-          <div className="max-w-2xl mb-3">
-            <h3 className="text-lg font-bold text-white mb-0.5">
-              Dejanos tu consulta directa
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Elegí el tema y el mensaje se escribe solo. Cambialo como quieras y elegí cómo enviarlo.
+          {/* Izquierda: el mensaje y los canales directos */}
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-2">Contacto</p>
+            <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">Hablemos</h1>
+            <p className="mt-2 text-base text-slate-300 leading-snug">
+              Contanos qué querés resolver. Te orientamos sin costo.
             </p>
+
+            <ul className="mt-6 rounded-2xl border border-slate-700 bg-slate-950 divide-y divide-slate-800 overflow-hidden">
+              <li>
+                <a href={whatsappLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3.5 hover:bg-slate-900">
+                  <MessageCircle className="w-5 h-5 text-amber-400 shrink-0" />
+                  <span className="flex-1 text-sm font-bold text-white">WhatsApp</span>
+                  <span className="text-xs text-slate-400">Abrir chat →</span>
+                </a>
+              </li>
+              <li className="flex items-center gap-3 px-4 py-3.5">
+                <Mail className="w-5 h-5 text-amber-400 shrink-0" />
+                <a href={mailtoLink(VENTAS_EMAIL, 'Consulta - MSG Soluciones Digitales', '')} target="_blank" rel="noopener noreferrer" className="flex-1 min-w-0 text-sm font-bold text-white break-all hover:underline">{VENTAS_EMAIL}</a>
+                <button type="button" onClick={() => handleCopyEmail(VENTAS_EMAIL)} aria-label="Copiar el e-mail" className="shrink-0 inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white cursor-pointer">
+                  {copiedEmail === VENTAS_EMAIL ? <><Check className="w-3.5 h-3.5" /> Copiado</> : <><Copy className="w-3.5 h-3.5" /> Copiar</>}
+                </button>
+              </li>
+              <li>
+                <a href={REDES.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3.5 hover:bg-slate-900">
+                  <Instagram className="w-5 h-5 text-amber-400 shrink-0" />
+                  <span className="flex-1 text-sm font-bold text-white">Instagram</span>
+                  <span className="text-xs text-slate-400">@msgsolucionesdigitales →</span>
+                </a>
+              </li>
+              <li>
+                <a href={REDES.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3.5 hover:bg-slate-900">
+                  <Linkedin className="w-5 h-5 text-amber-400 shrink-0" />
+                  <span className="flex-1 text-sm font-bold text-white">LinkedIn</span>
+                  <span className="text-xs text-slate-400">Ver perfil →</span>
+                </a>
+              </li>
+            </ul>
           </div>
+
+          {/* Derecha: el formulario */}
+          <div id="consulta-directa" className="p-5 sm:p-7 rounded-3xl bg-slate-950 border border-slate-700 scroll-mt-24 sm:scroll-mt-28">
+            <h2 className="text-lg font-bold text-white">O dejanos tu consulta</h2>
+            <p className="text-sm text-slate-400 mb-4">Elegí el tema y el mensaje se escribe solo. Después lo cambiás como quieras.</p>
 
           {/* method="post" + noValidate: el envío es sólo por JS (validar() en cada botón). Con GET,
               si el JS fallara, nombre, e-mail y mensaje quedarían en la URL, el historial y los logs. */}
@@ -238,7 +250,7 @@ export const ContactSection: React.FC = () => {
                   inputMode="email"
                   autoComplete="email"
                   required
-                  placeholder="nombre@negocio.com o 341 313 0336"
+                  placeholder="nombre@negocio.com o tu celular"
                   value={formData.email}
                   onChange={(e) => {
                     setFormData({ ...formData, email: e.target.value });
@@ -326,13 +338,13 @@ export const ContactSection: React.FC = () => {
               {errores.mensaje && <p id="contacto-mensaje-error" className="mt-1.5 text-xs text-rose-300">{errores.mensaje}</p>}
             </div>
 
-            {/* lg:pr-24: deja lugar al botón flotante del asistente (abajo a la derecha), que tapaba «Enviar por e-mail». */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2 lg:pr-24">
+            {/* : deja lugar al botón flotante del asistente (abajo a la derecha), que tapaba «Enviar por e-mail». */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2 ">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={handleSendFormWhatsApp}
-                  className="px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="px-5 py-3 rounded-xl border border-white/40 hover:border-amber-400 text-white font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                   title="Abre WhatsApp con tu nombre, e-mail y consulta pre-cargados"
                 >
                   <MessageCircle className="w-4 h-4 fill-emerald-400/20" />
@@ -342,7 +354,7 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSendFormEmail}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                   title="Abre Gmail con tu nombre, e-mail y consulta pre-cargados"
                 >
                   <Send className="w-4 h-4 fill-slate-950" />
@@ -352,7 +364,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {gmailRespaldo && (
-              <p role="status" className="text-xs text-slate-300 text-right lg:pr-24">
+              <p role="status" className="text-xs text-slate-300 text-right ">
                 Se abrió Gmail en otra pestaña con tu consulta.{' '}
                 <a href={gmailRespaldo} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline underline-offset-4">
                   ¿No se abrió? Tocá acá
@@ -361,24 +373,9 @@ export const ContactSection: React.FC = () => {
               </p>
             )}
 
-            <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-slate-400 lg:pr-24">
-              <span>O escribile directo a ventas:</span>
-              <a
-                href={mailtoLink(VENTAS_EMAIL, 'Consulta para ventas - MSG Soluciones Digitales', '')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 font-mono text-slate-300 hover:text-white transition-colors"
-                title="Escribir un e-mail a ventas"
-              >
-                <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                <span>{VENTAS_EMAIL}</span>
-              </a>
-            </div>
-
           </form>
+          </div>
         </div>
-
-
       </div>
     </section>
   );

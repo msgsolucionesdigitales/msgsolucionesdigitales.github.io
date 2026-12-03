@@ -350,118 +350,71 @@ export const ProductosPropios: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Encabezado de la Sección */}
-        <div className="max-w-3xl mb-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-xs font-mono text-violet-300 mb-3">
-            <FlaskConical className="w-3.5 h-3.5" />
-            <span>Sistemas Propios & Hardware a Medida</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-            Nuestros{' '}
-            <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">
-              sistemas propios
-            </span>
-          </h1>
-          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-snug">
-            Software listo para usar y equipos que fabricamos a pedido para tu máquina o tablero.
-          </p>
+        {/* Encabezado */}
+        <div className="max-w-3xl mb-8">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-2">Productos</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">Nuestros sistemas propios</h1>
+          <p className="mt-2 text-base text-slate-300 leading-snug">Software listo para usar y equipos que fabricamos a pedido.</p>
         </div>
 
-
-
-        {/* Tarjetas de Productos Propios (vigentes a demanda) */}
-        <div className="flex items-center gap-2 mb-4 text-xs font-mono font-bold tracking-widest text-emerald-300">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          <span>DISPONIBLES A DEMANDA</span>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {PRODUCTOS.filter((prod) => prod.id !== 'software-ciberseguridad').map((prod) => {
-            const { id, icon: Icon, title, tagline, queEs, queHace } = prod;
-            const isRobotica = id === 'carancho-robotica';
-            const isColibri = id === 'colibri-micro-hub';
-            const isGolondrina = id === 'golondrina-automatizacion' || id === 'golondrina-personal';
-            const isPersonal = id === 'golondrina-personal';
-            const isMostrador = id === 'mostrador-chatbot';
-
-            return (
-              <div 
-                key={id} 
-                id={`producto-${id}`} 
-                className={`scroll-mt-28 p-6 sm:p-7 rounded-2xl border flex flex-col justify-between group transition-all shadow-xl ${
-                  isColibri
-                    ? 'bg-gradient-to-b from-cyan-950/30 via-slate-900 to-slate-950 border-cyan-500/40 hover:border-cyan-400 shadow-cyan-950/20'
-                    : 'bg-gradient-to-br from-slate-900/90 via-slate-900 to-slate-950 border-slate-800 hover:border-cyan-500/40'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className={`w-12 h-12 rounded-xl border flex items-center justify-center transition-colors ${
-                      isColibri 
-                        ? 'bg-cyan-500/10 border-cyan-500/40 text-cyan-300' 
-                        : 'bg-slate-800/80 border-slate-700/80 text-cyan-400 group-hover:text-cyan-300'
-                    }`}>
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    {isColibri ? (
-                      <span className="text-xs sm:text-[11px] font-mono font-bold text-cyan-300 bg-cyan-950/90 border border-cyan-500/50 px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-sm">
-                        <Sparkles className="w-3 h-3 text-cyan-400" />
-                        <span>A demanda • Vigente</span>
-                      </span>
-                    ) : isGolondrina ? (
-                      <span className="text-xs sm:text-[11px] font-mono font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-sm">
-                        <span>A demanda • Vigente</span>
-                      </span>
-                    ) : id === 'software-ciberseguridad' ? (
-                      <span className="text-xs sm:text-[11px] font-mono font-bold text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2 py-0.5 rounded-lg flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-amber-400" />
-                        <span>Próximamente I+D</span>
-                      </span>
-                    ) : (
-                      <span className="text-xs sm:text-[11px] font-mono font-bold text-violet-300 bg-violet-950/70 border border-violet-500/30 px-2 py-0.5 rounded-lg">
-                        A demanda • Vigente
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">{title}</h3>
-                  {queEs ? (
-                    <dl className="mt-3 space-y-2 text-sm leading-snug">
-                      <div><dt className="text-xs sm:text-[11px] font-mono uppercase tracking-wider text-cyan-400">Qué es</dt><dd className="text-slate-200">{queEs}</dd></div>
-                      <div><dt className="text-xs sm:text-[11px] font-mono uppercase tracking-wider text-emerald-400">Qué hace</dt><dd className="text-slate-200">{queHace}</dd></div>
-                    </dl>
-                  ) : tagline && (
-                    <p className="mt-2 text-sm text-cyan-300 font-semibold leading-relaxed">
-                      {tagline}
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-800">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectCard(id)}
-                    className="w-full py-2.5 px-3 rounded-xl bg-slate-800/80 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/50 text-xs font-semibold text-cyan-300 flex items-center justify-center gap-2 transition-all cursor-pointer group/b3d"
-                  >
-                    <span>
-                      {isPersonal
-                        ? 'Probar cómo se configura'
-                        : isMostrador
-                        ? 'Ver Mostrador funcionando'
-                        : isRobotica
-                        ? 'Ver Gemelo Digital y Robótica'
-                        : isColibri
-                        ? 'Probar Micro-Hub 3D (1-Clic)'
-                        : isGolondrina
-                        ? 'Inspeccionar Software & 3D'
-                        : 'Inspeccionar Prototipo en 3D'}
-                    </span>
-                    <span className="text-cyan-400 group-hover/b3d:translate-x-1 transition-transform">→</span>
-                  </button>
+        {/* Golondrina: un solo producto en dos versiones, lado a lado */}
+        {(() => {
+          const auto = PRODUCTOS.find((x) => x.id === 'golondrina-automatizacion');
+          const personal = PRODUCTOS.find((x) => x.id === 'golondrina-personal');
+          if (!auto || !personal) return null;
+          const versiones = [
+            { p: auto, para: 'Para tu empresa', nombre: 'Automatización', boton: 'Ver cómo funciona' },
+            { p: personal, para: 'Para vos', nombre: 'Personal', boton: 'Probar cómo se configura' },
+          ];
+          return (
+            <div id="producto-golondrina-automatizacion" className="scroll-mt-28 mb-8 rounded-3xl border border-slate-700 bg-slate-950 overflow-hidden">
+              <div className="flex items-center gap-4 px-6 sm:px-8 py-6 border-b border-slate-800">
+                <GolondrinaLogo className="w-16 h-16 sm:w-20 sm:h-20 shrink-0" title="Golondrina" />
+                <div className="min-w-0">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">Golondrina</h2>
+                  <p className="text-sm sm:text-base text-slate-300">Te avisa a tiempo y hace por vos lo que se repite. Elegí la versión que te sirve.</p>
                 </div>
               </div>
+              <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+                {versiones.map(({ p, para, nombre, boton }) => (
+                  <div key={p.id} id={p.id === 'golondrina-personal' ? 'producto-golondrina-personal' : undefined} className="scroll-mt-28 p-6 sm:p-8 flex flex-col">
+                    <p className="text-xs font-mono uppercase tracking-[0.18em] text-amber-400">{para}</p>
+                    <h3 className="mt-1 text-xl font-bold text-white">Golondrina {nombre}</h3>
+                    <ul className="mt-3 space-y-2 text-[15px] text-slate-200 leading-snug">
+                      <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queEs}</li>
+                      <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queHace}</li>
+                    </ul>
+                    <button type="button" onClick={() => handleSelectCard(p.id)} className="mt-5 self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold cursor-pointer">
+                      {boton} <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* El resto: una fila por producto */}
+        <ul className="mb-12 rounded-3xl border border-slate-700 bg-slate-950 divide-y divide-slate-800 overflow-hidden">
+          {PRODUCTOS.filter((x) => !['golondrina-automatizacion', 'golondrina-personal', 'software-ciberseguridad'].includes(x.id)).map((prod, n) => {
+            const Icon = prod.icon;
+            const nombre = prod.title.split('•')[0].trim();
+            const detalle = prod.title.split('•')[1]?.trim();
+            return (
+              <li key={prod.id} id={`producto-${prod.id}`} className="scroll-mt-28 flex flex-col sm:flex-row sm:items-center gap-4 p-6 sm:px-8">
+                <span className="hidden sm:block w-8 font-mono text-sm text-slate-500">{String(n + 1).padStart(2, '0')}</span>
+                <span className="w-12 h-12 rounded-xl border border-slate-700 bg-slate-900 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-6 h-6" /></span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-lg font-bold text-white leading-snug">{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
+                  <p className="mt-0.5 text-[15px] text-slate-300 leading-snug">{prod.queEs} {prod.queHace}</p>
+                </div>
+                <button type="button" onClick={() => handleSelectCard(prod.id)} className="self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-amber-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
+                  {prod.id === 'mostrador-chatbot' ? 'Verlo funcionando' : 'Verlo en 3D'} <span aria-hidden="true">→</span>
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
         {/* Otros proyectos: Mostrador */}
         <div className="flex items-center gap-2 mb-4 text-xs font-mono font-bold tracking-widest text-cyan-300">

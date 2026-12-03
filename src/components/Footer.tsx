@@ -63,12 +63,6 @@ export const Footer: React.FC = () => {
           <BotonesRedes />
         </div>
 
-        {/* Teléfono */}
-        <p className="mt-6 text-center text-sm text-slate-300">
-          <a href="https://wa.me/5493413130336" target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-cyan-400">+54 9 341 313-0336</a>
-          <span className="text-slate-500"> · WhatsApp y llamadas</span>
-        </p>
-
         {/* Créditos */}
         <div className="mt-8 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center font-mono text-xs sm:text-xs text-slate-500">
           <span>© {new Date().getFullYear()} MSG<span className="text-cyan-400"> Soluciones Digitales</span> · Todos los derechos reservados</span>

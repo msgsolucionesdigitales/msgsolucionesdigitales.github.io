@@ -43,14 +43,14 @@ export const HeroCorto: React.FC = () => (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] items-center">
       <div className="min-w-0">
         <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl xl:text-[2.75rem] font-bold tracking-tight text-white leading-[1.1] sm:whitespace-nowrap">
-          Todo gran proyecto<br />empieza con un mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-cyan-500 align-baseline" aria-hidden="true" />
+          Todo gran proyecto<br />empieza con un mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-amber-400 align-baseline" aria-hidden="true" />
         </h1>
         <p className="mt-4 font-mono text-base sm:text-xl text-cyan-200 underline underline-offset-8 decoration-cyan-200/60">&gt; escribinos y lo convertimos en software</p>
         <p className="mt-6 text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
           Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white font-bold">
+          <a href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold">
             Escribinos <ArrowRight className="w-4 h-4" />
           </a>
           <button type="button" onClick={() => navegar('/servicios')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/40 hover:border-white text-white font-semibold cursor-pointer">
@@ -152,11 +152,11 @@ export const QueHacemos: React.FC = () => (
                   onClick={() => irA(ir, true)}
                   className="group h-full w-full text-left p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-cyan-400/60 focus-visible:border-cyan-400/60 focus:outline-none transition-colors cursor-pointer flex flex-col"
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex items-center gap-3 min-w-0">
                     <span className="w-11 h-11 rounded-full border-2 border-cyan-400/80 flex items-center justify-center text-cyan-300 shrink-0 transition-all group-hover:bg-cyan-400/10 group-hover:shadow-[0_0_20px_rgba(94,147,255,0.35)]">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </span>
-                    <span className="text-sm sm:text-base font-bold text-white leading-tight">{titulo}</span>
+                    <span className="min-w-0 text-sm lg:text-[15px] font-bold text-white leading-tight break-words [overflow-wrap:anywhere] hyphens-auto" lang="es">{titulo}</span>
                   </span>
                   <span className={`mt-3 block text-sm text-slate-400 leading-snug min-h-[2.6rem] ${OCULTA_HASTA_INTERACTUAR}`}>{linea}</span>
                   <span className={`mt-2 inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 ${OCULTA_HASTA_INTERACTUAR}`}>
@@ -169,15 +169,13 @@ export const QueHacemos: React.FC = () => (
 
           <div className="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 px-1">
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-                Todo para que tu negocio <span className="text-cyan-400">crezca con vos</span>
-              </p>
-              <p className="mt-1 text-base sm:text-lg font-extrabold tracking-tight text-white">MSG<span className="text-cyan-400"> Soluciones Digitales</span></p>
+              <p className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight">¿Empezamos por tu proyecto?</p>
+              <p className="mt-1 text-sm text-slate-300">El diagnóstico es sin costo.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a
                 href="/presupuesto"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cyan-400 text-slate-950 font-bold shadow-lg shadow-cyan-500/25 hover:bg-cyan-300 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold hover:bg-cyan-300 transition-colors"
               >
                 Cotizá ahora <ArrowRight className="w-4 h-4" />
               </a>
@@ -358,7 +356,6 @@ export const ContactoRapido: React.FC = () => (
           <Mail className="w-4 h-4 text-cyan-300" /> {VENTAS_EMAIL}
         </a>
       </div>
-      <p className="mt-4 text-sm text-slate-300">Teléfono y WhatsApp: <a href="https://wa.me/5493413130336" target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-4">+54 9 341 313-0336</a></p>
       <a href="/contacto" className="mt-3 py-1 inline-block text-sm text-cyan-300 underline underline-offset-4">Prefiero personalizar mi mensaje en el formulario</a>
     </div>
   </section>

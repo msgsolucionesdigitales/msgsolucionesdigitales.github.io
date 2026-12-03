@@ -32,6 +32,7 @@ import { whatsappLink, ventasMailto } from '../../data/contact';
 // Presupuestador: separa con total claridad la compra de DISPOSITIVOS FÍSICOS (Hardware pago único),
 // DESARROLLO DE SOFTWARE y los ABONOS MENSUALES (servicios recurrentes opcionales de nube y soporte).
 export const BillingModule: React.FC = () => {
+  const [paso, setPaso] = useState(0);
   const [hardwareElegidos, setHardwareElegidos] = useState<string[]>([]);
   const [softwareElegidos, setSoftwareElegidos] = useState<string[]>([]);
   const [abonosElegidos, setAbonosElegidos] = useState<string[]>([]);
@@ -180,33 +181,36 @@ export const BillingModule: React.FC = () => {
 
   return (
     <section id="facturacion" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-x-clip scroll-mt-20">
-      <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-full lg:max-w-6xl mb-4">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono text-cyan-400 mb-1.5">
-            <Calculator className="w-3.5 h-3.5" />
-            <span>Presupuestador Transparente</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-            Calculá cuánto{' '}
-            <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">
-              invertirías en tu solución
-            </span>
-          </h1>
-          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-snug max-w-3xl">
-            Marcá lo que necesitás y mirá el total al instante.
-          </p>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="mb-5">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-2">Presupuesto</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">Armá tu presupuesto en 3 pasos</h1>
+          <p className="mt-2 text-base text-slate-300 leading-snug">Marcá lo que necesitás y mirá el total al instante.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_390px] gap-8 items-start">
+        {/* Pasos: se ve uno por vez */}
+        <div role="tablist" aria-label="Pasos del presupuesto" className="grid grid-cols-3 gap-2 mb-5">
+          {['Equipos', 'Servicios', 'Abonos'].map((nombre, i) => (
+            <button
+              key={nombre}
+              type="button"
+              role="tab"
+              aria-selected={paso === i}
+              onClick={() => setPaso(i)}
+              className={`flex items-center justify-center gap-2 px-3 py-3 rounded-xl border text-sm font-bold cursor-pointer ${paso === i ? 'bg-amber-400 border-amber-400 text-slate-950' : 'bg-slate-950 border-slate-700 text-slate-200 hover:border-amber-400'}`}
+            >
+              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${paso === i ? 'bg-slate-950 text-amber-400' : 'bg-slate-800 text-white'}`}>{i + 1}</span>
+              {nombre}
+            </button>
+          ))}
+        </div>
+
+        <div className="space-y-6">
           {/* Columna Izquierda: Opciones estructuradas */}
           <div className="space-y-8">
             
             {/* SECCIÓN 1: DISPOSITIVOS FÍSICOS (HARDWARE PAGO ÚNICO) */}
-            <div className="p-6 rounded-3xl bg-slate-900/60 border border-cyan-500/30 shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" />
+            <div className={`${paso === 0 ? '' : 'hidden'} p-6 rounded-3xl bg-slate-950 border border-slate-700 relative overflow-hidden`}>
               
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
@@ -364,7 +368,7 @@ export const BillingModule: React.FC = () => {
             </div>
 
             {/* SECCIÓN 2: SOFTWARE & AUTOMATIZACIONES (PAGO ÚNICO) */}
-            <div className="p-6 rounded-3xl bg-slate-900/50 border border-slate-800 shadow-xl">
+            <div className={`${paso === 1 ? '' : 'hidden'} p-6 rounded-3xl bg-slate-950 border border-slate-700`}>
               <div className="flex items-center gap-2 text-violet-400 text-xs font-mono uppercase tracking-wider font-bold mb-1">
                 <Workflow className="w-4 h-4" />
                 <span>Servicios</span>
@@ -420,7 +424,7 @@ export const BillingModule: React.FC = () => {
             </div>
 
             {/* SECCIÓN 3: ABONOS MENSUALES (SERVICIO RECURRENTE OPCIONAL) */}
-            <div className="p-6 rounded-3xl bg-slate-900/40 border border-dashed border-slate-700 shadow-xl">
+            <div className={`${paso === 2 ? '' : 'hidden'} p-6 rounded-3xl bg-slate-950 border border-slate-700`}>
               <div className="flex items-center gap-2 text-sky-400 text-xs font-mono uppercase tracking-wider font-bold mb-1">
                 <HardDrive className="w-4 h-4" />
                 <span>Servicios de Nube & Monitoreo · Opcional Recurrente</span>
@@ -484,15 +488,24 @@ export const BillingModule: React.FC = () => {
               </div>
             </div>
 
+            <div className="flex items-center justify-between gap-3">
+              <button type="button" onClick={() => setPaso((x) => Math.max(0, x - 1))} disabled={paso === 0} className="px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-bold text-white disabled:opacity-30 hover:border-white cursor-pointer disabled:cursor-default">← Anterior</button>
+              {paso < 2 ? (
+                <button type="button" onClick={() => setPaso((x) => x + 1)} className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-sm font-bold text-slate-950 cursor-pointer">Siguiente →</button>
+              ) : (
+                <button type="button" onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-sm font-bold text-slate-950 cursor-pointer">Ver el resumen ↓</button>
+              )}
+            </div>
+
           </div>
 
           {/* Columna Derecha: Ticket de Inversión Fijo */}
           {/* data-sin-asistente: Marcio se corre si queda encima del ticket (tapaba el botón de pedir presupuesto) */}
-          <div id="ticket-presupuesto" data-sin-asistente className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scroll-mt-24 p-6 rounded-3xl bg-gradient-to-br from-[#0B1F3A] via-slate-900 to-cyan-950/50 border border-cyan-500/40 shadow-2xl">
+          <div id="ticket-presupuesto" data-sin-asistente className="scroll-mt-24 p-6 rounded-3xl bg-slate-950 border-2 border-amber-400">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono">
                 <Sparkles className="w-4 h-4" />
-                <span>Ticket de Presupuesto</span>
+                <span>Resumen de tu presupuesto</span>
               </div>
               <span className="text-xs sm:text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-slate-800">
                 MSG<span className="text-cyan-400"> Soluciones Digitales</span>
@@ -649,7 +662,7 @@ export const BillingModule: React.FC = () => {
         <button
           type="button"
           onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          className="lg:hidden fixed z-[60] left-3 right-24 bottom-4 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
+          className="fixed z-[60] left-3 right-24 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-[28rem] bottom-4 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
         >
           <span className="text-left leading-tight">
             <span className="block text-[11px] font-mono text-cyan-300">Tu presupuesto</span>
@@ -659,7 +672,7 @@ export const BillingModule: React.FC = () => {
               {mensualTotal > 0 ? ` + $${mensualTotal.toLocaleString('es-AR')}/mes` : ''}
             </span>
           </span>
-          <span className="text-xs font-bold text-slate-950 bg-cyan-400 px-2.5 py-1.5 rounded-lg shrink-0">Ver</span>
+          <span className="text-xs font-bold text-slate-950 bg-amber-400 px-2.5 py-1.5 rounded-lg shrink-0">Ver</span>
         </button>
       )}
     </section>

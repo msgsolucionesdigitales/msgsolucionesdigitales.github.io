@@ -462,7 +462,7 @@ export const Asistente: React.FC = () => {
   const [ocultoPor3D, setOcultoPor3D] = useState(false);
   const [ocultoPorDemo, setOcultoPorDemo] = useState(false);
   const [truco, setTruco] = useState<{ nombre: string; n: number }>({ nombre: '', n: 0 });
-  const [frase, setFrase] = useState('Hola, soy Marcio. ¿En qué te ayudo?');
+  const [frase, setFrase] = useState('Hola, soy Marcio. Contame tu idea.');
 
   // Detección automática: Cuando el usuario está personalizando el robot o producto (sección 3D activa),
   // Marcio se oculta automáticamente para dejar despejada toda la vista y los controles.
@@ -503,7 +503,7 @@ export const Asistente: React.FC = () => {
     return () => window.clearTimeout(id);
   }, []);
   const TRUCOS = ['marcio-giro', 'marcio-voltereta', 'marcio-salto', 'marcio-flip'];
-  const FRASES = ['¿En qué te ayudo?', 'Preguntame por software a medida', 'Te armo un presupuesto estimado', 'Podés moverme a donde no moleste', 'Podés llevarme a otra pantalla'];
+  const FRASES = ['Contame tu idea y la bajamos a tierra', 'Preguntame por software a medida', 'Te armo un presupuesto estimado', 'Podés moverme a donde no moleste', 'Podés llevarme a otra pantalla'];
   const FRASES_CANSADO = ['Cuando me sueltes, seguimos.'];
 
   // Cuánto hace que lo están tocando y arrastrando sin parar.
@@ -522,7 +522,7 @@ export const Asistente: React.FC = () => {
     if (cansadoTimer.current) window.clearTimeout(cansadoTimer.current);
     cansadoTimer.current = window.setTimeout(() => {
       setCansado(false);
-      setFrase('Listo. ¿En qué te ayudo?');
+      setFrase('Listo. Seguimos cuando quieras.');
     }, PAUSA_JUEGO_MS);
   };
   useEffect(() => () => { if (cansadoTimer.current) window.clearTimeout(cansadoTimer.current); }, []);
