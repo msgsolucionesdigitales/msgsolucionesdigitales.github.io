@@ -41,4 +41,4 @@ export const gmailLink = (subject: string, body: string): string => gmailPara(CO
 export const ventasMailto = (subject: string, body: string): string => mailtoLink(CONTACT_EMAIL, subject, body);
 
 // «Sumate a colaborar con nosotros»: formulario de Google.
-export const COLABORAR_FORM = 'https://docs.google.com/forms/d/1I2UNSZL4WJiBO_AKWXcGmJrjhTGX08oiAoggYdDQxsg/viewform';
+export const COLABORAR_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScaJWmlsyzbWvsyMBmK0lJySrdFyzwnl_lVDP0vrLHf3HBbDQ/viewform';

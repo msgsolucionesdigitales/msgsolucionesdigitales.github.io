@@ -1,3 +1,4 @@
+import { COLABORAR_FORM } from '../data/contact';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
 import { TecnorosLogo } from './TecnorosLogo';
@@ -192,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             <TecnorosLogo className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" />
             <span className="flex flex-col leading-none">
               <span className="text-sm sm:text-base font-extrabold tracking-tight text-white whitespace-nowrap">
-                MSG <span className="text-cyan-400">Soluciones</span>
+                MSG <span className="text-cyan-400 max-[379px]:hidden">Soluciones</span>
               </span>
               <span className="hidden sm:block text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 mt-0.5 whitespace-nowrap">
                 Digitales
@@ -289,6 +290,15 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
           {/* Zone 3: Action Controls (2 actions max) */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <a
+              href={COLABORAR_FORM}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-emerald-300 border border-emerald-400/60 hover:bg-emerald-400 hover:text-slate-950 rounded-xl transition-colors whitespace-nowrap shrink-0"
+            >
+              <Users className="w-3.5 h-3.5" />
+              Colaborá con nosotros
+            </a>
             <div className="relative" onMouseEnter={() => setContactoAbierto(true)} onMouseLeave={() => setContactoAbierto(false)}>
               <button
                 type="button"
@@ -336,6 +346,14 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
           {/* Mobile Controls */}
           <div className="flex items-center gap-2 lg:hidden shrink-0">
+            <a
+              href={COLABORAR_FORM}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-2.5 py-1.5 text-xs font-bold text-emerald-300 border border-emerald-400/60 rounded-lg whitespace-nowrap shrink-0"
+            >
+              Colaborá
+            </a>
             <a
               href="/presupuesto"
               onClick={(e) => handleLinkClick(e, '/presupuesto')}
