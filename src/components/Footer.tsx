@@ -1,3 +1,4 @@
+import { COLABORAR_FORM } from '../data/contact';
 import React from 'react';
 import { LogoMSG } from './TecnorosLogo';
 import { BotonesRedes } from './Redes';
@@ -39,6 +40,9 @@ export const Footer: React.FC = () => {
                 {link.label}
               </a>
             ))}
+            <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="text-emerald-300 hover:text-emerald-200 transition-colors py-2 whitespace-nowrap font-semibold">
+              Sumate a colaborar
+            </a>
           </nav>
         </div>
 

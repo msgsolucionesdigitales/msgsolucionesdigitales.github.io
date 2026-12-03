@@ -7,14 +7,14 @@ import React from 'react';
 import { Carrusel } from './Carrusel';
 import {
   ArrowRight, BookOpen, Target, Globe, Globe2, Palette, ShoppingCart, Megaphone, Compass, Search, Eye, MapPin, Package, KeyRound, CreditCard, Smile, Headset, Unlock, Smartphone, Contact, ExternalLink, Flag, Instagram, Linkedin, Workflow, Bot, ShieldCheck, Code2, Cpu, MessageCircle, Mail, Layers, Lock, Boxes, FolderKanban, Calculator, ChevronRight, Camera,
-  MessageSquare,
+  MessageSquare, Users,
 } from 'lucide-react';
 import { GolondrinaLogo } from '../LogosProductos';
 import { TecnorosLogo } from '../TecnorosLogo';
 import { EquipoAreas } from '../EquipoAreas';
 import { irA, navegar } from '../../rutas';
 import { elegirEquipo3D, type Equipo3D } from '../../equipo3d';
-import { whatsappLink, ventasMailto, VENTAS_EMAIL } from '../../data/contact';
+import { whatsappLink, ventasMailto, VENTAS_EMAIL, COLABORAR_FORM } from '../../data/contact';
 import type { Ruta } from '../../rutas';
 
 // Inicio corto: cada bloque dice una sola cosa y tiene un botón que lleva al detalle.
@@ -240,6 +240,20 @@ export const EquipoCorto: React.FC = () => (
         bajada="La fundadora de MSG Soluciones Digitales, con un equipo formado por profesionales."
       />
       <EquipoAreas />
+
+      {/* Sumate a colaborar: abre el formulario */}
+      <div id="colaborar" className="scroll-mt-24 mt-8 flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl bg-slate-900/75 border border-emerald-400/40">
+        <span className="w-11 h-11 rounded-xl border border-emerald-400/50 bg-emerald-500/10 text-emerald-300 flex items-center justify-center shrink-0">
+          <Users className="w-5 h-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-base sm:text-lg font-bold text-white leading-snug">Sumate a colaborar con nosotros</p>
+          <p className="mt-0.5 text-sm text-slate-300">Completá el formulario y te contactamos.</p>
+        </div>
+        <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold">
+          Completar el formulario <ArrowRight className="w-4 h-4" />
+        </a>
+      </div>
     </div>
   </section>
 );
