@@ -153,7 +153,7 @@ export const SERVICES: ServiceItem[] = [
     badge: 'Asistentes',
     badgeColor: 'border-violet-500/40 text-violet-300 bg-violet-950/30',
     title: 'Asistentes ilustrados y con animación digital',
-    description: 'Un personaje propio que guía a tus clientes en tu web. Como Marcio.',
+    description: 'Un personaje propio que guía a tus clientes en tu web.',
     bullets: [
       'Dibujado a medida de tu marca',
       'Animado: saluda y se mueve'

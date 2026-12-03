@@ -26,19 +26,19 @@ import { EV_DICE, EV_GESTO, EV_HIZO, abrirAsistente, hechos, repetirTarea, type 
 
 // Colores de los degradés de Tailwind que usa cada asistente (from-… to-…).
 const TW: Record<string, string> = {
-  'cyan-400': '#22d3ee', 'cyan-500': '#06b6d4', 'sky-400': '#38bdf8', 'sky-500': '#0ea5e9', 'emerald-400': '#34d399', 'emerald-500': '#10b981',
-  'teal-400': '#2dd4bf', 'teal-500': '#14b8a6', 'violet-400': '#a78bfa', 'fuchsia-500': '#d946ef', 'amber-400': '#fbbf24', 'orange-500': '#f97316',
+  'cyan-400': '#5E93FF', 'cyan-500': '#3B7BFF', 'sky-400': '#5E93FF', 'sky-500': '#0ea5e9', 'emerald-400': '#5E93FF', 'emerald-500': '#3B7BFF',
+  'teal-400': '#2dd4bf', 'teal-500': '#14b8a6', 'violet-400': '#AFC1EE', 'fuchsia-500': '#d946ef', 'amber-400': '#fbbf24', 'orange-500': '#f97316',
   'blue-500': '#3b82f6', 'pink-400': '#f472b6', 'rose-500': '#f43f5e', 'lime-400': '#a3e635',
 };
 const colores = (degrade: string) => {
   const de = /from-([a-z]+-\d+)/.exec(degrade)?.[1] ?? 'cyan-400';
   const a = /to-([a-z]+-\d+)/.exec(degrade)?.[1] ?? 'sky-500';
-  return [TW[de] ?? '#22d3ee', TW[a] ?? '#0ea5e9'] as const;
+  return [TW[de] ?? '#5E93FF', TW[a] ?? '#0ea5e9'] as const;
 };
 const COLOR_HEX: Record<string, number> = {
-  cyan: 0x22d3ee,
-  emerald: 0x34d399,
-  violet: 0xa78bfa,
+  cyan: 0x5e93ff,
+  emerald: 0x5e93ff,
+  violet: 0xafc1ee,
   amber: 0xfbbf24,
   sky: 0x38bdf8,
   pink: 0xf472b6,
@@ -93,7 +93,7 @@ export const Escenario3D: React.FC<{ alto?: string }> = ({ alto = 'h-[420px] sm:
       const sol = new THREE.DirectionalLight(0xffffff, 1.2);
       sol.position.set(5, 10, 8);
       scene.add(sol);
-      const relleno = new THREE.DirectionalLight(0x67e8f9, 0.5);
+      const relleno = new THREE.DirectionalLight(0x8fb3ff, 0.5);
       relleno.position.set(-8, 4, -6);
       scene.add(relleno);
 
@@ -112,7 +112,7 @@ export const Escenario3D: React.FC<{ alto?: string }> = ({ alto = 'h-[420px] sm:
         const t = (i / 128) * Math.PI * 2;
         pts.push(new THREE.Vector3(RX * Math.cos(t), 0.03, RZ * Math.sin(t)));
       }
-      const anillo = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0x22d3ee, dashSize: 0.22, gapSize: 0.16, transparent: true, opacity: 0.55 }));
+      const anillo = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0x5e93ff, dashSize: 0.22, gapSize: 0.16, transparent: true, opacity: 0.55 }));
       anillo.computeLineDistances();
       mundo.add(anillo);
 
@@ -530,7 +530,7 @@ export const Escenario3D: React.FC<{ alto?: string }> = ({ alto = 'h-[420px] sm:
                 <button
                   type="button"
                   onClick={() => abrirAsistente(a.id)}
-                  className="pointer-events-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0B1220]/90 border border-white/15 text-[11px] sm:text-xs font-bold text-white whitespace-nowrap shadow-lg cursor-pointer hover:border-cyan-300"
+                  className="pointer-events-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#06080D]/90 border border-white/15 text-[11px] sm:text-xs font-bold text-white whitespace-nowrap shadow-lg cursor-pointer hover:border-cyan-300"
                 >
                   <img src={imagenDe(a.id)} alt="" aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 object-contain" /> {a.nombre}
                 </button>

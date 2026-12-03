@@ -276,7 +276,7 @@ export const ProductosPropios: React.FC = () => {
   const [colibriMode, setColibriMode] = useState<'voice' | 'text' | 'shield' | 'learn'>('voice');
   const [activeCapability, setActiveCapability] = useState<'voice' | 'text' | 'shield' | null>(null);
   const [customFilament, setCustomFilament] = useState(false);
-  const [filamentColorHex, setFilamentColorHex] = useState('#06b6d4');
+  const [filamentColorHex, setFilamentColorHex] = useState('#3B7BFF');
 
   // Control de despiece técnico "Ver por dentro" (0 a 0.85)
   const [explodedAmount, setExplodedAmount] = useState<number>(0);

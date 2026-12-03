@@ -200,7 +200,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               className="flex items-center gap-2.5 sm:gap-3.5 group py-1"
             >
               <div className="relative group-hover:scale-105 transition-transform duration-200 shrink-0">
-                <TecnorosLogo className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-[0_0_14px_rgba(0,210,243,0.4)]" />
+                <TecnorosLogo className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-[0_0_14px_rgba(59,123,255,0.4)]" />
               </div>
               <div className="flex flex-col justify-center">
               </div>
@@ -254,7 +254,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                       id={panelId}
                       // Con muchas opciones (Servicios) el panel va en dos columnas, así entra entero sin tener que alejar el zoom.
                       // Si igual la pantalla es baja, el panel se desplaza por dentro en vez de quedar cortado.
-                      className={`absolute top-full mt-4 rounded-2xl bg-[#0B1120] border border-slate-700/80 shadow-2xl shadow-black/50 p-2 max-h-[calc(100vh-6.5rem)] overflow-y-auto overscroll-contain ${
+                      className={`absolute top-full mt-4 rounded-2xl bg-[#06080D] border border-slate-700/80 shadow-2xl shadow-black/50 p-2 max-h-[calc(100vh-6.5rem)] overflow-y-auto overscroll-contain ${
                         link.items.length > 8 ? 'left-0 w-[640px]' : 'left-1/2 -translate-x-1/2 w-[340px]'
                       }`}
                     >
@@ -310,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               </button>
               {contactoAbierto && (
                 <div className="absolute right-0 top-full pt-2 w-64 z-50">
-                  <div className="rounded-xl bg-[#0B1120] border border-slate-700 shadow-2xl shadow-black/50 p-1.5 flex flex-col">
+                  <div className="rounded-xl bg-[#06080D] border border-slate-700 shadow-2xl shadow-black/50 p-1.5 flex flex-col">
                     <a
                       href="#contacto"
                       onClick={(e) => { setContactoAbierto(false); handleLinkClick(e, '#contacto'); }}
@@ -359,7 +359,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
       {/* Menú del celular: una lista simple de páginas, cada una con una línea que dice qué hay */}
       {mobileMenuOpen && (
-        <nav id="menu-movil" aria-label="Menú principal" className="xl:hidden bg-[#0B1120] border-b border-slate-800 px-4 pt-3 pb-6 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
+        <nav id="menu-movil" aria-label="Menú principal" className="xl:hidden bg-[#06080D] border-b border-slate-800 px-4 pt-3 pb-6 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
           <ul className="space-y-1">
             {MENU_MOVIL.map(({ ruta: r, titulo, linea, hash }) => (
               <li key={r + (hash ?? '')}>

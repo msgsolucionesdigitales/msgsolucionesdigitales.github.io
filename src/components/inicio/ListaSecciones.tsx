@@ -138,7 +138,7 @@ export const SeccionesCelu: React.FC = () => {
   return (
     <div className="lg:hidden fixed inset-0 z-[80]" role="dialog" aria-label="Secciones">
       <button type="button" aria-label="Cerrar secciones" onClick={() => setAbierta(false)} className="absolute inset-0 bg-black/60" />
-      <nav className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#0B1120] border-r border-slate-700 p-4 overflow-y-auto">
+      <nav className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#06080D] border-r border-slate-700 p-4 overflow-y-auto">
         <div className="flex items-center justify-between mb-3">
           <p className="text-sm font-bold text-white">Secciones</p>
           <button type="button" onClick={() => setAbierta(false)} aria-label="Cerrar" className="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer">

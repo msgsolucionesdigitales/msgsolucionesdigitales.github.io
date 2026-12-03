@@ -46,7 +46,7 @@ export const VentanaServicio: React.FC = () => {
   return (
     <div className="fixed inset-0 z-[85] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={nombre}>
       <button type="button" aria-label="Cerrar" onClick={() => setId(null)} className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
-      <div className="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto rounded-3xl bg-[#0B1120] border border-cyan-500/40 shadow-2xl shadow-black/60 p-5 sm:p-6">
+      <div className="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto rounded-3xl bg-[#06080D] border border-cyan-500/40 shadow-2xl shadow-black/60 p-5 sm:p-6">
         <button type="button" onClick={() => setId(null)} aria-label="Cerrar" className="absolute top-3 right-3 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
           <X className="w-5 h-5" />
         </button>

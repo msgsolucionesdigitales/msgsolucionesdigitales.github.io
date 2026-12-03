@@ -142,7 +142,7 @@ export const HowWeWorkSection: React.FC<{ id?: string }> = ({ id = 'como-trabaja
             </div>
 
             {/* Iconos de trabajo (portafolio y computadora) montados directamente sobre la línea con alta visibilidad y proporciones balanceadas */}
-            <div className="absolute top-[28px] z-10 pointer-events-none animate-work-travel hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#060B16] border border-cyan-400/90 shadow-[0_0_14px_rgba(0,210,243,0.6)] backdrop-blur-md">
+            <div className="absolute top-[28px] z-10 pointer-events-none animate-work-travel hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#060B16] border border-cyan-400/90 shadow-[0_0_14px_rgba(59,123,255,0.6)] backdrop-blur-md">
               <Briefcase className="w-4 h-4 text-amber-300 fill-amber-400/30 stroke-[2] shrink-0" />
               <span className="w-1 h-1 rounded-full bg-cyan-400 shrink-0" />
               <Laptop className="w-4 h-4 text-cyan-300 fill-cyan-400/30 stroke-[2] shrink-0" />

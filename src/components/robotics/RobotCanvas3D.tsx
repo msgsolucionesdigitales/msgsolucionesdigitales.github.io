@@ -29,7 +29,7 @@ function createBenchPlatformTexture(): THREE.CanvasTexture {
   // Círculo principal de la plataforma
   ctx.beginPath();
   ctx.arc(512, 512, 490, 0, Math.PI * 2);
-  ctx.fillStyle = '#0b1120';
+  ctx.fillStyle = '#06080D';
   ctx.fill();
 
   // Borde exterior con franja de seguridad rayada en amarillo y negro
@@ -51,7 +51,7 @@ function createBenchPlatformTexture(): THREE.CanvasTexture {
   radii.forEach((r, idx) => {
     ctx.beginPath();
     ctx.arc(512, 512, r, 0, Math.PI * 2);
-    ctx.strokeStyle = idx === 1 ? 'rgba(6, 182, 212, 0.7)' : 'rgba(56, 189, 248, 0.25)';
+    ctx.strokeStyle = idx === 1 ? 'rgba(59,123,255, 0.7)' : 'rgba(56, 189, 248, 0.25)';
     ctx.lineWidth = idx === 1 ? 2.5 : 1.5;
     ctx.stroke();
   });
@@ -66,12 +66,12 @@ function createBenchPlatformTexture(): THREE.CanvasTexture {
     ctx.beginPath();
     ctx.moveTo(512 + Math.cos(rad) * rStart, 512 + Math.sin(rad) * rStart);
     ctx.lineTo(512 + Math.cos(rad) * rEnd, 512 + Math.sin(rad) * rEnd);
-    ctx.strokeStyle = isMajor ? '#38bdf8' : 'rgba(148, 163, 184, 0.4)';
+    ctx.strokeStyle = isMajor ? '#5E93FF' : 'rgba(148, 163, 184, 0.4)';
     ctx.lineWidth = isMajor ? 3 : 1.5;
     ctx.stroke();
 
     if (isMajor) {
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = '#5E93FF';
       ctx.font = 'bold 15px monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -86,7 +86,7 @@ function createBenchPlatformTexture(): THREE.CanvasTexture {
   ctx.lineTo(512, 954);
   ctx.moveTo(70, 512);
   ctx.lineTo(954, 512);
-  ctx.strokeStyle = 'rgba(6, 182, 212, 0.35)';
+  ctx.strokeStyle = 'rgba(59,123,255, 0.35)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
@@ -95,7 +95,7 @@ function createBenchPlatformTexture(): THREE.CanvasTexture {
   ctx.font = 'bold 13px monospace';
   ctx.textAlign = 'center';
   ctx.fillText('MSG SOLUCIONES DIGITALES • BANCO DE PRUEBAS DE ROBÓTICA DE PRECISIÓN', 512, 475);
-  ctx.fillStyle = '#06b6d4';
+  ctx.fillStyle = '#3B7BFF';
   ctx.font = 'bold 11px monospace';
   ctx.fillText('ZONA DE ENSAYO RESTRINGIDA • DIÁMETRO Ø 1.70 M', 512, 550);
 
@@ -281,7 +281,7 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
     fillLight.position.set(-3, 2.5, -2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xa78bfa, 0.95);
+    const rimLight = new THREE.DirectionalLight(0xafc1ee, 0.95);
     rimLight.position.set(0, 3, -3.5);
     scene.add(rimLight);
 
@@ -317,8 +317,8 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
     const ledRingGeo = new THREE.TorusGeometry(0.86, 0.007, 12, 64);
     ledRingGeo.rotateX(Math.PI / 2);
     const ledRingMat = new THREE.MeshStandardMaterial({
-      color: 0x06b6d4,
-      emissive: 0x06b6d4,
+      color: 0x3b7bff,
+      emissive: 0x3b7bff,
       emissiveIntensity: 2.2,
       roughness: 0.2,
     });
@@ -336,7 +336,7 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
     const pathPoints = pathCurve.getPoints(64).map((p) => new THREE.Vector3(p.x, 0.045, p.y));
     const pathGeo = new THREE.BufferGeometry().setFromPoints(pathPoints);
     const pathMat = new THREE.LineBasicMaterial({
-      color: 0x06b6d4,
+      color: 0x3b7bff,
       transparent: true,
       opacity: 0.65,
     });

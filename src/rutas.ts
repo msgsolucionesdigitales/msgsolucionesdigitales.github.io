@@ -107,7 +107,7 @@ const resaltarEl = (el: Element) => {
   if (typeof (el as HTMLElement).animate !== 'function') return;
   window.setTimeout(() => {
     (el as HTMLElement).animate(
-      [{ boxShadow: '0 0 0 2px rgba(34,211,238,0.9)' }, { boxShadow: '0 0 0 2px rgba(34,211,238,0)' }],
+      [{ boxShadow: '0 0 0 2px rgba(94,147,255,0.9)' }, { boxShadow: '0 0 0 2px rgba(94,147,255,0)' }],
       { duration: 1600, easing: 'ease-out' }
     );
   }, 500);

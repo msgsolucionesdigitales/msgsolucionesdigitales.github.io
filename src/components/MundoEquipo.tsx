@@ -27,7 +27,7 @@ const PersonaConCompu: React.FC<{ emoji: string; className?: string }> = ({ emoj
   }
   const mujer = emoji.startsWith('👩');
   const pelo = mujer ? '#7C4A2D' : '#3B2A1E';
-  const remera = mujer ? '#A78BFA' : '#22D3EE';
+  const remera = mujer ? '#AFC1EE' : '#5E93FF';
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
       {/* pelo largo atrás (ella) */}
@@ -46,7 +46,7 @@ const PersonaConCompu: React.FC<{ emoji: string; className?: string }> = ({ emoj
       {/* la compu enfrente: tapa vista de atrás con el logo, y la base */}
       <path d="M13 37h38l-3 17H16z" fill="#CBD5E1" />
       <path d="M13 37h38l-.6 3.4H13.6z" fill="#E2E8F0" />
-      <circle cx="32" cy="46" r="2.6" fill="#22D3EE" />
+      <circle cx="32" cy="46" r="2.6" fill="#5E93FF" />
       <rect x="7" y="54" width="50" height="4" rx="2" fill="#94A3B8" />
     </svg>
   );
@@ -178,7 +178,7 @@ export const MundoEquipo: React.FC = () => {
                 <stop offset="100%" stopColor="#081322" />
               </radialGradient>
             </defs>
-            <circle cx={TAM / 2} cy={TAM / 2} r={TAM / 2 - 6} fill="url(#mar)" stroke="#00D2F3" strokeOpacity={0.35} strokeWidth={1.5} />
+            <circle cx={TAM / 2} cy={TAM / 2} r={TAM / 2 - 6} fill="url(#mar)" stroke="#3B7BFF" strokeOpacity={0.35} strokeWidth={1.5} />
             <path d={camino(geoGraticule10()) ?? ''} fill="none" stroke="#1e3a5f" strokeWidth={0.6} />
             {tierra && <path d={camino(tierra) ?? ''} fill="#1b4b5f" stroke="#2dd4bf" strokeOpacity={0.35} strokeWidth={0.6} />}
             {puntos.map((p) => {
@@ -197,8 +197,8 @@ export const MundoEquipo: React.FC = () => {
                   onPointerLeave={() => (tocado.current = false)}
                   onPointerDown={() => (tocado.current = true)}
                 >
-                  <circle r={18} fill="#00D2F3" opacity={0.18} className="motion-safe:animate-ping" style={{ transformOrigin: 'center', transformBox: 'fill-box' }} />
-                  <circle r={activo ? 9 : 7} fill="#00D2F3" stroke="#fff" strokeWidth={2} className="cursor-pointer" onClick={() => elegir(p)} />
+                  <circle r={18} fill="#3B7BFF" opacity={0.18} className="motion-safe:animate-ping" style={{ transformOrigin: 'center', transformBox: 'fill-box' }} />
+                  <circle r={activo ? 9 : 7} fill="#3B7BFF" stroke="#fff" strokeWidth={2} className="cursor-pointer" onClick={() => elegir(p)} />
                   {/* Al lado del punto: cada persona (emoji o foto, nombre y área, con link a LinkedIn) y el lugar. */}
                   <foreignObject x={xy[0] > TAM - 200 ? -200 : 12} y={-12 - p.gente.length * 17} width={188} height={p.gente.length * 38 + 20}>
                     {/* Los muñequitos de antes (👨‍💻 👩‍💻), sueltos sobre el globo, sin cajita de fondo. */}

@@ -136,7 +136,7 @@ function getHazardDecalTexture(): THREE.CanvasTexture {
   ctx.font = 'bold 22px monospace';
   ctx.textAlign = 'center';
   ctx.fillText('MSG SOLUCIONES DIGITALES • AMR LAB', 256, 62);
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#5E93FF';
   ctx.font = 'bold 13px monospace';
   ctx.fillText('MINI ROBOT DE BANCO • ROS 2', 256, 84);
 
@@ -247,7 +247,7 @@ function getOledScreenTexture(type: 'tero' | 'golondrina'): THREE.CanvasTexture 
     ctx.font = 'bold 18px monospace';
     ctx.fillText('TERO SECURITY APPLIANCE • 250 USD', 20, 28);
 
-    ctx.fillStyle = '#10b981';
+    ctx.fillStyle = '#3B7BFF';
     ctx.font = 'bold 15px monospace';
     ctx.fillText('● HARDWARE IDS/IPS: PROTEGIDO', 24, 76);
     ctx.fillText('● CHIP CRIPTOGRÁFICO: AES-256 GCM OK', 24, 106);
@@ -255,7 +255,7 @@ function getOledScreenTexture(type: 'tero' | 'golondrina'): THREE.CanvasTexture 
     ctx.fillText('● ATAQUES MITIGADOS: 1,842', 24, 166);
     ctx.fillText('● PUERTOS ETH: [WAN: UP] [LAN1: UP] [LAN2: UP]', 24, 196);
 
-    ctx.strokeStyle = '#38bdf8';
+    ctx.strokeStyle = '#5E93FF';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (let x = 330; x < 490; x += 10) {
@@ -317,9 +317,9 @@ export function getColibriScreenTexture(mode: 'voice' | 'text' | 'shield' | 'lea
 
   // Barra de encabezado degradada de alta tecnología
   const headerGrad = ctx.createLinearGradient(0, 0, 512, 0);
-  headerGrad.addColorStop(0, '#06b6d4');
+  headerGrad.addColorStop(0, '#3B7BFF');
   headerGrad.addColorStop(0.5, '#3b82f6');
-  headerGrad.addColorStop(1, '#8b5cf6');
+  headerGrad.addColorStop(1, '#8FA6E0');
   ctx.fillStyle = headerGrad;
   ctx.fillRect(0, 0, 512, 44);
 
@@ -335,7 +335,7 @@ export function getColibriScreenTexture(mode: 'voice' | 'text' | 'shield' | 'lea
 
   // Cuerpo según modo interactivo
   if (mode === 'voice') {
-    ctx.fillStyle = '#10b981';
+    ctx.fillStyle = '#3B7BFF';
     ctx.font = 'bold 16px monospace';
     ctx.fillText('MODO: ALERTA HABLADA (SINTETIZADOR)', 20, 78);
 
@@ -346,7 +346,7 @@ export function getColibriScreenTexture(mode: 'voice' | 'text' | 'shield' | 'lea
     ctx.fillText('● Reemplaza PC gigante: 0 licencias, ultra compacto', 20, 152);
 
     // Onda de voz simulada
-    ctx.strokeStyle = '#22d3ee';
+    ctx.strokeStyle = '#5E93FF';
     ctx.lineWidth = 3;
     ctx.beginPath();
     for (let x = 20; x < 492; x += 6) {
@@ -358,7 +358,7 @@ export function getColibriScreenTexture(mode: 'voice' | 'text' | 'shield' | 'lea
     }
     ctx.stroke();
 
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = '#5E93FF';
     ctx.font = 'bold 12px monospace';
     ctx.fillText('🔊 EMITIENDO NOTIFICACIONES DE VOZ AL PERSONAL', 20, 288);
   } else if (mode === 'text') {
@@ -375,7 +375,7 @@ export function getColibriScreenTexture(mode: 'voice' | 'text' | 'shield' | 'lea
     // Burbuja de WhatsApp
     ctx.fillStyle = '#064e3b';
     ctx.fillRect(20, 180, 472, 68);
-    ctx.strokeStyle = '#10b981';
+    ctx.strokeStyle = '#3B7BFF';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(20, 180, 472, 68);
 
@@ -386,7 +386,7 @@ export function getColibriScreenTexture(mode: 'voice' | 'text' | 'shield' | 'lea
     ctx.font = '11px monospace';
     ctx.fillText('Encargados vinculados: 3 números activos vía Wi-Fi/4G', 32, 230);
 
-    ctx.fillStyle = '#34d399';
+    ctx.fillStyle = '#5E93FF';
     ctx.font = 'bold 12px monospace';
     ctx.fillText('💬 TELEGRAM & WHATSAPP GATEWAY OPERATIVO', 20, 288);
   } else if (mode === 'learn') {
@@ -415,7 +415,7 @@ export function getColibriScreenTexture(mode: 'voice' | 'text' | 'shield' | 'lea
     ctx.fillText('⚡ 1 SOLO CLIC: EMPRESA CONFIGURADA Y SIN ESFUERZO', 20, 288);
   } else {
     // Escudo Ciberseguridad
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = '#5E93FF';
     ctx.font = 'bold 16px monospace';
     ctx.fillText('CIBERSEGURIDAD DE DATOS & RED ENCRIPTADA', 20, 78);
 
@@ -434,11 +434,11 @@ export function getColibriScreenTexture(mode: 'voice' | 'text' | 'shield' | 'lea
     ctx.fillStyle = '#bae6fd';
     ctx.font = 'bold 12px monospace';
     ctx.fillText('🛡️ ESCUDO ACTIVO: 0 Paquetes maliciosos permitidos', 32, 208);
-    ctx.fillStyle = '#7dd3fc';
+    ctx.fillStyle = '#8FB3FF';
     ctx.font = '11px monospace';
     ctx.fillText('Tus datos no viajan expuestos a la nube sin encriptar', 32, 230);
 
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = '#5E93FF';
     ctx.font = 'bold 12px monospace';
     ctx.fillText('🔒 INTEGRIDAD Y CONFIDENCIALIDAD GARANTIZADA', 20, 288);
   }
@@ -485,7 +485,7 @@ export function buildSceneModel(
   // Materiales PBR
   const bodyPaintMat = regMat(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color(config.colorHex || '#06b6d4'),
+      color: new THREE.Color(config.colorHex || '#3B7BFF'),
       roughness: Math.max(0.12, Math.min(0.9, config.roughness)),
       metalness: Math.max(0.15, Math.min(0.95, config.metalness)),
       bumpMap: brushedBump,
@@ -585,7 +585,7 @@ export function buildSceneModel(
     })
   );
 
-  const customLedColor = new THREE.Color(config.ledColorHex || '#22d3ee');
+  const customLedColor = new THREE.Color(config.ledColorHex || '#5E93FF');
   const ledCustomMat = regMat(
     new THREE.MeshStandardMaterial({
       color: config.lightsOn ? customLedColor : 0x083344,
@@ -606,7 +606,7 @@ export function buildSceneModel(
 
   const ledEmergencyMat = regMat(
     new THREE.MeshStandardMaterial({
-      color: config.isEmergencyStop ? 0xef4444 : 0x10b981,
+      color: config.isEmergencyStop ? 0xef4444 : 0x3b7bff,
       emissive: config.isEmergencyStop ? 0xdc2626 : 0x059669,
       emissiveIntensity: 2.5,
     })
@@ -662,8 +662,8 @@ export function buildSceneModel(
 
   const ledRelayActiveMat = regMat(
     new THREE.MeshStandardMaterial({
-      color: 0x10b981,
-      emissive: 0x10b981,
+      color: 0x3b7bff,
+      emissive: 0x3b7bff,
       emissiveIntensity: 2.8,
       roughness: 0.2,
     })
@@ -671,8 +671,8 @@ export function buildSceneModel(
 
   const ledPowerCyanMat = regMat(
     new THREE.MeshStandardMaterial({
-      color: 0x06b6d4,
-      emissive: 0x06b6d4,
+      color: 0x3b7bff,
+      emissive: 0x3b7bff,
       emissiveIntensity: 2.5,
       roughness: 0.2,
     })
@@ -911,8 +911,8 @@ export function buildSceneModel(
       ledGlowGeo,
       regMat(
         new THREE.MeshStandardMaterial({
-          color: 0x06b6d4,
-          emissive: 0x06b6d4,
+          color: 0x3b7bff,
+          emissive: 0x3b7bff,
           emissiveIntensity: 2.5,
         })
       )
@@ -1001,7 +1001,7 @@ export function buildSceneModel(
     const oledScreenMat = regMat(
       new THREE.MeshStandardMaterial({
         map: getColibriScreenTexture(config.colibriMode || 'voice'),
-        emissive: new THREE.Color(config.colibriMode === 'voice' ? 0x06b6d4 : config.colibriMode === 'text' ? 0x10b981 : 0x38bdf8),
+        emissive: new THREE.Color(config.colibriMode === 'voice' ? 0x3b7bff : config.colibriMode === 'text' ? 0x3b7bff : 0x38bdf8),
         emissiveIntensity: 1.15,
         roughness: 0.08,
         metalness: 0.15,
@@ -1029,10 +1029,10 @@ export function buildSceneModel(
     const btnCapGeo = regGeo(new THREE.CylinderGeometry(0.0095, 0.0095, 0.009, 24));
     const btnCapMat = regMat(
       new THREE.MeshStandardMaterial({
-        color: 0x06b6d4,
+        color: 0x3b7bff,
         roughness: 0.25,
         metalness: 0.7,
-        emissive: 0x06b6d4,
+        emissive: 0x3b7bff,
         emissiveIntensity: 0.6,
       })
     );
@@ -1049,8 +1049,8 @@ export function buildSceneModel(
     const ledCoreGeo = regGeo(new THREE.SphereGeometry(0.004, 14, 12));
     const ledCoreMat = regMat(
       new THREE.MeshStandardMaterial({
-        color: config.colibriMode === 'voice' ? 0x10b981 : config.colibriMode === 'text' ? 0x22c55e : 0x06b6d4,
-        emissive: config.colibriMode === 'voice' ? 0x10b981 : config.colibriMode === 'text' ? 0x22c55e : 0x06b6d4,
+        color: config.colibriMode === 'voice' ? 0x3b7bff : config.colibriMode === 'text' ? 0x22c55e : 0x3b7bff,
+        emissive: config.colibriMode === 'voice' ? 0x3b7bff : config.colibriMode === 'text' ? 0x22c55e : 0x3b7bff,
         emissiveIntensity: 3.2,
       })
     );
@@ -1190,8 +1190,8 @@ export function buildSceneModel(
     const inspectLedGeo = regGeo(new THREE.BoxGeometry(0.003, 0.002, 0.002));
     const inspectLedMat = regMat(
       new THREE.MeshStandardMaterial({
-        color: 0x06b6d4,
-        emissive: 0x06b6d4,
+        color: 0x3b7bff,
+        emissive: 0x3b7bff,
         emissiveIntensity: isExploded ? 3.0 : 1.2,
       })
     );
@@ -1219,7 +1219,7 @@ export function buildSceneModel(
     const ethLedGreen = new THREE.Mesh(
       ethLedGreenGeo,
       regMat(
-        new THREE.MeshBasicMaterial({ color: 0x10b981 })
+        new THREE.MeshBasicMaterial({ color: 0x3b7bff })
       )
     );
     ethLedGreen.position.set(-0.03, 0.046, -0.062);
@@ -1778,7 +1778,7 @@ export function buildSceneModel(
     arcGeo.rotateX(-Math.PI / 2);
     const arcMat = regMat(
       new THREE.MeshBasicMaterial({
-        color: config.isEmergencyStop ? 0xef4444 : 0x10b981,
+        color: config.isEmergencyStop ? 0xef4444 : 0x3b7bff,
         transparent: true,
         opacity: 0.45,
         side: THREE.DoubleSide,

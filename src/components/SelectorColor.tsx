@@ -36,7 +36,7 @@ const hsvAHex = ({ h, s, v }: HSV): string => {
   return '#' + [f(5), f(3), f(1)].map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
 };
 
-const COLORES_RAPIDOS = ['#0B1220', '#18181b', '#FFFFFF', '#00D2F3', '#22C55E', '#EAB308', '#F97316', '#EF4444', '#8B5CF6', '#EC4899'];
+const COLORES_RAPIDOS = ['#06080D', '#18181b', '#FFFFFF', '#3B7BFF', '#22C55E', '#EAB308', '#F97316', '#EF4444', '#8FA6E0', '#EC4899'];
 
 export const SelectorColor: React.FC<{
   value: string;

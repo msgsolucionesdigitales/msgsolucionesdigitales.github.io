@@ -41,7 +41,7 @@ const robot = (THREE: THREE): Modelo => {
   const oscuro = mat(THREE, 0x334155, { metalness: 0.4, roughness: 0.3 });
   malla(THREE, g, new THREE.BoxGeometry(1.15, 0.95, 0.85), gris);
   malla(THREE, g, new THREE.BoxGeometry(0.95, 0.55, 0.05), oscuro, 0, 0.05, 0.43);
-  const ojoM = new THREE.MeshBasicMaterial({ color: 0x67e8f9 });
+  const ojoM = new THREE.MeshBasicMaterial({ color: 0x8fb3ff });
   const ojos = [-0.22, 0.22].map((x) => malla(THREE, g, new THREE.SphereGeometry(0.11, 16, 12), ojoM, x, 0.1, 0.46));
   [-0.24, -0.08, 0.08, 0.24].forEach((x) => malla(THREE, g, new THREE.BoxGeometry(0.1, 0.08, 0.04), mat(THREE, 0xe2e8f0), x, -0.18, 0.47));
   [-1, 1].forEach((s) => malla(THREE, g, new THREE.CylinderGeometry(0.13, 0.13, 0.14, 20), oscuro, s * 0.64, 0, 0, 0, 0, Math.PI / 2));

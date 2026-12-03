@@ -162,7 +162,7 @@ export const QueHacemos: React.FC = () => (
                   className="group h-full w-full text-left p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-cyan-400/60 focus-visible:border-cyan-400/60 focus:outline-none transition-colors cursor-pointer flex flex-col"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="w-11 h-11 rounded-full border-2 border-cyan-400/80 flex items-center justify-center text-cyan-300 shrink-0 transition-all group-hover:bg-cyan-400/10 group-hover:shadow-[0_0_20px_rgba(34,211,238,0.35)]">
+                    <span className="w-11 h-11 rounded-full border-2 border-cyan-400/80 flex items-center justify-center text-cyan-300 shrink-0 transition-all group-hover:bg-cyan-400/10 group-hover:shadow-[0_0_20px_rgba(94,147,255,0.35)]">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </span>
                     <span className="text-sm sm:text-base font-bold text-white leading-tight">{titulo}</span>

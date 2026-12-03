@@ -1,6 +1,7 @@
 // Interfaz de los asistentes por función: un botón fijo abajo a la izquierda, un "hub" para elegir
 // con quién hablar y el chat de cada asistente. Golondrina (sin su propio botón) entiende lo que
 // se escribe, ejecuta la acción del asistente y aprende qué hace cada visitante para sugerírselo.
+import { whatsappLink } from '../data/contact';
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ExternalLink, X } from 'lucide-react';
 import type { Sugerencia } from '../golondrina';
@@ -178,14 +179,14 @@ export const AsistentesPorFuncion: React.FC = () => {
     const r = await golondrina.responder(q);
     const propios = enlaces.current;
     enlaces.current = [];
-    const textoR = r?.texto ?? 'No te entendí. Probá con una de las opciones de abajo, o preguntale a Marcio, que sabe de todo un poco.';
+    const textoR = r?.texto ?? 'No te entendí. Probá con una de las opciones de abajo, o escribinos por WhatsApp, y te respondemos.';
     agregar(id, {
       de: 'asistente',
       texto: textoR,
       enlaces: [
         ...propios,
         ...(r?.botones ?? []).map((b) => ({ texto: b.texto, alHacer: b.alHacer })),
-        ...(r ? [] : [{ texto: 'Preguntarle a Marcio', alHacer: () => { setAbierto(null); abrirChatMarcio(q); } }]),
+        ...(r ? [] : [{ texto: 'Escribir por WhatsApp', href: whatsappLink(`Hola MSG Soluciones Digitales, tengo una consulta: ${q}`) }]),
       ],
     });
     gesto(id, 'salto');
@@ -327,7 +328,7 @@ export const AsistentesPorFuncion: React.FC = () => {
           role="dialog"
           data-panel-asistente
           aria-label={asistente ? `Asistente de ${asistente.nombre}` : 'Asistentes'}
-          className={`fixed z-[72] inset-x-2 bottom-3 h-[80dvh] sm:inset-x-auto sm:left-5 lg:left-[16rem] sm:bottom-8 sm:top-24 sm:h-auto sm:w-[400px] flex flex-col rounded-3xl bg-[#0B1120]/95 backdrop-blur border border-slate-700 shadow-2xl shadow-black/60 overflow-hidden`}
+          className={`fixed z-[72] inset-x-2 bottom-3 h-[80dvh] sm:inset-x-auto sm:left-5 lg:left-[16rem] sm:bottom-8 sm:top-24 sm:h-auto sm:w-[400px] flex flex-col rounded-3xl bg-[#06080D]/95 backdrop-blur border border-slate-700 shadow-2xl shadow-black/60 overflow-hidden`}
         >
           {/* Cabecera */}
           <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800">

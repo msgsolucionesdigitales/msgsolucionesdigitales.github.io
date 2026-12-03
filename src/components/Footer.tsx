@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
         {/* Fila superior: marca + navegación */}
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 pb-8 sm:pb-10 border-b border-slate-800/70">
           <div className="flex items-center gap-3.5 min-w-0 max-w-full">
-            <TecnorosLogo className="w-16 h-16 drop-shadow-[0_0_10px_rgba(0,210,243,0.35)] shrink-0" />
+            <TecnorosLogo className="w-16 h-16 drop-shadow-[0_0_10px_rgba(59,123,255,0.35)] shrink-0" />
             <div className="flex flex-col justify-center min-w-0">
             </div>
           </div>

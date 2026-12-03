@@ -44,7 +44,7 @@ function createHardwareBenchTexture(): THREE.CanvasTexture {
   // Círculo de inspección
   ctx.beginPath();
   ctx.arc(512, 512, 440, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(6, 182, 212, 0.45)';
+  ctx.strokeStyle = 'rgba(59,123,255, 0.45)';
   ctx.lineWidth = 3;
   ctx.stroke();
 
@@ -64,7 +64,7 @@ function createHardwareBenchTexture(): THREE.CanvasTexture {
   ctx.font = 'bold 12px monospace';
   ctx.textAlign = 'center';
   ctx.fillText('MSG SOLUCIONES DIGITALES • BANCO DE INSPECCIÓN DE SISTEMAS Y DISPOSITIVOS A MEDIDA', 512, 490);
-  ctx.fillStyle = '#06b6d4';
+  ctx.fillStyle = '#3B7BFF';
   ctx.font = 'bold 11px monospace';
   ctx.fillText('PROTOTIPADO RÁPIDO & FABRICACIÓN INDUSTRIAL EN ROSARIO', 512, 535);
 
@@ -124,7 +124,7 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
     colorHex: color,
     accentColorHex: '#1e2430',
     wheelsColorHex: '#f1f5f9',
-    ledColorHex: systemType === 'tero' ? '#0284c7' : systemType === 'colibri' ? '#06b6d4' : '#10b981',
+    ledColorHex: systemType === 'tero' ? '#0284c7' : systemType === 'colibri' ? '#3B7BFF' : '#3B7BFF',
     colibriMode: colibriMode,
     metalness: 0.85,
     roughness: 0.25,
@@ -254,7 +254,7 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
     fillLight.position.set(-2.5, 2, -2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xa78bfa, 0.9);
+    const rimLight = new THREE.DirectionalLight(0xafc1ee, 0.9);
     rimLight.position.set(0, 2.5, -3);
     scene.add(rimLight);
 
@@ -288,8 +288,8 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
     const ledRingGeo = new THREE.TorusGeometry(0.56, 0.005, 12, 48);
     ledRingGeo.rotateX(Math.PI / 2);
     const ledRingMat = new THREE.MeshStandardMaterial({
-      color: 0x06b6d4,
-      emissive: 0x06b6d4,
+      color: 0x3b7bff,
+      emissive: 0x3b7bff,
       emissiveIntensity: 2.0,
       roughness: 0.2,
     });
@@ -316,8 +316,8 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
 
       const padGeo = new THREE.CylinderGeometry(0.008, 0.008, 0.004, 12);
       const padMat = new THREE.MeshStandardMaterial({
-        color: 0x06b6d4,
-        emissive: 0x06b6d4,
+        color: 0x3b7bff,
+        emissive: 0x3b7bff,
         emissiveIntensity: 0.8,
       });
       const pad = new THREE.Mesh(padGeo, padMat);
