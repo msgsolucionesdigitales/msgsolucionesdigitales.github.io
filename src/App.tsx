@@ -19,7 +19,6 @@ import { Combos } from './components/extra/Combos';
 import { Blog } from './components/extra/Blog';
 import { FondoColor } from './components/FondoColor';
 import { useAparecer } from './components/inicio/useAparecer';
-import { CintaServicios } from './components/inicio/CintaServicios';
 import { HeroCorto, CierrePagina, QueHacemos, PorQueElegirnos, ProductosInicio, EquipoCorto, ContactoRapido } from './components/inicio/Inicio';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -99,11 +98,10 @@ export default function App() {
       <ListaSecciones />
       <SeccionesCelu />
 
-      <main className="flex-1 w-full lg:pl-60">
+      <main className="flex-1 w-full lg:pl-56">
         {ruta === '/' ? (
           <>
             <HeroCorto />
-            <CintaServicios />
             <QueHacemos />
             <PorQueElegirnos />
             <ProductosInicio />
@@ -112,11 +110,11 @@ export default function App() {
             <ContactoRapido />
           </>
         ) : ruta === NO_ENCONTRADA ? (
-          <div className="pt-20 sm:pt-[84px] lg:pt-4">
+          <div className="pt-20 sm:pt-[84px]">
             <NoEncontrada />
           </div>
         ) : (
-          <div key={ruta} className="pt-20 sm:pt-[84px] lg:pt-4">
+          <div key={ruta} className="pt-20 sm:pt-[84px]">
             <Suspense fallback={<Cargando />}>
               {CONTENIDO[ruta]}
             </Suspense>
@@ -125,7 +123,7 @@ export default function App() {
         )}
       </main>
 
-      <div className="lg:pl-60"><Footer /></div>
+      <div className="lg:pl-56"><Footer /></div>
 
       {/* Marcio: el chat de ayuda */}
       <Asistente />

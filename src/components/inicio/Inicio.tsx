@@ -41,7 +41,7 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 
 /* ── 1. Hero ───────────────────────────────────────────────────────────── */
 export const HeroCorto: React.FC = () => (
-  <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 lg:pt-14 overflow-hidden">
+  <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
       <div className="min-w-0">
         <p className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-400 mb-3">

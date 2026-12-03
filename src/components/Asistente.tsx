@@ -7,7 +7,7 @@ import { Marcianito } from './Marcianito';
 
 // Marcio, el asistente flotante, con su diseño sobrio.
 // Marcio, el asistente flotante, en su versión sobria.
-const MARCIO_VISIBLE: boolean = false;
+const MARCIO_VISIBLE: boolean = true;
 
 import { EV_CHAT_MARCIO, EV_ESTADO } from '../asistentes/eventos';
 import { whatsappLink, gmailLink, ventasMailto, soporteWhatsappLink, mailtoLink, gmailPara, SOPORTE_EMAIL } from '../data/contact';

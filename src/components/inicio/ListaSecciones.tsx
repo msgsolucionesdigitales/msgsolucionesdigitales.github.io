@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 import { Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
 import { abrirSoporte, navegar, useRuta, type Ruta } from '../../rutas';
 import { TecnorosLogo } from '../TecnorosLogo';
-import { COLORES_CONTRASTE } from '../../data/categorias';
 
 interface Seccion {
   texto: string;
@@ -25,11 +24,11 @@ export const SECCIONES: Seccion[] = [
 
 export const EVENTO_SECCIONES = 'abrir-secciones';
 
-const Items: React.FC<{ alElegir?: () => void }> = ({ alElegir }) => {
+const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean }> = ({ alElegir, conSoporte = true }) => {
   const ruta = useRuta();
   return (
     <ul className="space-y-1">
-      {SECCIONES.map((s, i) => {
+      {SECCIONES.map((s) => {
         const activa = ruta === s.ruta;
         const Icono = s.icono;
         return (
@@ -47,13 +46,13 @@ const Items: React.FC<{ alElegir?: () => void }> = ({ alElegir }) => {
                   : 'text-slate-300 border border-transparent hover:bg-slate-800/70 hover:text-white'
               }`}
             >
-              <Icono className="w-5 h-5 shrink-0" style={{ color: COLORES_CONTRASTE[i % 4] }} aria-hidden="true" />
+              <Icono className={`w-5 h-5 shrink-0 ${activa ? 'text-cyan-400' : 'text-slate-400'}`} aria-hidden="true" />
               <span>{s.texto}</span>
             </button>
           </li>
         );
       })}
-      <li className="pt-2 mt-2 border-t border-slate-800">
+      {conSoporte && (<li className="pt-2 mt-2 border-t border-slate-800">
         <button
           type="button"
           onClick={() => {
@@ -65,25 +64,16 @@ const Items: React.FC<{ alElegir?: () => void }> = ({ alElegir }) => {
           <Headphones className="w-5 h-5 shrink-0 text-emerald-400" aria-hidden="true" />
           <span>Soporte técnico</span>
         </button>
-      </li>
+      </li>)}
     </ul>
   );
 };
 
-/** En compu: siempre a la vista, a la izquierda, con el logo arriba. */
+/** En compu: siempre a la vista, a la izquierda, debajo de la barra de arriba. */
 export const ListaSecciones: React.FC = () => (
-  <nav aria-label="Secciones" className="hidden lg:flex flex-col fixed z-40 left-0 top-0 bottom-0 w-60 border-r border-slate-800 bg-[#071426] px-3 py-5 overflow-y-auto">
-    <a href="/" onClick={(e) => { e.preventDefault(); navegar('/'); }} className="flex items-center gap-2.5 px-2 pb-4 mb-3 border-b border-slate-800">
-      <TecnorosLogo className="w-10 h-10 shrink-0" />
-      <span className="flex flex-col leading-none">
-        <span className="text-base font-extrabold tracking-tight text-white whitespace-nowrap">MSG <span className="text-cyan-400">Soluciones</span></span>
-        <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 mt-1">Digitales · Rosario</span>
-      </span>
-    </a>
-    <Items />
-    <button type="button" onClick={() => navegar('/presupuesto')} className="mt-auto w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-extrabold cursor-pointer">
-      Cotizar
-    </button>
+  <nav aria-label="Secciones" className="hidden lg:block fixed z-40 left-0 top-[74px] bottom-0 w-56 border-r border-slate-800 bg-[#071426] px-3 py-5 overflow-y-auto">
+    <p className="px-3 mb-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500">Secciones</p>
+    <Items conSoporte={false} />
   </nav>
 );
 

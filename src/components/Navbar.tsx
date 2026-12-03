@@ -173,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   return (
     <header
-      className={`lg:hidden fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b ${
         isScrolled || openMenu
           ? 'bg-[#071426]/92 border-slate-800/80 backdrop-blur-md shadow-xl shadow-black/25'
           : 'bg-[#0B1F3A]/60 border-transparent backdrop-blur-sm'
@@ -184,14 +184,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
           {/* Zone 1: botón del menú lateral + marca */}
           <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event(EVENTO_SECCIONES))}
-            className="hidden lg:inline-flex p-2 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800/80 cursor-pointer"
-            aria-label="Abrir el menú lateral"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
