@@ -19,7 +19,7 @@ import { responder, respuestaDeTema, esModificador, temasDeGrilla, temaPorId, ha
 // Acá sólo queda la pantalla: no guarda nada y deriva a WhatsApp o e-mail.
 
 const SALUDO =
-  'Hola, soy el asistente de MSG Soluciones Digitales. Contame qué querés resolver en tu negocio, o elegí una opción:';
+  'Hola, soy el asistente de MSG Soluciones Digitales. Todo gran proyecto empieza con un mensaje: contame qué necesitás, o elegí una opción:';
 
 interface Mensaje {
   id: number;

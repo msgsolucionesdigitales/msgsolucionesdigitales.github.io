@@ -2,7 +2,7 @@
 // Se carga aparte (three.js) para no demorar la página; si el navegador no tiene 3D, queda la imagen del logo.
 import React, { useEffect, useRef, useState } from 'react';
 
-export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[300px] sm:h-[380px]' }) => {
+export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px] sm:h-[420px]' }) => {
   const caja = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const [sin3D, setSin3D] = useState(false);
@@ -20,7 +20,7 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[300px
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         const escena = new THREE.Scene();
         const camara = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-        camara.position.set(0, 0, 7.4);
+        camara.position.set(0, 0, 11.5);
         escena.add(new THREE.AmbientLight(0xffffff, 1.5));
         const luz = new THREE.DirectionalLight(0xffffff, 1.6);
         luz.position.set(3, 4, 6);
@@ -44,7 +44,8 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[300px
         const logo = new THREE.Group();
         const globo = new THREE.Mesh(
           new THREE.ExtrudeGeometry(f, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 4, curveSegments: 24 }),
-          [new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 }), new THREE.MeshStandardMaterial({ color: 0x3b7bff, roughness: 0.5 })],
+          // Frente blanco sin sombreado, para que no se note el recuadro del texto; canto en el azul del logo.
+          [new THREE.MeshBasicMaterial({ color: 0xffffff }), new THREE.MeshStandardMaterial({ color: 0x3b7bff, roughness: 0.5 })],
         );
         globo.position.z = -0.21;
         logo.add(globo);
@@ -59,6 +60,32 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[300px
         dorso.position.z = -0.275;
         dorso.position.x = -cara.position.x;
         logo.add(dorso);
+        // Placa azul marino detrás del globo, como en la imagen del logo: gira todo junto.
+        const lado = 5.12;
+        const r = 0.55;
+        const q = new THREE.Shape();
+        q.moveTo(-lado / 2 + r, -lado / 2);
+        q.lineTo(lado / 2 - r, -lado / 2);
+        q.quadraticCurveTo(lado / 2, -lado / 2, lado / 2, -lado / 2 + r);
+        q.lineTo(lado / 2, lado / 2 - r);
+        q.quadraticCurveTo(lado / 2, lado / 2, lado / 2 - r, lado / 2);
+        q.lineTo(-lado / 2 + r, lado / 2);
+        q.quadraticCurveTo(-lado / 2, lado / 2, -lado / 2, lado / 2 - r);
+        q.lineTo(-lado / 2, -lado / 2 + r);
+        q.quadraticCurveTo(-lado / 2, -lado / 2, -lado / 2 + r, -lado / 2);
+        const placa = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(q, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3, curveSegments: 16 }),
+          [new THREE.MeshStandardMaterial({ color: 0x0f2c55, roughness: 0.6 }), new THREE.MeshStandardMaterial({ color: 0x3b7bff, roughness: 0.45 })],
+        );
+        placa.position.z = -0.62;
+        logo.add(placa);
+        // Del otro lado de la placa, el logo completo.
+        const texLogo = new THREE.TextureLoader().load('/msg-logo.png');
+        texLogo.colorSpace = THREE.SRGBColorSpace;
+        const reverso = new THREE.Mesh(new THREE.PlaneGeometry(lado - 0.1, lado - 0.1), new THREE.MeshBasicMaterial({ map: texLogo }));
+        reverso.rotation.y = Math.PI;
+        reverso.position.z = -0.68;
+        logo.add(reverso);
         escena.add(logo);
 
         const medir = () => {
@@ -66,7 +93,7 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[300px
           const h = cont.clientHeight;
           renderer.setSize(w, h, false);
           camara.aspect = w / h;
-          camara.position.z = w / h < 1.25 ? 9.8 : 7.4;
+          camara.position.z = w / h < 1.1 ? 13 : 11.5;
           camara.updateProjectionMatrix();
         };
         medir();

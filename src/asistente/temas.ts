@@ -172,23 +172,6 @@ export const TEMAS: Tema[] = [
     relacionados: ['automatizacion', 'apps', 'precio'],
   },
   {
-    id: 'asistentes',
-    boton: 'Asistentes animados',
-    enGrilla: true,
-    patrones: [
-      pre('asistente', 4), ex('ia', 3), fr('inteligencia artificial', 4), pre('inteligencia', 2),
-      fr('como vos', 4), fr('un personaje', 4), pre('personaje', 3), pre('mascota', 3),
-      pre('avatar', 3), pre('animacion', 2), pre('ilustrad', 3), ex('marcio', 5),
-      ex('chat', 1), fr('marcianito', 5),
-    ],
-    respuesta:
-      '¡Como yo! 😄 Creamos un personaje ilustrado y animado para tu web o tu sistema: saluda, guía a tus clientes, responde lo de siempre y los pasa con una persona cuando hace falta.',
-    seccion: 'servicio-asistentes',
-    whatsapp: 'Hola MSG Soluciones Digitales, quiero un asistente para mi web o sistema.',
-    precioId: 'asistentes',
-    relacionados: ['bots', 'identidad', 'precio'],
-  },
-  {
     id: 'productos',
     boton: 'Productos propios',
     enGrilla: true,
@@ -268,7 +251,7 @@ export const TEMAS: Tema[] = [
       fr('que tecnologias', 5),
     ],
     respuesta:
-      'MSG Soluciones Digitales trabaja en remoto desde Rosario, Santa Fe. Trabajamos software a medida, automatización, ciberseguridad y electrónica y machine learning. En Nosotros está el equipo y en Tecnologías, con qué trabajamos.',
+      'MSG Soluciones Digitales la fundó María Sofía Genta y trabaja en remoto desde Rosario, Santa Fe, con un equipo formado por profesionales. Diseñamos el software de tu sistema y, si vemos que es viable, también desarrollamos el hardware. En Quiénes somos hay más detalle.',
     seccion: 'sobre-nosotros',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero saber más sobre ustedes y su equipo.',
     relacionados: ['proyectos', 'diagnostico', 'persona'],
@@ -341,7 +324,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'soporte-tecnico',
-    boton: '🛠️ Soporte técnico',
+    boton: ' Soporte técnico',
     enGrilla: true,
     canal: 'soporte',
     patrones: [
@@ -352,7 +335,7 @@ export const TEMAS: Tema[] = [
       fr('soy cliente', 5),
     ],
     respuesta:
-      'Soporte técnico para clientes 🛠️\nContame qué sistema es (web, bot, CRM, Golondrina, CHAJÁ…) y qué pasa. Escribile directo a soporte por WhatsApp.',
+      'Soporte técnico para clientes\nContame qué sistema es (web, bot, CRM, Golondrina, CHAJÁ…) y qué pasa. Escribile directo a soporte por WhatsApp.',
     seccion: 'soporte',
     whatsapp: 'Hola MSG Soluciones Digitales, soy cliente y necesito soporte técnico. Sistema: ___ · Qué pasa: ___',
     relacionados: ['soporte', 'persona'],
@@ -369,7 +352,7 @@ export const TEMAS: Tema[] = [
       fr('donde los encuentro', 5),
     ],
     respuesta:
-      '¡Claro! Escribinos por WhatsApp o por e-mail y te responde una persona del equipo. Tu consulta no molesta 😉',
+      '¡Claro! Escribinos por WhatsApp o por e-mail y te responde una persona del equipo. Tu consulta no molesta',
     seccion: 'contacto',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero hacerles una consulta.',
     relacionados: ['diagnostico'],
@@ -397,17 +380,17 @@ export const INTENCIONES: Intencion[] = [
   {
     id: 'saludo',
     patrones: [ex('hola', 5), ex('holis', 5), ex('buenas', 5), fr('buen dia', 5), fr('buenas tardes', 5), fr('buenas noches', 5), ex('hey', 4), ex('que tal', 4)],
-    respuesta: 'Hola. Contame qué necesitás resolver en tu negocio, o elegí una opción de acá abajo.',
+    respuesta: 'Hola. Todo gran proyecto empieza con un mensaje: contame qué necesitás resolver, o elegí una opción de acá abajo.',
   },
   {
     id: 'gracias',
     patrones: [pre('gracias', 5), fr('muchas gracias', 5), ex('genial', 4), pre('barbaro', 4), ex('joya', 4), ex('perfecto', 3), ex('buenisimo', 4)],
-    respuesta: '¡De nada! 😄 Si querés seguir, puedo contarte de otro tema o pasarte con una persona del equipo.',
+    respuesta: 'De nada. Si querés seguir, puedo contarte de otro tema o pasarte con una persona del equipo.',
   },
   {
     id: 'despedida',
     patrones: [ex('chau', 5), ex('adios', 5), fr('hasta luego', 5), fr('nos vemos', 4), ex('saludos', 3)],
-    respuesta: '¡Hasta luego! Cuando quieras volvés a abrir el chat, o nos escribís por WhatsApp. 🛸',
+    respuesta: 'Hasta luego. Cuando quieras volvés a abrir el chat, o nos escribís por WhatsApp.',
   },
   {
     id: 'quien-sos',
