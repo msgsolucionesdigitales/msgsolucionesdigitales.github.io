@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { ListaSecciones, SeccionesCelu } from './components/inicio/ListaSecciones';
 import React, { Suspense, lazy } from 'react';
 import { ProductosPropios } from './components/ProductosPropios';
 import { ServicesSection } from './components/ServicesSection';
@@ -100,9 +101,12 @@ export default function App() {
       <FondoColor />
       {/* Página tradicional: menú arriba, secciones y pie */}
       <Navbar />
+      {/* Menú de secciones: fijo a la izquierda en compu; en el celu se abre con el botón de la cabecera */}
+      <ListaSecciones />
+      <SeccionesCelu />
 
       {/* En pantallas de más de 1300 px el contenido mantiene ese ancho, centrado (se ve igual en todos los monitores). */}
-      <main className="flex-1 w-full max-w-[1300px] mx-auto">
+      <main className="flex-1 w-full max-w-[1300px] mx-auto lg:pl-60">
         {ruta === '/' ? (
           <>
             <HeroCorto />

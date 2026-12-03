@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight, ChevronDown, ArrowRight } from 'lucide-react';
-import { TecnorosLogo } from './TecnorosLogo';
+import { LogoMSG } from './TecnorosLogo';
+import { EVENTO_SECCIONES } from './inicio/ListaSecciones';
 import { SERVICES } from './ServicesSection';
 import { PRODUCTOS } from './ProductosPropios';
 import { PROJECTS_DATA } from './PortfolioSection';
@@ -200,7 +201,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               className="flex items-center gap-2.5 sm:gap-3.5 group py-1"
             >
               <div className="relative group-hover:scale-105 transition-transform duration-200 shrink-0">
-                <TecnorosLogo className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-[0_0_14px_rgba(59,123,255,0.4)]" />
+                <LogoMSG className="h-12 sm:h-14 w-auto" />
               </div>
               <div className="flex flex-col justify-center">
               </div>
@@ -208,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </div>
 
           {/* Zone 2: nav links; Servicios, Productos propios y Proyectos despliegan su lista */}
-          <nav ref={navRef} className="hidden xl:flex items-center gap-2.5 2xl:gap-5 text-[12.5px] 2xl:text-sm font-medium text-slate-300">
+          <nav ref={navRef} hidden className="hidden items-center gap-2.5 2xl:gap-5 text-[12.5px] 2xl:text-sm font-medium text-slate-300">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               const underline = isActive && (
@@ -342,14 +343,12 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </div>
 
           {/* Mobile menu trigger */}
-          <div className="flex items-center gap-1.5 xl:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={() => window.dispatchEvent(new Event(EVENTO_SECCIONES))}
               className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="menu-movil"
+              aria-label="Abrir el menú de secciones"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -358,7 +357,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
       </div>
 
       {/* Menú del celular: una lista simple de páginas, cada una con una línea que dice qué hay */}
-      {mobileMenuOpen && (
+      {false && mobileMenuOpen && (
         <nav id="menu-movil" aria-label="Menú principal" className="xl:hidden bg-[#06080D] border-b border-slate-800 px-4 pt-3 pb-6 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
           <ul className="space-y-1">
             {MENU_MOVIL.map(({ ruta: r, titulo, linea, hash }) => (

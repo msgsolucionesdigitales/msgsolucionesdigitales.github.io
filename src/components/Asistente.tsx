@@ -6,7 +6,8 @@ import { TecnorosContactIcon } from './TecnorosContactIcon';
 import { Marcianito } from './Marcianito';
 
 // Marcio, el asistente flotante, con su diseño sobrio.
-const MARCIO_VISIBLE: boolean = true;
+// El personaje flotante ya no se muestra: el chat de ayuda se abre con el botón del logo.
+const MARCIO_VISIBLE: boolean = false;
 
 import { EV_CHAT_MARCIO, EV_ESTADO } from '../asistentes/eventos';
 import { whatsappLink, gmailLink, ventasMailto, soporteWhatsappLink, mailtoLink, gmailPara, SOPORTE_EMAIL } from '../data/contact';
@@ -18,7 +19,7 @@ import { responder, respuestaDeTema, esModificador, temasDeGrilla, temaPorId, ha
 // Acá sólo queda la pantalla: no guarda nada y deriva a WhatsApp o e-mail.
 
 const SALUDO =
-  'Hola, soy Marcio, el asistente de MSG Soluciones Digitales. Contame qué querés resolver en tu negocio, o elegí una opción:';
+  'Hola, soy el asistente de MSG Soluciones Digitales. Contame qué querés resolver en tu negocio, o elegí una opción:';
 
 interface Mensaje {
   id: number;
@@ -368,10 +369,10 @@ const abrirVentanaMarcio = async (lado: Lado | null): Promise<VentanaMarcio | nu
     win = window.open('', 'marcio-msg', `popup=yes,width=${ancho},height=${alto},left=${Math.round(x)},top=${Math.round(y)}`);
     if (!win) return null;
     win.document.open();
-    win.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Marcio · MSG Soluciones Digitales</title></head><body></body></html>');
+    win.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Asistente · MSG Soluciones Digitales</title></head><body></body></html>');
     win.document.close();
   }
-  win.document.title = 'Marcio · MSG Soluciones Digitales';
+  win.document.title = 'Asistente · MSG Soluciones Digitales';
   copiarEstilos(win.document);
   const b = win.document.body;
   b.style.margin = '0';
@@ -461,7 +462,7 @@ export const Asistente: React.FC = () => {
   const [ocultoPor3D, setOcultoPor3D] = useState(false);
   const [ocultoPorDemo, setOcultoPorDemo] = useState(false);
   const [truco, setTruco] = useState<{ nombre: string; n: number }>({ nombre: '', n: 0 });
-  const [frase, setFrase] = useState('Hola, soy Marcio. ¿En qué te ayudo?');
+  const [frase, setFrase] = useState('Hola. ¿En qué te ayudo?');
 
   // Detección automática: Cuando el usuario está personalizando el robot o producto (sección 3D activa),
   // Marcio se oculta automáticamente para dejar despejada toda la vista y los controles.
@@ -818,7 +819,7 @@ export const Asistente: React.FC = () => {
   return (
     <>
       <style>{KEYFRAMES}</style>
-      {MARCIO_VISIBLE && abierto && (
+      {abierto && (
         <div
           role="dialog"
           aria-label="Asistente de MSG Soluciones Digitales"
@@ -992,7 +993,7 @@ export const Asistente: React.FC = () => {
 
           {/* Región para lectores de pantalla: anuncia sólo la última respuesta. */}
           <p className="sr-only" aria-live="polite" aria-atomic="true">
-            {pensando ? 'Marcio está escribiendo…' : (ultimoDelBot?.texto ?? '')}
+            {pensando ? 'Escribiendo…' : (ultimoDelBot?.texto ?? '')}
           </p>
 
           <form onSubmit={enviar} className="flex items-center gap-2 px-3 py-3 border-t border-slate-800">
@@ -1005,7 +1006,7 @@ export const Asistente: React.FC = () => {
               type="text"
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
-              placeholder={pensando ? 'Marcio está escribiendo…' : 'Escribí tu pregunta…'}
+              placeholder={pensando ? 'Escribiendo…' : 'Escribí tu pregunta…'}
               autoComplete="off"
               disabled={pensando}
               className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 disabled:opacity-60"
@@ -1140,11 +1141,11 @@ export const Asistente: React.FC = () => {
         </div>
       )}
 
-      {/* Si Marcio está en otra pantalla, acá queda un aviso con una cruz para traerlo de vuelta. */}
+      {/* Si El asistente está en otra pantalla, acá queda un aviso con una cruz para traerlo de vuelta. */}
       {ventana && (
         <div className="fixed z-[64] right-4 sm:right-6 bottom-24 sm:bottom-28 flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-full bg-[#06080D]/95 border border-cyan-500/40 shadow-xl text-xs text-slate-200">
-          <MonitorUp className="w-3.5 h-3.5 text-cyan-300" /> Marcio está en otra pantalla
-          <button type="button" onClick={() => { volverDeLaVentana(); setMarcioOculto(false); }} aria-label="Traer a Marcio de vuelta" title="Traer a Marcio de vuelta" className="p-1 rounded-full bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">
+          <MonitorUp className="w-3.5 h-3.5 text-cyan-300" /> El asistente está en otra pantalla
+          <button type="button" onClick={() => { volverDeLaVentana(); setMarcioOculto(false); }} aria-label="Traer al asistente de vuelta" title="Traer a Marcio de vuelta" className="p-1 rounded-full bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -1161,7 +1162,7 @@ export const Asistente: React.FC = () => {
             <button
               type="button"
               onClick={hacerTruco}
-              aria-label="Marcio: tocalo para que haga un truco"
+              aria-label="Asistente de MSG Soluciones Digitales"
               className="cursor-pointer bg-transparent border-0 p-0"
             >
               <span className="block motion-safe:animate-[marcio-flota_3.5s_ease-in-out_infinite]">

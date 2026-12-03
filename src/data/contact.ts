@@ -16,8 +16,8 @@ export const REDES = {
 
 // Ventas y soporte usan la misma casilla.
 export const HAY_MAIL = true;
-export const VENTAS_EMAIL = 'msgsolucionesdigitales@yahoo.com';
-export const SOPORTE_EMAIL = 'msgsolucionesdigitales@yahoo.com';
+export const VENTAS_EMAIL = 'msgsolucionesdigitales@gmail.com';
+export const SOPORTE_EMAIL = 'msgsolucionesdigitales@gmail.com';
 // «Trabajá con nosotros»: abre un mail a la misma casilla.
 export const TRABAJA_MAILTO = `mailto:${VENTAS_EMAIL}?subject=${encodeURIComponent('Quiero trabajar con MSG Soluciones Digitales')}&body=${encodeURIComponent('Hola, me gustaría sumarme al equipo. Les cuento sobre mí: ')}`;
 

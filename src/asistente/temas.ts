@@ -430,7 +430,7 @@ export const INTENCIONES: Intencion[] = [
     id: 'quien-sos',
     patrones: [fr('quien sos', 5), fr('sos un bot', 5), fr('sos humano', 5), fr('eres un bot', 5), fr('sos real', 4), fr('como te llamas', 5), fr('quien eres', 5)],
     respuesta:
-      'Soy Marcio, el asistente automático de MSG Soluciones Digitales. No soy una persona: respondo con información preparada del sitio. Si querés hablar con alguien del equipo, te paso por WhatsApp o e-mail.',
+      'Soy el asistente automático de MSG Soluciones Digitales. No soy una persona: respondo con información preparada del sitio. Si querés hablar con alguien del equipo, te paso por WhatsApp o e-mail.',
   },
   {
     id: 'afirmacion',

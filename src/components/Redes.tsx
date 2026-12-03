@@ -3,14 +3,14 @@ import { Instagram, Linkedin } from 'lucide-react';
 import { REDES } from '../data/contact';
 
 export const LISTA_REDES = [
-  { nombre: 'Instagram', href: REDES.instagram, icon: Instagram, color: 'text-pink-400' },
-  { nombre: 'LinkedIn', href: REDES.linkedin, icon: Linkedin, color: 'text-[#4DA3FF]' },
+  { nombre: 'Instagram', href: REDES.instagram, icon: Instagram, color: '', tinta: '#E1306C' },
+  { nombre: 'LinkedIn', href: REDES.linkedin, icon: Linkedin, color: 'text-[#4DA3FF]', tinta: undefined as string | undefined },
 ];
 
 // Fila de botones "Seguinos" con las redes de MSG Soluciones Digitales
 export const BotonesRedes: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div className={`flex flex-wrap items-center justify-center gap-2.5 ${className}`}>
-    {LISTA_REDES.map(({ nombre, href, icon: Icon, color }) => (
+    {LISTA_REDES.map(({ nombre, href, icon: Icon, color, tinta }) => (
       <a
         key={nombre}
         href={href}
@@ -20,7 +20,7 @@ export const BotonesRedes: React.FC<{ className?: string }> = ({ className = '' 
         title={nombre}
         className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-slate-900/80 border border-slate-700 hover:border-cyan-500/50 hover:bg-slate-800 transition-colors"
       >
-        <Icon className={`w-5 h-5 shrink-0 ${color}`} />
+        <Icon className={`w-5 h-5 shrink-0 ${color}`} style={tinta ? { color: tinta } : undefined} />
       </a>
     ))}
   </div>
