@@ -22,6 +22,6 @@ export const GolondrinaLogo: React.FC<Props> = ({ className, title = 'Golondrina
     {/* golondrina en vuelo: alas abiertas y cola en horquilla */}
     <path d="M12 38 C26 36 38 40 47 49 C52 40 62 30 84 26 C74 36 66 46 62 56 L80 78 L60 64 L56 84 L50 62 C40 52 26 44 12 38 Z" fill="#FFFFFF" />
     <circle cx="57" cy="45" r="2.6" fill="#0B1F3A" />
-    <path d="M62 40 L72 39 L64 45 Z" fill="#2ED67E" />
+    <path d="M62 40 L72 39 L64 45 Z" fill="#FFC928" />
   </svg>
 );

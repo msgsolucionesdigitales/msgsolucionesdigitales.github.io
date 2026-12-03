@@ -197,9 +197,9 @@ export const BillingModule: React.FC = () => {
               role="tab"
               aria-selected={paso === i}
               onClick={() => setPaso(i)}
-              className={`flex items-center justify-center gap-2 px-3 py-3 rounded-xl border text-sm font-bold cursor-pointer ${paso === i ? 'bg-amber-400 border-amber-400 text-slate-950' : 'bg-slate-950 border-slate-700 text-slate-200 hover:border-amber-400'}`}
+              className={`flex items-center justify-center gap-2 px-3 py-3 rounded-xl border text-sm font-bold cursor-pointer ${paso === i ? 'bg-accion-400 border-accion-400 text-slate-950' : 'bg-slate-950 border-slate-700 text-slate-200 hover:border-accion-400'}`}
             >
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${paso === i ? 'bg-slate-950 text-amber-400' : 'bg-slate-800 text-white'}`}>{i + 1}</span>
+              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${paso === i ? 'bg-slate-950 text-accion-400' : 'bg-slate-800 text-white'}`}>{i + 1}</span>
               {nombre}
             </button>
           ))}
@@ -491,9 +491,9 @@ export const BillingModule: React.FC = () => {
             <div className="flex items-center justify-between gap-3">
               <button type="button" onClick={() => setPaso((x) => Math.max(0, x - 1))} disabled={paso === 0} className="px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-bold text-white disabled:opacity-30 hover:border-white cursor-pointer disabled:cursor-default">← Anterior</button>
               {paso < 2 ? (
-                <button type="button" onClick={() => setPaso((x) => x + 1)} className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-sm font-bold text-slate-950 cursor-pointer">Siguiente →</button>
+                <button type="button" onClick={() => setPaso((x) => x + 1)} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Siguiente →</button>
               ) : (
-                <button type="button" onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-sm font-bold text-slate-950 cursor-pointer">Ver el resumen ↓</button>
+                <button type="button" onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Ver el resumen ↓</button>
               )}
             </div>
 
@@ -501,7 +501,7 @@ export const BillingModule: React.FC = () => {
 
           {/* Columna Derecha: Ticket de Inversión Fijo */}
           {/* data-sin-asistente: Marcio se corre si queda encima del ticket (tapaba el botón de pedir presupuesto) */}
-          <div id="ticket-presupuesto" data-sin-asistente className="scroll-mt-24 p-6 rounded-3xl bg-slate-950 border-2 border-amber-400">
+          <div id="ticket-presupuesto" data-sin-asistente className="scroll-mt-24 p-6 rounded-3xl bg-slate-950 border-2 border-accion-400">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono">
                 <Sparkles className="w-4 h-4" />
@@ -672,7 +672,7 @@ export const BillingModule: React.FC = () => {
               {mensualTotal > 0 ? ` + $${mensualTotal.toLocaleString('es-AR')}/mes` : ''}
             </span>
           </span>
-          <span className="text-xs font-bold text-slate-950 bg-amber-400 px-2.5 py-1.5 rounded-lg shrink-0">Ver</span>
+          <span className="text-xs font-bold text-slate-950 bg-accion-400 px-2.5 py-1.5 rounded-lg shrink-0">Ver</span>
         </button>
       )}
     </section>

@@ -344,7 +344,7 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSendFormWhatsApp}
-                  className="px-5 py-3 rounded-xl border border-white/40 hover:border-amber-400 text-white font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="px-5 py-3 rounded-xl border border-white/40 hover:border-accion-400 text-white font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                   title="Abre WhatsApp con tu nombre, e-mail y consulta pre-cargados"
                 >
                   <MessageCircle className="w-4 h-4 fill-emerald-400/20" />
@@ -354,7 +354,7 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSendFormEmail}
-                  className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                   title="Abre Gmail con tu nombre, e-mail y consulta pre-cargados"
                 >
                   <Send className="w-4 h-4 fill-slate-950" />

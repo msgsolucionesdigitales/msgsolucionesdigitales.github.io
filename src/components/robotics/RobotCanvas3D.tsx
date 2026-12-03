@@ -712,7 +712,7 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
         <div className="hidden xl:flex absolute top-3 left-3 z-10 flex-col gap-1 max-w-[230px] p-2 rounded-xl bg-slate-900/90 border border-slate-800/90 backdrop-blur-md shadow-xl text-xs font-mono">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className={`w-2.5 h-2.5 rounded-full ${config.isEmergencyStop ? 'bg-red-500 animate-ping' : config.isSimulatingMotion ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
+              <span className={`w-2.5 h-2.5 rounded-full ${config.isEmergencyStop ? 'bg-red-500 animate-ping' : config.isSimulatingMotion ? 'bg-emerald-400 animate-pulse' : 'bg-accion-400'}`} />
               <span className="font-bold text-white text-xs sm:text-xs">
                 {config.isEmergencyStop
                   ? 'PARADA SIL2 ACTIVADA'

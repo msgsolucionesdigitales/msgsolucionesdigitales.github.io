@@ -328,7 +328,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             <a
               href="#facturacion"
               onClick={(e) => handleLinkClick(e, '#facturacion')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 2xl:px-4 2xl:py-2 text-xs font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 2xl:px-4 2xl:py-2 text-xs font-semibold text-slate-950 bg-accion-400 hover:bg-accion-300 rounded-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0"
             >
               <span>Cotizar</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

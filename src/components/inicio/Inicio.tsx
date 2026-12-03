@@ -43,14 +43,14 @@ export const HeroCorto: React.FC = () => (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] items-center">
       <div className="min-w-0">
         <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl xl:text-[2.75rem] font-bold tracking-tight text-white leading-[1.1] sm:whitespace-nowrap">
-          Todo gran proyecto<br />empieza con un mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-amber-400 align-baseline" aria-hidden="true" />
+          Todo gran proyecto<br />empieza con un mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-accion-400 align-baseline" aria-hidden="true" />
         </h1>
         <p className="mt-4 font-mono text-base sm:text-xl text-cyan-200 underline underline-offset-8 decoration-cyan-200/60">&gt; escribinos y lo convertimos en software</p>
         <p className="mt-6 text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
           Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold">
+          <a href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold">
             Escribinos <ArrowRight className="w-4 h-4" />
           </a>
           <button type="button" onClick={() => navegar('/servicios')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/40 hover:border-white text-white font-semibold cursor-pointer">
@@ -175,7 +175,7 @@ export const QueHacemos: React.FC = () => (
             <div className="flex flex-wrap gap-3">
               <a
                 href="/presupuesto"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold hover:bg-cyan-300 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold hover:bg-cyan-300 transition-colors"
               >
                 Cotizá ahora <ArrowRight className="w-4 h-4" />
               </a>

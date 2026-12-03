@@ -384,7 +384,7 @@ export const ProductosPropios: React.FC = () => {
                       <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queEs}</li>
                       <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queHace}</li>
                     </ul>
-                    <button type="button" onClick={() => handleSelectCard(p.id)} className="mt-5 self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold cursor-pointer">
+                    <button type="button" onClick={() => handleSelectCard(p.id)} className="mt-5 self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold cursor-pointer">
                       {boton} <span aria-hidden="true">→</span>
                     </button>
                   </div>
@@ -408,7 +408,7 @@ export const ProductosPropios: React.FC = () => {
                   <h3 className="text-lg font-bold text-white leading-snug">{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
                   <p className="mt-0.5 text-[15px] text-slate-300 leading-snug">{prod.queEs} {prod.queHace}</p>
                 </div>
-                <button type="button" onClick={() => handleSelectCard(prod.id)} className="self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-amber-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
+                <button type="button" onClick={() => handleSelectCard(prod.id)} className="self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-accion-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
                   {prod.id === 'mostrador-chatbot' ? 'Verlo funcionando' : 'Verlo en 3D'} <span aria-hidden="true">→</span>
                 </button>
               </li>
