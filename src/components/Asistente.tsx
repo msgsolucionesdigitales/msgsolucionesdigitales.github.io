@@ -816,8 +816,15 @@ export const Asistente: React.FC = () => {
   useEffect(() => {
     if (!soporteAbierto) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSoporteAbierto(false); };
+    // Un clic en cualquier otro lado lo cierra (menos en el botón que lo abre).
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as Element | null;
+      if (t?.closest('#panel-soporte, #boton-soporte')) return;
+      setSoporteAbierto(false);
+    };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    const id = window.setTimeout(() => document.addEventListener('click', onClick), 0);
+    return () => { window.clearTimeout(id); document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick); };
   }, [soporteAbierto]);
   // Lo último que dijo Marcio, para que el lector de pantalla anuncie sólo eso
   // y no relea toda la conversación cada vez que llega un mensaje.

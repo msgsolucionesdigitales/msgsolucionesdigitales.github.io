@@ -12,11 +12,11 @@ export const Combos: React.FC<{ id?: string }> = ({ id = 'combos' }) => (
       <h2 className="mt-1.5 text-xl sm:text-2xl font-extrabold text-white tracking-tight">Juntos te salen menos</h2>
       <p className="mt-2 text-base sm:text-lg text-slate-400 max-w-2xl"><span className="sm:hidden">Deslizá para ver los 4. </span>Elegí un combo. El precio final lo confirmamos en el diagnóstico inicial gratuito.</p>
 
-      <ul className="mt-8 -mx-5 px-5 scroll-px-5 sm:mx-0 sm:px-0 sm:scroll-px-0 pt-3 flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar">
+      <ul className="mt-8 -mx-5 px-5 scroll-px-5 sm:mx-0 sm:px-0 sm:scroll-px-0 pt-3 flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-5xl overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar">
         {COMBOS.map((c) => (
           <li
             key={c.id}
-            className={`relative shrink-0 w-[72%] sm:w-auto snap-start flex flex-col p-4 rounded-2xl border ${
+            className={`relative shrink-0 w-[62%] sm:w-auto snap-start flex flex-col p-3 rounded-xl border ${
               c.destacado ? 'bg-gradient-to-b from-cyan-950/50 to-slate-950 border-cyan-400/70 ring-1 ring-cyan-400/30' : 'bg-slate-900/80 border-slate-800'
             }`}
           >
@@ -25,17 +25,17 @@ export const Combos: React.FC<{ id?: string }> = ({ id = 'combos' }) => (
                 <Sparkles className="w-3.5 h-3.5" /> Recomendado para empezar
               </span>
             )}
-            <h3 className="text-base font-extrabold text-white">{c.nombre}</h3>
+            <h3 className="text-sm font-extrabold text-white">{c.nombre}</h3>
             <p className="mt-0.5 text-xs text-slate-400">{c.para}</p>
-            <p className="mt-2 text-xs text-cyan-100/90 leading-snug p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">{c.siTe}</p>
+            <p className="mt-2 text-[11px] text-cyan-100/90 leading-snug p-2 rounded-lg bg-slate-950/60 border border-slate-800">{c.siTe}</p>
             <ul className="mt-3 space-y-1.5 flex-1">
               {c.incluye.map((i) =>
                 i === 'Diagnóstico inicial gratuito' ? (
-                  <li key={i} className="flex items-center gap-2 text-xs font-bold text-emerald-300">
+                  <li key={i} className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0" /> {i}
                   </li>
                 ) : (
-                  <li key={i} className="flex items-start gap-2 text-xs text-slate-200">
+                  <li key={i} className="flex items-start gap-1.5 text-[11px] text-slate-200">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" /> {i}
                   </li>
                 ),
@@ -44,7 +44,7 @@ export const Combos: React.FC<{ id?: string }> = ({ id = 'combos' }) => (
             <div className="mt-3 pt-3 border-t border-slate-800 tabular-nums">
               <span className="block text-xs text-slate-500 line-through">Por separado {pesos(c.separado)}</span>
               <span className="block text-xs text-slate-400 mt-0.5">Desde</span>
-              <span className="block text-xl font-black text-white">{pesos(c.desde)}</span>
+              <span className="block text-base font-black text-white">{pesos(c.desde)}</span>
               <span className="block mt-1 text-xs font-mono font-bold text-emerald-300">
                 Ahorrás {ahorro(c)}% frente a servicios sueltos
               </span>

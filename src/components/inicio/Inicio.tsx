@@ -44,20 +44,12 @@ export const HeroCorto: React.FC = () => (
   <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
       <div className="min-w-0">
-        <p className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-400 mb-3">
-          Ingeniería de software & automatización · Rosario
-        </p>
-        <h1 className="text-[clamp(2rem,3.9vw,3.3rem)] font-extrabold tracking-tight text-white leading-[1.08]">
-          Todo gran proyecto empieza{' '}
-          <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-blue-400 bg-clip-text text-transparent">
-            con un mensaje
-          </span>
+        <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl xl:text-[2.75rem] font-bold tracking-tight text-white leading-[1.1]">
+          Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-accion-400 align-baseline" aria-hidden="true" /></span>
         </h1>
-        <p className="mt-4 text-lg sm:text-xl font-semibold text-cyan-100">
-          Escribinos y lo convertimos en software que funciona desde el primer día.
-        </p>
-        <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-          Diseñamos el sistema a medida de tu operación. Y si tu proyecto lo requiere, también desarrollamos e instalamos el hardware.
+        <p className="mt-4 font-mono text-base sm:text-xl text-cyan-200 underline underline-offset-8 decoration-cyan-200/60">&gt; escribinos y lo convertimos en software</p>
+        <p className="mt-6 text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
+          Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a
@@ -294,17 +286,17 @@ export const SaberMas: React.FC = () => (
 
 /* ── 6. Contacto rápido ───────────────────────────────────────────────── */
 export const ContactoRapido: React.FC = () => (
-  <section id="contacto-rapido" className="py-8 sm:py-10 border-t border-slate-800/50 scroll-mt-20">
-    <div className="max-w-xl mx-auto px-5 text-center">
+  <section id="contacto-rapido" className="py-6 border-t border-slate-800/50 scroll-mt-20">
+    <div className="max-w-md mx-auto px-5 text-center">
       <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-400">Contacto</span>
-      <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-white">Contanos qué necesitás</h2>
-      <p className="mt-1 text-sm text-slate-400">El diagnóstico es sin costo. Te respondemos en el día.</p>
-      <div className="mt-4 flex flex-col sm:flex-row gap-2.5 justify-center">
+      <h2 className="mt-1 text-lg font-bold text-white">Contanos qué necesitás</h2>
+      <p className="mt-0.5 text-xs text-slate-400">El diagnóstico es sin costo. Te respondemos en el día.</p>
+      <div className="mt-3 flex flex-col sm:flex-row gap-2 justify-center">
         <a
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold"
+          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-accion-400 hover:bg-accion-300 text-slate-950 text-xs font-bold"
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
@@ -312,7 +304,7 @@ export const ContactoRapido: React.FC = () => (
           href={ventasMailto('Consulta desde MSG Soluciones Digitales', 'Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold"
+          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs font-semibold"
         >
           <Mail className="w-4 h-4 text-cyan-300" /> {VENTAS_EMAIL}
         </a>

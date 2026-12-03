@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { href: '/nosotros#como-trabajamos', label: 'Cómo trabajamos' },
   { href: '/presupuesto', label: 'Presupuesto' },
   { href: '/nosotros', label: 'Nosotros' },
-  { href: '/tecnologias', label: 'Tecnologías' },
   { href: '/blog', label: 'Blog' },
   { href: '/contacto', label: 'Contacto' },
 ];

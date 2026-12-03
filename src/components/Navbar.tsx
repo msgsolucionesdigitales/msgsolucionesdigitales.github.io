@@ -195,14 +195,14 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 MSG <span className="text-cyan-400">Soluciones</span>
               </span>
               <span className="hidden sm:block text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 mt-0.5 whitespace-nowrap">
-                Digitales · Rosario
+                Digitales
               </span>
             </span>
           </a>
           </div>
 
           {/* Zone 2: Primary Desktop Navigation */}
-          <nav ref={navRef} aria-label="Navegación principal" className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-slate-300">
+          <nav ref={navRef} aria-label="Navegación principal" className="hidden items-center gap-5 xl:gap-7 text-sm font-medium text-slate-300">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               const underline = isActive && (
