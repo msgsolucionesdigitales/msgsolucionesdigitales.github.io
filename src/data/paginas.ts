@@ -19,6 +19,7 @@ export const META_PAGINAS: Record<Exclude<Ruta, '/'>, { titulo: string; descripc
   '/tecnologias': { titulo: 'Tecnologías', descripcion: 'Las tecnologías con las que trabajamos.' },
   '/nosotros': { titulo: 'Nosotros', descripcion: 'María Sofía Genta, fundadora y Técnica Superior en Análisis Funcional de Sistemas Informáticos, desde Rosario: ciberseguridad, QA, automatización, electrónica y machine learning.' },
   '/contacto': { titulo: 'Contacto', descripcion: 'Contanos qué necesitás por WhatsApp o e-mail. El diagnóstico es sin costo.' },
+  '/robotica': { titulo: 'Robótica', descripcion: 'Diseñamos el software de tu sistema y, si es viable, también desarrollamos el hardware. Armá tu robot y probalo en 3D.' },
   '/blog': { titulo: 'Blog', descripcion: 'Notas cortas y prácticas para tu negocio: automatización, ciberseguridad y más.' },
 };
 

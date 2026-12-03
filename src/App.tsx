@@ -4,7 +4,7 @@
  */
 
 import { ListaSecciones, SeccionesCelu } from './components/inicio/ListaSecciones';
-import React, { Suspense } from 'react';
+import React, { Suspense, lazy } from 'react';
 import { ProductosPropios } from './components/ProductosPropios';
 import { ServicesSection } from './components/ServicesSection';
 import { AboutSection } from './components/AboutSection';
@@ -38,6 +38,9 @@ const Cargando: React.FC = () => (
 
 // El inicio es un resumen corto; cada tema largo tiene su propia página.
 // Títulos y descripciones viven en data/paginas.ts (los usa también el build).
+// El estudio de robótica arrastra three.js: se descarga solo al entrar a /robotica
+const RobotStudioSection = lazy(() => import('./components/robotics/RobotStudioSection').then((m) => ({ default: m.RobotStudioSection })));
+
 const CONTENIDO: Record<Exclude<Ruta, '/'>, React.ReactNode> = {
   '/servicios': <ServicesSection />,
   '/productos': <ProductosPropios />,
@@ -47,6 +50,19 @@ const CONTENIDO: Record<Exclude<Ruta, '/'>, React.ReactNode> = {
   // Quiénes somos incluye Cómo trabajamos.
   '/nosotros': <><AboutSection /><HowWeWorkSection /></>,
   '/contacto': <ContactSection />,
+  '/robotica': (
+    <>
+      <section className="pt-4 pb-2">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <p className="text-xs font-mono uppercase tracking-[0.18em] text-amber-300">Robótica</p>
+          <p className="mt-2 text-xl sm:text-2xl font-bold text-white leading-snug max-w-3xl">
+            Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
+          </p>
+        </div>
+      </section>
+      <RobotStudioSection />
+    </>
+  ),
   '/blog': <Blog />,
 };
 

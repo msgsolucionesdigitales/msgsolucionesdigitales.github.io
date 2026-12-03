@@ -1,6 +1,6 @@
 // Menú de secciones móvil: en pantallas chicas se abre desde el botón de la cabecera.
 import React, { useEffect, useState } from 'react';
-import { Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
+import { Bot, Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
 import { abrirSoporte, navegar, useRuta, type Ruta } from '../../rutas';
 import { TecnorosLogo } from '../TecnorosLogo';
 
@@ -14,6 +14,7 @@ export const SECCIONES: Seccion[] = [
   { texto: 'Inicio', ruta: '/', icono: Home },
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
   { texto: 'Productos y demos', ruta: '/productos', icono: Package },
+  { texto: 'Robótica', ruta: '/robotica', icono: Bot },
   { texto: 'Proyectos', ruta: '/proyectos', icono: FolderOpen },
   { texto: 'Presupuesto', ruta: '/presupuesto', icono: Calculator },
   { texto: 'Quiénes somos', ruta: '/nosotros', icono: Users },

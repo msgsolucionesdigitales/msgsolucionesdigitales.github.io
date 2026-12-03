@@ -44,13 +44,10 @@ export const HeroCorto: React.FC = () => (
   <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
       <div className="min-w-0">
-        <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl xl:text-[2.75rem] font-bold tracking-tight text-white leading-[1.1]">
+        <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl lg:text-[1.9rem] xl:text-[2.4rem] font-bold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
           Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-accion-400 align-baseline" aria-hidden="true" /></span>
         </h1>
-        <p className="mt-4 font-mono text-base sm:text-xl text-cyan-200 underline underline-offset-8 decoration-cyan-200/60">&gt; escribinos y lo convertimos en software</p>
-        <p className="mt-6 text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
-          Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
-        </p>
+        <p className="mt-4 font-mono text-base sm:text-xl text-white underline underline-offset-8 decoration-white/60">&gt; escribinos y lo convertimos en software</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a
             href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}

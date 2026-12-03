@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react';
 // Cada ruta tiene su propio HTML generado al compilar (scripts/generar-paginas.ts) para que el
 // servidor responda 200; cualquier otra dirección cae en 404.html y acá se muestra "no encontrada".
 
-export type Ruta = '/' | '/servicios' | '/productos' | '/proyectos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
+export type Ruta = '/' | '/servicios' | '/productos' | '/robotica' | '/proyectos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
 
-export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/proyectos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
+export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/robotica', '/proyectos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
 
 // Una dirección que no existe. Antes se mostraba la portada y la URL pasaba a "/",
 // así que un link roto parecía andar y nadie se enteraba.
@@ -17,6 +17,8 @@ export type RutaVista = Ruta | typeof NO_ENCONTRADA;
 // Direcciones cortas para compartir por WhatsApp, Instagram o un QR (msgsolucionesdigitales.github.io/golondrina, etc.).
 // Al entrar se cambian por la página real y se baja a la sección.
 export const ATAJOS: Record<string, [Ruta, string]> = {
+  '/robot': ['/robotica', ''],
+  '/disena-tu-robot': ['/robotica', ''],
   '/golondrina': ['/productos', 'aplicaciones-golondrina'],
   '/probar-golondrina': ['/productos', 'aplicaciones-golondrina'],
   '/golondrina-personal': ['/productos', 'golondrina-personal-demo'],
