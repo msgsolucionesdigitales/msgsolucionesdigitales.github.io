@@ -75,7 +75,7 @@ function createHardwareBenchTexture(): THREE.CanvasTexture {
 
 export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
   systemType,
-  filamentColor = '#18181b',
+  filamentColor = '#0B1F3A',
   autoRotate: initialAutoRotate = true,
   colibriMode = 'voice',
   explodedAmount = 0,
@@ -122,8 +122,8 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
     missionModule: 'cargo',
     robotScale: systemType === 'colibri' ? 'micro' : 'compact',
     colorHex: color,
-    accentColorHex: '#1e2430',
-    wheelsColorHex: '#f1f5f9',
+    accentColorHex: '#0B1F3A',
+    wheelsColorHex: '#FFFFFF',
     ledColorHex: systemType === 'tero' ? '#0284c7' : systemType === 'colibri' ? '#3B7BFF' : '#3B7BFF',
     colibriMode: colibriMode,
     metalness: 0.85,

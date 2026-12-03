@@ -4,131 +4,205 @@
    Toda la web usa estas escalas: los acentos (antes cian, verde y celeste) son el azul del logo,
    los degradados terminan en blanco azulado y los fondos son negros. */
 @theme {
-  --color-cyan-50: #EEF4FF;
-  --color-cyan-100: #DCE8FF;
-  --color-cyan-200: #B9D0FF;
-  --color-cyan-300: #8FB3FF;
-  --color-cyan-400: #5E93FF;
+  /* Solo los tres colores del logo: azul #3B7BFF, blanco y azul marino #0B1F3A. */
+  --color-cyan-50: #FFFFFF;
+  --color-cyan-100: #FFFFFF;
+  --color-cyan-200: #FFFFFF;
+  --color-cyan-300: #3B7BFF;
+  --color-cyan-400: #3B7BFF;
   --color-cyan-500: #3B7BFF;
-  --color-cyan-600: #2A63E6;
-  --color-cyan-700: #204FBF;
-  --color-cyan-800: #1B4199;
-  --color-cyan-900: #17357A;
-  --color-cyan-950: #0F224F;
-  --color-sky-50: #EEF4FF;
-  --color-sky-100: #DCE8FF;
-  --color-sky-200: #B9D0FF;
-  --color-sky-300: #8FB3FF;
-  --color-sky-400: #5E93FF;
+  --color-cyan-600: #3B7BFF;
+  --color-cyan-700: #0B1F3A;
+  --color-cyan-800: #0B1F3A;
+  --color-cyan-900: #0B1F3A;
+  --color-cyan-950: #0B1F3A;
+  --color-sky-50: #FFFFFF;
+  --color-sky-100: #FFFFFF;
+  --color-sky-200: #FFFFFF;
+  --color-sky-300: #3B7BFF;
+  --color-sky-400: #3B7BFF;
   --color-sky-500: #3B7BFF;
-  --color-sky-600: #2A63E6;
-  --color-sky-700: #204FBF;
-  --color-sky-800: #1B4199;
-  --color-sky-900: #17357A;
-  --color-sky-950: #0F224F;
-  --color-teal-50: #EEF4FF;
-  --color-teal-100: #DCE8FF;
-  --color-teal-200: #B9D0FF;
-  --color-teal-300: #8FB3FF;
-  --color-teal-400: #5E93FF;
-  --color-teal-500: #3B7BFF;
-  --color-teal-600: #2A63E6;
-  --color-teal-700: #204FBF;
-  --color-teal-800: #1B4199;
-  --color-teal-900: #17357A;
-  --color-teal-950: #0F224F;
-  --color-blue-50: #EEF4FF;
-  --color-blue-100: #DCE8FF;
-  --color-blue-200: #B9D0FF;
-  --color-blue-300: #8FB3FF;
-  --color-blue-400: #5E93FF;
+  --color-sky-600: #3B7BFF;
+  --color-sky-700: #0B1F3A;
+  --color-sky-800: #0B1F3A;
+  --color-sky-900: #0B1F3A;
+  --color-sky-950: #0B1F3A;
+  --color-blue-50: #FFFFFF;
+  --color-blue-100: #FFFFFF;
+  --color-blue-200: #FFFFFF;
+  --color-blue-300: #3B7BFF;
+  --color-blue-400: #3B7BFF;
   --color-blue-500: #3B7BFF;
-  --color-blue-600: #2A63E6;
-  --color-blue-700: #204FBF;
-  --color-blue-800: #1B4199;
-  --color-blue-900: #17357A;
-  --color-blue-950: #0F224F;
-  --color-emerald-50: #EEF4FF;
-  --color-emerald-100: #DCE8FF;
-  --color-emerald-200: #B9D0FF;
-  --color-emerald-300: #8FB3FF;
-  --color-emerald-400: #5E93FF;
-  --color-emerald-500: #3B7BFF;
-  --color-emerald-600: #2A63E6;
-  --color-emerald-700: #204FBF;
-  --color-emerald-800: #1B4199;
-  --color-emerald-900: #17357A;
-  --color-emerald-950: #0F224F;
-  --color-green-50: #EEF4FF;
-  --color-green-100: #DCE8FF;
-  --color-green-200: #B9D0FF;
-  --color-green-300: #8FB3FF;
-  --color-green-400: #5E93FF;
-  --color-green-500: #3B7BFF;
-  --color-green-600: #2A63E6;
-  --color-green-700: #204FBF;
-  --color-green-800: #1B4199;
-  --color-green-900: #17357A;
-  --color-green-950: #0F224F;
-  --color-indigo-50: #EEF4FF;
-  --color-indigo-100: #DCE8FF;
-  --color-indigo-200: #B9D0FF;
-  --color-indigo-300: #8FB3FF;
-  --color-indigo-400: #5E93FF;
+  --color-blue-600: #3B7BFF;
+  --color-blue-700: #0B1F3A;
+  --color-blue-800: #0B1F3A;
+  --color-blue-900: #0B1F3A;
+  --color-blue-950: #0B1F3A;
+  --color-indigo-50: #FFFFFF;
+  --color-indigo-100: #FFFFFF;
+  --color-indigo-200: #FFFFFF;
+  --color-indigo-300: #3B7BFF;
+  --color-indigo-400: #3B7BFF;
   --color-indigo-500: #3B7BFF;
-  --color-indigo-600: #2A63E6;
-  --color-indigo-700: #204FBF;
-  --color-indigo-800: #1B4199;
-  --color-indigo-900: #17357A;
-  --color-indigo-950: #0F224F;
-  --color-violet-50: #F8FAFF;
-  --color-violet-100: #F1F5FF;
-  --color-violet-200: #E3EAFB;
-  --color-violet-300: #CBD7F5;
-  --color-violet-400: #AFC1EE;
-  --color-violet-500: #8FA6E0;
-  --color-violet-600: #6F88C7;
-  --color-violet-700: #566CA3;
-  --color-violet-800: #40527D;
-  --color-violet-900: #2D3A5A;
-  --color-violet-950: #1A2238;
-  --color-purple-50: #F8FAFF;
-  --color-purple-100: #F1F5FF;
-  --color-purple-200: #E3EAFB;
-  --color-purple-300: #CBD7F5;
-  --color-purple-400: #AFC1EE;
-  --color-purple-500: #8FA6E0;
-  --color-purple-600: #6F88C7;
-  --color-purple-700: #566CA3;
-  --color-purple-800: #40527D;
-  --color-purple-900: #2D3A5A;
-  --color-purple-950: #1A2238;
-  --color-fuchsia-50: #F8FAFF;
-  --color-fuchsia-100: #F1F5FF;
-  --color-fuchsia-200: #E3EAFB;
-  --color-fuchsia-300: #CBD7F5;
-  --color-fuchsia-400: #AFC1EE;
-  --color-fuchsia-500: #8FA6E0;
-  --color-fuchsia-600: #6F88C7;
-  --color-fuchsia-700: #566CA3;
-  --color-fuchsia-800: #40527D;
-  --color-fuchsia-900: #2D3A5A;
-  --color-fuchsia-950: #1A2238;
-  --color-pink-50: #F8FAFF;
-  --color-pink-100: #F1F5FF;
-  --color-pink-200: #E3EAFB;
-  --color-pink-300: #CBD7F5;
-  --color-pink-400: #AFC1EE;
-  --color-pink-500: #8FA6E0;
-  --color-pink-600: #6F88C7;
-  --color-pink-700: #566CA3;
-  --color-pink-800: #40527D;
-  --color-pink-900: #2D3A5A;
-  --color-pink-950: #1A2238;
-  --color-slate-950: #081729;
+  --color-indigo-600: #3B7BFF;
+  --color-indigo-700: #0B1F3A;
+  --color-indigo-800: #0B1F3A;
+  --color-indigo-900: #0B1F3A;
+  --color-indigo-950: #0B1F3A;
+  --color-violet-50: #FFFFFF;
+  --color-violet-100: #FFFFFF;
+  --color-violet-200: #FFFFFF;
+  --color-violet-300: #3B7BFF;
+  --color-violet-400: #3B7BFF;
+  --color-violet-500: #3B7BFF;
+  --color-violet-600: #3B7BFF;
+  --color-violet-700: #0B1F3A;
+  --color-violet-800: #0B1F3A;
+  --color-violet-900: #0B1F3A;
+  --color-violet-950: #0B1F3A;
+  --color-purple-50: #FFFFFF;
+  --color-purple-100: #FFFFFF;
+  --color-purple-200: #FFFFFF;
+  --color-purple-300: #3B7BFF;
+  --color-purple-400: #3B7BFF;
+  --color-purple-500: #3B7BFF;
+  --color-purple-600: #3B7BFF;
+  --color-purple-700: #0B1F3A;
+  --color-purple-800: #0B1F3A;
+  --color-purple-900: #0B1F3A;
+  --color-purple-950: #0B1F3A;
+  --color-fuchsia-50: #FFFFFF;
+  --color-fuchsia-100: #FFFFFF;
+  --color-fuchsia-200: #FFFFFF;
+  --color-fuchsia-300: #3B7BFF;
+  --color-fuchsia-400: #3B7BFF;
+  --color-fuchsia-500: #3B7BFF;
+  --color-fuchsia-600: #3B7BFF;
+  --color-fuchsia-700: #0B1F3A;
+  --color-fuchsia-800: #0B1F3A;
+  --color-fuchsia-900: #0B1F3A;
+  --color-fuchsia-950: #0B1F3A;
+  --color-pink-50: #FFFFFF;
+  --color-pink-100: #FFFFFF;
+  --color-pink-200: #FFFFFF;
+  --color-pink-300: #3B7BFF;
+  --color-pink-400: #3B7BFF;
+  --color-pink-500: #3B7BFF;
+  --color-pink-600: #3B7BFF;
+  --color-pink-700: #0B1F3A;
+  --color-pink-800: #0B1F3A;
+  --color-pink-900: #0B1F3A;
+  --color-pink-950: #0B1F3A;
+  --color-teal-50: #FFFFFF;
+  --color-teal-100: #FFFFFF;
+  --color-teal-200: #FFFFFF;
+  --color-teal-300: #3B7BFF;
+  --color-teal-400: #3B7BFF;
+  --color-teal-500: #3B7BFF;
+  --color-teal-600: #3B7BFF;
+  --color-teal-700: #0B1F3A;
+  --color-teal-800: #0B1F3A;
+  --color-teal-900: #0B1F3A;
+  --color-teal-950: #0B1F3A;
+  --color-emerald-50: #FFFFFF;
+  --color-emerald-100: #FFFFFF;
+  --color-emerald-200: #FFFFFF;
+  --color-emerald-300: #3B7BFF;
+  --color-emerald-400: #3B7BFF;
+  --color-emerald-500: #3B7BFF;
+  --color-emerald-600: #3B7BFF;
+  --color-emerald-700: #0B1F3A;
+  --color-emerald-800: #0B1F3A;
+  --color-emerald-900: #0B1F3A;
+  --color-emerald-950: #0B1F3A;
+  --color-green-50: #FFFFFF;
+  --color-green-100: #FFFFFF;
+  --color-green-200: #FFFFFF;
+  --color-green-300: #3B7BFF;
+  --color-green-400: #3B7BFF;
+  --color-green-500: #3B7BFF;
+  --color-green-600: #3B7BFF;
+  --color-green-700: #0B1F3A;
+  --color-green-800: #0B1F3A;
+  --color-green-900: #0B1F3A;
+  --color-green-950: #0B1F3A;
+  --color-lime-50: #FFFFFF;
+  --color-lime-100: #FFFFFF;
+  --color-lime-200: #FFFFFF;
+  --color-lime-300: #3B7BFF;
+  --color-lime-400: #3B7BFF;
+  --color-lime-500: #3B7BFF;
+  --color-lime-600: #3B7BFF;
+  --color-lime-700: #0B1F3A;
+  --color-lime-800: #0B1F3A;
+  --color-lime-900: #0B1F3A;
+  --color-lime-950: #0B1F3A;
+  --color-amber-50: #FFFFFF;
+  --color-amber-100: #FFFFFF;
+  --color-amber-200: #FFFFFF;
+  --color-amber-300: #3B7BFF;
+  --color-amber-400: #3B7BFF;
+  --color-amber-500: #3B7BFF;
+  --color-amber-600: #3B7BFF;
+  --color-amber-700: #0B1F3A;
+  --color-amber-800: #0B1F3A;
+  --color-amber-900: #0B1F3A;
+  --color-amber-950: #0B1F3A;
+  --color-yellow-50: #FFFFFF;
+  --color-yellow-100: #FFFFFF;
+  --color-yellow-200: #FFFFFF;
+  --color-yellow-300: #3B7BFF;
+  --color-yellow-400: #3B7BFF;
+  --color-yellow-500: #3B7BFF;
+  --color-yellow-600: #3B7BFF;
+  --color-yellow-700: #0B1F3A;
+  --color-yellow-800: #0B1F3A;
+  --color-yellow-900: #0B1F3A;
+  --color-yellow-950: #0B1F3A;
+  --color-orange-50: #FFFFFF;
+  --color-orange-100: #FFFFFF;
+  --color-orange-200: #FFFFFF;
+  --color-orange-300: #3B7BFF;
+  --color-orange-400: #3B7BFF;
+  --color-orange-500: #3B7BFF;
+  --color-orange-600: #3B7BFF;
+  --color-orange-700: #0B1F3A;
+  --color-orange-800: #0B1F3A;
+  --color-orange-900: #0B1F3A;
+  --color-orange-950: #0B1F3A;
+  --color-red-50: #FFFFFF;
+  --color-red-100: #FFFFFF;
+  --color-red-200: #FFFFFF;
+  --color-red-300: #3B7BFF;
+  --color-red-400: #3B7BFF;
+  --color-red-500: #3B7BFF;
+  --color-red-600: #3B7BFF;
+  --color-red-700: #0B1F3A;
+  --color-red-800: #0B1F3A;
+  --color-red-900: #0B1F3A;
+  --color-red-950: #0B1F3A;
+  --color-rose-50: #FFFFFF;
+  --color-rose-100: #FFFFFF;
+  --color-rose-200: #FFFFFF;
+  --color-rose-300: #3B7BFF;
+  --color-rose-400: #3B7BFF;
+  --color-rose-500: #3B7BFF;
+  --color-rose-600: #3B7BFF;
+  --color-rose-700: #0B1F3A;
+  --color-rose-800: #0B1F3A;
+  --color-rose-900: #0B1F3A;
+  --color-rose-950: #0B1F3A;
+  --color-slate-50: #FFFFFF;
+  --color-slate-100: #FFFFFF;
+  --color-slate-200: #FFFFFF;
+  --color-slate-300: rgb(255 255 255 / 0.86);
+  --color-slate-400: rgb(255 255 255 / 0.68);
+  --color-slate-500: rgb(255 255 255 / 0.5);
+  --color-slate-600: rgb(255 255 255 / 0.3);
+  --color-slate-700: rgb(255 255 255 / 0.18);
+  --color-slate-800: rgb(255 255 255 / 0.1);
   --color-slate-900: #0F2644;
-  --color-slate-800: #1C3557;
-  --color-slate-700: #2B4770;
+  --color-slate-950: #081729;
 }
 
 @layer base {
@@ -143,14 +217,14 @@
   body {
     font-family: var(--font-sans);
     background-color: #0B1F3A;
-    color: #F8FAFC;
+    color: #FFFFFF;
   }
   code, pre, .font-mono, [class*="font-mono"] {
     font-family: var(--font-mono);
   }
   /* Quien navega con teclado tiene que ver dónde está parado: casi ningún botón o link lo marcaba. */
   :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid #5E93FF;
+    outline: 2px solid #3B7BFF;
     outline-offset: 2px;
   }
   /* Quien pidió menos movimiento en su sistema no recibe scroll animado. */
@@ -189,7 +263,7 @@
   background: #081729;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #0B1F3A;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -225,7 +299,7 @@
     margin: 0;
     padding: 20px;
     background: white !important;
-    color: #0f172a !important;
+    color: #0B1F3A !important;
   }
 }
 
@@ -288,31 +362,9 @@
   animation: flow-line 1.2s linear infinite;
 }
 
-@keyframes text-light-sweep {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
 
 .animate-text-light-sweep {
-  background: linear-gradient(
-    100deg,
-    #5E93FF 0%,
-    #5E93FF 25%,
-    #ffffff 50%,
-    #5E93FF 75%,
-    #a855f7 100%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: text-light-sweep 3.2s ease-in-out infinite;
-  display: inline-block;
-  filter: drop-shadow(0 0 24px rgba(59,123,255, 0.45));
+  color: #3B7BFF;
 }
 
 @keyframes beacon-blink {
@@ -332,11 +384,11 @@
 
 @keyframes crazy-hologram {
   0%, 100% {
-    filter: drop-shadow(0 0 14px #3B7BFF) drop-shadow(0 0 28px #a855f7);
+    filter: drop-shadow(0 0 14px #3B7BFF) drop-shadow(0 0 28px #3B7BFF);
     transform: scale(1);
   }
   25% {
-    filter: drop-shadow(0 0 22px #5E93FF) drop-shadow(0 0 40px #ec4899);
+    filter: drop-shadow(0 0 22px #3B7BFF) drop-shadow(0 0 40px #3B7BFF);
     transform: scale(1.04) rotate(-0.5deg);
   }
   50% {
@@ -344,7 +396,7 @@
     transform: scale(1.07) rotate(0.6deg);
   }
   75% {
-    filter: drop-shadow(0 0 24px #8FA6E0) drop-shadow(0 0 38px #3b82f6);
+    filter: drop-shadow(0 0 24px #3B7BFF) drop-shadow(0 0 38px #3B7BFF);
     transform: scale(1.04) rotate(-0.4deg);
   }
 }

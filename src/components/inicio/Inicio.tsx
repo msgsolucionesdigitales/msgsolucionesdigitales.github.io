@@ -358,6 +358,7 @@ export const ContactoRapido: React.FC = () => (
           <Mail className="w-4 h-4 text-cyan-300" /> {VENTAS_EMAIL}
         </a>
       </div>
+      <p className="mt-4 text-sm text-slate-300">Teléfono y WhatsApp: <a href="https://wa.me/5493413130336" target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-4">+54 9 341 313-0336</a></p>
       <a href="/contacto" className="mt-3 py-1 inline-block text-sm text-cyan-300 underline underline-offset-4">Prefiero personalizar mi mensaje en el formulario</a>
     </div>
   </section>
@@ -365,24 +366,23 @@ export const ContactoRapido: React.FC = () => (
 
 /* ── Cierre de cada página interna ────────────────────────────────────── */
 export const CierrePagina: React.FC = () => (
-  <section className="py-12 sm:py-16 border-t border-slate-800/50">
-    <div className="max-w-3xl mx-auto px-5 text-center">
-      <h2 className="text-2xl sm:text-3xl font-extrabold text-white">¿Lo querés para tu negocio?</h2>
-      <p className="mt-2 text-sm sm:text-base text-slate-400">Contanos qué necesitás y te respondemos en el día.</p>
-      <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+  <section className="py-8 border-t border-slate-800">
+    <div className="max-w-3xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="text-center sm:text-left">
+        <h2 className="text-lg font-bold text-white">¿Lo querés para tu negocio?</h2>
+        <p className="text-sm text-slate-400">Contanos qué necesitás y te respondemos en el día.</p>
+      </div>
+      <div className="flex flex-wrap justify-center gap-2 shrink-0">
         <a
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full sm:w-96 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 font-bold"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-cyan-500 text-white text-sm font-bold"
         >
-          <MessageCircle className="w-4 h-4" /> Enviar por WhatsApp
+          <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
-        <a
-          href="/contacto"
-          className="w-full sm:w-96 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold"
-        >
-          Completar el formulario personalizado
+        <a href="/contacto" className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-white/40 text-white text-sm font-bold">
+          Formulario
         </a>
       </div>
     </div>

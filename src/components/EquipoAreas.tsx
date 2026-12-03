@@ -16,7 +16,7 @@ export const EquipoAreas: React.FC = () => (
             <span className="block text-sm text-slate-300 leading-snug mt-0.5">{f.role}</span>
             <span className="block text-sm text-slate-400 leading-snug">{f.badge}</span>
           </span>
-          {f.linkedin && <Linkedin className="w-5 h-5 text-[#4DA3FF] shrink-0" />}
+          {f.linkedin && <Linkedin className="w-5 h-5 text-[#3B7BFF] shrink-0" />}
         </>
       );
       const clases = 'flex items-center gap-3 p-4 rounded-xl bg-slate-950/60 border border-slate-800 transition-colors group';

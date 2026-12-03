@@ -6,8 +6,8 @@ import { TecnorosContactIcon } from './TecnorosContactIcon';
 import { Marcianito } from './Marcianito';
 
 // Marcio, el asistente flotante, con su diseño sobrio.
-// El personaje flotante ya no se muestra: el chat de ayuda se abre con el botón del logo.
-const MARCIO_VISIBLE: boolean = false;
+// Marcio, el asistente flotante, en su versión sobria.
+const MARCIO_VISIBLE: boolean = true;
 
 import { EV_CHAT_MARCIO, EV_ESTADO } from '../asistentes/eventos';
 import { whatsappLink, gmailLink, ventasMailto, soporteWhatsappLink, mailtoLink, gmailPara, SOPORTE_EMAIL } from '../data/contact';
@@ -462,7 +462,7 @@ export const Asistente: React.FC = () => {
   const [ocultoPor3D, setOcultoPor3D] = useState(false);
   const [ocultoPorDemo, setOcultoPorDemo] = useState(false);
   const [truco, setTruco] = useState<{ nombre: string; n: number }>({ nombre: '', n: 0 });
-  const [frase, setFrase] = useState('Hola. ¿En qué te ayudo?');
+  const [frase, setFrase] = useState('Hola, soy Marcio. ¿En qué te ayudo?');
 
   // Detección automática: Cuando el usuario está personalizando el robot o producto (sección 3D activa),
   // Marcio se oculta automáticamente para dejar despejada toda la vista y los controles.

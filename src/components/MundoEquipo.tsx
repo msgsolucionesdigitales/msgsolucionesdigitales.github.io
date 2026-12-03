@@ -27,7 +27,7 @@ const PersonaConCompu: React.FC<{ emoji: string; className?: string }> = ({ emoj
   }
   const mujer = emoji.startsWith('👩');
   const pelo = mujer ? '#7C4A2D' : '#3B2A1E';
-  const remera = mujer ? '#AFC1EE' : '#5E93FF';
+  const remera = mujer ? '#FFFFFF' : '#3B7BFF';
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
       {/* pelo largo atrás (ella) */}
@@ -40,13 +40,13 @@ const PersonaConCompu: React.FC<{ emoji: string; className?: string }> = ({ emoj
       {/* pelo de arriba */}
       <path d={mujer ? 'M21.5 21c1-8 6-11.5 10.5-11.5S41.5 13 42.5 21c-4-1-8-4-10-7-2 3-6 6-11 7z' : 'M22 20c0-7 4.5-10.5 10-10.5S42 13 42 20c-3-2-6.5-4-10-4s-7 2-10 4z'} fill={pelo} />
       {/* ojos */}
-      <circle cx="28.3" cy="23" r="1.3" fill="#1E293B" />
-      <circle cx="35.7" cy="23" r="1.3" fill="#1E293B" />
+      <circle cx="28.3" cy="23" r="1.3" fill="#0B1F3A" />
+      <circle cx="35.7" cy="23" r="1.3" fill="#0B1F3A" />
       <path d="M29.5 27.2c1.6 1.3 3.4 1.3 5 0" stroke="#B45309" strokeWidth="1.2" fill="none" strokeLinecap="round" />
       {/* la compu enfrente: tapa vista de atrás con el logo, y la base */}
-      <path d="M13 37h38l-3 17H16z" fill="#CBD5E1" />
-      <path d="M13 37h38l-.6 3.4H13.6z" fill="#E2E8F0" />
-      <circle cx="32" cy="46" r="2.6" fill="#5E93FF" />
+      <path d="M13 37h38l-3 17H16z" fill="#FFFFFF" />
+      <path d="M13 37h38l-.6 3.4H13.6z" fill="#FFFFFF" />
+      <circle cx="32" cy="46" r="2.6" fill="#3B7BFF" />
       <rect x="7" y="54" width="50" height="4" rx="2" fill="#94A3B8" />
     </svg>
   );
@@ -60,7 +60,7 @@ const Persona: React.FC<{ f: Founder }> = ({ f }) => {
         <span className="block text-sm font-bold text-white leading-tight">{f.name}</span>
         <span className="block text-xs text-cyan-300 leading-tight mt-0.5">{nombreArea(f.area)} · {f.badge}</span>
       </span>
-      {f.linkedin && <Linkedin className="w-4 h-4 text-[#4DA3FF] shrink-0" />}
+      {f.linkedin && <Linkedin className="w-4 h-4 text-[#3B7BFF] shrink-0" />}
     </>
   );
   const clases = 'flex items-center gap-3 p-2 rounded-xl bg-slate-950/70 border border-slate-800';

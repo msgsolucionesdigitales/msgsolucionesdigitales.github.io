@@ -3,8 +3,8 @@ import { Instagram, Linkedin } from 'lucide-react';
 import { REDES } from '../data/contact';
 
 export const LISTA_REDES = [
-  { nombre: 'Instagram', href: REDES.instagram, icon: Instagram, color: '', tinta: '#E1306C' },
-  { nombre: 'LinkedIn', href: REDES.linkedin, icon: Linkedin, color: 'text-[#4DA3FF]', tinta: undefined as string | undefined },
+  { nombre: 'Instagram', href: REDES.instagram, icon: Instagram, color: '', tinta: '#3B7BFF' },
+  { nombre: 'LinkedIn', href: REDES.linkedin, icon: Linkedin, color: 'text-[#3B7BFF]', tinta: undefined as string | undefined },
 ];
 
 // Fila de botones "Seguinos" con las redes de MSG Soluciones Digitales

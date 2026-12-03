@@ -45,7 +45,7 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
         const globo = new THREE.Mesh(
           new THREE.ExtrudeGeometry(f, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 4, curveSegments: 24 }),
           // Frente blanco sin sombreado, para que no se note el recuadro del texto; canto en el azul del logo.
-          [new THREE.MeshBasicMaterial({ color: 0xffffff }), new THREE.MeshStandardMaterial({ color: 0x3b7bff, roughness: 0.5 })],
+          [new THREE.MeshBasicMaterial({ color: 0xffffff }), new THREE.MeshBasicMaterial({ color: 0x3b7bff })],
         );
         globo.position.z = -0.21;
         logo.add(globo);
@@ -75,7 +75,7 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
         q.quadraticCurveTo(-lado / 2, -lado / 2, -lado / 2 + r, -lado / 2);
         const placa = new THREE.Mesh(
           new THREE.ExtrudeGeometry(q, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3, curveSegments: 16 }),
-          [new THREE.MeshStandardMaterial({ color: 0x0f2c55, roughness: 0.6 }), new THREE.MeshStandardMaterial({ color: 0x3b7bff, roughness: 0.45 })],
+          [new THREE.MeshBasicMaterial({ color: 0x0b1f3a }), new THREE.MeshBasicMaterial({ color: 0x3b7bff })],
         );
         placa.position.z = -0.62;
         logo.add(placa);

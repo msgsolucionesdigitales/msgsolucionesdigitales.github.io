@@ -26,14 +26,14 @@ import { EV_DICE, EV_GESTO, EV_HIZO, abrirAsistente, hechos, repetirTarea, type 
 
 // Colores de los degradés de Tailwind que usa cada asistente (from-… to-…).
 const TW: Record<string, string> = {
-  'cyan-400': '#5E93FF', 'cyan-500': '#3B7BFF', 'sky-400': '#5E93FF', 'sky-500': '#0ea5e9', 'emerald-400': '#5E93FF', 'emerald-500': '#3B7BFF',
-  'teal-400': '#2dd4bf', 'teal-500': '#14b8a6', 'violet-400': '#AFC1EE', 'fuchsia-500': '#d946ef', 'amber-400': '#fbbf24', 'orange-500': '#f97316',
-  'blue-500': '#3b82f6', 'pink-400': '#f472b6', 'rose-500': '#f43f5e', 'lime-400': '#a3e635',
+  'cyan-400': '#3B7BFF', 'cyan-500': '#3B7BFF', 'sky-400': '#3B7BFF', 'sky-500': '#3B7BFF', 'emerald-400': '#3B7BFF', 'emerald-500': '#3B7BFF',
+  'teal-400': '#2dd4bf', 'teal-500': '#3B7BFF', 'violet-400': '#FFFFFF', 'fuchsia-500': '#d946ef', 'amber-400': '#3B7BFF', 'orange-500': '#3B7BFF',
+  'blue-500': '#3B7BFF', 'pink-400': '#f472b6', 'rose-500': '#3B7BFF', 'lime-400': '#a3e635',
 };
 const colores = (degrade: string) => {
   const de = /from-([a-z]+-\d+)/.exec(degrade)?.[1] ?? 'cyan-400';
   const a = /to-([a-z]+-\d+)/.exec(degrade)?.[1] ?? 'sky-500';
-  return [TW[de] ?? '#5E93FF', TW[a] ?? '#0ea5e9'] as const;
+  return [TW[de] ?? '#3B7BFF', TW[a] ?? '#3B7BFF'] as const;
 };
 const COLOR_HEX: Record<string, number> = {
   cyan: 0x5e93ff,

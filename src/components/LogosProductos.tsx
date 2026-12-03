@@ -8,19 +8,19 @@ type Props = { className?: string; title?: string };
 
 export const TeroLogo: React.FC<Props> = ({ className, title = 'TERO Security' }) => (
   <svg viewBox="0 0 100 115" fill="none" className={className} role="img" aria-label={title}>
-    <path d={ESCUDO} fill="#0B1F3A" stroke="#5E93FF" strokeWidth="6" strokeLinejoin="round" />
-    <path d="M30 42 H70 M50 42 V84" stroke="#F1F5F9" strokeWidth="8" strokeLinecap="round" />
-    <circle cx="30" cy="42" r="6" fill="#5E93FF" />
-    <circle cx="70" cy="42" r="6" fill="#5E93FF" />
-    <circle cx="50" cy="84" r="6" fill="#5E93FF" />
+    <path d={ESCUDO} fill="#0B1F3A" stroke="#3B7BFF" strokeWidth="6" strokeLinejoin="round" />
+    <path d="M30 42 H70 M50 42 V84" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" />
+    <circle cx="30" cy="42" r="6" fill="#3B7BFF" />
+    <circle cx="70" cy="42" r="6" fill="#3B7BFF" />
+    <circle cx="50" cy="84" r="6" fill="#3B7BFF" />
   </svg>
 );
 
 export const GolondrinaLogo: React.FC<Props> = ({ className, title = 'Golondrina Automatización' }) => (
   <svg viewBox="0 0 100 115" fill="none" className={className} role="img" aria-label={title}>
-    <path d={ESCUDO} fill="#0B1F3A" stroke="#5E93FF" strokeWidth="6" strokeLinejoin="round" />
-    <path d="M66 40 H42 L32 50 V70 L42 80 H58 L66 72 V62 H52" stroke="#F1F5F9" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-    <circle cx="66" cy="40" r="6" fill="#5E93FF" />
-    <circle cx="52" cy="62" r="6" fill="#5E93FF" />
+    <path d={ESCUDO} fill="#0B1F3A" stroke="#3B7BFF" strokeWidth="6" strokeLinejoin="round" />
+    <path d="M66 40 H42 L32 50 V70 L42 80 H58 L66 72 V62 H52" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="66" cy="40" r="6" fill="#3B7BFF" />
+    <circle cx="52" cy="62" r="6" fill="#3B7BFF" />
   </svg>
 );

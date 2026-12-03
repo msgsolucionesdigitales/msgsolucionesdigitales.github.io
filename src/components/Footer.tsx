@@ -1,5 +1,4 @@
 import React from 'react';
-import { Heart } from 'lucide-react';
 import { LogoMSG } from './TecnorosLogo';
 import { BotonesRedes } from './Redes';
 
@@ -64,14 +63,24 @@ export const Footer: React.FC = () => {
           <BotonesRedes />
         </div>
 
+        {/* Teléfono */}
+        <p className="mt-6 text-center text-sm text-slate-300">
+          <a href="https://wa.me/5493413130336" target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-cyan-400">+54 9 341 313-0336</a>
+          <span className="text-slate-500"> · WhatsApp y llamadas</span>
+        </p>
+
         {/* Créditos */}
         <div className="mt-8 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center font-mono text-xs sm:text-xs text-slate-500">
           <span>© {new Date().getFullYear()} MSG<span className="text-cyan-400"> Soluciones Digitales</span> · Todos los derechos reservados</span>
           <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-1.5">
-            Hecho con
-            <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 shrink-0" aria-label="amor" />
-            en Rosario, Santa Fe
+          <span className="inline-flex items-center gap-2">
+            {/* El Monumento Nacional a la Bandera sobre el río Paraná */}
+            <svg viewBox="0 0 40 24" className="w-9 h-5 shrink-0" aria-hidden="true" fill="none">
+              <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="#FFFFFF" />
+              <path d="M12 15h16v2H12zM23 12h9v3h-9z" fill="#FFFFFF" />
+              <path d="M2 21c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0" stroke="#3B7BFF" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            Hecho en Rosario, Santa Fe, a orillas del río Paraná
           </span>
         </div>
       </div>
