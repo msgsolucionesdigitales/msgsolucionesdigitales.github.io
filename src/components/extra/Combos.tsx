@@ -21,18 +21,18 @@ export const Combos: React.FC<{ id?: string }> = ({ id = 'combos' }) => (
             }`}
           >
             {c.destacado && (
-              <span className="absolute -top-3 left-5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-400 text-slate-950 text-xs sm:text-[11px] font-bold">
-                <Sparkles className="w-3 h-3" /> Recomendado para empezar
+              <span className="inline-flex items-center gap-1 text-xs font-mono font-bold uppercase tracking-wider text-cyan-300 mb-2">
+                <Sparkles className="w-3.5 h-3.5" /> Recomendado para empezar
               </span>
             )}
             <h3 className="text-lg font-extrabold text-white">{c.nombre}</h3>
             <p className="mt-1 text-sm text-slate-400">{c.para}</p>
-            <p className="mt-3 text-sm text-cyan-100/90 leading-snug border-l-2 border-cyan-400/60 pl-3">{c.siTe}</p>
-            <ul className="mt-4 space-y-1.5 flex-1">
+            <p className="mt-3 text-sm text-cyan-100/90 leading-snug p-3 rounded-xl bg-slate-950/60 border border-slate-800">{c.siTe}</p>
+            <ul className="mt-4 space-y-2 flex-1">
               {c.incluye.map((i) =>
                 i === 'Diagnóstico inicial gratuito' ? (
-                  <li key={i} className="flex items-center gap-2 px-2.5 py-1.5 -mx-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-sm font-bold text-emerald-200">
-                    <Check className="w-4 h-4 text-emerald-300 shrink-0" /> {i}
+                  <li key={i} className="flex items-center gap-2 text-sm font-bold text-emerald-300">
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0" /> {i}
                   </li>
                 ) : (
                   <li key={i} className="flex items-start gap-2 text-sm text-slate-200">
@@ -41,19 +41,19 @@ export const Combos: React.FC<{ id?: string }> = ({ id = 'combos' }) => (
                 ),
               )}
             </ul>
-            <div className="mt-5 pt-4 border-t border-slate-800">
+            <div className="mt-5 pt-4 border-t border-slate-800 tabular-nums">
               <span className="block text-xs text-slate-500 line-through">Por separado {pesos(c.separado)}</span>
-              <span className="block text-sm text-slate-400">Desde</span>
+              <span className="block text-sm text-slate-400 mt-0.5">Desde</span>
               <span className="block text-2xl font-black text-white">{pesos(c.desde)}</span>
-              <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
-                Ahorrás {ahorro(c)}%
+              <span className="block mt-1 text-xs font-mono font-bold text-emerald-300">
+                Ahorrás {ahorro(c)}% frente a servicios sueltos
               </span>
-              {c.mensual && <span className="block mt-2 text-xs text-slate-400">{c.mensual}</span>}
+              {c.mensual && <span className="block mt-1.5 text-xs text-slate-400">{c.mensual}</span>}
             </div>
             <button
               type="button"
               onClick={() => consultarPor(`combo-${c.id}`)}
-              className="mt-4 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400/10 border border-cyan-400/40 text-cyan-300 text-sm font-bold hover:bg-cyan-400/20 cursor-pointer"
+              className="mt-4 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400/10 border border-cyan-400/40 text-cyan-300 text-sm font-bold hover:bg-cyan-400/20 cursor-pointer transition-colors"
             >
               Quiero este combo <ArrowRight className="w-4 h-4" />
             </button>

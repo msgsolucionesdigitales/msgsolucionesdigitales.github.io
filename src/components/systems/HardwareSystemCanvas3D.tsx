@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildSceneModel, RobotModelParts } from '../robotics/RobotModelBuilder';
 import { RobotConfig } from '../robotics/types';
-import { ZoomIn, ZoomOut, RotateCcw, Play, Square, Eye, ShieldCheck, Workflow, ScrollText, MousePointer, ArrowDown, Compass } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, Play, Square, ShieldCheck, Workflow, ScrollText, ArrowDown, ArrowUp, Compass } from 'lucide-react';
 
 interface HardwareSystemCanvas3DProps {
   systemType: 'tero' | 'golondrina' | 'colibri';
@@ -94,6 +94,7 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
   const [autoRotate, setAutoRotate] = useState(initialAutoRotate);
   const [zoomLevel, setZoomLevel] = useState<number>(100);
   const [isLoading, setIsLoading] = useState(true);
+  const [sin3D, setSin3D] = useState(false);
 
   // Estados de control de la ruedita: conexión íntima por contexto entre Scroll de Página y Zoom 3D
   const [wheelMode, setWheelMode] = useState<'contextual' | 'zoom' | 'scroll'>('contextual');
@@ -213,11 +214,18 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
     camera.position.set(0.65, 0.42, 0.65);
     cameraRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
-      powerPreference: 'high-performance',
-      alpha: true,
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        powerPreference: 'high-performance',
+        alpha: true,
+      });
+    } catch {
+      setIsLoading(false);
+      setSin3D(true);
+      return;
+    }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
@@ -434,9 +442,23 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
     };
 
     window.addEventListener('resize', handleResize);
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      if (isSoftwareGl) clearTimeout(frameId);
+      else cancelAnimationFrame(frameId);
+      setSin3D(true);
+    };
+    const onRestored = () => {
+      setSin3D(false);
+      frameId = isSoftwareGl ? window.setTimeout(animate, 50) : requestAnimationFrame(animate);
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onLost);
+    renderer.domElement.addEventListener('webglcontextrestored', onRestored);
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      renderer.domElement.removeEventListener('webglcontextlost', onLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', onRestored);
       renderer.domElement.removeEventListener('wheel', handleCanvasWheel);
       if (isSoftwareGl) {
         clearTimeout(frameId);
@@ -530,13 +552,23 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
       {/* Contenedor del lienzo Three.js */}
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {/* Overlay de carga */}
-      {isLoading && (
+      {/* Overlay de carga o respaldo sin WebGL */}
+      {isLoading && !sin3D && (
         <div className="absolute inset-0 bg-slate-950/80 flex items-center justify-center z-20">
           <div className="flex flex-col items-center gap-3">
             <div className="w-8 h-8 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin" />
             <span className="text-xs font-mono text-cyan-300">Cargando modelo 3D del hardware...</span>
           </div>
+        </div>
+      )}
+
+      {sin3D && (
+        <div className="absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center gap-3 p-6 text-center z-20">
+          <Workflow className="w-10 h-10 text-cyan-400" />
+          <p className="text-sm font-semibold text-white">Vista 3D no disponible en este navegador</p>
+          <p className="text-xs text-slate-400 max-w-sm">
+            Igual podés probar los botones y funciones del equipo debajo o consultar por WhatsApp.
+          </p>
         </div>
       )}
 
@@ -546,7 +578,7 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
           {systemType === 'tero' ? (
             <>
               <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span>TERO Security • Ciberseguridad IDS/IPS (Próximamente)</span>
+              <span>TERO Security · Ciberseguridad IDS/IPS (Próximamente)</span>
             </>
           ) : systemType === 'colibri' ? (
             <>
@@ -573,19 +605,19 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
             <span
               className={`w-2 h-2 rounded-full ${
                 wheelMode === 'zoom' || (wheelMode === 'contextual' && is3DActive)
-                  ? 'bg-cyan-400 animate-pulse'
+                  ? 'bg-cyan-400'
                   : 'bg-slate-500'
               }`}
             />
-            <span className="sm:hidden">👆 De costado: girar · Arriba/abajo: seguir bajando</span>
+            <span className="sm:hidden">De costado: girar · Arriba/abajo: bajar</span>
             <span className="hidden sm:inline">
               {wheelMode === 'zoom'
-                ? '🔍 Ruedita: Zoom 3D Fijo'
+                ? 'Ruedita: Zoom 3D fijo'
                 : wheelMode === 'scroll'
-                ? '📜 Ruedita: Scroll Web Fijo'
+                ? 'Ruedita: Scroll web fijo'
                 : is3DActive
-                ? '🎯 Inspección 3D activa • Ruedita hace Zoom'
-                : '📜 Scroll Web • Clic adentro o Ctrl+Rueda para Zoom'}
+                ? 'Inspección 3D activa · Ruedita hace zoom'
+                : 'Clic adentro o Ctrl + Rueda para zoom'}
             </span>
           </div>
 
@@ -672,15 +704,30 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
             <ZoomOut className="w-4 h-4" />
           </button>
 
+          <span className="hidden md:inline-block px-1.5 text-[11px] font-mono tabular-nums text-slate-400">
+            {zoomLevel}%
+          </span>
+
+          <button
+            type="button"
+            onClick={handleViewTop}
+            title="Vista superior (Cenital)"
+            aria-label="Ver desde arriba"
+            className="px-2 py-1.5 max-sm:px-3 max-sm:py-2.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-slate-800 transition-colors cursor-pointer flex items-center gap-1 text-xs font-mono whitespace-nowrap"
+          >
+            <ArrowUp className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="hidden sm:inline">Arriba</span>
+          </button>
+
           <button
             type="button"
             onClick={handleViewUnderneath}
             title="Inspeccionar directamente desde abajo (Vista inferior 360°)"
             aria-label="Ver desde abajo"
-            className="px-2 py-1.5 max-sm:px-3 max-sm:py-2.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-slate-800 transition-colors cursor-pointer flex items-center gap-1 text-xs font-mono"
+            className="px-2 py-1.5 max-sm:px-3 max-sm:py-2.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-slate-800 transition-colors cursor-pointer flex items-center gap-1 text-xs font-mono whitespace-nowrap"
           >
             <ArrowDown className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="hidden sm:inline">Ver Abajo</span>
+            <span className="hidden sm:inline">Abajo</span>
           </button>
 
           <div className="h-4 w-px bg-slate-800 mx-0.5" />

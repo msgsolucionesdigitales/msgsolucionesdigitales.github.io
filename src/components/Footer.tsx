@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/productos', label: 'Productos' },
   { href: '/proyectos', label: 'Proyectos' },
-  { href: '/servicios#como-trabajamos', label: 'Cómo trabajamos' },
+  { href: '/nosotros#como-trabajamos', label: 'Cómo trabajamos' },
   { href: '/presupuesto', label: 'Presupuesto' },
   { href: '/nosotros', label: 'Nosotros' },
   { href: '/tecnologias', label: 'Tecnologías' },
@@ -18,19 +18,18 @@ const NAV_LINKS = [
 
 export const Footer: React.FC = () => {
   return (
-    // pb extra en celular para que el botón flotante de contacto no tape el contenido
-    <footer className="bg-[#081729]/85 backdrop-blur-sm border-t border-slate-800/80 text-slate-400 text-xs pt-14 pb-28 sm:pt-16 sm:pb-16">
+    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-14 pb-28 sm:pt-16 sm:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Fila superior: marca + navegación */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 pb-8 sm:pb-10 border-b border-slate-800/70">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 pb-8 sm:pb-10 border-b border-slate-800">
           <div className="flex items-center gap-3.5 min-w-0 max-w-full">
-            <LogoMSG className="h-20 w-auto shrink-0" />
+            <LogoMSG className="h-16 sm:h-20 w-auto shrink-0" />
           </div>
 
           <nav
             aria-label="Secciones del sitio"
-            className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-x-8 gap-y-1 sm:gap-x-4 xl:gap-x-5 text-[13px] text-slate-400 text-center"
+            className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-x-8 gap-y-1 sm:gap-x-4 xl:gap-x-5 text-[13px] text-slate-300 text-center"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -48,7 +47,7 @@ export const Footer: React.FC = () => {
         <div className="pt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]">
           <a
             href="#arrepentimiento"
-            className="inline-flex items-center px-3 py-1.5 rounded-lg border border-cyan-500/50 text-cyan-300 font-semibold hover:bg-cyan-500/10 transition-colors"
+            className="inline-flex items-center px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-300 font-semibold hover:bg-cyan-500/10 transition-colors"
           >
             Botón de arrepentimiento
           </a>
@@ -58,8 +57,8 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Redes de MSG Soluciones Digitales */}
-        <div className="mt-8 pt-8 border-t border-slate-800/70 flex flex-col items-center gap-4">
-          <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500">Seguinos</span>
+        <div className="mt-8 pt-8 border-t border-slate-800 flex flex-col items-center gap-4">
+          <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">Seguinos</span>
           <BotonesRedes />
         </div>
 

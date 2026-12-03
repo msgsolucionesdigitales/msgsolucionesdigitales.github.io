@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ListaSecciones, SeccionesCelu } from './components/inicio/ListaSecciones';
-import React, { Suspense, lazy } from 'react';
+import { SeccionesCelu } from './components/inicio/ListaSecciones';
+import React, { Suspense } from 'react';
 import { ProductosPropios } from './components/ProductosPropios';
 import { ServicesSection } from './components/ServicesSection';
 import { AboutSection } from './components/AboutSection';
@@ -23,7 +23,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { NoEncontrada } from './components/NoEncontrada';
 import { useRuta, NO_ENCONTRADA, type Ruta } from './rutas';
-import { META_PAGINAS, TITULO_NO_ENCONTRADA, tituloDe, descripcionDe, urlDe } from './data/paginas';
+import { TITULO_NO_ENCONTRADA, tituloDe, descripcionDe, urlDe } from './data/paginas';
 import { VentanaServicio } from './asistentes/VentanaServicio';
 
 // para que el inicio cargue rápido en el celular.
@@ -44,7 +44,6 @@ const CONTENIDO: Record<Exclude<Ruta, '/'>, React.ReactNode> = {
   '/presupuesto': <><BillingModule /><Combos /></>,
   '/tecnologias': <StackSection />,
   // Quiénes somos incluye Cómo trabajamos.
-  // Quiénes somos: qué hacemos, cómo trabajamos y las fotos (Encuentros), una debajo de la otra.
   '/nosotros': <><AboutSection /><HowWeWorkSection /></>,
   '/contacto': <ContactSection />,
   '/blog': <Blog />,
@@ -72,9 +71,6 @@ const ponerNoIndex = (activo: boolean) => {
 export default function App() {
   const ruta = useRuta();
 
-  // Título, descripción y canonical por página: sin esto todas apuntaban al inicio
-  // y Google trataba /servicios, /productos, etc. como duplicados.
-  // El HTML de cada ruta ya trae estos datos desde el build; esto los actualiza al navegar sin recargar.
   React.useEffect(() => {
     ponerNoIndex(ruta === NO_ENCONTRADA);
     if (ruta === NO_ENCONTRADA) {
@@ -94,16 +90,11 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen text-slate-100 flex flex-col selection:bg-cyan-500/20 selection:text-cyan-300">
-      {/* Fondo con color (la lucecita de arriba lo cambia) */}
       <FondoColor />
-      {/* Página tradicional: menú arriba, secciones y pie */}
       <Navbar />
-      {/* Menú de secciones: fijo a la izquierda en compu; en el celu se abre con el botón de la cabecera */}
-      <ListaSecciones />
       <SeccionesCelu />
 
-      {/* En pantallas de más de 1300 px el contenido mantiene ese ancho, centrado (se ve igual en todos los monitores). */}
-      <main className="flex-1 w-full max-w-[1300px] mx-auto lg:pl-60">
+      <main className="flex-1 w-full">
         {ruta === '/' ? (
           <>
             <HeroCorto />
@@ -115,11 +106,11 @@ export default function App() {
             <ContactoRapido />
           </>
         ) : ruta === NO_ENCONTRADA ? (
-          <div className="pt-16 sm:pt-[72px]">
+          <div className="pt-20 sm:pt-[84px]">
             <NoEncontrada />
           </div>
         ) : (
-          <div key={ruta} className="pt-16 sm:pt-[72px]">
+          <div key={ruta} className="pt-20 sm:pt-[84px]">
             <Suspense fallback={<Cargando />}>
               {CONTENIDO[ruta]}
             </Suspense>

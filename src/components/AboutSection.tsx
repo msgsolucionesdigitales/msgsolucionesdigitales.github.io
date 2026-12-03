@@ -1,6 +1,6 @@
 import { MundoEquipo } from './MundoEquipo';
 import React from 'react';
-import { Users, MapPin, ExternalLink, ArrowRight } from 'lucide-react';
+import { Users, MapPin } from 'lucide-react';
 
 import { FOUNDERS } from '../data/equipo';
 import { EquipoAreas } from './EquipoAreas';
@@ -11,19 +11,19 @@ export type { AreaEquipo, Founder } from '../data/equipo';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="sobre-nosotros" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
+    <section id="sobre-nosotros" className="py-6 sm:py-8 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
       {/* Luces sutiles de fondo */}
       <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Cabecera */}
-        <div className="mb-4">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono text-cyan-400 mb-1.5">
-            <Users className="w-3.5 h-3.5" />
-            <span><span className="text-slate-200">Equipo · MSG Soluciones Digitales</span></span>
+        <div className="mb-5">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-2">
+            <Users className="w-3.5 h-3.5 shrink-0" />
+            <span>Equipo · MSG Soluciones Digitales</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Quiénes somos y qué hacemos
           </h1>
         </div>

@@ -1,213 +1,110 @@
 @import "tailwindcss";
 
-/* ── Paleta de MSG Soluciones Digitales: el azul, el blanco y el negro del logo ─────────────
-   Toda la web usa estas escalas: los acentos (antes cian, verde y celeste) son el azul del logo,
-   los degradados terminan en blanco azulado y los fondos son negros. */
+/* ── Paleta y Design Tokens de MSG Soluciones Digitales ────────────────────────
+   Base institucional azul marino (#0B1F3A / #071426), azul eléctrico MSG (#3B7BFF),
+   y escalas semánticas completas (cian, esmeralda, ámbar, violeta, rosa) para
+   jerarquía visual real y contraste WCAG AA en pantallas oscuras. */
 @theme {
-  /* Solo los tres colores del logo: azul #3B7BFF, blanco y azul marino #0B1F3A. */
-  --color-cyan-50: #FFFFFF;
-  --color-cyan-100: #FFFFFF;
-  --color-cyan-200: #FFFFFF;
-  --color-cyan-300: #3B7BFF;
-  --color-cyan-400: #3B7BFF;
+  --color-cyan-50: #ECFEFF;
+  --color-cyan-100: #CFFAFE;
+  --color-cyan-200: #A5F3FC;
+  --color-cyan-300: #67E8F9;
+  --color-cyan-400: #38BDF8;
   --color-cyan-500: #3B7BFF;
-  --color-cyan-600: #3B7BFF;
-  --color-cyan-700: #0B1F3A;
-  --color-cyan-800: #0B1F3A;
-  --color-cyan-900: #0B1F3A;
-  --color-cyan-950: #0B1F3A;
-  --color-sky-50: #FFFFFF;
-  --color-sky-100: #FFFFFF;
-  --color-sky-200: #FFFFFF;
-  --color-sky-300: #3B7BFF;
-  --color-sky-400: #3B7BFF;
-  --color-sky-500: #3B7BFF;
-  --color-sky-600: #3B7BFF;
-  --color-sky-700: #0B1F3A;
-  --color-sky-800: #0B1F3A;
-  --color-sky-900: #0B1F3A;
-  --color-sky-950: #0B1F3A;
-  --color-blue-50: #FFFFFF;
-  --color-blue-100: #FFFFFF;
-  --color-blue-200: #FFFFFF;
-  --color-blue-300: #3B7BFF;
-  --color-blue-400: #3B7BFF;
+  --color-cyan-600: #2563EB;
+  --color-cyan-700: #1D4ED8;
+  --color-cyan-800: #1E3A8A;
+  --color-cyan-900: #0F2644;
+  --color-cyan-950: #081729;
+
+  --color-sky-50: #F0F9FF;
+  --color-sky-100: #E0F2FE;
+  --color-sky-200: #BAE6FD;
+  --color-sky-300: #7DD3FC;
+  --color-sky-400: #38BDF8;
+  --color-sky-500: #0EA5E9;
+  --color-sky-600: #0284C7;
+  --color-sky-700: #0369A1;
+  --color-sky-800: #075985;
+  --color-sky-900: #0C4A6E;
+  --color-sky-950: #082F49;
+
+  --color-blue-50: #EFF6FF;
+  --color-blue-100: #DBEAFE;
+  --color-blue-200: #BFDBFE;
+  --color-blue-300: #93C5FD;
+  --color-blue-400: #60A5FA;
   --color-blue-500: #3B7BFF;
-  --color-blue-600: #3B7BFF;
-  --color-blue-700: #0B1F3A;
-  --color-blue-800: #0B1F3A;
-  --color-blue-900: #0B1F3A;
+  --color-blue-600: #2563EB;
+  --color-blue-700: #1D4ED8;
+  --color-blue-800: #1E40AF;
+  --color-blue-900: #1E3A8A;
   --color-blue-950: #0B1F3A;
-  --color-indigo-50: #FFFFFF;
-  --color-indigo-100: #FFFFFF;
-  --color-indigo-200: #FFFFFF;
-  --color-indigo-300: #3B7BFF;
-  --color-indigo-400: #3B7BFF;
-  --color-indigo-500: #3B7BFF;
-  --color-indigo-600: #3B7BFF;
-  --color-indigo-700: #0B1F3A;
-  --color-indigo-800: #0B1F3A;
-  --color-indigo-900: #0B1F3A;
-  --color-indigo-950: #0B1F3A;
-  --color-violet-50: #FFFFFF;
-  --color-violet-100: #FFFFFF;
-  --color-violet-200: #FFFFFF;
-  --color-violet-300: #3B7BFF;
-  --color-violet-400: #3B7BFF;
-  --color-violet-500: #3B7BFF;
-  --color-violet-600: #3B7BFF;
-  --color-violet-700: #0B1F3A;
-  --color-violet-800: #0B1F3A;
-  --color-violet-900: #0B1F3A;
-  --color-violet-950: #0B1F3A;
-  --color-purple-50: #FFFFFF;
-  --color-purple-100: #FFFFFF;
-  --color-purple-200: #FFFFFF;
-  --color-purple-300: #3B7BFF;
-  --color-purple-400: #3B7BFF;
-  --color-purple-500: #3B7BFF;
-  --color-purple-600: #3B7BFF;
-  --color-purple-700: #0B1F3A;
-  --color-purple-800: #0B1F3A;
-  --color-purple-900: #0B1F3A;
-  --color-purple-950: #0B1F3A;
-  --color-fuchsia-50: #FFFFFF;
-  --color-fuchsia-100: #FFFFFF;
-  --color-fuchsia-200: #FFFFFF;
-  --color-fuchsia-300: #3B7BFF;
-  --color-fuchsia-400: #3B7BFF;
-  --color-fuchsia-500: #3B7BFF;
-  --color-fuchsia-600: #3B7BFF;
-  --color-fuchsia-700: #0B1F3A;
-  --color-fuchsia-800: #0B1F3A;
-  --color-fuchsia-900: #0B1F3A;
-  --color-fuchsia-950: #0B1F3A;
-  --color-pink-50: #FFFFFF;
-  --color-pink-100: #FFFFFF;
-  --color-pink-200: #FFFFFF;
-  --color-pink-300: #3B7BFF;
-  --color-pink-400: #3B7BFF;
-  --color-pink-500: #3B7BFF;
-  --color-pink-600: #3B7BFF;
-  --color-pink-700: #0B1F3A;
-  --color-pink-800: #0B1F3A;
-  --color-pink-900: #0B1F3A;
-  --color-pink-950: #0B1F3A;
-  --color-teal-50: #FFFFFF;
-  --color-teal-100: #FFFFFF;
-  --color-teal-200: #FFFFFF;
-  --color-teal-300: #3B7BFF;
-  --color-teal-400: #3B7BFF;
-  --color-teal-500: #3B7BFF;
-  --color-teal-600: #3B7BFF;
-  --color-teal-700: #0B1F3A;
-  --color-teal-800: #0B1F3A;
-  --color-teal-900: #0B1F3A;
-  --color-teal-950: #0B1F3A;
-  --color-emerald-50: #FFFFFF;
-  --color-emerald-100: #FFFFFF;
-  --color-emerald-200: #FFFFFF;
-  --color-emerald-300: #3B7BFF;
-  --color-emerald-400: #3B7BFF;
-  --color-emerald-500: #3B7BFF;
-  --color-emerald-600: #3B7BFF;
-  --color-emerald-700: #0B1F3A;
-  --color-emerald-800: #0B1F3A;
-  --color-emerald-900: #0B1F3A;
-  --color-emerald-950: #0B1F3A;
-  --color-green-50: #FFFFFF;
-  --color-green-100: #FFFFFF;
-  --color-green-200: #FFFFFF;
-  --color-green-300: #3B7BFF;
-  --color-green-400: #3B7BFF;
-  --color-green-500: #3B7BFF;
-  --color-green-600: #3B7BFF;
-  --color-green-700: #0B1F3A;
-  --color-green-800: #0B1F3A;
-  --color-green-900: #0B1F3A;
-  --color-green-950: #0B1F3A;
-  --color-lime-50: #FFFFFF;
-  --color-lime-100: #FFFFFF;
-  --color-lime-200: #FFFFFF;
-  --color-lime-300: #3B7BFF;
-  --color-lime-400: #3B7BFF;
-  --color-lime-500: #3B7BFF;
-  --color-lime-600: #3B7BFF;
-  --color-lime-700: #0B1F3A;
-  --color-lime-800: #0B1F3A;
-  --color-lime-900: #0B1F3A;
-  --color-lime-950: #0B1F3A;
-  --color-accion-200: #9AEEBD;
-  --color-accion-300: #5FE39A;
-  --color-accion-400: #2ED67E;
-  --color-accion-500: #16C06A;
-  --color-accion-600: #0E9F56;
-  --color-amber-50: #FFF8E1;
-  --color-amber-100: #FFEDB3;
-  --color-amber-200: #FFE082;
-  --color-amber-300: #FFD54F;
-  --color-amber-400: #FFC928;
-  --color-amber-500: #FFC107;
-  --color-amber-600: #E0A800;
-  --color-amber-700: #B38600;
-  --color-amber-800: #806000;
-  --color-amber-900: #4D3A00;
-  --color-amber-950: #261D00;
-  --color-yellow-50: #FFF8E1;
-  --color-yellow-100: #FFEDB3;
-  --color-yellow-200: #FFE082;
-  --color-yellow-300: #FFD54F;
-  --color-yellow-400: #FFC928;
-  --color-yellow-500: #FFC107;
-  --color-yellow-600: #E0A800;
-  --color-yellow-700: #B38600;
-  --color-yellow-800: #806000;
-  --color-yellow-900: #4D3A00;
-  --color-yellow-950: #261D00;
-  --color-orange-50: #FFFFFF;
-  --color-orange-100: #FFFFFF;
-  --color-orange-200: #FFFFFF;
-  --color-orange-300: #3B7BFF;
-  --color-orange-400: #3B7BFF;
-  --color-orange-500: #3B7BFF;
-  --color-orange-600: #3B7BFF;
-  --color-orange-700: #0B1F3A;
-  --color-orange-800: #0B1F3A;
-  --color-orange-900: #0B1F3A;
-  --color-orange-950: #0B1F3A;
-  --color-red-50: #FFFFFF;
-  --color-red-100: #FFFFFF;
-  --color-red-200: #FFFFFF;
-  --color-red-300: #3B7BFF;
-  --color-red-400: #3B7BFF;
-  --color-red-500: #3B7BFF;
-  --color-red-600: #3B7BFF;
-  --color-red-700: #0B1F3A;
-  --color-red-800: #0B1F3A;
-  --color-red-900: #0B1F3A;
-  --color-red-950: #0B1F3A;
-  --color-rose-50: #FFFFFF;
-  --color-rose-100: #FFFFFF;
-  --color-rose-200: #FFFFFF;
-  --color-rose-300: #3B7BFF;
-  --color-rose-400: #3B7BFF;
-  --color-rose-500: #3B7BFF;
-  --color-rose-600: #3B7BFF;
-  --color-rose-700: #0B1F3A;
-  --color-rose-800: #0B1F3A;
-  --color-rose-900: #0B1F3A;
-  --color-rose-950: #0B1F3A;
-  --color-slate-50: #FFFFFF;
-  --color-slate-100: #FFFFFF;
-  --color-slate-200: #FFFFFF;
-  --color-slate-300: rgb(255 255 255 / 0.86);
-  --color-slate-400: rgb(255 255 255 / 0.68);
-  --color-slate-500: rgb(255 255 255 / 0.5);
-  --color-slate-600: rgb(255 255 255 / 0.3);
-  --color-slate-700: rgb(255 255 255 / 0.18);
-  --color-slate-800: rgb(255 255 255 / 0.1);
+
+  --color-emerald-50: #ECFDF5;
+  --color-emerald-100: #D1FAE5;
+  --color-emerald-200: #A7F3D0;
+  --color-emerald-300: #6EE7B7;
+  --color-emerald-400: #34D399;
+  --color-emerald-500: #10B981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065F46;
+  --color-emerald-900: #064E3B;
+  --color-emerald-950: #022C22;
+
+  --color-accion-200: #A7F3D0;
+  --color-accion-300: #6EE7B7;
+  --color-accion-400: #34D399;
+  --color-accion-500: #10B981;
+  --color-accion-600: #059669;
+  --color-amber-50: #FFFBEB;
+  --color-amber-100: #FEF3C7;
+  --color-amber-200: #FDE68A;
+  --color-amber-300: #FCD34D;
+  --color-amber-400: #FBBF24;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706;
+  --color-amber-700: #B45309;
+  --color-amber-800: #92400E;
+  --color-amber-900: #78350F;
+  --color-amber-950: #451A03;
+
+  --color-rose-50: #FFF1F2;
+  --color-rose-100: #FFE4E6;
+  --color-rose-200: #FECDD3;
+  --color-rose-300: #FDA4AF;
+  --color-rose-400: #FB7185;
+  --color-rose-500: #F43F5E;
+  --color-rose-600: #E11D48;
+  --color-rose-700: #BE123C;
+  --color-rose-800: #9F1239;
+  --color-rose-900: #881337;
+  --color-rose-950: #4C0519;
+
+  --color-violet-50: #F5F3FF;
+  --color-violet-100: #EDE9FE;
+  --color-violet-200: #DDD6FE;
+  --color-violet-300: #C4B5FD;
+  --color-violet-400: #A78BFA;
+  --color-violet-500: #8B5CF6;
+  --color-violet-600: #7C3AED;
+  --color-violet-700: #6D28D9;
+  --color-violet-800: #5B21B6;
+  --color-violet-900: #4C1D95;
+  --color-violet-950: #2E1065;
+
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;
+  --color-slate-300: #CBD5E1;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #64748B;
+  --color-slate-600: #475569;
+  --color-slate-700: rgba(148, 163, 184, 0.24);
+  --color-slate-800: rgba(148, 163, 184, 0.14);
   --color-slate-900: #0F2644;
-  --color-slate-950: #081729;
+  --color-slate-950: #071426;
 }
 
 @layer base {
@@ -215,24 +112,24 @@
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
   }
-  /* Nada se sale de costado en el celular (luces de fondo, tarjetas anchas) */
   html, body {
     overflow-x: clip;
   }
   body {
     font-family: var(--font-sans);
     background-color: #0B1F3A;
-    color: #FFFFFF;
+    color: #F1F5F9;
+  }
+  h1, h2 {
+    text-wrap: balance;
   }
   code, pre, .font-mono, [class*="font-mono"] {
     font-family: var(--font-mono);
   }
-  /* Quien navega con teclado tiene que ver dónde está parado: casi ningún botón o link lo marcaba. */
   :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid #3B7BFF;
     outline-offset: 2px;
   }
-  /* Quien pidió menos movimiento en su sistema no recibe scroll animado. */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto !important;
@@ -240,17 +137,21 @@
   }
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* ── Celular ───────────────────────────────────────────────────────────────── */
-/* Fuera de @layer a propósito: así le gana a las clases text-sm / text-xs de Tailwind. */
 @media (pointer: coarse) and (max-width: 1023px) {
-  /* iOS Safari hace zoom a toda la página al tocar un campo con letra menor a 16 px
-     (pasaba en Contacto, Presupuesto, el simulador de Productos y el nombre del robot). */
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
   textarea,
   select {
     font-size: 16px;
   }
-  /* El pie y los links chicos tienen que poder tocarse con el dedo (mínimo ~36 px de alto). */
   footer a,
   footer button {
     min-height: 2.25rem;
@@ -265,20 +166,20 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #081729;
+  background: #071426;
 }
 ::-webkit-scrollbar-thumb {
-  background: #0B1F3A;
+  background: #173359;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #274D80;
 }
 
 /* Glow effects and background textures */
 .bg-grid-pattern {
   background-size: 32px 32px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
@@ -309,15 +210,9 @@
 }
 
 @keyframes gradient-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .animate-gradient-flow {
@@ -326,12 +221,8 @@
 }
 
 @keyframes non-stop-beam {
-  0% {
-    transform: translateX(-160%) skewX(-20deg);
-  }
-  100% {
-    transform: translateX(260%) skewX(-20deg);
-  }
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
 }
 
 .animate-non-stop-beam {
@@ -341,25 +232,21 @@
 @keyframes non-stop-pulse {
   0%, 100% {
     opacity: 0.85;
-    filter: drop-shadow(0 0 14px rgba(59,123,255, 0.6));
+    filter: drop-shadow(0 0 14px rgba(59,123,255, 0.55));
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 32px rgba(59,123,255, 0.95)) drop-shadow(0 0 45px rgba(168, 85, 247, 0.5));
+    filter: drop-shadow(0 0 28px rgba(59,123,255, 0.85));
   }
 }
 
 .animate-non-stop-pulse {
-  animation: non-stop-pulse 2s ease-in-out infinite;
+  animation: non-stop-pulse 2.2s ease-in-out infinite;
 }
 
 @keyframes flow-line {
-  0% {
-    stroke-dashoffset: 28;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
+  0% { stroke-dashoffset: 28; }
+  100% { stroke-dashoffset: 0; }
 }
 
 .animate-flow-line {
@@ -367,207 +254,46 @@
   animation: flow-line 1.2s linear infinite;
 }
 
-
 .animate-text-light-sweep {
-  color: #3B7BFF;
+  color: #38BDF8;
 }
 
 @keyframes beacon-blink {
   0%, 100% {
-    opacity: 0.15;
-    box-shadow: 0 0 0 rgba(59,123,255, 0);
+    opacity: 0.4;
+    box-shadow: 0 0 0 rgba(56,189,248, 0);
   }
   50% {
     opacity: 1;
-    box-shadow: 0 0 10px rgba(59,123,255, 0.9), 0 0 20px rgba(59,123,255, 0.6);
+    box-shadow: 0 0 8px rgba(56,189,248, 0.8);
   }
 }
 
 .animate-beacon-blink {
-  animation: beacon-blink 1.8s ease-in-out infinite;
+  animation: beacon-blink 2s ease-in-out infinite;
 }
 
-@keyframes crazy-hologram {
-  0%, 100% {
-    filter: drop-shadow(0 0 14px #3B7BFF) drop-shadow(0 0 28px #3B7BFF);
-    transform: scale(1);
-  }
-  25% {
-    filter: drop-shadow(0 0 22px #3B7BFF) drop-shadow(0 0 40px #3B7BFF);
-    transform: scale(1.04) rotate(-0.5deg);
-  }
-  50% {
-    filter: drop-shadow(0 0 30px #3B7BFF) drop-shadow(0 0 50px #3B7BFF);
-    transform: scale(1.07) rotate(0.6deg);
-  }
-  75% {
-    filter: drop-shadow(0 0 24px #3B7BFF) drop-shadow(0 0 38px #3B7BFF);
-    transform: scale(1.04) rotate(-0.4deg);
-  }
-}
-
-.animate-crazy-glow {
-  display: inline-block;
-  animation: crazy-hologram 3s ease-in-out infinite;
-}
-
-@keyframes work-travel {
-  /* Segmento 1: Entre Nodo 1 (8.333%) y Nodo 2 (25.000%) - Centro: 16.667% */
-  0% {
-    left: 13.67%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  2.5% {
-    left: 14.3%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  14.5% {
-    left: 19.0%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  17% {
-    left: 19.67%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  20% {
-    left: 19.67%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-
-  /* Segmento 2: Entre Nodo 2 (25.000%) y Nodo 3 (41.667%) - Centro: 33.333% */
-  20.01% {
-    left: 30.33%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  22.5% {
-    left: 31.0%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  34.5% {
-    left: 35.7%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  37% {
-    left: 36.33%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  40% {
-    left: 36.33%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-
-  /* Segmento 3: Entre Nodo 3 (41.667%) y Nodo 4 (58.333%) - Centro: 50.000% */
-  40.01% {
-    left: 47.00%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  42.5% {
-    left: 47.6%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  54.5% {
-    left: 52.3%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  57% {
-    left: 53.00%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  60% {
-    left: 53.00%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-
-  /* Segmento 4: Entre Nodo 4 (58.333%) y Nodo 5 (75.000%) - Centro: 66.667% */
-  60.01% {
-    left: 63.67%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  62.5% {
-    left: 64.3%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  74.5% {
-    left: 69.0%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  77% {
-    left: 69.67%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  80% {
-    left: 69.67%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-
-  /* Segmento 5: Entre Nodo 5 (75.000%) y Nodo 6 (91.667%) - Centro: 83.333% */
-  80.01% {
-    left: 80.33%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  82.5% {
-    left: 81.0%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  94.5% {
-    left: 85.7%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  97% {
-    left: 86.33%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  100% {
-    left: 86.33%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-}
-
-.animate-work-travel {
-  animation: work-travel 16s ease-in-out infinite;
-}
-
-/* Aviso de Golondrina Personal: entra suave desde arriba */
+/* Aviso de Golondrina Personal y barra de progreso TERO */
 @keyframes aparecer {
   from { opacity: 0; transform: translateY(-8px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes creando {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
 /* ─── Asistentes por función: lo que hacen en la página ─── */
 .asistente-senalado {
-  outline: 3px solid rgb(34 211 238 / 0.85);
+  outline: 3px solid rgb(56 189 248 / 0.85);
   outline-offset: 4px;
   border-radius: 1rem;
   animation: asistente-latido 1.2s ease-in-out infinite;
 }
 @keyframes asistente-latido {
-  0%, 100% { outline-color: rgb(34 211 238 / 0.85); box-shadow: 0 0 0 0 rgb(34 211 238 / 0.25); }
-  50% { outline-color: rgb(34 211 238 / 0.35); box-shadow: 0 0 0 12px rgb(34 211 238 / 0); }
+  0%, 100% { outline-color: rgb(56 189 248 / 0.85); box-shadow: 0 0 0 0 rgb(56 189 248 / 0.25); }
+  50% { outline-color: rgb(56 189 248 / 0.35); box-shadow: 0 0 0 12px rgb(56 189 248 / 0); }
 }
 .asistente-volador { animation: asistente-flota 1.6s ease-in-out infinite; }
 @keyframes asistente-flota {
@@ -578,7 +304,7 @@
 @keyframes asistente-aparece { from { opacity: 0; transform: translate(8px, -50%) scale(0.9); } to { opacity: 1; transform: translate(0, -50%) scale(1); } }
 .asistente-toque {
   position: fixed; z-index: 91; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 9999px;
-  border: 3px solid rgb(34 211 238); pointer-events: none; animation: asistente-toque 0.7s ease-out forwards;
+  border: 3px solid rgb(56 189 248); pointer-events: none; animation: asistente-toque 0.7s ease-out forwards;
 }
 @keyframes asistente-toque { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
 .asistente-avatar-vivo { animation: asistente-flota 2.4s ease-in-out infinite; }
