@@ -141,10 +141,21 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
           logo.position.y = quieto ? 0 : Math.sin(t / 1400) * 0.06;
           renderer.render(escena, camara);
         };
+        const onLost = (e: Event) => {
+          e.preventDefault();
+          cancelAnimationFrame(cuadro);
+          setSin3D(true);
+        };
+        const onRestored = () => setSin3D(false);
+        canvas.addEventListener('webglcontextlost', onLost);
+        canvas.addEventListener('webglcontextrestored', onRestored);
+
         cuadro = requestAnimationFrame(dibujar);
         limpiar = () => {
           cancelAnimationFrame(cuadro);
           ro.disconnect();
+          canvas.removeEventListener('webglcontextlost', onLost);
+          canvas.removeEventListener('webglcontextrestored', onRestored);
           canvas.removeEventListener('pointerdown', baja);
           canvas.removeEventListener('pointermove', mueve);
           canvas.removeEventListener('pointerup', sube);
@@ -165,7 +176,11 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
       ) : (
         <canvas ref={lienzo} className="w-full h-full touch-pan-y" role="img" aria-label="Logo de MSG Soluciones Digitales en 3D: arrastralo para girarlo" />
       )}
-      <p className="absolute bottom-1 inset-x-0 text-center text-xs font-mono text-slate-400 pointer-events-none">&gt; arrastrá el logo para girarlo</p>
+      {!sin3D && (
+        <p className="absolute bottom-1 inset-x-0 text-center text-xs font-mono text-slate-400 pointer-events-none">
+          Arrastrá el logo 3D para girarlo
+        </p>
+      )}
     </div>
   );
 };

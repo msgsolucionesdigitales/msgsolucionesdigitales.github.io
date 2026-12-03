@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { 
-  Mail, 
-  MessageCircle, 
-  Send, 
-  Copy, 
-  Check, 
-  Sparkles,
-  CornerRightDown,
-  Linkedin
+import {
+  Mail,
+  MessageCircle,
+  Send
 } from 'lucide-react';
 import { CONTACT_EMAIL, VENTAS_EMAIL, gmailPara, mailtoLink } from '../data/contact';
 import { temas, temaPorId, tomarTemaPendiente, EVENTO_TEMA } from '../consulta';
@@ -162,30 +157,23 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contacto" className="scroll-mt-12 sm:scroll-mt-16 py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
-      {/* Luces sutiles de fondo */}
-      <div className="absolute top-1/3 left-10 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+    <section id="contacto" className="scroll-mt-12 sm:scroll-mt-16 py-6 sm:py-10 bg-transparent relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Cabecera */}
-        <div className="max-w-full lg:max-w-6xl mb-4">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono text-cyan-400 mb-1.5">
+        <div className="max-w-3xl mb-6">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-2">
             <Mail className="w-3.5 h-3.5" />
             <span>Canales de Contacto Directo</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             ¿Tenés un problema en tu negocio?{' '}
-            <span className="inline-flex items-center gap-2">
-              <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent font-extrabold tracking-tight">
-                Hablemos
-              </span>
-              <CornerRightDown className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-400 stroke-[2.5] animate-bounce drop-shadow-[0_0_12px_rgba(59,123,255,0.8)] inline-block ml-1 translate-y-1.5 sm:translate-y-2" />
+            <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-emerald-400 bg-clip-text text-transparent font-extrabold">
+              Hablemos
             </span>
           </h1>
-          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-snug max-w-2xl sm:max-w-3xl">
-            Escribinos directamente para contarnos qué situación querés resolver.<br />Te orientamos sin costo en el diseño y arquitectura de la solución adecuada.
+          <p className="mt-2 text-base text-slate-300 leading-relaxed max-w-2xl">
+            Escribinos directamente para contarnos qué situación querés resolver. Te orientamos sin costo en el diseño y arquitectura de la solución adecuada.
           </p>
         </div>
 

@@ -1,20 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { 
-  Calculator, 
-  Check, 
-  Mail, 
-  MessageCircle, 
-  ShieldCheck, 
-  Sparkles, 
-  Workflow, 
-  Wrench, 
-  Bot, 
-  Palette, 
-  Cpu, 
-  HardDrive, 
-  Layers, 
+import {
+  Calculator,
+  Check,
+  Mail,
+  MessageCircle,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+  Wrench,
+  Bot,
+  Cpu,
+  HardDrive,
   Info,
-  DollarSign
+  RotateCcw
 } from 'lucide-react';
 import { 
   DISPOSITIVOS_HARDWARE, 
@@ -24,8 +22,7 @@ import {
   PUESTA_EN_MARCHA_GOLONDRINA,
   CLAVE_SUMAR_PRESUPUESTO,
   pesos, 
-  dolares,
-  Precio 
+  dolares
 } from '../../data/precios';
 import { whatsappLink, ventasMailto } from '../../data/contact';
 
@@ -178,25 +175,36 @@ export const BillingModule: React.FC = () => {
 
   const tieneSeleccion = seleccionHardware.length > 0 || seleccionSoftware.length > 0 || seleccionAbonos.length > 0 || cantidadVoz > 0;
 
+  const limpiarTodo = () => {
+    setHardwareElegidos([]);
+    setSoftwareElegidos([]);
+    setAbonosElegidos([]);
+    setFilamentoPersonalizado(false);
+    setCantidadChaja(1);
+    setCantidadVoz(0);
+    setConfirmado(false);
+    avisar('Se limpió el presupuesto');
+  };
+
   return (
-    <section id="facturacion" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-x-clip scroll-mt-20">
+    <section id="facturacion" className="py-6 sm:py-8 bg-transparent border-t border-slate-800/50 relative overflow-x-clip scroll-mt-20">
       <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-full lg:max-w-6xl mb-4">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono text-cyan-400 mb-1.5">
-            <Calculator className="w-3.5 h-3.5" />
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        <div className="max-w-3xl mb-6">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-2">
+            <Calculator className="w-3.5 h-3.5 shrink-0" />
             <span>Presupuestador Transparente</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Calculá cuánto{' '}
             <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">
               invertirías en tu solución
             </span>
           </h1>
-          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-snug max-w-3xl">
-            Marcá lo que necesitás y mirá el total al instante.
+          <p className="mt-2 text-base text-slate-300 leading-relaxed">
+            Marcá lo que necesitás y mirá el total estimado al instante.
           </p>
         </div>
 
@@ -218,7 +226,7 @@ export const BillingModule: React.FC = () => {
                     1. Productos a demanda: equipo y servicio
                   </h3>
                 </div>
-                <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold">
+                <span className="hidden sm:inline-block text-[11px] font-mono uppercase tracking-[0.14em] text-cyan-300 font-semibold shrink-0">
                   Precios de referencia
                 </span>
               </div>
@@ -252,13 +260,11 @@ export const BillingModule: React.FC = () => {
                   <li key={pr.nombre} className="p-4 sm:p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h4 className="text-lg font-extrabold text-white">{pr.nombre}</h4>
-                      <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${
-                        pr.color === 'emerald' ? 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10'
-                        : pr.color === 'violet' ? 'text-violet-300 border-violet-500/40 bg-violet-500/10'
-                        : 'text-cyan-300 border-cyan-500/40 bg-cyan-500/10'
-                      }`}>{pr.estado}</span>
+                      <span className="text-[11px] font-mono uppercase tracking-[0.14em] font-semibold text-emerald-300">
+                        {pr.estado}
+                      </span>
                     </div>
-                    <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm tabular-nums">
                       <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
                         <dt className="text-xs text-slate-400">Equipo (pago único)</dt>
                         <dd className="mt-0.5 font-bold text-white">{pr.equipo}</dd>
@@ -489,14 +495,26 @@ export const BillingModule: React.FC = () => {
           {/* Columna Derecha: Ticket de Inversión Fijo */}
           {/* data-sin-asistente: Marcio se corre si queda encima del ticket (tapaba el botón de pedir presupuesto) */}
           <div id="ticket-presupuesto" data-sin-asistente className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scroll-mt-24 p-6 rounded-3xl bg-gradient-to-br from-[#0B1F3A] via-slate-900 to-cyan-950/50 border border-cyan-500/40 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono">
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-4 h-4 shrink-0" />
                 <span>Ticket de Presupuesto</span>
               </div>
-              <span className="text-xs sm:text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-slate-800">
-                MSG<span className="text-cyan-400"> Soluciones Digitales</span>
-              </span>
+              {tieneSeleccion ? (
+                <button
+                  type="button"
+                  onClick={limpiarTodo}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-[11px] font-mono text-slate-300 hover:text-white transition-colors cursor-pointer"
+                  title="Quitar todos los ítems seleccionados"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>Limpiar</span>
+                </button>
+              ) : (
+                <span className="text-[11px] font-mono text-slate-400">
+                  MSG <span className="text-cyan-400">Soluciones</span>
+                </span>
+              )}
             </div>
 
             {!tieneSeleccion ? (
@@ -505,7 +523,7 @@ export const BillingModule: React.FC = () => {
                 <p>Marcá lo que te interesa y acá ves el total.</p>
               </div>
             ) : (
-              <div className="mt-4 space-y-4">
+              <div className="mt-4 space-y-4 tabular-nums">
                 {/* ¿Está bien lo que sumaste? Confirmalo antes de pedir el presupuesto. */}
                 <div className={`p-3 rounded-xl border text-xs ${confirmado ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-200' : 'border-amber-500/40 bg-amber-500/10 text-amber-100'}`}>
                   {confirmado ? (
@@ -542,8 +560,8 @@ export const BillingModule: React.FC = () => {
                       </div>
                     )}
                     {aplicarFilamento && (
-                      <div className="flex justify-between items-baseline gap-2 text-xs text-cyan-300 pl-2 border-l-2 border-cyan-400">
-                        <span>🎨 Color de Carcasa a Medida</span>
+                      <div className="flex justify-between items-baseline gap-2 text-xs text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 rounded-lg px-2.5 py-1.5">
+                        <span>Carcasa con color a medida</span>
                         <span className="font-mono text-white">+{pesos(OPCION_FILAMENTO_HARDWARE.min)}</span>
                       </div>
                     )}
@@ -649,7 +667,7 @@ export const BillingModule: React.FC = () => {
         <button
           type="button"
           onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          className="lg:hidden fixed z-[60] left-3 right-24 bottom-4 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
+          className="lg:hidden fixed z-[60] left-3 right-24 bottom-4 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer tabular-nums"
         >
           <span className="text-left leading-tight">
             <span className="block text-[11px] font-mono text-cyan-300">Tu presupuesto</span>

@@ -2,29 +2,18 @@ import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { propsVideo } from '../videos';
 import { irA } from '../rutas';
 import { tomarEquipo3D, EVENTO_EQUIPO_3D, type Equipo3D } from '../equipo3d';
-import { 
-  ShieldCheck, 
-  FlaskConical, 
-  Workflow, 
-  BellRing, 
-  Bot, 
-  Sparkles, 
-  ArrowRight, 
-  Send, 
-  Check, 
-  Cpu, 
-  Layers, 
-  Zap, 
-  RotateCw,
-  Eye,
-  Sliders,
+import {
+  FlaskConical,
+  Workflow,
+  Sparkles,
+  ArrowRight,
+  Send,
+  Cpu,
+  Layers,
   Volume2,
-  VolumeX,
   MessageSquare,
   Shield,
-  CheckCircle2,
-  Terminal,
-  Play
+  CheckCircle2
 } from 'lucide-react';
 import { GolondrinaAplicacionesShowcase } from './systems/GolondrinaAplicacionesShowcase';
 import { whatsappLink } from '../data/contact';
@@ -32,7 +21,7 @@ import { GolondrinaLogo } from './LogosProductos';
 import { GolondrinaPersonalDemo } from './systems/GolondrinaPersonalDemo';
 import { PlegableMovil } from './PlegableMovil';
 import { CalendarCheck as IconoCanchas, DoorOpen as IconoCatalogo, ShoppingCart as IconoPos, Store as IconoGestion } from 'lucide-react';
-import { CLAVE_SUMAR_PRESUPUESTO, dolares, pesos } from '../data/precios';
+import { CLAVE_SUMAR_PRESUPUESTO } from '../data/precios';
 import { SelectorColor } from './SelectorColor';
 
 // three.js pesa ~600 kB: el visor se descarga recién cuando se dibuja. Como el Navbar importa
@@ -218,27 +207,23 @@ export const CartelProximamente: React.FC = () => {
           backgroundSize: '28px 28px',
         }}
       />
-      <span aria-hidden="true" className="relative inline-flex items-center gap-2 text-xs sm:text-[11px] font-mono tracking-widest text-violet-300">
-        <span className="relative flex w-2 h-2">
-          <span className="absolute inline-flex w-full h-full rounded-full bg-violet-400 opacity-75 animate-ping motion-reduce:animate-none" />
-          <span className="relative inline-flex w-2 h-2 rounded-full bg-violet-400" />
-        </span>
+      <span aria-hidden="true" className="relative inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-violet-300">
+        <span className="w-2 h-2 rounded-full bg-violet-400" />
         TERO SECURITY · EN DESARROLLO
       </span>
       <span aria-hidden="true" className="relative block mt-2 font-mono text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[0.16em] sm:tracking-[0.22em] text-white group-hover:text-cyan-200 transition-colors">
         {texto}
       </span>
       <span aria-hidden="true" className="relative block mt-2 text-sm sm:text-base text-slate-300">
-        Sistema de ciberseguridad en fase de desarrollo y pruebas de laboratorio<span className="inline-block w-[0.6ch] animate-pulse motion-reduce:animate-none">_</span>
+        Sistema de ciberseguridad en fase de desarrollo y pruebas de laboratorio
       </span>
-      <span className="relative mt-3 flex flex-wrap justify-center gap-2 text-xs sm:text-sm font-semibold">
-        <span className="px-3 py-1 rounded-full bg-slate-900/80 border border-violet-500/40 text-violet-200">Implementación USD 300</span>
-        <span className="px-3 py-1 rounded-full bg-slate-900/80 border border-violet-500/40 text-violet-200">Servicio USD 250 por mes</span>
+      <span className="relative mt-4 flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-mono tabular-nums text-violet-200">
+        <span className="px-3 py-1 rounded-lg bg-slate-900/80 border border-violet-500/30">Implementación USD 300</span>
+        <span className="px-3 py-1 rounded-lg bg-slate-900/80 border border-violet-500/30">Servicio USD 250 / mes</span>
       </span>
       <span aria-hidden="true" className="relative block mx-auto mt-4 h-1 w-40 sm:w-56 rounded-full bg-slate-800 overflow-hidden">
         <span className="block h-full w-1/3 rounded-full bg-gradient-to-r from-violet-400 to-cyan-400 animate-[creando_1.8s_ease-in-out_infinite] motion-reduce:animate-none" />
       </span>
-      <style>{'@keyframes creando{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}'}</style>
     </button>
   );
 };
@@ -344,37 +329,55 @@ export const ProductosPropios: React.FC = () => {
   };
 
   return (
-    <section id="productos" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
+    <section id="productos" className="py-6 sm:py-8 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
       <div className="absolute -top-10 left-1/3 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-[500px] h-[400px] bg-cyan-600/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         
         {/* Encabezado de la Sección */}
-        <div className="max-w-3xl mb-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-xs font-mono text-violet-300 mb-3">
-            <FlaskConical className="w-3.5 h-3.5" />
+        <div className="max-w-3xl mb-5">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-violet-300 mb-2">
+            <FlaskConical className="w-3.5 h-3.5 shrink-0" />
             <span>Sistemas Propios & Hardware a Medida</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Nuestros{' '}
             <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">
               sistemas propios
             </span>
           </h1>
-          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-snug">
+          <p className="mt-2 text-base text-slate-300 leading-relaxed">
             Software listo para usar y equipos que fabricamos a pedido para tu máquina o tablero.
           </p>
         </div>
 
+        {/* Barra de acceso rápido a las secciones */}
+        <nav aria-label="Secciones de productos" className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
+          {[
+            { label: 'Mostrador (Chatbot IA)', target: 'mostrador-demo' },
+            { label: 'Sistemas en video', target: 'punto-de-venta-demo' },
+            { label: 'Golondrina Personal', target: 'golondrina-personal-demo' },
+            { label: 'Estudio 3D (Hardware)', target: 'hardware-studio-3d' },
+            { label: 'Tarifas Golondrina', target: 'tarifas-golondrina' },
+          ].map((item) => (
+            <button
+              key={item.target}
+              type="button"
+              onClick={() => irA(item.target, true, 'start')}
+              className="px-3.5 py-2 rounded-xl border border-slate-800 bg-slate-900/75 hover:border-cyan-400/60 hover:text-white text-xs sm:text-sm font-medium text-slate-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
 
-
-        {/* Tarjetas de Productos Propios (vigentes a demanda) */}
-        <div className="flex items-center gap-2 mb-4 text-xs font-mono font-bold tracking-widest text-emerald-300">
+        {/* Tarjetas de Productos Propios (grilla 2x2 equilibrada) */}
+        <div className="flex items-center gap-2 mb-4 text-xs font-mono font-bold tracking-[0.18em] text-emerald-300 uppercase">
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          <span>DISPONIBLES A DEMANDA</span>
+          <span>Disponibles a demanda</span>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {PRODUCTOS.filter((prod) => prod.id !== 'software-ciberseguridad').map((prod) => {
             const { id, icon: Icon, title, tagline, queEs, queHace } = prod;
             const isRobotica = id === 'carancho-robotica';
@@ -403,22 +406,17 @@ export const ProductosPropios: React.FC = () => {
                       <Icon className="w-6 h-6" />
                     </div>
                     {isColibri ? (
-                      <span className="text-xs sm:text-[11px] font-mono font-bold text-cyan-300 bg-cyan-950/90 border border-cyan-500/50 px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-sm">
-                        <Sparkles className="w-3 h-3 text-cyan-400" />
-                        <span>A demanda • Vigente</span>
+                      <span className="text-[11px] font-mono uppercase tracking-[0.14em] font-semibold text-cyan-300 inline-flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                        <span>A demanda · Vigente</span>
                       </span>
                     ) : isGolondrina ? (
-                      <span className="text-xs sm:text-[11px] font-mono font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-sm">
-                        <span>A demanda • Vigente</span>
-                      </span>
-                    ) : id === 'software-ciberseguridad' ? (
-                      <span className="text-xs sm:text-[11px] font-mono font-bold text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2 py-0.5 rounded-lg flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-amber-400" />
-                        <span>Próximamente I+D</span>
+                      <span className="text-[11px] font-mono uppercase tracking-[0.14em] font-semibold text-emerald-300">
+                        A demanda · Vigente
                       </span>
                     ) : (
-                      <span className="text-xs sm:text-[11px] font-mono font-bold text-violet-300 bg-violet-950/70 border border-violet-500/30 px-2 py-0.5 rounded-lg">
-                        A demanda • Vigente
+                      <span className="text-[11px] font-mono uppercase tracking-[0.14em] font-semibold text-violet-300">
+                        A demanda · Vigente
                       </span>
                     )}
                   </div>
@@ -653,6 +651,45 @@ export const ProductosPropios: React.FC = () => {
                 />
               </Suspense>
 
+              {/* Control de despiece técnico "Ver por dentro" */}
+              <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                  <div className="flex items-center gap-2 text-cyan-400">
+                    <Layers className="w-4 h-4 shrink-0" />
+                    <span className="font-semibold">Ver por dentro (Despiece 3D)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-300 tabular-nums font-semibold">
+                      {Math.round((explodedAmount / 0.85) * 100)}%
+                    </span>
+                    {explodedAmount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setExplodedAmount(0)}
+                        className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] text-slate-300 cursor-pointer"
+                      >
+                        Armar
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="0.85"
+                  step="0.01"
+                  value={explodedAmount}
+                  onChange={(e) => setExplodedAmount(parseFloat(e.target.value))}
+                  aria-label="Separación de piezas internas en vista 3D"
+                  className="w-full accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                />
+                <div className="flex justify-between text-[11px] font-mono text-slate-500">
+                  <span>Cerrado</span>
+                  <span>Apertura media</span>
+                  <span>Placa y sensores expuestos</span>
+                </div>
+              </div>
+
               {/* Simulación segura de los controles representados sobre las carcasas 3D. */}
               {(selectedSystem === 'colibri' || selectedSystem === 'golondrina') && (
                 <section className="rounded-xl border border-cyan-500/30 bg-slate-950/90 p-4 text-slate-200" aria-label="Simulador de controles físicos">
@@ -808,12 +845,12 @@ export const ProductosPropios: React.FC = () => {
             TABLA TRANSPARENTE DE PRECIOS & ABONOS: GOLONDRINA AUTOMATIZACIÓN
             ========================================================================= */}
         <PlegableMovil titulo="Precios de Golondrina" resumen="Puesta en marcha y abono mensual">
-        <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-cyan-950/40 border border-emerald-500/40 shadow-2xl relative overflow-hidden">
+        <div id="tarifas-golondrina" className="scroll-mt-24 mb-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-cyan-950/40 border border-emerald-500/40 shadow-2xl relative overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-800">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-300 mb-2">
-                <Workflow className="w-3.5 h-3.5" />
-                <span>Modelo Comercial Claro & Accesible • Golondrina Automatización</span>
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-emerald-300 mb-2">
+                <Workflow className="w-3.5 h-3.5 shrink-0" />
+                <span>Modelo Comercial Claro · Golondrina Automatización</span>
               </div>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
                 Tarifas de Setup y Abono Mensual
@@ -833,12 +870,12 @@ export const ProductosPropios: React.FC = () => {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 tabular-nums">
             {/* Tarjeta 1: Setup & Puesta en marcha */}
             <div className="p-6 rounded-2xl bg-slate-950/90 border border-emerald-500/30 flex flex-col justify-between shadow-lg">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-xs sm:text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold uppercase tracking-wider">
+                  <span className="text-[11px] font-mono text-emerald-300 font-bold uppercase tracking-[0.14em]">
                     Pago Único Inicial
                   </span>
                   <span className="text-xs text-slate-400 font-mono">Puesta en Marcha en Planta</span>
@@ -885,8 +922,8 @@ export const ProductosPropios: React.FC = () => {
             <div className="p-6 rounded-2xl bg-slate-950/90 border border-cyan-500/30 flex flex-col justify-between shadow-lg">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-xs sm:text-[11px] font-mono px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold uppercase tracking-wider">
-                    Abono Mensual Recurrente (SaaS)
+                  <span className="text-[11px] font-mono text-cyan-300 font-bold uppercase tracking-[0.14em]">
+                    Abono Mensual (SaaS)
                   </span>
                   <span className="text-xs text-slate-400 font-mono">Sin Permanencia Forzada</span>
                 </div>

@@ -128,6 +128,7 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
   const shadowMeshRef = useRef<THREE.Mesh | null>(null);
 
   const [isLoading, setIsLoading] = useState(true);
+  const [sin3D, setSin3D] = useState(false);
   const [is3DActive, setIs3DActive] = useState(false);
   const is3DActiveRef = useRef(is3DActive);
   is3DActiveRef.current = is3DActive;
@@ -235,11 +236,18 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
     camera.position.set(...((esNotebook ? [1.4, 0.9, 1.4] : [1.15, 0.75, 1.15]) as [number, number, number]));
     cameraRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
-      powerPreference: 'high-performance',
-      alpha: true,
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        powerPreference: 'high-performance',
+        alpha: true,
+      });
+    } catch {
+      setIsLoading(false);
+      setSin3D(true);
+      return;
+    }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
@@ -593,9 +601,23 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
     };
 
     window.addEventListener('resize', handleResize);
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      if (isSoftwareGl) clearTimeout(frameId);
+      else cancelAnimationFrame(frameId);
+      setSin3D(true);
+    };
+    const onRestored = () => {
+      setSin3D(false);
+      frameId = isSoftwareGl ? window.setTimeout(animate, 50) : requestAnimationFrame(animate);
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onLost);
+    renderer.domElement.addEventListener('webglcontextrestored', onRestored);
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      renderer.domElement.removeEventListener('webglcontextlost', onLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', onRestored);
       renderer.domElement.removeEventListener('wheel', handleCanvasWheel);
       if (isSoftwareGl) {
         clearTimeout(frameId);
@@ -698,7 +720,7 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
         className="w-full h-full absolute inset-0 cursor-grab active:cursor-grabbing touch-pan-y"
       />
 
-      {isLoading && (
+      {isLoading && !sin3D && (
         <div className="absolute inset-0 flex items-center justify-center bg-slate-950/80 z-20">
           <div className="flex flex-col items-center gap-3">
             <div className="w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
@@ -707,24 +729,34 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
         </div>
       )}
 
+      {sin3D && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-slate-950/95 z-20">
+          <Compass className="w-10 h-10 text-cyan-400" />
+          <p className="text-sm font-semibold text-white">Simulador 3D no disponible en este navegador</p>
+          <p className="text-xs text-slate-400 max-w-sm">
+            Podés configurar piezas, colores, sensores y cotizar tu robot desde el panel lateral.
+          </p>
+        </div>
+      )}
+
       {/* Live Operation Telemetry HUD */}
       {modelType === 'robot' && (
-        <div className="hidden xl:flex absolute top-3 left-3 z-10 flex-col gap-1 max-w-[230px] p-2 rounded-xl bg-slate-900/90 border border-slate-800/90 backdrop-blur-md shadow-xl text-xs font-mono">
+        <div className="hidden xl:flex absolute top-3 left-3 z-10 flex-col gap-1.5 max-w-[240px] p-2.5 rounded-xl bg-slate-900/90 border border-slate-800/90 backdrop-blur-md shadow-xl text-xs font-mono">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className={`w-2.5 h-2.5 rounded-full ${config.isEmergencyStop ? 'bg-red-500 animate-ping' : config.isSimulatingMotion ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-              <span className="font-bold text-white text-xs sm:text-xs">
+              <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${config.isEmergencyStop ? 'bg-rose-500' : config.isSimulatingMotion ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+              <span className="font-bold text-white text-xs">
                 {config.isEmergencyStop
-                  ? 'PARADA SIL2 ACTIVADA'
+                  ? 'PARADA SIL2'
                   : config.isSimulatingMotion
-                  ? 'SIMULACIÓN VIRTUAL ACTIVA'
-                  : 'GEMELO DIGITAL EN PAUSA'}
+                  ? 'SIMULACIÓN ACTIVA'
+                  : 'EN PAUSA'}
               </span>
             </div>
             {onToggleMotion && (
               <button
                 onClick={onToggleMotion}
-                className={`px-2 py-1 sm:py-0.5 rounded text-xs sm:text-[10px] font-bold transition-all cursor-pointer ${
+                className={`px-2 py-0.5 rounded text-[11px] font-bold transition-all cursor-pointer shrink-0 ${
                   config.isSimulatingMotion
                     ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30'
                     : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
@@ -736,22 +768,22 @@ export const RobotCanvas3D: React.FC<RobotCanvas3DProps> = ({
           </div>
 
           {config.isSimulatingMotion && !config.isEmergencyStop && (
-            <div className="grid grid-cols-2 gap-x-2 gap-y-1 pt-1.5 border-t border-slate-800 text-xs sm:text-[10px] text-slate-300">
+            <div className="grid grid-cols-2 gap-x-2 gap-y-1 pt-1.5 border-t border-slate-800 text-[11px] text-slate-300 tabular-nums">
               <div>
                 <span className="text-slate-500 block">Velocidad:</span>
-                <span className="text-cyan-300 font-semibold">0.85 m/s (3.0 km/h)</span>
+                <span className="text-cyan-300 font-semibold">0.85 m/s</span>
               </div>
               <div>
                 <span className="text-slate-500 block">Navegación:</span>
-                <span className="text-emerald-300 font-semibold">SLAM 360° LiDAR</span>
+                <span className="text-emerald-300 font-semibold">SLAM LiDAR</span>
               </div>
               <div>
                 <span className="text-slate-500 block">Entorno:</span>
-                <span className="text-white font-semibold">100% en Computadora</span>
+                <span className="text-white font-semibold">Simulación 3D</span>
               </div>
               <div>
                 <span className="text-slate-500 block">Software:</span>
-                <span className="text-cyan-400 font-semibold">Cerebro ROS 2 Nav2</span>
+                <span className="text-cyan-400 font-semibold">ROS 2 Nav2</span>
               </div>
             </div>
           )}

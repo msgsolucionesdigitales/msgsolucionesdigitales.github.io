@@ -1,17 +1,16 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { WHATSAPP_NUMBERS } from '../../data/contact';
-import { 
-  Cpu, 
-  Layers, 
-  Settings2, 
-  Sparkles, 
-  Check, 
-  RotateCw, 
-  Send, 
-  Zap, 
-  BatteryCharging, 
-  Gauge, 
-  Weight, 
+import {
+  Cpu,
+  Layers,
+  Settings2,
+  Sparkles,
+  Check,
+  RotateCw,
+  Send,
+  Zap,
+  BatteryCharging,
+  Weight,
   Crosshair,
   Lightbulb,
   Radar,
@@ -20,11 +19,9 @@ import {
   AlertTriangle,
   HelpCircle,
   Shield,
-  Info,
   Maximize2
 } from 'lucide-react';
 import { RobotCanvas3D } from './RobotCanvas3D';
-import { PlegableMovil } from '../PlegableMovil';
 import { 
   RobotConfig, 
   ChassisType, 
@@ -78,7 +75,6 @@ export const RobotStudioSection: React.FC = () => {
 
   const [autoRotate, setAutoRotate] = useState(true);
   const [verComoFunciona, setVerComoFunciona] = useState(false);
-  const [showExplodedInfo, setShowExplodedInfo] = useState(false);
 
   // Switch between miniature robot models
   const handleSelectRobotModel = (modelId: RobotModelId) => {
@@ -228,24 +224,24 @@ export const RobotStudioSection: React.FC = () => {
   };
 
   return (
-    <section id="robotica-3d" className="pt-2 pb-6 sm:pt-3 sm:pb-8 bg-transparent border-t border-slate-800/60 relative overflow-x-clip">
+    <section id="robotica-3d" className="pt-4 pb-8 sm:pt-6 sm:pb-10 bg-transparent border-t border-slate-800/60 relative overflow-x-clip">
       {/* Background radial atmosphere */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[550px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[550px] h-[450px] bg-violet-600/5 rounded-full blur-[130px] pointer-events-none" />
 
       {/* Orden: título chico → robot girando + panel para personalizarlo → modelos y opciones debajo. */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10 flex flex-col">
         
-        {/* Encabezado chico: así lo primero que se ve es el robot girando y que se puede personalizar */}
-        <div className="order-1 mb-3 flex flex-wrap items-end justify-between gap-2">
+        {/* Encabezado */}
+        <div className="order-1 mb-4 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-400">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-cyan-400">
               <Cpu className="w-3.5 h-3.5" /> Robótica a medida
             </span>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight mt-1">
               Diseñá tu robot: <span className="text-cyan-300">personalizalo en 3D</span>
             </h1>
-            <p className="text-sm text-slate-400">Elegí un modelo, cambiale colores y piezas, y miralo girar. Después lo cotizás.</p>
+            <p className="text-sm sm:text-base text-slate-300 mt-1">Elegí un modelo, cambiale colores y piezas, y miralo girar. Después lo cotizás.</p>
           </div>
           <button
             type="button"
@@ -529,7 +525,7 @@ export const RobotStudioSection: React.FC = () => {
               </div>
 
             {/* Performance & Specifications Bar (Authentic Miniature / Bench Specs) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
               <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
                   <Maximize2 className="w-4 h-4" />
@@ -578,7 +574,7 @@ export const RobotStudioSection: React.FC = () => {
                   <Layers className="w-4 h-4" />
                   <span className="font-semibold">Vista Explosionada del Hardware</span>
                 </div>
-                <span className="text-slate-400">
+                <span className="text-slate-300 tabular-nums font-semibold">
                   Separación: {Math.round(robotConfig.explodedAmount * 100)}%
                 </span>
               </div>
@@ -595,6 +591,7 @@ export const RobotStudioSection: React.FC = () => {
                     explodedAmount: parseFloat(e.target.value),
                   }))
                 }
+                aria-label="Separación de vista explosionada del robot"
                 className="w-full accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
               />
 

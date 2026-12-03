@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, ArrowUpRight, ChevronDown, ArrowRight } from 'lucide-react';
-import { LogoMSG } from './TecnorosLogo';
+import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
+import { TecnorosLogo } from './TecnorosLogo';
 import { EVENTO_SECCIONES } from './inicio/ListaSecciones';
 import { SERVICES } from './ServicesSection';
 import { PRODUCTOS } from './ProductosPropios';
-import { PROJECTS_DATA } from './PortfolioSection';
-import { abrirSoporte, irA, useRuta, type Ruta } from '../rutas';
+import { abrirSoporte, irA, navegar, useRuta } from '../rutas';
 
 interface NavbarProps {
   onNavigate?: (sectionId: string) => void;
@@ -26,41 +25,39 @@ interface NavLink {
   items?: SubItem[];
 }
 
-const MENU_MOVIL: { ruta: Ruta; titulo: string; linea: string; hash?: string }[] = [
-  { ruta: '/', titulo: 'Inicio', linea: 'Quiénes somos y qué hacemos' },
-  { ruta: '/servicios', titulo: 'Servicios', linea: 'Todo lo que hacemos y cómo trabajamos' },
-  { ruta: '/productos', titulo: 'Productos y demos', linea: 'Golondrina, Mostrador y CHAJÁ' },
-  { ruta: '/proyectos', titulo: 'Proyectos', linea: 'Sistemas funcionando' },
-  { ruta: '/presupuesto', titulo: 'Presupuesto', linea: 'Calculá cuánto cuesta' },
-  { ruta: '/nosotros', titulo: 'Nosotros', linea: 'Historia y equipo' },
-  // Estaba en el menú de compu pero no en el del celular
-  { ruta: '/blog', titulo: 'Blog', linea: 'Ideas cortas para tu negocio' },
-  // Soporte para quienes ya son clientes: abre el panel de soporte técnico del costado
-  { ruta: '/contacto', hash: 'soporte', titulo: 'Soporte técnico', linea: '¿Ya sos cliente? Escribinos acá' },
+const DEMO_PROJECTS: SubItem[] = [
+  { key: 'mostrador-demo', label: 'Mostrador IA', hint: 'Chatbot comercial 24/7', icon: MessageSquare, go: () => irA('proyectos', true) },
+  { key: 'punto-de-venta-demo', label: 'Punto de venta', hint: 'Caja, stock y sucursales', icon: FolderOpen, go: () => irA('proyectos', true) },
+  { key: 'gestion-comercial-demo', label: 'Gestión comercial', hint: 'Cuentas corrientes y ventas', icon: Layers, go: () => irA('proyectos', true) },
+  { key: 'reservas-canchas-demo', label: 'Reservas de canchas', hint: 'Turnos online autónomos', icon: FolderOpen, go: () => irA('proyectos', true) },
+  { key: 'catalogo-aberturas-demo', label: 'Catálogo de aberturas', hint: 'Fotos, medidas y WhatsApp', icon: FolderOpen, go: () => irA('proyectos', true) },
 ];
 
 export const Navbar: React.FC<NavbarProps> = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactoAbierto, setContactoAbierto] = useState(false);
   const [seccionInicio, setActiveSection] = useState('inicio');
   const ruta = useRuta();
   const SECCION_DE_PAGINA: Record<string, string> = {
-    '/servicios': 'servicios', '/productos': 'productos', '/proyectos': 'proyectos', '/contacto': 'contacto',
-    '/presupuesto': 'facturacion', '/tecnologias': 'stack', '/nosotros': 'sobre-nosotros', '/blog': 'blog',
+    '/servicios': 'servicios',
+    '/productos': 'productos',
+    '/proyectos': 'proyectos',
+    '/contacto': 'contacto',
+    '/presupuesto': 'facturacion',
+    '/tecnologias': 'sobre-nosotros',
+    '/nosotros': 'sobre-nosotros',
+    '/blog': 'sobre-nosotros',
   };
   const activeSection = ruta === '/' ? seccionInicio : SECCION_DE_PAGINA[ruta];
   const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-
-      // Section tracker for active underline
-      const sections = ['inicio', 'servicios', 'robotica-3d', 'productos', 'sobre-nosotros', 'stack', 'proyectos', 'facturacion', 'como-trabajamos', 'contacto'];
-      const scrollPosition = window.scrollY + 120;
+      if (ruta !== '/') return;
+      const sections = ['inicio', 'que-hacemos', 'por-que-elegirnos', 'productos-inicio', 'como-trabajamos', 'equipo', 'contacto-rapido'];
+      const scrollPosition = window.scrollY + 130;
 
       for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
@@ -68,19 +65,21 @@ export const Navbar: React.FC<NavbarProps> = () => {
           const top = element.offsetTop;
           const height = element.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
+            if (sectionId === 'que-hacemos') setActiveSection('servicios');
+            else if (sectionId === 'productos-inicio') setActiveSection('productos');
+            else if (sectionId === 'equipo' || sectionId === 'como-trabajamos') setActiveSection('sobre-nosotros');
+            else setActiveSection(sectionId);
             break;
           }
         }
       }
     };
 
-    handleScroll(); // al recargar a mitad de página el header tiene que aparecer ya con fondo
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [ruta]);
 
-  // Cerrar el desplegable con un clic afuera o con Escape.
   useEffect(() => {
     if (!openMenu) return;
     const onClick = (e: MouseEvent) => {
@@ -97,77 +96,73 @@ export const Navbar: React.FC<NavbarProps> = () => {
     };
   }, [openMenu]);
 
-  // Menú del celular: se cierra con Escape y al cambiar de página por cualquier vía
-  // (botón Atrás, links del asistente…), no sólo tocando una opción del menú.
   useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [mobileMenuOpen]);
-
-  useEffect(() => {
-    setMobileMenuOpen(false);
     setOpenMenu(null);
+    setContactoAbierto(false);
   }, [ruta]);
 
   const closeAll = () => {
     setOpenMenu(null);
-    setMobileMenuOpen(false);
-    setOpenMobileGroup(null);
+    setContactoAbierto(false);
   };
 
   const navLinks: NavLink[] = [
     {
       label: 'Servicios',
-      href: '#servicios',
+      href: '/servicios',
       id: 'servicios',
       items: SERVICES.map((s) => ({
         key: s.id,
         label: s.title,
+        hint: s.description,
         icon: s.icon,
-        go: () => (s.id === 'robotica-a-medida' ? irA('robotica-3d', true) : irA(`servicio-${s.id}`, true)),
+        go: () => irA(`servicio-${s.id}`, true),
       })),
     },
     {
-      label: 'Productos propios',
-      href: '#productos',
+      label: 'Productos',
+      href: '/productos',
       id: 'productos',
-      // Solo los productos propios: Robótica a medida ya tiene "Diseñá tu robot" en el menú,
-      // y la demo B2B se ve dentro de la página de Golondrina.
-      items: PRODUCTOS.filter((p) => !/robot/i.test(p.id) && !/rob[oó]tica/i.test(p.title)).map((p) => ({
+      items: PRODUCTOS.filter((p) => !/robot/i.test(p.id)).map((p) => ({
         key: p.id,
-        label: p.title,
+        label: p.title.split(' • ')[0],
+        hint: p.category,
         icon: p.icon,
         go: () => irA(`producto-${p.id}`, true),
       })),
     },
     {
       label: 'Proyectos',
-      href: '#proyectos',
+      href: '/proyectos',
       id: 'proyectos',
-      items: PROJECTS_DATA.map((p) => ({
-        key: p.id,
-        label: p.title,
-        hint: p.category !== p.title ? p.category : undefined,
-        icon: p.icon,
-        go: () => {
-          window.dispatchEvent(new CustomEvent('seleccionar-proyecto', { detail: p.id }));
-          irA('proyectos');
-        },
-      })),
+      items: DEMO_PROJECTS,
     },
-    { label: 'Cómo trabajamos', href: '#como-trabajamos', id: 'como-trabajamos' },
-    { label: 'Presupuesto', href: '#facturacion', id: 'facturacion' },
-    { label: 'Nosotros', href: '#sobre-nosotros', id: 'sobre-nosotros' },
-    { label: 'Blog', href: '#blog', id: 'blog' },
+    { label: 'Presupuesto', href: '/presupuesto', id: 'facturacion' },
+    {
+      label: 'Nosotros',
+      href: '/nosotros',
+      id: 'sobre-nosotros',
+      items: [
+        { key: 'sobre-nosotros', label: 'Quiénes somos', hint: 'Historia, liderazgo y equipo', icon: Users, go: () => irA('sobre-nosotros', true) },
+        { key: 'como-trabajamos', label: 'Cómo trabajamos', hint: 'Metodología en 6 pasos', icon: Layers, go: () => irA('como-trabajamos', true) },
+        { key: 'tecnologias', label: 'Tecnologías', hint: 'Stack web, datos y seguridad', icon: Code2, go: () => navegar('/tecnologias') },
+        { key: 'blog', label: 'Blog', hint: 'Ideas prácticas para tu negocio', icon: BookOpen, go: () => navegar('/blog') },
+      ],
+    },
   ];
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     closeAll();
+    if (href === '#inicio' || href === '/') {
+      if (ruta !== '/') navegar('/');
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (href.startsWith('/')) {
+      navegar(href as Parameters<typeof navegar>[0]);
+      return;
+    }
     irA(href.replace(/^#/, ''));
   };
 
@@ -178,35 +173,38 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b ${
         isScrolled || openMenu
-          ? 'bg-[#081729]/95 backdrop-blur-md shadow-lg shadow-black/30'
-          : 'bg-transparent'
+          ? 'bg-[#071426]/92 border-slate-800/80 backdrop-blur-md shadow-xl shadow-black/25'
+          : 'bg-[#0B1F3A]/60 border-transparent backdrop-blur-sm'
       }`}
     >
-      <div className="w-full px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 sm:h-[84px] gap-2 sm:gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-[74px] gap-4">
 
-          {/* Marca: solo el logo y MSG Soluciones Digitales */}
-          <div className="flex items-center shrink-0">
-            <a
-              href="#inicio"
-              onClick={(e) => handleLinkClick(e, '#inicio')}
-              className="flex items-center gap-2.5 sm:gap-3.5 group py-1"
-            >
-              <div className="relative group-hover:scale-105 transition-transform duration-200 shrink-0">
-              </div>
-              <div className="flex flex-col justify-center">
-              </div>
-            </a>
-          </div>
+          {/* Zone 1: Brand mark & wordmark */}
+          <a
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className="flex items-center gap-2.5 group py-1 shrink-0"
+          >
+            <TecnorosLogo className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" />
+            <span className="flex flex-col leading-none">
+              <span className="text-sm sm:text-base font-extrabold tracking-tight text-white whitespace-nowrap">
+                MSG <span className="text-cyan-400">Soluciones</span>
+              </span>
+              <span className="hidden sm:block text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 mt-0.5 whitespace-nowrap">
+                Digitales · Rosario
+              </span>
+            </span>
+          </a>
 
-          {/* Zone 2: nav links; Servicios, Productos propios y Proyectos despliegan su lista */}
-          <nav ref={navRef} hidden className="hidden items-center gap-2.5 2xl:gap-5 text-[12.5px] 2xl:text-sm font-medium text-slate-300">
+          {/* Zone 2: Primary Desktop Navigation */}
+          <nav ref={navRef} aria-label="Navegación principal" className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-slate-300">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               const underline = isActive && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 to-violet-500 rounded-full" />
+                <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full" />
               );
 
               if (!link.items) {
@@ -215,8 +213,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className={`relative py-1 transition-colors whitespace-nowrap hover:text-white ${
-                      isActive ? 'text-cyan-400 font-semibold' : 'text-slate-300'
+                    className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 hover:text-white ${
+                      isActive ? 'text-white font-semibold' : 'text-slate-300'
                     }`}
                   >
                     {link.label}
@@ -234,25 +232,23 @@ export const Navbar: React.FC<NavbarProps> = () => {
                     onClick={() => setOpenMenu(isOpen ? null : link.id)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className={`relative py-1 inline-flex items-center gap-1 transition-colors whitespace-nowrap hover:text-white cursor-pointer ${
-                      isActive || isOpen ? 'text-cyan-400 font-semibold' : 'text-slate-300'
+                    className={`relative py-1.5 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 hover:text-white cursor-pointer ${
+                      isActive || isOpen ? 'text-white font-semibold' : 'text-slate-300'
                     }`}
                   >
-                    {link.label}
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                    <span>{link.label}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180 text-cyan-400' : 'text-slate-400'}`} />
                     {underline}
                   </button>
 
                   {isOpen && (
                     <div
                       id={panelId}
-                      // Con muchas opciones (Servicios) el panel va en dos columnas, así entra entero sin tener que alejar el zoom.
-                      // Si igual la pantalla es baja, el panel se desplaza por dentro en vez de quedar cortado.
-                      className={`absolute top-full mt-4 rounded-2xl bg-[#0B1F3A] border border-slate-700/80 shadow-2xl shadow-black/50 p-2 max-h-[calc(100vh-6.5rem)] overflow-y-auto overscroll-contain ${
-                        link.items.length > 8 ? 'left-0 w-[640px]' : 'left-1/2 -translate-x-1/2 w-[340px]'
+                      className={`absolute top-full mt-3 rounded-2xl bg-[#091A32]/98 border border-slate-700/80 shadow-2xl shadow-black/60 p-2.5 max-h-[calc(100vh-6rem)] overflow-y-auto overscroll-contain backdrop-blur-xl ${
+                        link.items.length > 6 ? 'left-1/2 -translate-x-1/2 w-[620px]' : 'left-1/2 -translate-x-1/2 w-[340px]'
                       }`}
                     >
-                      <ul className={link.items.length > 8 ? 'grid grid-cols-2 gap-x-1' : 'flex flex-col'}>
+                      <ul className={link.items.length > 6 ? 'grid grid-cols-2 gap-1' : 'flex flex-col gap-0.5'}>
                         {link.items.map((item) => {
                           const Icon = item.icon;
                           return (
@@ -262,12 +258,12 @@ export const Navbar: React.FC<NavbarProps> = () => {
                                 onClick={() => pick(item)}
                                 className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-slate-800/70 transition-colors cursor-pointer group"
                               >
-                                <span className="w-9 h-9 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center text-cyan-400 shrink-0 group-hover:border-cyan-500/50">
+                                <span className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-cyan-400 shrink-0 group-hover:border-cyan-400/50">
                                   <Icon className="w-4 h-4" />
                                 </span>
                                 <span className="flex flex-col min-w-0">
-                                  <span className="text-sm font-semibold text-slate-100 group-hover:text-white leading-snug">{item.label}</span>
-                                  {item.hint && <span className="text-xs text-slate-400 leading-snug">{item.hint}</span>}
+                                  <span className="text-sm font-semibold text-slate-100 group-hover:text-white leading-snug truncate">{item.label}</span>
+                                  {item.hint && <span className="text-xs text-slate-400 leading-snug truncate">{item.hint}</span>}
                                 </span>
                               </button>
                             </li>
@@ -277,9 +273,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
                       <a
                         href={link.href}
                         onClick={(e) => handleLinkClick(e, link.href)}
-                        className="mt-1 flex items-center justify-between px-3 py-2.5 rounded-xl border-t border-slate-800 text-xs font-semibold text-cyan-300 hover:text-cyan-200 hover:bg-slate-800/50 transition-colors"
+                        className="mt-2 flex items-center justify-between px-3 py-2.5 rounded-xl border-t border-slate-800 text-xs font-semibold text-cyan-300 hover:text-cyan-200 hover:bg-slate-800/50 transition-colors"
                       >
-                        <span>Ver todo en {link.label}</span>
+                        <span>Explorar {link.label}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </a>
                     </div>
@@ -289,34 +285,35 @@ export const Navbar: React.FC<NavbarProps> = () => {
             })}
           </nav>
 
-          {/* Zone 3: 1-2 primary actions */}
-          <div className="hidden lg:flex items-center gap-2 2xl:gap-3 shrink-0">
-            {/* Contacto: desplegable con ventas y soporte técnico (el soporte ya no flota en el costado). */}
+          {/* Zone 3: Action Controls (2 actions max) */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <div className="relative" onMouseEnter={() => setContactoAbierto(true)} onMouseLeave={() => setContactoAbierto(false)}>
               <button
                 type="button"
+                id="boton-soporte"
                 onClick={() => setContactoAbierto((v) => !v)}
                 aria-expanded={contactoAbierto}
                 aria-haspopup="true"
-                className="inline-flex items-center gap-1 px-3 py-1.5 2xl:px-3.5 2xl:py-2 text-xs font-semibold text-white bg-slate-900 border border-slate-700/80 rounded-lg hover:border-slate-600 hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 text-xs font-semibold text-slate-200 bg-slate-900/90 border border-slate-700/80 rounded-xl hover:border-slate-600 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Contacto <ChevronDown className={`w-3.5 h-3.5 transition-transform ${contactoAbierto ? 'rotate-180' : ''}`} />
+                <span>Contacto</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${contactoAbierto ? 'rotate-180' : ''}`} />
               </button>
               {contactoAbierto && (
                 <div className="absolute right-0 top-full pt-2 w-64 z-50">
-                  <div className="rounded-xl bg-[#0B1F3A] border border-slate-700 shadow-2xl shadow-black/50 p-1.5 flex flex-col">
+                  <div className="rounded-xl bg-[#091A32] border border-slate-700/90 shadow-2xl shadow-black/60 p-1.5 flex flex-col">
                     <a
-                      href="#contacto"
-                      onClick={(e) => { setContactoAbierto(false); handleLinkClick(e, '#contacto'); }}
-                      className="px-3 py-2.5 rounded-lg hover:bg-slate-800/80"
+                      href="/contacto"
+                      onClick={(e) => handleLinkClick(e, '/contacto')}
+                      className="px-3 py-2.5 rounded-lg hover:bg-slate-800/80 transition-colors"
                     >
                       <span className="block text-sm font-semibold text-white">Contactar a ventas</span>
-                      <span className="block text-xs text-slate-400">Consultas, presupuestos y proyectos nuevos</span>
+                      <span className="block text-xs text-slate-400">Consultas, diagnósticos y proyectos nuevos</span>
                     </a>
                     <button
                       type="button"
                       onClick={() => { setContactoAbierto(false); abrirSoporte(); }}
-                      className="text-left px-3 py-2.5 rounded-lg hover:bg-slate-800/80 cursor-pointer"
+                      className="text-left px-3 py-2.5 rounded-lg hover:bg-slate-800/80 transition-colors cursor-pointer"
                     >
                       <span className="block text-sm font-semibold text-emerald-300">Soporte técnico</span>
                       <span className="block text-xs text-slate-400">¿Ya sos cliente y algo no anda? Escribinos acá</span>
@@ -326,59 +323,35 @@ export const Navbar: React.FC<NavbarProps> = () => {
               )}
             </div>
             <a
-              href="#facturacion"
-              onClick={(e) => handleLinkClick(e, '#facturacion')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 2xl:px-4 2xl:py-2 text-xs font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 rounded-lg shadow-md shadow-cyan-500/20 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0"
+              href="/presupuesto"
+              onClick={(e) => handleLinkClick(e, '/presupuesto')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 rounded-xl shadow-md shadow-cyan-500/20 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0"
             >
               <span>Cotizar</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          {/* Mobile menu trigger */}
-          <div className="flex items-center gap-1.5 lg:hidden">
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-2 lg:hidden shrink-0">
+            <a
+              href="/presupuesto"
+              onClick={(e) => handleLinkClick(e, '/presupuesto')}
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg whitespace-nowrap shrink-0"
+            >
+              Cotizar
+            </a>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(EVENTO_SECCIONES))}
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-              aria-label="Abrir el menú de secciones"
+              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none cursor-pointer"
+              aria-label="Abrir menú de navegación"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <Menu className="w-6 h-6" />
             </button>
           </div>
         </div>
       </div>
-
-      {/* Menú del celular: una lista simple de páginas, cada una con una línea que dice qué hay */}
-      {false && mobileMenuOpen && (
-        <nav id="menu-movil" aria-label="Menú principal" className="xl:hidden bg-[#0B1F3A] border-b border-slate-800 px-4 pt-3 pb-6 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
-          <ul className="space-y-1">
-            {MENU_MOVIL.map(({ ruta: r, titulo, linea, hash }) => (
-              <li key={r + (hash ?? '')}>
-                <a
-                  href={hash ? `${r}#${hash}` : r}
-                  onClick={closeAll}
-                  aria-current={ruta === r && !hash ? 'page' : undefined}
-                  className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-colors ${hash ? 'text-emerald-300 hover:bg-emerald-500/10' : ruta === r ? 'bg-cyan-500/10 text-cyan-300' : 'text-slate-200 hover:bg-slate-800/50'}`}
-                >
-                  <span className="min-w-0">
-                    <span className="block text-base font-semibold">{titulo}</span>
-                    <span className="block text-xs text-slate-400">{linea}</span>
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            href="/contacto"
-            onClick={closeAll}
-            className="mt-4 block w-full text-center px-4 py-3 text-sm font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-xl"
-          >
-            Contactanos
-          </a>
-        </nav>
-      )}
     </header>
   );
 };

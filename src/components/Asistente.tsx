@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { irA as irASeccion, EVENTO_SOPORTE } from '../rutas';
-import { X, Send, MessageCircle, ArrowRight, Mail, Headphones, MonitorUp } from 'lucide-react';
+import { X, Send, MessageCircle, ArrowRight, Mail, Headphones, MonitorUp, RotateCcw } from 'lucide-react';
 import { TecnorosContactIcon } from './TecnorosContactIcon';
 import { Marcianito } from './Marcianito';
 
@@ -768,6 +768,13 @@ export const Asistente: React.FC = () => {
     setMensajes((m) => [...m, { id: siguienteId++, de: 'bot', texto: '¿Sobre qué más te puedo contar?', opciones: true }]);
   };
 
+  const reiniciarChat = () => {
+    if (pensando) return;
+    temaPrevio.current = undefined;
+    setTexto('');
+    setMensajes([{ id: siguienteId++, de: 'bot', texto: SALUDO, opciones: true }]);
+  };
+
   // Panel de soporte técnico que baja desde arriba (menú Contacto, "Ver soporte técnico" del chat,
   // links /soporte y "Soporte técnico" del menú y del pie).
   const [soporteAbierto, setSoporteAbierto] = useState(false);
@@ -872,12 +879,25 @@ export const Asistente: React.FC = () => {
           <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800 bg-slate-900/80">
             <TecnorosContactIcon className="assistant-avatar-breathe w-9 h-9 shrink-0" />
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-bold text-white">Asistente</div>
+              <div className="text-sm font-bold text-white truncate">Marcio · Asistente MSG</div>
               <div className="flex items-center gap-1.5 text-xs text-emerald-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Respuestas al instante
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                <span>Respuestas al instante</span>
               </div>
             </div>
+            {mensajes.some((m) => m.de === 'persona') && (
+              <button
+                type="button"
+                onClick={reiniciarChat}
+                disabled={pensando}
+                aria-label="Nueva charla"
+                title="Empezar una charla nueva"
+                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-mono text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-40"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Nueva</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={cerrarChat}

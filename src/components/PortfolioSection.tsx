@@ -2,17 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { propsVideo } from '../videos';
 import { irA } from '../rutas';
 import { consultarPor } from '../consulta';
-import { 
-  Activity,
-  CheckCircle2, 
-  AlertCircle, 
-  Cpu, 
-  Search,
-  ShieldCheck,
-  Sparkles, 
+import {
+  CheckCircle2,
+  Sparkles,
   ArrowRight,
   Clock,
-  ExternalLink
+  ExternalLink,
+  MessageSquare,
+  ShoppingCart,
+  Store,
+  CalendarCheck,
+  DoorOpen,
 } from 'lucide-react';
 
 export interface ProjectStep {
@@ -33,55 +33,106 @@ export interface ProjectCase {
   icon: React.ElementType;
   badgeColor: string;
   demoUrl?: string;
+  productoAnchor: string;
+  features: string[];
   pasos: ProjectStep[];
-  // Video demo con datos ficticios (public/proyectos)
   video?: { src: string; poster: string };
 }
 
 export const PROJECTS_DATA: ProjectCase[] = [
-  // Hoy no hay casos publicados acá: los sistemas se muestran funcionando en Productos.
+  {
+    id: 'mostrador',
+    category: 'Chatbot con IA',
+    title: 'Mostrador · Atención comercial 24/7 con datos reales',
+    highlightNumber: 'Atención continua',
+    highlightText: 'Responde horarios, precios y envíos con información verificada del negocio y deriva a una persona cuando hace falta.',
+    icon: MessageSquare,
+    badgeColor: 'text-violet-300 border-violet-500/30 bg-violet-500/10',
+    demoUrl: 'https://mostrador-axj3.onrender.com',
+    productoAnchor: 'mostrador-demo',
+    features: [
+      'Panel editable para cargar catálogo, precios y tono de respuesta.',
+      'Widget instalable en cualquier web con una sola línea de código.',
+      'Solo responde con información cargada, evitando respuestas inventadas.',
+    ],
+    pasos: [],
+    video: { src: '/proyectos/demo-mostrador.mp4', poster: '/proyectos/demo-mostrador.jpg' },
+  },
+  {
+    id: 'punto-de-venta',
+    category: 'Comercio y Caja',
+    title: 'Punto de venta con Golondrina Automatización',
+    highlightNumber: 'Control por sucursal',
+    highlightText: 'Caja, ventas, control de stock y reportes diarios integrados con comandos en lenguaje natural.',
+    icon: ShoppingCart,
+    badgeColor: 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10',
+    productoAnchor: 'punto-de-venta-demo',
+    features: [
+      'Facturación ágil de mostrador con arqueo de caja y medios de pago.',
+      'Descuento automático de stock y alertas de reposición por WhatsApp.',
+      'Golondrina integrada para consultar ventas o cierres sin navegar menús.',
+    ],
+    pasos: [],
+    video: { src: '/proyectos/demo-retailpos-golondrina.mp4?v=5', poster: '/proyectos/demo-retailpos-golondrina.jpg?v=5' },
+  },
+  {
+    id: 'gestion-comercial',
+    category: 'Gestión Integral',
+    title: 'Gestión comercial y cuentas corrientes',
+    highlightNumber: 'Todo en un lugar',
+    highlightText: 'Centraliza ventas, productos, cuentas corrientes de clientes y reportes operativos en tiempo real.',
+    icon: Store,
+    badgeColor: 'text-emerald-300 border-emerald-500/30 bg-emerald-500/10',
+    productoAnchor: 'gestion-comercial-demo',
+    features: [
+      'Seguimiento claro de saldos, cobranzas y comprobantes pendientes.',
+      'Búsqueda instantánea de artículos y actualización masiva de listas.',
+      'Consultas directas a Golondrina para saber quién debe o abrir caja.',
+    ],
+    pasos: [],
+    video: { src: '/proyectos/demo-nexopos-golondrina.mp4?v=5', poster: '/proyectos/demo-nexopos-golondrina.jpg?v=5' },
+  },
+  {
+    id: 'reservas-canchas',
+    category: 'Turnos y Reservas',
+    title: 'Reservas de canchas y agenda autónoma',
+    highlightNumber: 'Autogestión de turnos',
+    highlightText: 'Los clientes ven disponibilidad real, eligen horario y reservan solos sin mensajes repetidos.',
+    icon: CalendarCheck,
+    badgeColor: 'text-sky-300 border-sky-500/30 bg-sky-500/10',
+    productoAnchor: 'reservas-canchas-demo',
+    features: [
+      'Grilla clara por cancha, día y franja horaria sin superposiciones.',
+      'Asistente que recuerda preferencias frecuentes y sugiere horarios libres.',
+      'Confirmación inmediata y panel simple para encargados del complejo.',
+    ],
+    pasos: [],
+    video: { src: '/proyectos/demo-andro-golondrina.mp4?v=5', poster: '/proyectos/demo-andro-golondrina.jpg?v=5' },
+  },
+  {
+    id: 'catalogo-aberturas',
+    category: 'Catálogo Digital',
+    title: 'Catálogo de aberturas con consulta por WhatsApp',
+    highlightNumber: 'Pedidos con medidas exactas',
+    highlightText: 'Exposición online con fotos, medidas, stock y envío directo del pedido al WhatsApp de ventas.',
+    icon: DoorOpen,
+    badgeColor: 'text-amber-300 border-amber-500/30 bg-amber-500/10',
+    productoAnchor: 'catalogo-aberturas-demo',
+    features: [
+      'Filtros rápidos por material, medidas estándar y disponibilidad.',
+      'Asistente integrado para orientar al cliente según su obra.',
+      'Botón de consulta directa con detalle técnico listo para cotizar.',
+    ],
+    pasos: [],
+    video: { src: '/proyectos/demo-catalogo-golondrina.mp4?v=5', poster: '/proyectos/demo-catalogo-golondrina.jpg?v=5' },
+  },
 ];
-
-// Sin casos publicados: la sección lleva a los sistemas que se muestran funcionando en Productos.
-const SISTEMAS = [
-  { id: 'mostrador-demo', titulo: 'Mostrador', linea: 'Chatbot con IA que atiende a tus clientes 24/7.' },
-  { id: 'punto-de-venta-demo', titulo: 'Punto de venta', linea: 'Caja, ventas, stock y reportes de cada sucursal.' },
-  { id: 'gestion-comercial-demo', titulo: 'Gestión comercial', linea: 'Caja, ventas, productos, cuentas corrientes y reportes.' },
-  { id: 'reservas-canchas-demo', titulo: 'Reservas de canchas', linea: 'Tus clientes eligen horario y reservan solos.' },
-  { id: 'catalogo-aberturas-demo', titulo: 'Catálogo de aberturas', linea: 'Fotos, medidas, stock y consultas por WhatsApp.' },
-];
-
-const SistemasEnProductos: React.FC = () => (
-  <section id="proyectos" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono text-cyan-400 mb-1.5">
-        <Sparkles className="w-3.5 h-3.5" />
-        <span>Proyectos</span>
-      </div>
-      <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-        Lo que <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">ya hicimos</span>
-      </h1>
-      <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-snug max-w-3xl">Sistemas reales que reemplazan planillas y tareas a mano. Tocá uno y miralo funcionando.</p>
-      <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {SISTEMAS.map((x) => (
-          <li key={x.id}>
-            <button type="button" onClick={() => irA(x.id, true, 'center')} className="w-full h-full text-left rounded-2xl border border-slate-800 bg-slate-900/70 p-5 hover:border-cyan-400/60 cursor-pointer">
-              <span className="block text-lg font-bold text-white">{x.titulo}</span>
-              <span className="mt-1 block text-sm text-slate-400">{x.linea}</span>
-              <span className="mt-3 inline-block text-sm font-semibold text-cyan-300">Ver el video →</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-);
 
 export const PortfolioSection: React.FC = () => {
   const [verPasos, setVerPasos] = useState(false);
-  const [selectedProjectId, setSelectedProjectId] = useState<string>(PROJECTS_DATA[0]?.id ?? '');
+  const [selectedProjectId, setSelectedProjectId] = useState<string>(PROJECTS_DATA[0].id);
 
-  // El menú de arriba puede elegir un proyecto directamente.
+  // El menú superior puede seleccionar un proyecto directamente.
   useEffect(() => {
     const onSeleccionar = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
@@ -91,73 +142,70 @@ export const PortfolioSection: React.FC = () => {
     return () => window.removeEventListener('seleccionar-proyecto', onSeleccionar);
   }, []);
 
-  if (!PROJECTS_DATA.length) return <SistemasEnProductos />;
-  const activeProject = PROJECTS_DATA.find(p => p.id === selectedProjectId) || PROJECTS_DATA[0];
+  const activeProject = PROJECTS_DATA.find((p) => p.id === selectedProjectId) || PROJECTS_DATA[0];
   const ActiveIcon = activeProject.icon;
 
-
   return (
-    <section id="proyectos" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
-      {/* Luces sutiles de fondo */}
+    <section id="proyectos" className="py-6 sm:py-8 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
       <div className="absolute top-1/4 -right-10 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 left-10 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Cabecera */}
-        <div className="max-w-full lg:max-w-6xl mb-4">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono text-cyan-400 mb-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Proyectos</span>
+        <div className="max-w-3xl mb-6">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-2">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>Sistemas en funcionamiento</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Lo que{' '}
             <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">
               ya hicimos
             </span>
           </h1>
-          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-snug max-w-3xl">
-            Sistemas reales que reemplazan planillas y tareas a mano. Miralos funcionando.
+          <p className="mt-2 text-base text-slate-300 leading-relaxed">
+            Sistemas reales que reemplazan planillas y tareas manuales. Elegí un rubro para ver el recorrido en video con datos ficticios.
           </p>
         </div>
 
-        {/* Selector de Proyectos (Si hay más de uno) */}
-        {PROJECTS_DATA.length > 1 && (
-          <div className="flex flex-wrap items-center gap-2.5 mb-3" role="group" aria-label="Elegí un proyecto">
-            {PROJECTS_DATA.map((p) => {
-              const Icon = p.icon;
-              const isSelected = p.id === selectedProjectId;
-              return (
-                <button
-                  key={p.id}
-                  onClick={() => setSelectedProjectId(p.id)}
-                  aria-pressed={isSelected}
-                  className={`inline-flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-semibold transition-colors duration-200 whitespace-nowrap cursor-pointer ${
-                    isSelected
-                      ? 'bg-cyan-500/15 border-cyan-500/60 text-cyan-200'
-                      : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:text-white hover:border-slate-600'
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-cyan-300' : 'text-slate-400'}`} />
-                  <span>{p.category}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+        {/* Selector horizontal en una sola línea por botón */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" role="tablist" aria-label="Elegí un sistema para ver el video">
+          {PROJECTS_DATA.map((p) => {
+            const Icon = p.icon;
+            const isSelected = p.id === activeProject.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => {
+                  setSelectedProjectId(p.id);
+                  setVerPasos(false);
+                }}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isSelected
+                    ? 'bg-cyan-500/15 border-cyan-400/70 text-white shadow-sm shadow-cyan-500/10'
+                    : 'bg-slate-900/75 border-slate-800 text-slate-300 hover:text-white hover:border-slate-600'
+                }`}
+              >
+                <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-cyan-300' : 'text-slate-400'}`} />
+                <span>{p.category}</span>
+              </button>
+            );
+          })}
+        </div>
 
-        {/* Tarjeta Detallada del Proyecto */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950 border border-slate-800 shadow-2xl backdrop-blur-md">
-          
-          {/* Header del Caso */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+        {/* Tarjeta destacada con video inline */}
+        <div className="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-slate-900/95 via-slate-900/75 to-slate-950 border border-slate-800 shadow-2xl backdrop-blur-md">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-slate-800/80">
             <div className="flex items-start gap-4">
-              <div className="hidden sm:flex w-11 h-11 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
-                <ActiveIcon className="w-7 h-7" />
+              <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 items-center justify-center text-cyan-400 shrink-0">
+                <ActiveIcon className="w-6 h-6" />
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className={`text-xs sm:text-[10px] font-mono uppercase px-2.5 py-0.5 rounded border tracking-wider ${activeProject.badgeColor}`}>
+                <div className="flex flex-wrap items-center gap-3 mb-1.5">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-cyan-400 font-semibold">
                     {activeProject.category}
                   </span>
                   {activeProject.demoUrl && (
@@ -165,113 +213,121 @@ export const PortfolioSection: React.FC = () => {
                       href={activeProject.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1 max-sm:py-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400 transition-all group"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span>Probar sistema online</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-snug lg:whitespace-nowrap">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">
                   {activeProject.title}
-                </h3>
+                </h2>
               </div>
             </div>
 
-            {/* Lo que resuelve, en una línea simple (antes era una cajita que se veía mal) */}
-            <p className="flex items-start gap-1.5 text-sm text-slate-300 lg:max-w-sm">
+            <p className="flex items-start gap-2 text-sm text-slate-300 lg:max-w-sm">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-              <span><b className="text-white">{activeProject.highlightNumber}:</b> {activeProject.highlightText}</span>
+              <span>
+                <strong className="text-white">{activeProject.highlightNumber}:</strong> {activeProject.highlightText}
+              </span>
             </p>
           </div>
 
-          {/* Video demo con datos ficticios */}
-          {activeProject.video && (
-            <figure className="mt-3">
-              <video
-                key={activeProject.video.src}
-                src={activeProject.video.src}
-                poster={activeProject.video.poster}
-                {...propsVideo}
-                className="w-full max-w-[calc(56vh*1.6)] mx-auto block aspect-[16/10] rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-cyan-500/10"
-              >
-                Tu navegador no puede reproducir el video.
-              </video>
-              <figcaption className="mt-2 text-center text-xs sm:text-[11px] text-slate-500">Recorrido del sistema con datos ficticios.</figcaption>
-            </figure>
-          )}
-
-          {/* Los 5 Pasos del Caso de Estudio: se abren solo si interesan */}
-          <button
-            type="button"
-            onClick={() => setVerPasos((v) => !v)}
-            aria-expanded={verPasos}
-            className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700 text-sm font-semibold text-cyan-300 hover:border-cyan-500/50 cursor-pointer"
-          >
-            {verPasos ? 'Ocultar cómo lo resolvimos' : `Ver cómo lo resolvimos (${activeProject.pasos.length} pasos)`}
-          </button>
-          {verPasos && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
-            {activeProject.pasos.map((paso) => {
-              const PasoIcon = paso.icon;
-              return (
-                <div
-                  key={paso.numero}
-                  className={`p-6 rounded-2xl border flex flex-col justify-between transition-colors ${paso.cardClass} ${
-                    paso.numero === '5' ? 'md:col-span-2 lg:col-span-2' : ''
-                  }`}
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-6 items-start">
+            {activeProject.video && (
+              <figure>
+                <video
+                  key={activeProject.video.src}
+                  src={activeProject.video.src}
+                  poster={activeProject.video.poster}
+                  {...propsVideo}
+                  className="w-full aspect-[16/10] rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-cyan-500/10"
                 >
-                  <div>
-                    <div className={`flex items-center gap-2 text-xs font-mono mb-3 ${paso.badgeClass}`}>
-                      <PasoIcon className="w-4 h-4 shrink-0" />
-                      <span className="font-bold uppercase tracking-wider">
-                        {paso.numero}. {paso.titulo}
-                      </span>
-                    </div>
-                    <p className="text-sm text-slate-300 leading-relaxed">
-                      {paso.descripcion}
-                    </p>
+                  Tu navegador no puede reproducir el video.
+                </video>
+                <figcaption className="mt-2 text-center text-xs text-slate-400">
+                  Recorrido grabado del sistema funcionando con datos ficticios.
+                </figcaption>
+              </figure>
+            )}
 
-                    {paso.numero === '5' && activeProject.demoUrl && (
-                      <div className="mt-4 pt-3 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs text-emerald-300/80">Disponible en vivo:</span>
-                        <a
-                          href={activeProject.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-200 underline underline-offset-4 group"
-                        >
-                          <span>Abrir sistema en el navegador</span>
-                          <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                        </a>
-                      </div>
-                    )}
-                  </div>
+            <div className="flex flex-col justify-between h-full space-y-5">
+              <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-3">
+                <div className="text-xs font-mono uppercase tracking-[0.14em] text-cyan-400 font-semibold">
+                  Qué resuelve en el día a día
                 </div>
-              );
-            })}
+                <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
+                  {activeProject.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => consultarPor('presupuesto')}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
+                >
+                  <span>Consultar por un sistema similar</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => irA(activeProject.productoAnchor, true, 'center')}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 hover:border-cyan-400/60 text-slate-200 hover:text-white text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <span>Ver más detalles en Productos</span>
+                </button>
+              </div>
+            </div>
           </div>
+
+          {activeProject.pasos.length > 0 && (
+            <>
+              <button
+                type="button"
+                onClick={() => setVerPasos((v) => !v)}
+                aria-expanded={verPasos}
+                className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700 text-sm font-semibold text-cyan-300 hover:border-cyan-500/50 cursor-pointer"
+              >
+                {verPasos ? 'Ocultar cómo lo resolvimos' : `Ver cómo lo resolvimos (${activeProject.pasos.length} pasos)`}
+              </button>
+              {verPasos && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+                  {activeProject.pasos.map((paso) => {
+                    const PasoIcon = paso.icon;
+                    return (
+                      <div key={paso.numero} className={`p-6 rounded-2xl border flex flex-col justify-between ${paso.cardClass}`}>
+                        <div className={`flex items-center gap-2 text-xs font-mono mb-3 ${paso.badgeClass}`}>
+                          <PasoIcon className="w-4 h-4 shrink-0" />
+                          <span className="font-bold uppercase tracking-wider">
+                            {paso.numero}. {paso.titulo}
+                          </span>
+                        </div>
+                        <p className="text-sm text-slate-300 leading-relaxed">{paso.descripcion}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
           )}
 
-          {/* Footer del Caso: Botones de demo en vivo y consulta */}
-          <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <div className="mt-6 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+            <div className="flex items-center gap-2 font-mono">
               <Clock className="w-4 h-4 text-cyan-400 shrink-0" />
-              <span>Desarrollado y probado bajo altos estándares de estabilidad y rapidez</span>
+              <span>Desarrollados y probados con control de calidad desde Rosario</span>
             </div>
-
-            <button
-              onClick={() => consultarPor(`proyecto-${activeProject.id}`)}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/30 text-cyan-300 text-xs font-bold hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
-            >
-              <span>Consultar por una solución como esta</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform translate-y-[2px]" />
-            </button>
+            <span className="font-mono tabular-nums text-slate-500">
+              {PROJECTS_DATA.findIndex((p) => p.id === activeProject.id) + 1} / {PROJECTS_DATA.length} sistemas
+            </span>
           </div>
-
         </div>
-
       </div>
     </section>
   );

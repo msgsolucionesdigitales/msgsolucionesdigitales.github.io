@@ -133,32 +133,27 @@ export const StackSection: React.FC = () => {
     : TECH_STACK.filter(t => t.category === activeTab);
 
   return (
-    <section id="stack" className="py-14 sm:py-16 md:py-20 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
-      {/* Luces sutiles de fondo */}
-      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
+    <section id="stack" className="py-6 sm:py-10 bg-transparent relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Cabecera de la sección */}
+        {/* Cabecera */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-400 mb-3">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-2">
               <Cpu className="w-3.5 h-3.5" />
               <span>Tecnologías & Estándares</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
               Nuestro Stack{' '}
-              <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
                 Tecnológico
               </span>
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+            <p className="mt-3 text-base text-slate-300 leading-relaxed">
               Herramientas probadas en producción que garantizan velocidad de carga, escalabilidad y ciberseguridad.
             </p>
           </div>
 
-          {/* Badge de garantía */}
           <div className="px-5 py-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center gap-3 shrink-0">
             <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
               <CheckCircle2 className="w-5 h-5" />
@@ -178,42 +173,39 @@ export const StackSection: React.FC = () => {
             return (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setActiveTab(cat.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer ${
                   isSelected
-                    ? 'bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 shadow-lg shadow-cyan-500/10'
-                    : 'bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                    ? 'bg-cyan-400 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
+                    : 'bg-slate-900/60 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-900'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isSelected ? 'text-cyan-400' : 'text-slate-500'}`} />
+                <Icon className={`w-4 h-4 ${isSelected ? 'text-slate-950' : 'text-slate-400'}`} />
                 <span>{cat.label}</span>
-                {isSelected && (
-                  <span className="ml-1 px-1.5 py-0.2 rounded-full bg-cyan-400/20 text-xs sm:text-[10px] text-cyan-300 font-mono">
-                    {filteredTechs.length}
-                  </span>
-                )}
+                <span className={`font-mono text-xs tabular-nums ${isSelected ? 'text-slate-900' : 'text-slate-500'}`}>
+                  {cat.id === 'all' ? TECH_STACK.length : TECH_STACK.filter(t => t.category === cat.id).length}
+                </span>
               </button>
             );
           })}
         </div>
 
         {/* Grilla de Tecnologías */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {filteredTechs.map((tech) => (
             <div
               key={tech.name}
-              className="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900/80 to-slate-950 border border-slate-800/90 hover:border-slate-700 transition-all duration-300 group flex flex-col justify-between"
+              className="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-400/40 transition-colors group flex flex-col justify-between"
             >
               <div>
-                <div className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:mb-3">
-                  <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
-                    {tech.name}
-                  </h3>
-                  <span className={`text-xs sm:text-[8.5px] font-mono uppercase px-1.5 py-0.5 rounded border tracking-tight sm:tracking-normal whitespace-nowrap shrink-0 mt-0.5 ${tech.badgeColor}`}>
-                    {tech.badge}
-                  </span>
-                </div>
-                <p className="hidden sm:block text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span className="block text-[11px] font-mono uppercase tracking-wider text-cyan-400 mb-1">
+                  {tech.badge}
+                </span>
+                <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug mb-2">
+                  {tech.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {tech.description}
                 </p>
               </div>
