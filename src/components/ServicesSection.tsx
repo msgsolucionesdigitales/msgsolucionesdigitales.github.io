@@ -285,7 +285,7 @@ export const ServicesSection: React.FC = () => {
                   if ((e.target as Element).closest('button, a')) return;
                   verServicio(service.id);
                 }}
-                className="scroll-mt-28 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 border-t-2 hover:bg-slate-900 transition-colors flex flex-col cursor-pointer group"
+                className="scroll-mt-28 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 border-t-2 hover:bg-slate-900 hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group"
                 style={{ borderTopColor: color }}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -294,9 +294,6 @@ export const ServicesSection: React.FC = () => {
                       <Icon className="w-5 h-5" />
                     </span>
                     <div className="min-w-0">
-                      <span className="block text-[11px] font-mono uppercase tracking-wider" style={{ color }}>
-                        {service.badge}
-                      </span>
                       <h3 className="text-lg font-bold text-white leading-snug">{service.title}</h3>
                     </div>
                   </div>

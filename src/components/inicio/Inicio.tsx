@@ -41,7 +41,7 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 
 /* ── 1. Hero ───────────────────────────────────────────────────────────── */
 export const HeroCorto: React.FC = () => (
-  <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 overflow-hidden">
+  <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 lg:pt-14 overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
       <div className="min-w-0">
         <p className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-400 mb-3">
@@ -181,7 +181,7 @@ export const PorQueElegirnos: React.FC = () => (
       <Titulo chip="Por qué elegirnos" titulo="Lo que nos hace distintos" />
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         {RAZONES.map(({ icon: Icon, titulo, linea }, i) => (
-          <li key={titulo} className="flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-emerald-500/35 transition-colors">
+          <li key={titulo} className="flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-slate-500 hover:-translate-y-1 transition-all duration-200">
             <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: COLORES_CONTRASTE[i % 4], borderColor: `${COLORES_CONTRASTE[i % 4]}66`, background: `${COLORES_CONTRASTE[i % 4]}1f` }}>
               <Icon className="w-5 h-5" />
             </span>
@@ -294,17 +294,17 @@ export const SaberMas: React.FC = () => (
 
 /* ── 6. Contacto rápido ───────────────────────────────────────────────── */
 export const ContactoRapido: React.FC = () => (
-  <section id="contacto-rapido" className="py-14 sm:py-20 border-t border-slate-800/50 scroll-mt-20">
-    <div className="max-w-3xl mx-auto px-5 text-center">
+  <section id="contacto-rapido" className="py-8 sm:py-10 border-t border-slate-800/50 scroll-mt-20">
+    <div className="max-w-xl mx-auto px-5 text-center">
       <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-400">Contacto</span>
-      <h2 className="mt-1.5 text-2xl sm:text-4xl font-extrabold text-white">Contanos qué necesitás</h2>
-      <p className="mt-2 text-sm sm:text-base text-slate-400">El diagnóstico es sin costo. Te respondemos en el día.</p>
-      <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+      <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-white">Contanos qué necesitás</h2>
+      <p className="mt-1 text-sm text-slate-400">El diagnóstico es sin costo. Te respondemos en el día.</p>
+      <div className="mt-4 flex flex-col sm:flex-row gap-2.5 justify-center">
         <a
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 font-bold"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold"
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
@@ -312,12 +312,12 @@ export const ContactoRapido: React.FC = () => (
           href={ventasMailto('Consulta desde MSG Soluciones Digitales', 'Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold"
         >
           <Mail className="w-4 h-4 text-cyan-300" /> {VENTAS_EMAIL}
         </a>
       </div>
-      <a href="/contacto" className="mt-3 py-1 inline-block text-sm text-cyan-300 underline underline-offset-4">Prefiero personalizar mi mensaje en el formulario</a>
+      <a href="/contacto" className="mt-2 py-1 inline-block text-xs text-cyan-300 underline underline-offset-4">Prefiero personalizar mi mensaje en el formulario</a>
     </div>
   </section>
 );

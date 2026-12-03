@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { SeccionesCelu } from './components/inicio/ListaSecciones';
+import { ListaSecciones, SeccionesCelu } from './components/inicio/ListaSecciones';
 import React, { Suspense } from 'react';
 import { ProductosPropios } from './components/ProductosPropios';
 import { ServicesSection } from './components/ServicesSection';
@@ -18,6 +18,8 @@ import { Arrepentimiento } from './components/Arrepentimiento';
 import { Combos } from './components/extra/Combos';
 import { Blog } from './components/extra/Blog';
 import { FondoColor } from './components/FondoColor';
+import { useAparecer } from './components/inicio/useAparecer';
+import { CintaServicios } from './components/inicio/CintaServicios';
 import { HeroCorto, CierrePagina, QueHacemos, PorQueElegirnos, ProductosInicio, EquipoCorto, ContactoRapido } from './components/inicio/Inicio';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -88,16 +90,20 @@ export default function App() {
     ponerMeta('link[rel="canonical"]', 'href', url);
   }, [ruta]);
 
+  useAparecer(ruta);
+
   return (
     <div className="relative min-h-screen text-slate-100 flex flex-col selection:bg-cyan-500/20 selection:text-cyan-300">
       <FondoColor />
       <Navbar />
+      <ListaSecciones />
       <SeccionesCelu />
 
-      <main className="flex-1 w-full">
+      <main className="flex-1 w-full lg:pl-60">
         {ruta === '/' ? (
           <>
             <HeroCorto />
+            <CintaServicios />
             <QueHacemos />
             <PorQueElegirnos />
             <ProductosInicio />
@@ -106,11 +112,11 @@ export default function App() {
             <ContactoRapido />
           </>
         ) : ruta === NO_ENCONTRADA ? (
-          <div className="pt-20 sm:pt-[84px]">
+          <div className="pt-20 sm:pt-[84px] lg:pt-4">
             <NoEncontrada />
           </div>
         ) : (
-          <div key={ruta} className="pt-20 sm:pt-[84px]">
+          <div key={ruta} className="pt-20 sm:pt-[84px] lg:pt-4">
             <Suspense fallback={<Cargando />}>
               {CONTENIDO[ruta]}
             </Suspense>
@@ -119,7 +125,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer />
+      <div className="lg:pl-60"><Footer /></div>
 
       {/* Marcio: el chat de ayuda */}
       <Asistente />

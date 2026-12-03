@@ -28,7 +28,9 @@ export const RuedaServicios: React.FC = () => {
   const [elegido, setElegido] = useState(0);
   const [filtro, setFiltro] = useState<CategoriaId | null>(null);
   const [giro, setGiro] = useState(0); // grados
-  const [tocado, setTocado] = useState(false);
+  // Cuando alguien la toca, espera unos segundos y sigue girando sola.
+  const pausaHasta = useRef(0);
+  const setTocado = (_: boolean) => { pausaHasta.current = Date.now() + 6000; };
 
   const giroRef = useRef(0);
   const destino = useRef(0);
@@ -55,20 +57,26 @@ export const RuedaServicios: React.FC = () => {
   useEffect(() => () => cancelAnimationFrame(cuadro.current), []);
 
   // El elegido va arriba (-90°): se gira por el camino más corto.
-  const elegir = useCallback((i: number) => {
+  const elegir = useCallback((i: number, haciaLaDerecha = false) => {
     const n = ((i % N) + N) % N;
     setElegido(n);
-    destino.current = giroRef.current + corto(-n * PASO - giroRef.current);
+    let d = corto(-n * PASO - giroRef.current);
+    if (haciaLaDerecha && d < 0) d += 360;
+    destino.current = giroRef.current + d;
     animar();
   }, [animar]);
 
-  // Hasta que alguien la toca, pasa sola de un servicio al siguiente.
+  // Gira sola hacia la derecha, mostrando un servicio tras otro.
+  const elegidoRef = useRef(0);
+  elegidoRef.current = elegido;
   useEffect(() => {
-    if (tocado) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const t = window.setInterval(() => elegir(elegido + 1), 3200);
+    const t = window.setInterval(() => {
+      if (Date.now() < pausaHasta.current || arrastre.current || document.hidden) return;
+      elegir(elegidoRef.current - 1, true);
+    }, 2600);
     return () => window.clearInterval(t);
-  }, [tocado, elegido, elegir]);
+  }, [elegir]);
 
   const anguloDe = (e: React.PointerEvent) => {
     const r = caja.current!.getBoundingClientRect();
@@ -248,6 +256,9 @@ export const RuedaServicios: React.FC = () => {
             </button>
             <button type="button" onClick={() => consultarPor(`servicio-${s.id}`)} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-600 hover:border-white text-white font-semibold cursor-pointer">
               Consultar
+            </button>
+            <button type="button" onClick={() => navegar('/presupuesto')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-accion-400 text-accion-300 hover:bg-accion-400 hover:text-slate-950 font-semibold cursor-pointer">
+              Calcular precio
             </button>
           </div>
 

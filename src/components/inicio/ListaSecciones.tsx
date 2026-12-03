@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
 import { abrirSoporte, navegar, useRuta, type Ruta } from '../../rutas';
 import { TecnorosLogo } from '../TecnorosLogo';
+import { COLORES_CONTRASTE } from '../../data/categorias';
 
 interface Seccion {
   texto: string;
@@ -28,7 +29,7 @@ const Items: React.FC<{ alElegir?: () => void }> = ({ alElegir }) => {
   const ruta = useRuta();
   return (
     <ul className="space-y-1">
-      {SECCIONES.map((s) => {
+      {SECCIONES.map((s, i) => {
         const activa = ruta === s.ruta;
         const Icono = s.icono;
         return (
@@ -46,7 +47,7 @@ const Items: React.FC<{ alElegir?: () => void }> = ({ alElegir }) => {
                   : 'text-slate-300 border border-transparent hover:bg-slate-800/70 hover:text-white'
               }`}
             >
-              <Icono className={`w-5 h-5 shrink-0 ${activa ? 'text-cyan-400' : 'text-slate-400'}`} aria-hidden="true" />
+              <Icono className="w-5 h-5 shrink-0" style={{ color: COLORES_CONTRASTE[i % 4] }} aria-hidden="true" />
               <span>{s.texto}</span>
             </button>
           </li>
@@ -68,6 +69,23 @@ const Items: React.FC<{ alElegir?: () => void }> = ({ alElegir }) => {
     </ul>
   );
 };
+
+/** En compu: siempre a la vista, a la izquierda, con el logo arriba. */
+export const ListaSecciones: React.FC = () => (
+  <nav aria-label="Secciones" className="hidden lg:flex flex-col fixed z-40 left-0 top-0 bottom-0 w-60 border-r border-slate-800 bg-[#071426] px-3 py-5 overflow-y-auto">
+    <a href="/" onClick={(e) => { e.preventDefault(); navegar('/'); }} className="flex items-center gap-2.5 px-2 pb-4 mb-3 border-b border-slate-800">
+      <TecnorosLogo className="w-10 h-10 shrink-0" />
+      <span className="flex flex-col leading-none">
+        <span className="text-base font-extrabold tracking-tight text-white whitespace-nowrap">MSG <span className="text-cyan-400">Soluciones</span></span>
+        <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 mt-1">Digitales · Rosario</span>
+      </span>
+    </a>
+    <Items />
+    <button type="button" onClick={() => navegar('/presupuesto')} className="mt-auto w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-extrabold cursor-pointer">
+      Cotizar
+    </button>
+  </nav>
+);
 
 /** En el celu y tablet: se abre desde el botón de la cabecera. */
 export const SeccionesCelu: React.FC = () => {
@@ -91,7 +109,7 @@ export const SeccionesCelu: React.FC = () => {
   if (!abierta) return null;
 
   return (
-    <div className="fixed inset-0 z-[80]" role="dialog" aria-label="Menú de navegación">
+    <div className="lg:hidden fixed inset-0 z-[80]" role="dialog" aria-label="Menú de navegación">
       <button type="button" aria-label="Cerrar menú" onClick={() => setAbierta(false)} className="absolute inset-0 bg-black/65 backdrop-blur-xs" />
       <nav className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#081729] border-r border-slate-800 p-4 overflow-y-auto shadow-2xl">
         <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">

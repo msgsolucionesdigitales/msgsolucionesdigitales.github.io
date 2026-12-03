@@ -501,7 +501,7 @@ export const BillingModule: React.FC = () => {
 
           {/* Columna Derecha: Ticket de Inversión Fijo */}
           {/* data-sin-asistente: Marcio se corre si queda encima del ticket (tapaba el botón de pedir presupuesto) */}
-          <div id="ticket-presupuesto" data-sin-asistente className="scroll-mt-24 p-6 rounded-3xl bg-slate-950 border-2 border-accion-400">
+          <div id="ticket-presupuesto" data-sin-asistente className="scroll-mt-24 max-w-xl mx-auto w-full p-4 rounded-2xl bg-slate-950 border border-accion-400">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono">
                 <Sparkles className="w-4 h-4" />
@@ -513,8 +513,8 @@ export const BillingModule: React.FC = () => {
             </div>
 
             {!tieneSeleccion ? (
-              <div className="py-8 text-center text-slate-400 text-sm">
-                <Calculator className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+              <div className="py-3 text-center text-slate-400 text-xs">
+                <Calculator className="w-5 h-5 text-slate-600 mx-auto mb-1" />
                 <p>Marcá lo que te interesa y acá ves el total.</p>
               </div>
             ) : (
@@ -630,7 +630,7 @@ export const BillingModule: React.FC = () => {
                 href={whatsappLink(tieneSeleccion ? mensaje : 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs transition-all cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
                 Pedir presupuesto formal por WhatsApp
@@ -652,21 +652,16 @@ export const BillingModule: React.FC = () => {
           </div>
         </div>
       </div>
-      {aviso && (
-        <div role="status" className="fixed z-[66] left-1/2 -translate-x-1/2 bottom-24 lg:bottom-8 px-4 py-2.5 rounded-xl bg-[#0B1F3A]/95 border border-emerald-400/60 text-sm font-semibold text-emerald-200 shadow-2xl">
-          {aviso}
-        </div>
-      )}
       {/* Celu y tablet: el total te acompaña abajo mientras sumás cosas; tocalo para ver el ticket. */}
       {tieneSeleccion && (
         <button
           type="button"
           onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          className="fixed z-[60] left-3 right-24 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-[28rem] bottom-4 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
+          className="fixed z-[60] left-3 right-24 lg:left-auto lg:right-28 lg:w-64 bottom-4 flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
         >
           <span className="text-left leading-tight">
             <span className="block text-[11px] font-mono text-cyan-300">Tu presupuesto</span>
-            <span className="block text-sm font-bold text-white">
+            <span className="block text-xs font-bold text-white">
               ${totalPagoUnicoArs.min.toLocaleString('es-AR')}
               {totalPagoUnicoArs.max > totalPagoUnicoArs.min ? ` a $${totalPagoUnicoArs.max.toLocaleString('es-AR')}` : ''}
               {mensualTotal > 0 ? ` + $${mensualTotal.toLocaleString('es-AR')}/mes` : ''}

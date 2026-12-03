@@ -11,6 +11,8 @@ import {
   ArrowRight,
   ShieldCheck,
   Workflow,
+  Briefcase,
+  Laptop,
 } from 'lucide-react';
 
 interface Step {
@@ -122,6 +124,12 @@ export const HowWeWorkSection: React.FC<{ id?: string }> = ({ id = 'como-trabaja
           <div className="hidden lg:grid grid-cols-6 gap-0 relative pt-2">
             <div className="absolute top-[28px] left-[8.333%] right-[8.333%] h-0.5 -translate-y-1/2 bg-slate-800 z-0 pointer-events-none">
               <div className="w-full h-full bg-gradient-to-r from-cyan-400/70 via-sky-400/70 to-emerald-400/70" />
+            </div>
+            {/* El maletín y la compu van pasando de etapa en etapa */}
+            <div className="absolute top-[28px] z-10 pointer-events-none animate-work-travel flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#081729] border border-amber-300/90 shadow-[0_0_14px_rgba(251,191,36,0.45)]">
+              <Briefcase className="w-4 h-4 text-amber-300 fill-amber-400/30 stroke-[2] shrink-0" />
+              <span className="w-1 h-1 rounded-full bg-sky-400 shrink-0" />
+              <Laptop className="w-4 h-4 text-sky-300 fill-sky-400/30 stroke-[2] shrink-0" />
             </div>
 
             {STEPS.map((node) => {
