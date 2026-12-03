@@ -414,7 +414,7 @@ export const INTENCIONES: Intencion[] = [
   {
     id: 'saludo',
     patrones: [ex('hola', 5), ex('holis', 5), ex('buenas', 5), fr('buen dia', 5), fr('buenas tardes', 5), fr('buenas noches', 5), ex('hey', 4), ex('que tal', 4)],
-    respuesta: '¡Hola! 👋 Contame qué necesitás resolver en tu negocio, o elegí una opción de acá abajo.',
+    respuesta: 'Hola. Contame qué necesitás resolver en tu negocio, o elegí una opción de acá abajo.',
   },
   {
     id: 'gracias',

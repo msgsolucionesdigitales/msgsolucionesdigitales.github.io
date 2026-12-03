@@ -5,8 +5,8 @@ import { X, Send, MessageCircle, ArrowRight, Mail, Headphones, MonitorUp } from 
 import { TecnorosContactIcon } from './TecnorosContactIcon';
 import { Marcianito } from './Marcianito';
 
-// El personaje flotante (Marcio) está apagado: la web queda más sobria. El panel de soporte sigue funcionando.
-const MARCIO_VISIBLE: boolean = false;
+// Marcio, el asistente flotante, con su diseño sobrio.
+const MARCIO_VISIBLE: boolean = true;
 
 import { EV_CHAT_MARCIO, EV_ESTADO } from '../asistentes/eventos';
 import { whatsappLink, gmailLink, ventasMailto, soporteWhatsappLink, mailtoLink, gmailPara, SOPORTE_EMAIL } from '../data/contact';
@@ -18,7 +18,7 @@ import { responder, respuestaDeTema, esModificador, temasDeGrilla, temaPorId, ha
 // Acá sólo queda la pantalla: no guarda nada y deriva a WhatsApp o e-mail.
 
 const SALUDO =
-  '¡Hola! 👋 Soy Marcio, el asistente de MSG Soluciones Digitales. Contame qué querés resolver en tu negocio, o elegí una opción:';
+  'Hola, soy Marcio, el asistente de MSG Soluciones Digitales. Contame qué querés resolver en tu negocio, o elegí una opción:';
 
 interface Mensaje {
   id: number;
@@ -388,7 +388,7 @@ const KEYFRAMES = `
   @keyframes marcio-mareo { 0%,100% { transform: rotate(0deg) translateX(0); } 20% { transform: rotate(-14deg) translateX(-6px); } 40% { transform: rotate(12deg) translateX(6px); } 60% { transform: rotate(-8deg) translateX(-3px); } 80% { transform: rotate(6deg) translateX(2px); } }
   @keyframes marcio-sale { 0% { transform: translate(60px, 40px) scale(.3) rotate(0deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translate(0,0) scale(1) rotate(720deg); opacity: 1; } }
   @keyframes marcio-globo { from { transform: translateY(8px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes marcio-flota { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+  @keyframes marcio-flota { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
   @keyframes marcio-puntito { 0%,60%,100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
   @keyframes marcio-oing-izq { 0%,100% { transform: scale(1,1); } 30% { transform: scale(.72,1.18) translateX(-6px); } 60% { transform: scale(1.1,.94); } }
   @keyframes marcio-oing-der { 0%,100% { transform: scale(1,1); } 30% { transform: scale(.72,1.18) translateX(6px); } 60% { transform: scale(1.1,.94); } }
@@ -461,7 +461,7 @@ export const Asistente: React.FC = () => {
   const [ocultoPor3D, setOcultoPor3D] = useState(false);
   const [ocultoPorDemo, setOcultoPorDemo] = useState(false);
   const [truco, setTruco] = useState<{ nombre: string; n: number }>({ nombre: '', n: 0 });
-  const [frase, setFrase] = useState('¡Hola! 👋 ¿Te ayudo? Podés arrastrarme');
+  const [frase, setFrase] = useState('Hola, soy Marcio. ¿En qué te ayudo?');
 
   // Detección automática: Cuando el usuario está personalizando el robot o producto (sección 3D activa),
   // Marcio se oculta automáticamente para dejar despejada toda la vista y los controles.
@@ -502,8 +502,8 @@ export const Asistente: React.FC = () => {
     return () => window.clearTimeout(id);
   }, []);
   const TRUCOS = ['marcio-giro', 'marcio-voltereta', 'marcio-salto', 'marcio-flip'];
-  const FRASES = ['¡Wiii! 🚀', '¡Circuito encendido! ⚡', '¡Otra vez! 😄', '¿Charlamos? Tocá acá 💬', 'Arrastrame a donde quieras 👆', 'Podés llevarme a otra pantalla 🖥️'];
-  const FRASES_CANSADO = ['¿Por favor, me soltás? 🥺'];
+  const FRASES = ['¿En qué te ayudo?', 'Preguntame por software a medida', 'Te armo un presupuesto estimado', 'Podés moverme a donde no moleste', 'Podés llevarme a otra pantalla'];
+  const FRASES_CANSADO = ['Cuando me sueltes, seguimos.'];
 
   // Cuánto hace que lo están tocando y arrastrando sin parar.
   const juego = useRef({ desde: 0, ultimo: 0 });
@@ -521,7 +521,7 @@ export const Asistente: React.FC = () => {
     if (cansadoTimer.current) window.clearTimeout(cansadoTimer.current);
     cansadoTimer.current = window.setTimeout(() => {
       setCansado(false);
-      setFrase('¡Gracias por soltarme! 😌 ¿Te ayudo?');
+      setFrase('Listo. ¿En qué te ayudo?');
     }, PAUSA_JUEGO_MS);
   };
   useEffect(() => () => { if (cansadoTimer.current) window.clearTimeout(cansadoTimer.current); }, []);
@@ -573,7 +573,7 @@ export const Asistente: React.FC = () => {
     const w = await abrirVentanaMarcio(lado);
     if (!w) {
       // El navegador bloqueó la ventana (por ejemplo, si el arrastre duró mucho).
-      setFrase('Para llevarme a otra pantalla tocá «🖥️ Otra pantalla» 👇');
+      setFrase('Para llevarme a otra pantalla, tocá «Otra pantalla».');
       setAvisoVentana('bloqueada');
       return;
     }
