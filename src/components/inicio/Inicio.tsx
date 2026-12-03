@@ -281,6 +281,33 @@ export const SaberMas: React.FC = () => (
   </section>
 );
 
+/* ── Robótica: un bloque corto ─────────────────────────────────────────── */
+export const RoboticaCorta: React.FC = () => (
+  <section id="robotica" className="py-8 border-t border-slate-800 scroll-mt-20">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl bg-slate-900/75 border border-slate-800">
+        <span className="w-11 h-11 rounded-xl border border-violet-400/50 bg-violet-500/10 text-violet-300 flex items-center justify-center shrink-0">
+          <Bot className="w-5 h-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-mono uppercase tracking-[0.18em] text-violet-300">Robótica</p>
+          <p className="mt-1 text-base sm:text-lg font-semibold text-white leading-snug">
+            Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
+          </p>
+        </div>
+        <a
+          href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por un proyecto de robótica: ')}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-white text-white text-sm font-semibold"
+        >
+          Consultar <ArrowRight className="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+);
+
 /* ── 6. Contacto rápido ───────────────────────────────────────────────── */
 export const ContactoRapido: React.FC = () => (
   <section id="contacto-rapido" className="py-6 border-t border-slate-800/50 scroll-mt-20">

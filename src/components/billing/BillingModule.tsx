@@ -625,21 +625,21 @@ export const BillingModule: React.FC = () => {
               </div>
             )}
 
-            <div className="mt-6 space-y-2.5">
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
               <a
                 href={whatsappLink(tieneSeleccion ? mensaje : 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs transition-all cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
-                Pedir presupuesto formal por WhatsApp
+                Pedir por WhatsApp
               </a>
               <a
                 href={ventasMailto('Presupuesto de ingeniería - MSG Soluciones Digitales', tieneSeleccion ? mensaje : 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-700 hover:border-cyan-400 text-slate-200 font-semibold text-sm transition-colors cursor-pointer hover:bg-slate-800/50"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 hover:border-cyan-400 text-slate-200 font-semibold text-xs transition-colors cursor-pointer hover:bg-slate-800/50"
               >
                 <Mail className="w-4 h-4" />
                 Pedir por e-mail
