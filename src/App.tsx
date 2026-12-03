@@ -17,13 +17,12 @@ import { Arrepentimiento } from './components/Arrepentimiento';
 import { Combos } from './components/extra/Combos';
 import { Blog } from './components/extra/Blog';
 import { FondoColor } from './components/FondoColor';
-import { HeroCorto, CierrePagina } from './components/inicio/Inicio';
-import { CabeceraSimple, InicioSoloAsistentes, PieSimple } from './components/inicio/SoloAsistentes';
-import { ListaSecciones, SeccionesCelu } from './components/inicio/ListaSecciones';
+import { HeroCorto, CierrePagina, QueHacemos, PorQueElegirnos, ProductosInicio, EquipoCorto, ContactoRapido } from './components/inicio/Inicio';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
 import { NoEncontrada } from './components/NoEncontrada';
 import { useRuta, NO_ENCONTRADA, type Ruta } from './rutas';
 import { META_PAGINAS, TITULO_NO_ENCONTRADA, tituloDe, descripcionDe, urlDe } from './data/paginas';
-import { AsistentesPorFuncion } from './asistentes/AsistentesPorFuncion';
 import { VentanaServicio } from './asistentes/VentanaServicio';
 
 // El estudio de robótica arrastra three.js: se descarga sólo al entrar a /robotica
@@ -99,20 +98,20 @@ export default function App() {
     <div className="relative min-h-screen text-slate-100 flex flex-col selection:bg-cyan-500/20 selection:text-cyan-300">
       {/* Fondo con color (la lucecita de arriba lo cambia) */}
       <FondoColor />
-      {/* Web manejada por asistentes: sin menú, solo el logo y el botón para hablar con ellos */}
-      <CabeceraSimple />
-      {/* Secciones para recorrer sin chatear (izquierda en compu, botón «Secciones» en el celu) */}
-      <ListaSecciones />
-      <SeccionesCelu />
+      {/* Página tradicional: menú arriba, secciones y pie */}
+      <Navbar />
 
       {/* En pantallas de más de 1300 px el contenido mantiene ese ancho, centrado (se ve igual en todos los monitores). */}
-      <main className="flex-1 w-full max-w-[1300px] mx-auto lg:pl-60">
+      <main className="flex-1 w-full max-w-[1300px] mx-auto">
         {ruta === '/' ? (
           <>
-            {/* Primero los asistentes (con el chat); después solo: Diseñá tu robot, videos de productos,
-                Cómo trabajamos, TERO próximamente, fotos y mapa. Todo lo demás lo manejan los asistentes. */}
             <HeroCorto />
-            <InicioSoloAsistentes />
+            <QueHacemos />
+            <PorQueElegirnos />
+            <ProductosInicio />
+            <HowWeWorkSection />
+            <EquipoCorto />
+            <ContactoRapido />
           </>
         ) : ruta === NO_ENCONTRADA ? (
           <div className="pt-16 sm:pt-[72px]">
@@ -128,14 +127,10 @@ export default function App() {
         )}
       </main>
 
-      <div className="w-full max-w-[1300px] mx-auto lg:pl-60">
-        <PieSimple />
-      </div>
+      <Footer />
 
-      {/* Asistente guiado: el botón flotante abre el chat */}
+      {/* Marcio: el chat de ayuda */}
       <Asistente />
-      {/* Un asistente para cada funcionalidad (rama de prueba) */}
-      <AsistentesPorFuncion />
       {/* Ventana con la info de un servicio (se abre al elegirlo) */}
       <VentanaServicio />
 

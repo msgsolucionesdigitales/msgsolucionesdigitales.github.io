@@ -38,18 +38,10 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 
 /* ── 1. Hero ───────────────────────────────────────────────────────────── */
 export const HeroCorto: React.FC = () => (
-  <section id="inicio" className="relative pt-[84px] pb-8 sm:pt-[92px] sm:pb-10 overflow-hidden">
+  <section id="inicio" className="relative pt-[112px] pb-12 sm:pt-[140px] sm:pb-16 overflow-hidden">
     <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-cyan-600/15 via-violet-600/15 to-transparent blur-3xl pointer-events-none rounded-full" />
     <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10 flex flex-col gap-4">
-      {/* Lo primero con lo que se encuentra el cliente: Golondrina 100% configurable */}
-      <div className="order-0">
-        <GolondrinaConfigurable />
-      </div>
-      {/* Debajo del título: los asistentes girando alrededor del logo de MSG, a todo el ancho */}
-      <div id="asistentes" className="order-2 scroll-mt-24">
-        <EscenarioAsistentes alto="h-[300px] sm:h-[360px] lg:h-[370px]" />
-      </div>
       {/* Título y texto (sin botones): «Todo para tu negocio que crece con vos» va todo junto */}
       <div className="order-1">
         <div className="min-w-0">
@@ -62,9 +54,17 @@ export const HeroCorto: React.FC = () => (
         <p className="mt-2 sm:mt-3 text-[15px] sm:text-lg text-slate-300 max-w-4xl leading-snug">
           Somos un equipo de profesionales que trabaja en remoto desde Rosario. Automatizamos tareas, cuidamos tu información y creamos el software y los robots que tu negocio necesita.
         </p>
-        <p className="hidden sm:block mt-1.5 text-sm sm:text-base text-cyan-200/90 max-w-4xl">
-          Tocá un asistente, contale con tus palabras qué necesitás y te lo muestra o lo hace por vos.
-        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <button type="button" onClick={() => navegar('/servicios')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white font-bold cursor-pointer">
+            Ver servicios <ArrowRight className="w-4 h-4" />
+          </button>
+          <button type="button" onClick={() => navegar('/presupuesto')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-600 hover:border-cyan-400 text-white font-semibold cursor-pointer">
+            Pedir presupuesto
+          </button>
+          <button type="button" onClick={() => navegar('/contacto')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-600 hover:border-cyan-400 text-white font-semibold cursor-pointer">
+            Contacto
+          </button>
+        </div>
         </div>
       </div>
     </div>
