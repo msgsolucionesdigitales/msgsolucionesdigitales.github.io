@@ -174,11 +174,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b ${
-        isScrolled || openMenu
-          ? 'bg-[#071426]/92 border-slate-800/80 backdrop-blur-md shadow-xl shadow-black/25'
-          : 'bg-[#0B1F3A]/60 border-transparent backdrop-blur-sm'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 border-b bg-[#071426] border-slate-800"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-[74px] gap-4">
