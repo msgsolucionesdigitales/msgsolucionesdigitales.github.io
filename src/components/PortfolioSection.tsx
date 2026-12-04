@@ -159,7 +159,7 @@ export const PortfolioSection: React.FC = () => {
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Lo que{' '}
-            <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">
+            <span className="text-cyan-300">
               ya hicimos
             </span>
           </h1>
