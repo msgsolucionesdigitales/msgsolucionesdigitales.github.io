@@ -347,7 +347,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               href={COLABORAR_FORM}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2 py-1.5 text-[10px] leading-none font-bold text-emerald-300 border border-emerald-400/60 rounded-lg whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1 h-8 mt-1.5 px-2.5 max-[349px]:px-2 text-[11px] max-[349px]:text-[10px] leading-none font-bold border rounded-lg whitespace-nowrap shrink-0 text-emerald-300 border-emerald-400/60"
             >
               <Users className="w-3 h-3 shrink-0" aria-hidden="true" />
               Sumate a colaborar
@@ -355,7 +355,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             <a
               href="/presupuesto"
               onClick={(e) => handleLinkClick(e, '/presupuesto')}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1 h-8 mt-1.5 px-2.5 max-[349px]:px-2 text-[11px] max-[349px]:text-[10px] leading-none font-bold border rounded-lg whitespace-nowrap shrink-0 text-slate-950 bg-cyan-400 hover:bg-cyan-300 border-cyan-400"
             >
               Cotizar
             </a>
