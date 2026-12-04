@@ -82,6 +82,8 @@ export const navegar = (ruta: Ruta, hash = '') => {
   window.dispatchEvent(new Event(EVENTO));
   // 'instant' a propósito: con scroll-smooth en <html>, la página nueva se veía "pasar" de abajo hacia arriba.
   if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
+  // Con ancla (por ejemplo /presupuesto#combos): se va a esa parte de la página nueva.
+  else window.setTimeout(() => esperarYScrollear(hash, false, 'start', false), 0);
 };
 
 export const useRuta = (): RutaVista => {
@@ -144,6 +146,22 @@ const esperarYScrollear = (id: string, resaltar: boolean, bloque: ScrollLogicalP
     if (el) {
       scrollearA(el, bloque, suave);
       if (resaltar) resaltarEl(el);
+      // La página nueva puede terminar de cargar partes después (y correr todo hacia abajo):
+      // se vuelve a acomodar un par de veces, salvo que la persona ya esté moviendo la pantalla.
+      if (bloque === 'start') {
+        let movio = false;
+        const marca = () => { movio = true; };
+        window.addEventListener('wheel', marca, { passive: true, once: true });
+        window.addEventListener('touchmove', marca, { passive: true, once: true });
+        window.addEventListener('keydown', marca, { once: true });
+        [350, 900, 1600].forEach((ms) => window.setTimeout(() => {
+          if (movio || !el.isConnected) return;
+          const alto = document.querySelector('header')?.getBoundingClientRect().height ?? 80;
+          const margen = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+          const corrido = el.getBoundingClientRect().top - Math.max(alto + 12, margen);
+          if (Math.abs(corrido) > 12) scrollearA(el, bloque, false);
+        }, ms));
+      }
       return;
     }
     // Hasta 5 s: las páginas pesadas se descargan aparte y en un celular con 3G tardan.
