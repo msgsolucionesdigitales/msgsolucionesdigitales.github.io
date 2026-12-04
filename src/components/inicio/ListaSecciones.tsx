@@ -29,10 +29,27 @@ export const EVENTO_SECCIONES = 'abrir-secciones';
 
 const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean }> = ({ alElegir, conSoporte = true }) => {
   const ruta = useRuta();
+  // Combos vive dentro de la página de presupuesto: queda marcado cuando esa parte es la que se está viendo.
+  const [anclaALaVista, setAnclaALaVista] = useState<string | null>(null);
+  useEffect(() => {
+    const anclas = SECCIONES.filter((x) => x.ancla && x.ruta === ruta).map((x) => x.ancla as string);
+    if (!anclas.length) { setAnclaALaVista(null); return; }
+    const mirar = () => {
+      const vista = anclas.find((id) => {
+        const r = document.getElementById(id)?.getBoundingClientRect();
+        return !!r && r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.25;
+      });
+      setAnclaALaVista(vista ?? null);
+    };
+    mirar();
+    const cada = window.setInterval(mirar, 400); // la página puede terminar de armarse después
+    window.addEventListener('scroll', mirar, { passive: true });
+    return () => { window.clearInterval(cada); window.removeEventListener('scroll', mirar); };
+  }, [ruta]);
   return (
     <ul className="space-y-1">
       {SECCIONES.map((s) => {
-        const activa = ruta === s.ruta && !s.ancla;
+        const activa = ruta === s.ruta && (s.ancla ? anclaALaVista === s.ancla : !anclaALaVista);
         const Icono = s.icono;
         return (
           <li key={s.texto}>
