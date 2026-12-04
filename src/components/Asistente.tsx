@@ -948,7 +948,7 @@ export const Asistente: React.FC = () => {
                         onClick={() => irA(m.tema!.seccion!)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-600 hover:border-cyan-400 text-slate-200 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
-                        {m.tema.id === 'soporte-tecnico' ? 'Ver soporte técnico' : 'Ver en la web'}
+                        {m.tema.id === 'soporte-tecnico' ? <><IconoSoporte className="w-4 h-4" /> Ver soporte técnico</> : 'Ver en la web'}
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     )}

@@ -69,20 +69,10 @@ export const VentanaServicio: React.FC = () => {
           <p className="mt-4 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-300">
             Precio de referencia: <b className="text-white">{precio.max ? `${pesos(precio.min)} a ${pesos(precio.max)}` : 'gratis'}</b>
             {/* En el diagnóstico (que es gratis) no tiene sentido decir que el precio se confirma en el diagnóstico. */}
-            {s.id !== 'analisis-qa' && '. El precio final se confirma en el diagnóstico inicial gratuito.'}
+            {s.id !== 'analisis-qa' && '. El precio final se confirma con el presupuesto definido luego del diagnóstico inicial gratuito.'}
           </p>
         )}
         <div className="mt-5 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setId(null);
-              pedirA('presupuesto', 'calcular-presupuesto', { pedido: nombre }, `¿Cuánto sale ${nombre}?`);
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-400 text-slate-950 text-sm font-bold hover:bg-cyan-300 cursor-pointer"
-          >
-            ¿Cuánto sale? <ArrowRight className="w-4 h-4" />
-          </button>
           <a
             href={whatsappLink(`Hola MSG Soluciones Digitales, quiero consultar por ${nombre}.`)}
             target="_blank"
@@ -91,16 +81,6 @@ export const VentanaServicio: React.FC = () => {
           >
             <MessageCircle className="w-4 h-4" /> Consultar
           </a>
-          <button
-            type="button"
-            onClick={() => {
-              setId(null);
-              verEnLaWeb(s.id);
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold hover:border-cyan-500/50 cursor-pointer"
-          >
-            <Eye className="w-4 h-4" /> Ver en la web
-          </button>
         </div>
       </div>
     </div>

@@ -196,15 +196,6 @@ export const GolondrinaPersonalDemo: React.FC = () => {
               className="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder:text-slate-500"
             />
             <button type="button" onClick={() => agregarRegla(texto)} aria-label="Agregar" className="px-3 rounded-xl bg-emerald-500 text-slate-950 cursor-pointer"><Send className="w-4 h-4" /></button>
-            <button
-              type="button"
-              onClick={hablar}
-              aria-pressed={escuchando}
-              aria-label={escuchando ? 'Dejar de escuchar' : 'Decirlo por voz'}
-              className={`px-3 rounded-xl border cursor-pointer ${escuchando ? 'bg-red-500 text-white border-red-400 animate-pulse' : 'bg-slate-800 text-cyan-300 border-slate-700'}`}
-            >
-              {escuchando ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-            </button>
           </div>
 
           <div className="mt-2 flex flex-wrap gap-1.5">

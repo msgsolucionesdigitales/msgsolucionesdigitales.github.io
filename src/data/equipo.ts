@@ -61,7 +61,7 @@ export const FOUNDERS: Founder[] = [
     area: 'qa',
     role: 'Fundadora',
     specialty: 'Técnica Superior en Análisis Funcional de Sistemas Informáticos y QA manual',
-    badge: 'Técnica Superior en Análisis Funcional de Sistemas Informáticos, QA Manual y estudiante de la carrera de QA',
+    badge: 'Técnica Superior en Análisis Funcional de Sistemas Informáticos, QA Manual y estudiante de la carrera de QA Manager',
     corto: 'María Sofía Genta',
     linkedin: 'https://www.linkedin.com/in/mariiasof%C3%ADagenta/',
     ubicacion: LUGARES.rosario,

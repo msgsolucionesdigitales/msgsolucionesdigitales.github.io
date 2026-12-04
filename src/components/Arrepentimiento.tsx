@@ -33,6 +33,42 @@ export const abrirArrepentimiento = (tipo: Tipo = 'arrepentimiento') => {
   window.location.hash = tipo;
 };
 
+// Fecha que no puede ser futura: solo se ofrecen días, meses y años hasta hoy (los posteriores ni aparecen).
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const FechaPasada: React.FC<{ valor: string; alCambiar: (iso: string) => void; clase: string }> = ({ valor, alCambiar, clase }) => {
+  const hoy = new Date();
+  const [a, m, d] = /^\d{4}-\d{2}-\d{2}$/.test(valor) ? valor.split('-').map(Number) : [hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()];
+  const esEsteAnio = a === hoy.getFullYear();
+  const maxMes = esEsteAnio ? hoy.getMonth() + 1 : 12;
+  const mes = Math.min(m, maxMes);
+  const diasDelMes = new Date(a, mes, 0).getDate();
+  const maxDia = esEsteAnio && mes === hoy.getMonth() + 1 ? hoy.getDate() : diasDelMes;
+  const dia = Math.min(d, maxDia);
+  const armar = (aa: number, mm: number, dd: number) => {
+    const topeMes = aa === hoy.getFullYear() ? hoy.getMonth() + 1 : 12;
+    const m2 = Math.min(mm, topeMes);
+    const topeDia = aa === hoy.getFullYear() && m2 === hoy.getMonth() + 1 ? hoy.getDate() : new Date(aa, m2, 0).getDate();
+    const d2 = Math.min(dd, topeDia);
+    alCambiar(`${aa}-${String(m2).padStart(2, '0')}-${String(d2).padStart(2, '0')}`);
+  };
+  // Arranca en hoy: lo que se ve elegido es lo que queda cargado.
+  React.useEffect(() => { if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) armar(a, mes, dia); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const sel = clase.replace('w-full', '').replace('px-3', 'px-1.5');
+  return (
+    <span className="flex gap-1.5">
+      <select aria-label="Día" className={`${sel} w-14 shrink-0`} value={dia} onChange={(e) => armar(a, mes, Number(e.target.value))}>
+        {Array.from({ length: maxDia }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+      </select>
+      <select aria-label="Mes" className={`${sel} flex-1 min-w-0`} value={mes} onChange={(e) => armar(a, Number(e.target.value), dia)}>
+        {MESES.slice(0, maxMes).map((n, i) => <option key={n} value={i + 1}>{n}</option>)}
+      </select>
+      <select aria-label="Año" className={`${sel} w-[4.5rem] shrink-0`} value={a} onChange={(e) => armar(Number(e.target.value), mes, dia)}>
+        {[0, 1, 2].map((k) => hoy.getFullYear() - k).map((n) => <option key={n} value={n}>{n}</option>)}
+      </select>
+    </span>
+  );
+};
+
 export const Arrepentimiento: React.FC = () => {
   const [tipo, setTipo] = useState<Tipo | null>(null);
   const [datos, setDatos] = useState({ nombre: '', email: '', telefono: '', servicio: '', fecha: '', comentario: '' });
@@ -260,7 +296,7 @@ export const Arrepentimiento: React.FC = () => {
             </select>
           </label>
           <label className="text-xs text-slate-400">Fecha de contratación
-            <input className={`${malCampo(fechaMal)} mt-1`} type="date" max={hoyISO()} value={datos.fecha} onChange={set('fecha')} />
+            <FechaPasada clase={`${malCampo(fechaMal)} mt-1`} valor={datos.fecha} alCambiar={(v) => set('fecha')({ target: { value: v } } as React.ChangeEvent<HTMLInputElement>)} />
             {fechaMal && <span className="block mt-1 text-xs text-rose-300">No puede ser posterior a hoy.</span>}
           </label>
           <label className="sm:col-span-2 text-xs text-slate-400">Comentario (opcional, solo palabras)

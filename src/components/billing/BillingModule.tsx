@@ -33,6 +33,12 @@ import { whatsappLink, ventasMailto } from '../../data/contact';
 // DESARROLLO DE SOFTWARE y los ABONOS MENSUALES (servicios recurrentes opcionales de nube y soporte).
 export const BillingModule: React.FC = () => {
   const [paso, setPaso] = useState(0);
+  // Al cambiar de paso, la pantalla vuelve al comienzo del paso (si no, al acortarse la página se terminaba en los combos).
+  const primerPaso = React.useRef(true);
+  React.useEffect(() => {
+    if (primerPaso.current) { primerPaso.current = false; return; }
+    document.getElementById('facturacion')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [paso]);
   const [hardwareElegidos, setHardwareElegidos] = useState<string[]>([]);
   const [softwareElegidos, setSoftwareElegidos] = useState<string[]>([]);
   const [abonosElegidos, setAbonosElegidos] = useState<string[]>([]);
@@ -205,6 +211,14 @@ export const BillingModule: React.FC = () => {
           ))}
         </div>
 
+        <div id="pasos-presupuesto" className="scroll-mt-24 flex items-center justify-between gap-3 mb-5">
+          <button type="button" onClick={() => setPaso((x) => Math.max(0, x - 1))} disabled={paso === 0} className="px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-bold text-white disabled:opacity-30 hover:border-white cursor-pointer disabled:cursor-default">← Anterior</button>
+          {paso < 2 ? (
+            <button type="button" onClick={() => setPaso((x) => x + 1)} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Siguiente →</button>
+          ) : (
+            <button type="button" onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Ver el resumen ↓</button>
+          )}
+        </div>
         <div className="space-y-6">
           {/* Columna Izquierda: Opciones estructuradas */}
           <div className="space-y-8">
@@ -488,14 +502,6 @@ export const BillingModule: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3">
-              <button type="button" onClick={() => setPaso((x) => Math.max(0, x - 1))} disabled={paso === 0} className="px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-bold text-white disabled:opacity-30 hover:border-white cursor-pointer disabled:cursor-default">← Anterior</button>
-              {paso < 2 ? (
-                <button type="button" onClick={() => setPaso((x) => x + 1)} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Siguiente →</button>
-              ) : (
-                <button type="button" onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Ver el resumen ↓</button>
-              )}
-            </div>
 
           </div>
 

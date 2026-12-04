@@ -89,14 +89,14 @@ export const PRODUCTOS: ProductoPropio[] = [
     icon: GolondrinaLogo,
     title: 'Golondrina Personal • Módulo a tu medida',
     queEs: 'Un asistente que se conecta a las apps que vos elijas (e-mail, calendario, cobros).',
-    queHace: 'Te avisa y te recuerda lo que le pidas, por voz o por texto.',
+    queHace: 'Te avisa y te recuerda lo que le pidas, escribiéndole.',
     tagline: 'Con una G no tenés que aprender nada.',
     description: 'Elegís qué aplicaciones conectar con un clic y le decís qué querés que te avise, escribiendo o hablando: un transcriptor muestra al lado lo que le vas pidiendo. Después te avisa solo donde la habilitaste.',
     priceUsd: 0,
     priceArs: 0,
     category: 'Módulo personalizable',
     specs: [
-      'Conectás tus apps con un clic; pedidos por escrito o por voz',
+      'Conectás tus apps con un clic y le pedís por escrito',
       'Te avisa solo donde vos la habilitás',
       'Se integra a tu sistema actual o como sistema nuevo',
       'Para comercio, oficina, campo o casa'
@@ -107,9 +107,9 @@ export const PRODUCTOS: ProductoPropio[] = [
     icon: Cpu,
     title: 'CHAJÁ • Protege tus equipos y automatiza tus tareas',
     queEs: 'Un equipo chiquito que se instala en tu planta, galpón o comercio.',
-    queHace: 'Cuida tu red y tus equipos, y te avisa por WhatsApp o por voz cuando algo cambia.',
+    queHace: 'Cuida tu red y tus equipos, y te notifica cuando algo cambia por correo o por WhatsApp.',
     tagline: 'Un equipo chiquito que cuida tu empresa y te avisa con 1 clic.',
-    description: 'Un equipo chico que se instala en tu planta, galpón o comercio. Aprende cómo funciona tu operación, protege tus datos y te avisa por WhatsApp o por voz cuando algo cambia. Lo resolvés con un clic.',
+    description: 'Un equipo chico que se instala en tu planta, galpón o comercio. Aprende cómo funciona tu operación, protege tus datos y te notifica por correo o por WhatsApp cuando algo cambia. Lo resolvés con un clic.',
     priceUsd: 180,
     priceArs: 216000,
     category: 'Edge Computing & Micro-Dispositivo 3D',
@@ -117,7 +117,7 @@ export const PRODUCTOS: ProductoPropio[] = [
       'Diminuto, silencioso y de bajo consumo',
       'Protege los datos de tu empresa',
       'Aprende cómo funciona tu operación y avisa si algo cambia',
-      'Alertas por WhatsApp o por voz, y se resuelven con 1 clic',
+      'Alertas por correo o por WhatsApp, y se resuelven con 1 clic',
       'Fabricado en Rosario',
       'Se configura en minutos, sin tocar código'
     ]
@@ -380,11 +380,11 @@ export const ProductosPropios: React.FC = () => {
                   <div key={p.id} id={p.id === 'golondrina-personal' ? 'producto-golondrina-personal' : undefined} className="scroll-mt-28 p-6 sm:p-8 flex flex-col">
                     <p className="text-xs font-mono uppercase tracking-[0.18em] text-amber-400">{para}</p>
                     <h3 className="mt-1 text-xl font-bold text-white">Golondrina {nombre}</h3>
-                    <ul className="mt-3 space-y-2 text-[15px] text-slate-200 leading-snug">
+                    <ul className="mt-3 mb-5 space-y-2 text-[15px] text-slate-200 leading-snug">
                       <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queEs}</li>
                       <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queHace}</li>
                     </ul>
-                    <button type="button" onClick={() => handleSelectCard(p.id)} className="mt-5 self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold cursor-pointer">
+                    <button type="button" onClick={() => handleSelectCard(p.id)} className="mt-auto self-start w-64 max-w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold cursor-pointer">
                       {boton} <span aria-hidden="true">→</span>
                     </button>
                   </div>
@@ -408,7 +408,7 @@ export const ProductosPropios: React.FC = () => {
                   <h3 className="text-lg font-bold text-white leading-snug">{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
                   <p className="mt-0.5 text-[15px] text-slate-300 leading-snug">{prod.queEs} {prod.queHace}</p>
                 </div>
-                <button type="button" onClick={() => handleSelectCard(prod.id)} className="self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-accion-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
+                <button type="button" onClick={() => handleSelectCard(prod.id)} className="mt-2 sm:mt-3 self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-accion-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
                   {prod.id === 'mostrador-chatbot' ? 'Verlo funcionando' : 'Verlo en 3D'} <span aria-hidden="true">→</span>
                 </button>
               </li>
@@ -464,7 +464,7 @@ export const ProductosPropios: React.FC = () => {
           PROBÁ GOLONDRINA
         </div>
 
-        <PlegableMovil titulo="Probá Golondrina Personal" resumen="Conectá apps y pedile avisos por voz o texto">
+        <PlegableMovil titulo="Probá Golondrina Personal" resumen="Conectá apps y pedile avisos por texto">
           <GolondrinaPersonalDemo />
         </PlegableMovil>
 
@@ -476,8 +476,8 @@ export const ProductosPropios: React.FC = () => {
               <span className="block text-base sm:text-lg font-bold text-amber-200">Compromiso con la seguridad industrial</span>
               <span className="block mt-1 text-sm sm:text-base text-slate-300">Las demos son ilustrativas: no están certificadas ni reemplazan los sistemas de seguridad de tu planta.</span>
             </span>
-            <span className="shrink-0 text-sm font-semibold text-amber-300 mt-0.5 group-open/aviso:hidden">Ver más</span>
-            <span className="shrink-0 text-sm font-semibold text-amber-300 mt-0.5 hidden group-open/aviso:inline">Ocultar</span>
+            <span className="shrink-0 text-sm font-semibold text-amber-300 mt-3 group-open/aviso:hidden">Ver más</span>
+            <span className="shrink-0 text-sm font-semibold text-amber-300 mt-3 hidden group-open/aviso:inline">Ocultar</span>
           </summary>
           <div className="mt-3 pt-3 border-t border-slate-800 space-y-2 text-sm sm:text-base text-slate-300">
             <p>Golondrina y CHAJÁ están pensados para monitoreo, automatización y protección de entornos industriales.</p>
@@ -496,7 +496,7 @@ export const ProductosPropios: React.FC = () => {
             ESTUDIO 3D EXCLUSIVO DE SISTEMAS Y HARDWARE A MEDIDA (CHAJÁ Y GOLONDRINA)
             ========================================================================= */}
         <PlegableMovil titulo="Ver los equipos en 3D" resumen="CHAJÁ y Golondrina, con sus botones">
-        <div id="hardware-studio-3d" className="scroll-mt-24 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-slate-900/90 via-slate-950 to-[#081729] border border-cyan-500/30 shadow-2xl space-y-6">
+        <div id="hardware-studio-3d" className="scroll-mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-slate-900/90 via-slate-950 to-[#081729] border border-cyan-500/30 shadow-2xl space-y-6">
           
           {/* Header del Laboratorio 3D de Sistemas */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
@@ -558,7 +558,7 @@ export const ProductosPropios: React.FC = () => {
               {(selectedSystem === 'colibri' || selectedSystem === 'golondrina') && (
                 <section className="rounded-xl border border-cyan-500/30 bg-slate-950/90 p-4 text-slate-200" aria-label="Simulador de controles físicos">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <h4 className="font-bold text-base text-cyan-300">Tocá un botón del equipo</h4>
+                    <h4 className="font-bold text-base text-cyan-300">Botones del equipo</h4>
                   </div>
                   <div className={`grid grid-cols-1 gap-2 ${selectedSystem === 'colibri' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
                     {(selectedSystem === 'colibri' ? [

@@ -1408,7 +1408,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
                     href={whatsappLink(`${item.whatsappConsulta} Quiero evaluar una prueba piloto de 7 días.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
                     <span>Consultar</span>
                     <Send className="w-3 h-3 text-cyan-400" />
