@@ -293,6 +293,7 @@ export const ServicesSection: React.FC = () => {
                     </span>
                     <div className="min-w-0">
                       <h3 className="text-lg font-bold text-white leading-snug">{service.title}</h3>
+                      {service.id === 'analisis-qa' && <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-accion-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
                     </div>
                   </div>
                 </div>

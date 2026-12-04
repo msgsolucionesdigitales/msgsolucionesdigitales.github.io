@@ -44,14 +44,9 @@ export const HeroCorto: React.FC = () => (
   <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
       <div className="min-w-0">
-        <a
-          href={whatsappLink('Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito: ')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="invita inline-flex items-center gap-2 mb-5 px-4 py-2 rounded-full bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-extrabold"
-        >
-          <Search className="w-4 h-4" /> Diagnóstico inicial gratuito <ArrowRight className="w-4 h-4" />
-        </a>
+        <p className="inline-flex items-center gap-2 mb-5 px-4 py-2 rounded-full bg-accion-400 text-slate-950 text-sm font-extrabold">
+          <Search className="w-4 h-4" /> Diagnóstico inicial gratuito
+        </p>
         <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl lg:text-[1.9rem] xl:text-[2.4rem] font-bold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
           Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-accion-400 align-baseline" aria-hidden="true" /></span>
         </h1>

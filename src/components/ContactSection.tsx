@@ -52,7 +52,7 @@ export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
     nombre: '',
     email: '',
-    mensaje: DEFAULT_MESSAGE,
+    mensaje: '',
   });
   const [tema, setTema] = useState('');
   const [grupoAbierto, setGrupoAbierto] = useState<string | null>(null);
@@ -76,7 +76,7 @@ export const ContactSection: React.FC = () => {
     setTemaAuto(false);
     setTema(id);
     const t = temaPorId(id);
-    setFormData((f) => ({ ...f, mensaje: t ? t.mensaje : DEFAULT_MESSAGE }));
+    setFormData((f) => ({ ...f, mensaje: t ? t.mensaje : '' }));
   };
 
   // Si se llegó desde un botón "Consultar por…", el tema ya viene elegido.

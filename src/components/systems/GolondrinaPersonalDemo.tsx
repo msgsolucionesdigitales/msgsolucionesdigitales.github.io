@@ -22,7 +22,7 @@ const EJEMPLO = EJEMPLOS[0];
 type Reconocedor = {
   lang: string; interimResults: boolean; continuous: boolean;
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onend: (() => void) | null; onerror: (() => void) | null;
+  onend: (() => void) | null; onerror: ((e?: unknown) => void) | null;
   start: () => void; stop: () => void;
 };
 
@@ -61,6 +61,7 @@ export const GolondrinaPersonalDemo: React.FC = () => {
   const [permisos, setPermisos] = useState<Record<string, boolean>>({});
   const [texto, setTexto] = useState('');
   const [transcripcion, setTranscripcion] = useState('');
+  const [avisoVoz, setAvisoVoz] = useState('');
   const [escuchando, setEscuchando] = useState(false);
   const [reglas, setReglas] = useState<Regla[]>([]);
   const [mostrarAviso, setMostrarAviso] = useState(false);
@@ -106,40 +107,46 @@ export const GolondrinaPersonalDemo: React.FC = () => {
   const hablar = () => {
     if (escuchando) {
       recRef.current?.stop();
-      if (simRef.current) window.clearInterval(simRef.current);
-      setEscuchando(false);
       return;
     }
     setTranscripcion('');
-    setEscuchando(true);
+    setAvisoVoz('');
     const W = window as unknown as { SpeechRecognition?: new () => Reconocedor; webkitSpeechRecognition?: new () => Reconocedor };
     const Ctor = W.SpeechRecognition || W.webkitSpeechRecognition;
-    if (Ctor) {
-      try {
-        const rec = new Ctor();
-        rec.lang = 'es-AR';
-        rec.interimResults = true;
-        rec.continuous = false;
-        let final = '';
-        rec.onresult = (e) => {
-          final = Array.from(e.results).map((r) => r[0].transcript).join(' ');
-          setTranscripcion(final);
-        };
-        rec.onend = () => { setEscuchando(false); if (final) agregarRegla(final); };
-        // Sin permiso de micrófono o sin conexión: se muestra la transcripción de ejemplo
-        rec.onerror = () => { recRef.current = null; rec.onend = null; simular(); };
-        recRef.current = rec;
-        rec.start();
-        // Si en 7 segundos no llegó nada (micrófono sin sonido), se muestra la transcripción de ejemplo
-        window.setTimeout(() => {
-          if (!final && recRef.current === rec) { rec.onend = null; rec.stop(); recRef.current = null; simular(); }
-        }, 7000);
-        return;
-      } catch {
-        // sigue con la demostración simulada
-      }
+    if (!Ctor) {
+      setAvisoVoz('Este navegador no permite dictar por voz. Probá con Chrome o Edge, o escribilo arriba.');
+      return;
     }
-    simular();
+    try {
+      const rec = new Ctor();
+      rec.lang = 'es-AR';
+      rec.interimResults = true;
+      rec.continuous = false;
+      let dicho = '';
+      let fallo = '';
+      rec.onresult = (e) => {
+        dicho = Array.from(e.results).map((r) => r[0].transcript).join(' ').trim();
+        setTranscripcion(dicho);
+      };
+      rec.onerror = (e) => { fallo = (e as { error?: string } | undefined)?.error || 'error'; };
+      rec.onend = () => {
+        recRef.current = null;
+        setEscuchando(false);
+        if (dicho) { agregarRegla(dicho); return; }
+        setAvisoVoz(
+          fallo === 'not-allowed' || fallo === 'service-not-allowed' ? 'El navegador no tiene permiso para usar el micrófono. Tocá el candado de la barra de direcciones, permití el micrófono y probá de nuevo.'
+          : fallo === 'audio-capture' ? 'No encontré ningún micrófono conectado.'
+          : fallo === 'network' ? 'El dictado necesita conexión a internet y ahora no respondió. Probá de nuevo.'
+          : 'No llegué a escucharte. Tocá el micrófono y hablá cerca.',
+        );
+      };
+      recRef.current = rec;
+      setEscuchando(true);
+      rec.start();
+    } catch {
+      setEscuchando(false);
+      setAvisoVoz('No pude iniciar el dictado. Probá de nuevo o escribilo arriba.');
+    }
   };
 
   const cantidad = Object.values(permisos).filter(Boolean).length;
@@ -196,6 +203,15 @@ export const GolondrinaPersonalDemo: React.FC = () => {
               className="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder:text-slate-500"
             />
             <button type="button" onClick={() => agregarRegla(texto)} aria-label="Agregar" className="px-3 rounded-xl bg-emerald-500 text-slate-950 cursor-pointer"><Send className="w-4 h-4" /></button>
+            <button
+              type="button"
+              onClick={hablar}
+              aria-pressed={escuchando}
+              aria-label={escuchando ? 'Dejar de escuchar' : 'Decirlo por voz'}
+              className={`px-3 rounded-xl border cursor-pointer ${escuchando ? 'bg-red-500 text-white border-red-400 animate-pulse' : 'bg-slate-800 text-cyan-300 border-slate-700'}`}
+            >
+              {escuchando ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+            </button>
           </div>
 
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -213,7 +229,8 @@ export const GolondrinaPersonalDemo: React.FC = () => {
 
           <div className="mt-3 p-3 rounded-xl bg-slate-950/80 border border-cyan-500/30 min-h-[64px]" aria-live="polite">
             <p className="text-xs sm:text-[11px] font-mono text-cyan-300 mb-1">TRANSCRIPCIÓN EN VIVO</p>
-            <p className="text-sm text-slate-200">{transcripcion || (escuchando ? 'Escuchando…' : 'Tocá el micrófono y hablá: lo que digas aparece acá escrito.')}</p>
+            <p className="text-sm text-slate-200">{transcripcion || (escuchando ? 'Escuchando… hablá ahora.' : 'Tocá el micrófono y hablá: lo que digas aparece acá escrito.')}</p>
+            {avisoVoz && <p className="mt-1 text-sm text-amber-300">{avisoVoz}</p>}
           </div>
 
           <div className="mt-3 flex-1">
