@@ -1,7 +1,7 @@
 import { IconoSoporte } from './IconosMarca';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { irA as irASeccion, EVENTO_SOPORTE } from '../rutas';
+import { irA as irASeccion, abrirSoporte as abrirSoporteMail, enlaceSoporte } from '../rutas';
 import { X, Send, MessageCircle, ArrowRight, Mail, Headphones, MonitorUp, RotateCcw } from 'lucide-react';
 import { TecnorosContactIcon } from './TecnorosContactIcon';
 import { Marcianito } from './Marcianito';
@@ -40,9 +40,9 @@ let siguienteId = 1;
 const enlacesDe = (tema: Tema) =>
   tema.canal === 'soporte'
     ? {
-        wa: soporteWhatsappLink(tema.whatsapp),
-        mail: mailtoLink(SOPORTE_EMAIL, 'Soporte técnico - MSG Soluciones Digitales', tema.whatsapp),
-        gmail: gmailPara(SOPORTE_EMAIL, 'Soporte técnico - MSG Soluciones Digitales', tema.whatsapp),
+        wa: '',
+        mail: enlaceSoporte(),
+        gmail: enlaceSoporte(),
       }
     : {
   wa: whatsappLink(tema.whatsapp),
@@ -798,14 +798,8 @@ export const Asistente: React.FC = () => {
   }, [soporteAbierto]);
   const enlacesSoporte = enlacesDe(temaPorId('soporte-tecnico')!);
   useEffect(() => {
-    const abrir = () => {
-      setAbierto(false);
-      setSoporteAbierto(true);
-    };
-    window.addEventListener(EVENTO_SOPORTE, abrir);
-    // Entró con msgsolucionesdigitales.github.io/soporte (o #soporte): abrir el panel apenas carga.
-    if (window.location.hash === '#soporte') abrir();
-    return () => window.removeEventListener(EVENTO_SOPORTE, abrir);
+    // Entró con msgsolucionesdigitales.github.io/soporte (o #soporte): va directo al e-mail de soporte.
+    if (window.location.hash === '#soporte') abrirSoporteMail();
   }, []);
   useEffect(() => {
     if (!soporteAbierto) return;
@@ -911,7 +905,7 @@ export const Asistente: React.FC = () => {
 
           <div ref={listaRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
             {mensajes.map((m) => (
-              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? 'hidden sm:flex justify-end' : 'flex flex-col items-start gap-2'}`}>
+              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? 'hidden sm:flex justify-end' : `${m.id === ultimoDelBot?.id ? 'flex' : 'hidden sm:flex'} flex-col items-start gap-2`}`}>
                 <div
                   className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
                     m.de === 'persona'
@@ -924,7 +918,7 @@ export const Asistente: React.FC = () => {
 
                 {m.tema && m.enlaces && (
                   <div className="flex flex-wrap gap-2">
-                    <a
+                    {m.enlaces.wa && <a
                       href={m.enlaces.wa}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -932,7 +926,7 @@ export const Asistente: React.FC = () => {
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       WhatsApp
-                    </a>
+                    </a>}
                     <a
                       href={m.enlaces.mail}
                       target="_blank"
@@ -940,9 +934,9 @@ export const Asistente: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />
-                      e-mail
+                      {m.tema.id === 'soporte-tecnico' ? 'Escribir a soporte' : 'e-mail'}
                     </a>
-                    {m.tema.seccion && m.tema.id !== 'persona' && (
+                    {m.tema.seccion && m.tema.id !== 'persona' && m.tema.id !== 'soporte-tecnico' && (
                       <button
                         type="button"
                         onClick={() => irA(m.tema!.seccion!)}

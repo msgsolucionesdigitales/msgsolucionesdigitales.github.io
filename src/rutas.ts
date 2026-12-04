@@ -1,3 +1,4 @@
+import { gmailPara, SOPORTE_EMAIL } from './data/contact';
 import { useEffect, useState } from 'react';
 
 // Navegación simple entre páginas sin librerías: el inicio es un resumen corto y lo pesado
@@ -154,7 +155,16 @@ const esperarYScrollear = (id: string, resaltar: boolean, bloque: ScrollLogicalP
 // Lleva a una sección esté en la página que esté.
 // Soporte técnico no es una sección: es el panel que sale del costado (lo maneja el asistente).
 export const EVENTO_SOPORTE = 'abrir-soporte';
-export const abrirSoporte = () => window.dispatchEvent(new CustomEvent(EVENTO_SOPORTE));
+// Soporte técnico: abre un e-mail al área de soporte (Gmail, en el navegador) con el mensaje ya armado.
+export const MENSAJE_SOPORTE = 'Hola, soy el cliente: [nombre], contraté este [servicio o producto] en la fecha: [fecha] y tengo el siguiente problema: ';
+export const enlaceSoporte = () => gmailPara(SOPORTE_EMAIL, 'Soporte técnico - MSG Soluciones Digitales', MENSAJE_SOPORTE);
+export const abrirSoporte = () => {
+  const url = enlaceSoporte();
+  // Si el navegador bloquea la pestaña nueva, se abre en la misma.
+  const pestana = window.open(url, '_blank');
+  if (pestana) pestana.opener = null;
+  else window.location.assign(url);
+};
 
 export const irA = (id: string, resaltar = false, bloque: ScrollLogicalPosition = 'start') => {
   if (id === 'soporte') {
