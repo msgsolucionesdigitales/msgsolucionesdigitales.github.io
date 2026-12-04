@@ -33,6 +33,14 @@ import { whatsappLink, ventasMailto } from '../../data/contact';
 // DESARROLLO DE SOFTWARE y los ABONOS MENSUALES (servicios recurrentes opcionales de nube y soporte).
 export const BillingModule: React.FC = () => {
   const [paso, setPaso] = useState(0);
+  // «Ver» / «Ver el resumen»: muestra solo el resumen, en una ventana sobre la página.
+  const [resumenAbierto, setResumenAbierto] = useState(false);
+  useEffect(() => {
+    if (!resumenAbierto) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setResumenAbierto(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [resumenAbierto]);
   // Al cambiar de paso, la pantalla vuelve al comienzo del paso (si no, al acortarse la página se terminaba en los combos).
   const primerPaso = React.useRef(true);
   React.useEffect(() => {
@@ -216,7 +224,7 @@ export const BillingModule: React.FC = () => {
           {paso < 2 ? (
             <button type="button" onClick={() => setPaso((x) => x + 1)} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Siguiente →</button>
           ) : (
-            <button type="button" onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Ver el resumen ↓</button>
+            <button type="button" onClick={() => setResumenAbierto(true)} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Ver el resumen ↓</button>
           )}
         </div>
         <div className="space-y-6">
@@ -507,7 +515,20 @@ export const BillingModule: React.FC = () => {
 
           {/* Columna Derecha: Ticket de Inversión Fijo */}
           {/* data-sin-asistente: Marcio se corre si queda encima del ticket (tapaba el botón de pedir presupuesto) */}
-          <div id="ticket-presupuesto" data-sin-asistente className="scroll-mt-20 max-w-xl mx-auto w-full p-4 rounded-2xl bg-slate-950 border border-accion-400">
+          {resumenAbierto && <button type="button" aria-label="Cerrar el resumen" onClick={() => setResumenAbierto(false)} className="fixed inset-0 z-[85] bg-black/75 cursor-default" />}
+          <div
+            id="ticket-presupuesto"
+            data-sin-asistente
+            role={resumenAbierto ? 'dialog' : undefined}
+            aria-modal={resumenAbierto || undefined}
+            aria-label="Resumen de tu presupuesto"
+            className={`p-4 rounded-2xl bg-slate-950 border border-accion-400 ${resumenAbierto ? 'fixed z-[86] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(36rem,calc(100vw-1.5rem))] max-h-[88vh] overflow-y-auto shadow-2xl' : 'scroll-mt-20 max-w-xl mx-auto w-full'}`}
+          >
+            {resumenAbierto && (
+              <button type="button" onClick={() => setResumenAbierto(false)} className="mb-3 ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-600 hover:border-white text-xs font-bold text-white cursor-pointer">
+                Cerrar ✕
+              </button>
+            )}
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono">
                 <Sparkles className="w-4 h-4" />
@@ -662,7 +683,7 @@ export const BillingModule: React.FC = () => {
       {tieneSeleccion && (
         <button
           type="button"
-          onClick={() => document.getElementById('ticket-presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          onClick={() => setResumenAbierto(true)}
           className="fixed z-[60] left-3 right-24 lg:left-auto lg:right-28 lg:w-64 bottom-4 flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
         >
           <span className="text-left leading-tight">

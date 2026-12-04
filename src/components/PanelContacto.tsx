@@ -1,9 +1,9 @@
-// Panel que aparece al tocar «Contratar…» o «Consultar por…»: la persona elige WhatsApp o el formulario.
+// Panel que aparece al tocar «Contratar…» o «Consultar por…»: la persona elige WhatsApp o ir al presupuesto.
 import React, { useEffect, useRef, useState } from 'react';
-import { FileText, MessageCircle, X } from 'lucide-react';
+import { Calculator, MessageCircle, X } from 'lucide-react';
 import { EVENTO_PANEL_CONTACTO, type PedidoContacto } from '../panelContacto';
 import { whatsappLink } from '../data/contact';
-import { consultarPor } from '../consulta';
+import { navegar } from '../rutas';
 
 export const PanelContacto: React.FC = () => {
   const [pedido, setPedido] = useState<PedidoContacto | null>(null);
@@ -48,11 +48,11 @@ export const PanelContacto: React.FC = () => {
           </a>
           <button
             type="button"
-            onClick={() => { const t = pedido.tema ?? 'otro'; setPedido(null); consultarPor(t); }}
+            onClick={() => { setPedido(null); navegar('/presupuesto'); }}
             className={`${opcion} bg-slate-900 hover:bg-slate-800 border-slate-600 text-white`}
           >
-            <FileText className="w-5 h-5 shrink-0 text-cyan-300" />
-            <span><span className="block text-sm font-extrabold">Formulario</span><span className="block text-xs text-slate-300">Lo completás acá y lo mandás por e-mail o WhatsApp.</span></span>
+            <Calculator className="w-5 h-5 shrink-0 text-cyan-300" />
+            <span><span className="block text-sm font-extrabold">Ir al presupuesto</span><span className="block text-xs text-slate-300">Armalo vos y mirá el total al instante.</span></span>
           </button>
         </div>
       </div>

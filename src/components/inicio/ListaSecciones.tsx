@@ -1,14 +1,16 @@
 import { IconoSoporte } from '../IconosMarca';
 // Menú de secciones móvil: en pantallas chicas se abre desde el botón de la cabecera.
 import React, { useEffect, useState } from 'react';
-import { Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
-import { abrirSoporte, navegar, useRuta, type Ruta } from '../../rutas';
+import { Boxes, Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
+import { abrirSoporte, irA, navegar, useRuta, type Ruta } from '../../rutas';
 import { TecnorosLogo } from '../TecnorosLogo';
 
 interface Seccion {
   texto: string;
   ruta: Ruta;
   icono: React.ElementType;
+  /** Si es una parte de otra página (por ejemplo, los combos dentro de Presupuesto). */
+  ancla?: string;
 }
 
 export const SECCIONES: Seccion[] = [
@@ -17,6 +19,7 @@ export const SECCIONES: Seccion[] = [
   { texto: 'Productos y demos', ruta: '/productos', icono: Package },
   { texto: 'Proyectos', ruta: '/proyectos', icono: FolderOpen },
   { texto: 'Presupuesto', ruta: '/presupuesto', icono: Calculator },
+  { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos' },
   { texto: 'Quiénes somos', ruta: '/nosotros', icono: Users },
   { texto: 'Blog', ruta: '/blog', icono: Newspaper },
   { texto: 'Contacto', ruta: '/contacto', icono: Mail },
@@ -29,14 +32,15 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean }> = ({ alEl
   return (
     <ul className="space-y-1">
       {SECCIONES.map((s) => {
-        const activa = ruta === s.ruta;
+        const activa = ruta === s.ruta && !s.ancla;
         const Icono = s.icono;
         return (
           <li key={s.texto}>
             <button
               type="button"
               onClick={() => {
-                navegar(s.ruta);
+                if (s.ancla) irA(s.ancla, true);
+                else navegar(s.ruta);
                 alElegir?.();
               }}
               aria-current={activa ? 'page' : undefined}

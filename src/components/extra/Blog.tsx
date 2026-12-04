@@ -22,15 +22,6 @@ export const Blog: React.FC = () => (
                 <span className="block mt-1 text-lg sm:text-xl font-bold text-white">{n.titulo}</span>
                 <span className="block mt-1 text-sm sm:text-base text-slate-400">{n.resumen}</span>
               </span>
-              {n.quiero && (
-                <button
-                  type="button"
-                  onClick={(e) => { e.preventDefault(); e.stopPropagation(); irA(`servicio-${n.quiero!.servicio}`, true); }}
-                  className="shrink-0 self-center px-3 py-1.5 rounded-lg bg-accion-400 hover:bg-accion-300 text-slate-950 text-xs font-bold cursor-pointer group-open:hidden"
-                >
-                  Quiero
-                </button>
-              )}
               <ChevronDown className="w-5 h-5 text-cyan-300 shrink-0 mt-6 transition-transform group-open:rotate-180" />
             </summary>
             <div className="px-5 pb-5 -mt-1 space-y-3 text-base text-slate-300 leading-relaxed">

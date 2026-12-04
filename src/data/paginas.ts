@@ -13,7 +13,7 @@ export const DESCRIPCION_INICIO = 'Automatización inteligente, ciberseguridad, 
 
 export const META_PAGINAS: Record<Exclude<Ruta, '/'>, { titulo: string; descripcion: string }> = {
   '/servicios': { titulo: 'Servicios', descripcion: 'Automatizaciones, ciberseguridad, e-commerce, apps, CRM, bots de WhatsApp y robótica. Mirá qué hacemos y cómo trabajamos.' },
-  '/productos': { titulo: 'Productos propios', descripcion: 'Golondrina Automatización, Golondrina Personal, CHAJÁ y Mostrador: nuestros sistemas y equipos propios. Probá las demos y miralos en 3D.' },
+  '/productos': { titulo: 'Productos propios', descripcion: 'Golondrina Automatización, Golondrina Personal y CHAJÁ: nuestros sistemas y equipos propios. Probá las demos y miralos en 3D.' },
   '/proyectos': { titulo: 'Proyectos', descripcion: 'Sistemas reales que hicimos y que ya están funcionando en negocios.' },
   '/presupuesto': { titulo: 'Presupuesto', descripcion: 'Calculá cuánto cuesta lo que necesitás, con precios de referencia y combos.' },
   '/tecnologias': { titulo: 'Tecnologías', descripcion: 'Las tecnologías con las que trabajamos.' },

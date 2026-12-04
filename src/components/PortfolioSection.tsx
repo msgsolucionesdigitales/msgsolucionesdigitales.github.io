@@ -270,7 +270,7 @@ export const PortfolioSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => elegirContacto({ titulo: `Consultar por: ${activeProject.title}`, mensaje: `Hola MSG Soluciones Digitales, vi el proyecto "${activeProject.title}" y quiero algo parecido para mi negocio. Les cuento: `, tema: `proyecto-${activeProject.id}` })}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs transition-colors cursor-pointer"
                 >
                   <span>Consultar por un sistema similar</span>
                   <ArrowRight className="w-4 h-4" />
