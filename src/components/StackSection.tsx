@@ -145,9 +145,7 @@ export const StackSection: React.FC = () => {
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
               Nuestro Stack{' '}
-              <span className="text-cyan-300">
-                Tecnológico
-              </span>
+              Tecnológico
             </h1>
             <p className="mt-3 text-base text-slate-300 leading-relaxed">
               Herramientas probadas en producción que garantizan velocidad de carga, escalabilidad y ciberseguridad.

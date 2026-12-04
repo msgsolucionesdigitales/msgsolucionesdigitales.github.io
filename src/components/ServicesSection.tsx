@@ -233,9 +233,7 @@ export const ServicesSection: React.FC = () => {
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Qué podemos hacer{' '}
-            <span className="text-cyan-300">
-              por tu negocio
-            </span>
+            por tu negocio
           </h1>
           <p className="mt-2 text-base text-slate-300 leading-relaxed max-w-2xl">
             Entendemos cómo trabajás y armamos lo justo para vos. Tocá cualquier servicio para ver tiempos, alcance y cómo lo implementamos.

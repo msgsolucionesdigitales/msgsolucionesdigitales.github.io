@@ -159,9 +159,7 @@ export const PortfolioSection: React.FC = () => {
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Lo que{' '}
-            <span className="text-cyan-300">
-              ya hicimos
-            </span>
+            ya hicimos
           </h1>
           <p className="mt-2 text-base text-slate-300 leading-relaxed">
             Sistemas reales que reemplazan planillas y tareas manuales. Elegí un rubro para ver el recorrido en video con datos ficticios.
