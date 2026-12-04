@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { verServicio } from '../asistentes/eventos';
 import { irA } from '../rutas';
 import { consultarPor } from '../consulta';
+import { whatsappLink } from '../data/contact';
 import {
   Workflow,
   ShieldCheck,
@@ -328,7 +329,14 @@ export const ServicesSection: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => consultarPor(`servicio-${service.id}`)}
+                    onClick={() => {
+                      // En el celular va directo a WhatsApp con el mensaje ya escrito; en la compu, al formulario.
+                      if (window.matchMedia('(max-width: 1023px)').matches) {
+                        window.open(whatsappLink(`Hola MSG Soluciones Digitales, quiero consultar por el servicio "${service.title}". Les cuento qué necesito: `), '_blank', 'noopener');
+                      } else {
+                        consultarPor(`servicio-${service.id}`);
+                      }
+                    }}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs sm:text-sm font-semibold cursor-pointer hover:border-cyan-400/50 whitespace-nowrap"
                   >
                     Consultar <ArrowRight className="w-4 h-4 text-cyan-400" />
