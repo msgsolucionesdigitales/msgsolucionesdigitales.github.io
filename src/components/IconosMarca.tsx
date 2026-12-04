@@ -1,6 +1,6 @@
-// Íconos propios: Instagram con sus colores y Soporte técnico (auriculares + herramienta).
+// Íconos propios: Instagram con sus colores y Soporte técnico (auriculares).
 import React from 'react';
-import { Headphones, Wrench } from 'lucide-react';
+import { Headphones } from 'lucide-react';
 
 export const InstagramColor: React.FC<{ className?: string }> = ({ className }) => {
   const id = React.useId();
@@ -25,8 +25,5 @@ export const InstagramColor: React.FC<{ className?: string }> = ({ className }) 
 };
 
 export const IconoSoporte: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
-  <span className={`relative inline-block shrink-0 ${className}`} aria-hidden="true">
-    <Headphones className="w-full h-full" />
-    <Wrench className="absolute -right-[22%] -bottom-[22%] w-[62%] h-[62%] text-amber-300 drop-shadow-[0_0_2px_#071426]" strokeWidth={2.5} />
-  </span>
+  <Headphones className={`shrink-0 ${className}`} aria-hidden="true" />
 );

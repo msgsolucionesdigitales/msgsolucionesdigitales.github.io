@@ -190,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             <TecnorosLogo className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" />
             <span className="flex flex-col leading-none">
               <span className="text-sm sm:text-base font-extrabold tracking-tight text-white whitespace-nowrap">
-                MSG <span className="text-cyan-400 max-[379px]:hidden">Soluciones</span>
+                MSG <span className="text-cyan-400">Soluciones</span>
               </span>
               <span className="hidden sm:block text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 mt-0.5 whitespace-nowrap">
                 Digitales
@@ -344,14 +344,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
           {/* Mobile Controls */}
           <div className="flex items-center gap-2 lg:hidden shrink-0">
             <a
-              href={COLABORAR_FORM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center px-2.5 py-1.5 text-xs font-bold text-emerald-300 border border-emerald-400/60 rounded-lg whitespace-nowrap shrink-0"
-            >
-              Colaborá
-            </a>
-            <a
               href="/presupuesto"
               onClick={(e) => handleLinkClick(e, '/presupuesto')}
               className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg whitespace-nowrap shrink-0"
@@ -369,6 +361,15 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </div>
         </div>
       </div>
+      {/* Celular y tablet: la invitación a colaborar, a la vista bajo la barra */}
+      <a
+        href={COLABORAR_FORM}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="lg:hidden flex items-center justify-center gap-2 px-3 py-1.5 border-t border-slate-800 bg-emerald-500/10 text-emerald-300 text-xs font-bold"
+      >
+        <Users className="w-3.5 h-3.5" /> Sumate a colaborar con nosotros <span aria-hidden="true">→</span>
+      </a>
     </header>
   );
 };
