@@ -507,7 +507,7 @@ export const BillingModule: React.FC = () => {
 
           {/* Columna Derecha: Ticket de Inversión Fijo */}
           {/* data-sin-asistente: Marcio se corre si queda encima del ticket (tapaba el botón de pedir presupuesto) */}
-          <div id="ticket-presupuesto" data-sin-asistente className="scroll-mt-24 max-w-xl mx-auto w-full p-4 rounded-2xl bg-slate-950 border border-accion-400">
+          <div id="ticket-presupuesto" data-sin-asistente className="scroll-mt-20 max-w-xl mx-auto w-full p-4 rounded-2xl bg-slate-950 border border-accion-400">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono">
                 <Sparkles className="w-4 h-4" />

@@ -1,5 +1,6 @@
 import React from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { irA } from '../../rutas';
 import { NOTAS } from '../../data/blog';
 
 const fechaLinda = (f: string) =>
@@ -21,6 +22,15 @@ export const Blog: React.FC = () => (
                 <span className="block mt-1 text-lg sm:text-xl font-bold text-white">{n.titulo}</span>
                 <span className="block mt-1 text-sm sm:text-base text-slate-400">{n.resumen}</span>
               </span>
+              {n.quiero && (
+                <button
+                  type="button"
+                  onClick={(e) => { e.preventDefault(); e.stopPropagation(); irA(`servicio-${n.quiero!.servicio}`, true); }}
+                  className="shrink-0 self-center px-3 py-1.5 rounded-lg bg-accion-400 hover:bg-accion-300 text-slate-950 text-xs font-bold cursor-pointer group-open:hidden"
+                >
+                  Quiero
+                </button>
+              )}
               <ChevronDown className="w-5 h-5 text-cyan-300 shrink-0 mt-6 transition-transform group-open:rotate-180" />
             </summary>
             <div className="px-5 pb-5 -mt-1 space-y-3 text-base text-slate-300 leading-relaxed">
@@ -31,6 +41,15 @@ export const Blog: React.FC = () => (
                     <li key={p} className="flex items-start gap-2"><span className="text-cyan-400 mt-0.5">•</span><span>{p}</span></li>
                   ))}
                 </ul>
+              )}
+              {n.quiero && (
+                <button
+                  type="button"
+                  onClick={() => irA(`servicio-${n.quiero!.servicio}`, true)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold cursor-pointer"
+                >
+                  {n.quiero.texto} <ArrowRight className="w-4 h-4" />
+                </button>
               )}
             </div>
           </details>

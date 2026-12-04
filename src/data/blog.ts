@@ -7,6 +7,8 @@ export interface Nota {
   tema: string;
   parrafos: string[];
   puntos?: string[];
+  /** Botón al pie de la nota: lleva al servicio para contratarlo. */
+  quiero?: { texto: string; servicio: string };
 }
 
 export const NOTAS: Nota[] = [
@@ -59,5 +61,6 @@ export const NOTAS: Nota[] = [
       'La información de los clientes está repartida entre WhatsApp, planillas y papeles.',
       'Más de una persona atiende y no saben qué le dijo el otro al cliente.',
     ],
+    quiero: { texto: 'Quiero un CRM', servicio: 'crm' },
   },
 ];

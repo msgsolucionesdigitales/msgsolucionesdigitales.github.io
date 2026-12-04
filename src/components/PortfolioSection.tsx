@@ -41,24 +41,6 @@ export interface ProjectCase {
 
 export const PROJECTS_DATA: ProjectCase[] = [
   {
-    id: 'mostrador',
-    category: 'Chatbot con IA',
-    title: 'Mostrador · Atención comercial 24/7 con datos reales',
-    highlightNumber: 'Atención continua',
-    highlightText: 'Responde horarios, precios y envíos con información verificada del negocio y deriva a una persona cuando hace falta.',
-    icon: MessageSquare,
-    badgeColor: 'text-violet-300 border-violet-500/30 bg-violet-500/10',
-    demoUrl: 'https://mostrador-axj3.onrender.com',
-    productoAnchor: 'mostrador-demo',
-    features: [
-      'Panel editable para cargar catálogo, precios y tono de respuesta.',
-      'Widget instalable en cualquier web con una sola línea de código.',
-      'Solo responde con información cargada, evitando respuestas inventadas.',
-    ],
-    pasos: [],
-    video: { src: '/proyectos/demo-mostrador.mp4', poster: '/proyectos/demo-mostrador.jpg' },
-  },
-  {
     id: 'punto-de-venta',
     category: 'Comercio y Caja',
     title: 'Punto de venta con Golondrina Automatización',
@@ -273,13 +255,6 @@ export const PortfolioSection: React.FC = () => {
                 >
                   <span>Consultar por un sistema similar</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => irA(activeProject.productoAnchor, true, 'center')}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 hover:border-cyan-400/60 text-slate-200 hover:text-white text-sm font-semibold transition-colors cursor-pointer"
-                >
-                  <span>Ver más detalles en Productos</span>
                 </button>
               </div>
             </div>

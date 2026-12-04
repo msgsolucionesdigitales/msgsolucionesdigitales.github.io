@@ -283,9 +283,10 @@ export const ServicesSection: React.FC = () => {
                   if ((e.target as Element).closest('button, a')) return;
                   verServicio(service.id);
                 }}
-                className="scroll-mt-28 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 border-t-2 hover:bg-slate-900 hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group"
+                className="scroll-mt-28 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 border-t-2 hover:bg-slate-900 hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group relative"
                 style={{ borderTopColor: color }}
               >
+                {service.id === 'analisis-qa' && <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-accion-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color, borderColor: `${color}66`, background: `${color}1f` }}>
@@ -293,7 +294,6 @@ export const ServicesSection: React.FC = () => {
                     </span>
                     <div className="min-w-0">
                       <h3 className="text-lg font-bold text-white leading-snug">{service.title}</h3>
-                      {service.id === 'analisis-qa' && <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-accion-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
                     </div>
                   </div>
                 </div>
