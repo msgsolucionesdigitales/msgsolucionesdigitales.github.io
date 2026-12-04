@@ -911,7 +911,7 @@ export const Asistente: React.FC = () => {
 
           <div ref={listaRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
             {mensajes.map((m) => (
-              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? 'flex justify-end' : 'flex flex-col items-start gap-2'}`}>
+              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? 'hidden sm:flex justify-end' : 'flex flex-col items-start gap-2'}`}>
                 <div
                   className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
                     m.de === 'persona'
