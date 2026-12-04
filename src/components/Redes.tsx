@@ -1,9 +1,10 @@
 import React from 'react';
-import { Instagram, Linkedin } from 'lucide-react';
+import { Linkedin } from 'lucide-react';
+import { InstagramColor } from './IconosMarca';
 import { REDES } from '../data/contact';
 
 export const LISTA_REDES = [
-  { nombre: 'Instagram', href: REDES.instagram, icon: Instagram, color: '', tinta: '#3B7BFF' },
+  { nombre: 'Instagram', href: REDES.instagram, icon: InstagramColor, color: '', tinta: undefined as string | undefined },
   { nombre: 'LinkedIn', href: REDES.linkedin, icon: Linkedin, color: 'text-[#3B7BFF]', tinta: undefined as string | undefined },
 ];
 

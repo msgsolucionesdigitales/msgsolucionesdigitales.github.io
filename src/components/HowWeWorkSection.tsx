@@ -165,7 +165,7 @@ export const HowWeWorkSection: React.FC<{ id?: string }> = ({ id = 'como-trabaja
           </div>
 
           {/* Versión Mobile / Tablet */}
-          <div className="grid lg:hidden grid-cols-2 sm:grid-cols-3 gap-2">
+          <div className="grid lg:hidden grid-cols-1 sm:grid-cols-2 gap-2">
             {STEPS.map((node) => {
               const NodeIcon = node.icon;
               return (
@@ -178,9 +178,9 @@ export const HowWeWorkSection: React.FC<{ id?: string }> = ({ id = 'como-trabaja
                   <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
                     <NodeIcon className="w-4 h-4" />
                   </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold text-white truncate">{node.number}. {node.badge}</div>
-                    <div className="text-[11px] text-slate-400 truncate">{node.shortDesc}</div>
+                  <div className="min-w-0 text-left">
+                    <div className="text-sm font-bold text-white leading-snug">{node.number}. {node.badge}</div>
+                    <div className="text-xs text-slate-400 leading-snug">{node.shortDesc}</div>
                   </div>
                 </button>
               );

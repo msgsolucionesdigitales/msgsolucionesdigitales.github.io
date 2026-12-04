@@ -436,12 +436,17 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
       if (!container) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
+      if (!w || !h) return; // todavía oculto (por ejemplo, dentro de un bloque plegado en el celular)
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
 
     window.addEventListener('resize', handleResize);
+    // En el celular el equipo puede arrancar dentro de un bloque plegado, con tamaño 0:
+    // cuando el bloque se abre, el lienzo toma su tamaño real.
+    const observador = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+    observador?.observe(container);
     const onLost = (e: Event) => {
       e.preventDefault();
       if (isSoftwareGl) clearTimeout(frameId);
@@ -456,6 +461,7 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
     renderer.domElement.addEventListener('webglcontextrestored', onRestored);
 
     return () => {
+      observador?.disconnect();
       window.removeEventListener('resize', handleResize);
       renderer.domElement.removeEventListener('webglcontextlost', onLost);
       renderer.domElement.removeEventListener('webglcontextrestored', onRestored);

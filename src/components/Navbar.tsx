@@ -1,3 +1,4 @@
+import { IconoSoporte } from './IconosMarca';
 import { COLABORAR_FORM } from '../data/contact';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
@@ -323,7 +324,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                       onClick={() => { setContactoAbierto(false); abrirSoporte(); }}
                       className="text-left px-3 py-2.5 rounded-lg hover:bg-slate-800/80 transition-colors cursor-pointer"
                     >
-                      <span className="block text-sm font-semibold text-emerald-300">Soporte técnico</span>
+                      <span className="flex items-center gap-2 text-sm font-semibold text-emerald-300"><IconoSoporte className="w-4 h-4" /> Soporte técnico</span>
                       <span className="block text-xs text-slate-400">¿Ya sos cliente y algo no anda? Escribinos acá</span>
                     </button>
                   </div>

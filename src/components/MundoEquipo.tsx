@@ -58,9 +58,9 @@ const Persona: React.FC<{ f: Founder }> = ({ f }) => {
       <Avatar f={f} className="w-10 h-10 text-3xl shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-bold text-white leading-tight">{f.name}</span>
-        <span className="block text-xs text-cyan-300 leading-tight mt-0.5">{nombreArea(f.area)} · {f.badge}</span>
+        <span className="block text-xs text-cyan-300 leading-tight mt-0.5">{f.badge}</span>
       </span>
-      {f.linkedin && <Linkedin className="w-4 h-4 text-[#3B7BFF] shrink-0" />}
+      {f.linkedin && <Linkedin className="w-4 h-4 text-[#3B7BFF] shrink-0 self-center mx-1" />}
     </>
   );
   const clases = 'flex items-center gap-3 p-2 rounded-xl bg-slate-950/70 border border-slate-800';

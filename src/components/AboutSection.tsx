@@ -38,7 +38,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           <p id="nacimos-en-rosario" className="scroll-mt-28 text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
-            Soy <strong className="text-white">María Sofía Genta</strong>, fundadora de MSG Soluciones Digitales, <strong className="text-white">Técnica Superior en Análisis Funcional de Sistemas Informáticos</strong> y <strong className="text-white">QA manual</strong>, y estudiante de la carrera de QA. Trabajo junto a un <strong className="text-white">equipo formado por profesionales</strong> de desarrollo, UX/UI, automatización y ciberseguridad. Desde Rosario relevamos cómo trabaja cada negocio, definimos qué tiene que hacer el sistema y lo probamos antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
+            Soy <strong className="text-white">María Sofía Genta</strong>, fundadora de MSG Soluciones Digitales, <strong className="text-white">Técnica Superior en Análisis Funcional de Sistemas Informáticos</strong>, <strong className="text-white">QA manual</strong> y estudiante de la carrera de QA Manager. Trabajo junto a un <strong className="text-white">equipo formado por ingenieros y profesionales</strong> de desarrollo, UX/UI, automatización y ciberseguridad. Desde toda LATAM relevamos cómo trabaja cada negocio, definimos qué tiene que hacer el sistema y lo probamos antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
           </p>
 
           {/* Quién está detrás */}
