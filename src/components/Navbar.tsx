@@ -188,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             className="flex items-center gap-2.5 group py-1 shrink-0"
           >
             <TecnorosLogo className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" />
-            <span className="flex flex-col leading-none">
+            <span className="max-[479px]:hidden flex flex-col leading-none">
               <span className="text-sm sm:text-base font-extrabold tracking-tight text-white whitespace-nowrap">
                 MSG <span className="text-cyan-400">Soluciones</span>
               </span>
@@ -342,7 +342,15 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-2 lg:hidden shrink-0">
+          <div className="flex items-center gap-1.5 lg:hidden shrink-0">
+            <a
+              href={COLABORAR_FORM}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-2 py-1.5 text-[10px] leading-none font-bold text-emerald-300 border border-emerald-400/60 rounded-lg whitespace-nowrap shrink-0"
+            >
+              Sumate a colaborar
+            </a>
             <a
               href="/presupuesto"
               onClick={(e) => handleLinkClick(e, '/presupuesto')}
@@ -361,15 +369,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </div>
         </div>
       </div>
-      {/* Celular y tablet: la invitación a colaborar, a la vista bajo la barra */}
-      <a
-        href={COLABORAR_FORM}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="lg:hidden flex items-center justify-center gap-2 px-3 py-1.5 border-t border-slate-800 bg-emerald-500/10 text-emerald-300 text-xs font-bold"
-      >
-        <Users className="w-3.5 h-3.5" /> Sumate a colaborar con nosotros <span aria-hidden="true">→</span>
-      </a>
     </header>
   );
 };

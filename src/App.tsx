@@ -112,11 +112,11 @@ export default function App() {
             <ContactoRapido />
           </>
         ) : ruta === NO_ENCONTRADA ? (
-          <div className="pt-28 sm:pt-[116px] lg:pt-[84px]">
+          <div className="pt-20 sm:pt-[84px]">
             <NoEncontrada />
           </div>
         ) : (
-          <div key={ruta} className="pt-28 sm:pt-[116px] lg:pt-[84px]">
+          <div key={ruta} className="pt-20 sm:pt-[84px]">
             <Suspense fallback={<Cargando />}>
               {CONTENIDO[ruta]}
             </Suspense>
