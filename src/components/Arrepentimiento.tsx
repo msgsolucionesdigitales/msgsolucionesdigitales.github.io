@@ -33,38 +33,33 @@ export const abrirArrepentimiento = (tipo: Tipo = 'arrepentimiento') => {
   window.location.hash = tipo;
 };
 
-// Fecha que no puede ser futura: solo se ofrecen días, meses y años hasta hoy (los posteriores ni aparecen).
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const FechaPasada: React.FC<{ valor: string; alCambiar: (iso: string) => void; clase: string }> = ({ valor, alCambiar, clase }) => {
-  const hoy = new Date();
-  const [a, m, d] = /^\d{4}-\d{2}-\d{2}$/.test(valor) ? valor.split('-').map(Number) : [hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()];
-  const esEsteAnio = a === hoy.getFullYear();
-  const maxMes = esEsteAnio ? hoy.getMonth() + 1 : 12;
-  const mes = Math.min(m, maxMes);
-  const diasDelMes = new Date(a, mes, 0).getDate();
-  const maxDia = esEsteAnio && mes === hoy.getMonth() + 1 ? hoy.getDate() : diasDelMes;
-  const dia = Math.min(d, maxDia);
-  const armar = (aa: number, mm: number, dd: number) => {
-    const topeMes = aa === hoy.getFullYear() ? hoy.getMonth() + 1 : 12;
-    const m2 = Math.min(mm, topeMes);
-    const topeDia = aa === hoy.getFullYear() && m2 === hoy.getMonth() + 1 ? hoy.getDate() : new Date(aa, m2, 0).getDate();
-    const d2 = Math.min(dd, topeDia);
-    alCambiar(`${aa}-${String(m2).padStart(2, '0')}-${String(d2).padStart(2, '0')}`);
-  };
-  // Arranca en hoy: lo que se ve elegido es lo que queda cargado.
-  React.useEffect(() => { if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) armar(a, mes, dia); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const sel = clase.replace('w-full', '').replace('px-3', 'px-1.5');
+// Lista que siempre se abre hacia abajo (la del navegador se abría hacia arriba cuando faltaba lugar).
+const ListaAbajo: React.FC<{ valor: string; opciones: string[]; vacio: string; clase: string; alElegir: (v: string) => void }> = ({ valor, opciones, vacio, clase, alElegir }) => {
+  const [abierta, setAbierta] = useState(false);
+  const caja = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    if (!abierta) return;
+    const afuera = (e: MouseEvent) => { if (!caja.current?.contains(e.target as Node)) setAbierta(false); };
+    const tecla = (e: KeyboardEvent) => { if (e.key === 'Escape') setAbierta(false); };
+    document.addEventListener('mousedown', afuera);
+    document.addEventListener('keydown', tecla);
+    return () => { document.removeEventListener('mousedown', afuera); document.removeEventListener('keydown', tecla); };
+  }, [abierta]);
   return (
-    <span className="flex gap-1.5">
-      <select aria-label="Día" className={`${sel} w-14 shrink-0`} value={dia} onChange={(e) => armar(a, mes, Number(e.target.value))}>
-        {Array.from({ length: maxDia }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
-      </select>
-      <select aria-label="Mes" className={`${sel} flex-1 min-w-0`} value={mes} onChange={(e) => armar(a, Number(e.target.value), dia)}>
-        {MESES.slice(0, maxMes).map((n, i) => <option key={n} value={i + 1}>{n}</option>)}
-      </select>
-      <select aria-label="Año" className={`${sel} w-[4.5rem] shrink-0`} value={a} onChange={(e) => armar(Number(e.target.value), mes, dia)}>
-        {[0, 1, 2].map((k) => hoy.getFullYear() - k).map((n) => <option key={n} value={n}>{n}</option>)}
-      </select>
+    <span ref={caja} className="relative block">
+      <button type="button" aria-haspopup="listbox" aria-expanded={abierta} onClick={() => setAbierta((v) => !v)} className={`${clase} flex items-center justify-between gap-2 text-left cursor-pointer`}>
+        <span className={`truncate ${valor ? '' : 'text-slate-500'}`}>{valor || vacio}</span>
+        <span aria-hidden="true" className={`text-slate-400 transition-transform ${abierta ? 'rotate-180' : ''}`}>▾</span>
+      </button>
+      {abierta && (
+        <ul role="listbox" className="absolute z-20 left-0 right-0 top-full mt-1 max-h-48 overflow-y-auto rounded-lg bg-slate-950 border border-slate-600 shadow-2xl py-1">
+          {opciones.map((o) => (
+            <li key={o} role="option" aria-selected={o === valor}>
+              <button type="button" onClick={() => { alElegir(o); setAbierta(false); }} className={`w-full text-left px-3 py-2 text-sm cursor-pointer hover:bg-slate-800 ${o === valor ? 'text-cyan-300 font-semibold' : 'text-white'}`}>{o}</button>
+            </li>
+          ))}
+        </ul>
+      )}
     </span>
   );
 };
@@ -169,7 +164,7 @@ export const Arrepentimiento: React.FC = () => {
   const errorEmail = emailTocado && emailMal ? MENSAJE_EMAIL_INVALIDO : '';
   const nombreMal = datos.nombre.trim() !== '' && !nombreValido(datos.nombre);
   const telMal = datos.telefono.trim() !== '' && !telefonoValido(datos.telefono, tipoTel);
-  const fechaMal = !fechaNoFutura(datos.fecha);
+  const fechaMal = !fechaNoFutura(datos.fecha) || (!!datos.fecha && datos.fecha < '2026-01-01');
   const faltan = [!datos.nombre.trim() && 'nombre', !datos.email.trim() && 'e-mail', !datos.servicio.trim() && 'servicio contratado'].filter(Boolean) as string[];
   const completo = faltan.length === 0 && !emailMal && !nombreMal && !telMal && !fechaMal;
   const aviso = faltan.length
@@ -177,7 +172,7 @@ export const Arrepentimiento: React.FC = () => {
     : nombreMal ? MENSAJE_NOMBRE_INVALIDO
     : emailMal ? 'Revisá el e-mail para poder enviar.'
     : telMal ? MENSAJE_TELEFONO(tipoTel)
-    : fechaMal ? 'La fecha de contratación no puede ser posterior a hoy.'
+    : fechaMal ? 'La fecha de contratación tiene que ser de 2026 en adelante y no posterior a hoy.'
     : '';
   const mailto = mailtoLink(SOPORTE_EMAIL, asunto, cuerpo);
 
@@ -289,15 +284,12 @@ export const Arrepentimiento: React.FC = () => {
             />
             {tocados.telefono && telMal && <span className="block mt-1 text-xs text-rose-300">{MENSAJE_TELEFONO(tipoTel)}</span>}
           </div>
-          <label className="text-xs text-slate-400">Servicio contratado *
-            <select className={`${campo} mt-1`} value={datos.servicio} onChange={set('servicio')} required>
-              <option value="">Elegí el servicio</option>
-              {SERVICIOS_CONTRATABLES.map((sv) => <option key={sv} value={sv}>{sv}</option>)}
-            </select>
-          </label>
+          <div className="text-xs text-slate-400">Servicio contratado *
+            <ListaAbajo clase={`${campo} mt-1`} valor={datos.servicio} opciones={SERVICIOS_CONTRATABLES} vacio="Elegí el servicio" alElegir={(v) => set('servicio')({ target: { value: v } } as React.ChangeEvent<HTMLSelectElement>)} />
+          </div>
           <label className="text-xs text-slate-400">Fecha de contratación
-            <FechaPasada clase={`${malCampo(fechaMal)} mt-1`} valor={datos.fecha} alCambiar={(v) => set('fecha')({ target: { value: v } } as React.ChangeEvent<HTMLInputElement>)} />
-            {fechaMal && <span className="block mt-1 text-xs text-rose-300">No puede ser posterior a hoy.</span>}
+            <input className={`${malCampo(fechaMal)} mt-1`} type="date" min="2026-01-01" max={hoyISO()} value={datos.fecha} onChange={set('fecha')} />
+            {fechaMal && <span className="block mt-1 text-xs text-rose-300">Tiene que ser de 2026 en adelante y no posterior a hoy.</span>}
           </label>
           <label className="sm:col-span-2 text-xs text-slate-400">Comentario (opcional, solo palabras)
             <textarea className={`${campo} mt-1 min-h-[70px]`} value={datos.comentario} onChange={set('comentario')} />
