@@ -209,7 +209,7 @@ export const MundoEquipo: React.FC = () => {
                             <Avatar f={f} className="w-8 h-8 text-[26px] shrink-0 drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
                             <span className="min-w-0">
                               <span className="block text-[11px] font-bold leading-tight truncate">{f.name}</span>
-                              <span className="block text-[9px] text-cyan-300 leading-tight truncate">{nombreArea(f.area)}</span>
+                              <span className="block text-[9px] text-cyan-300 leading-tight truncate">Analista Funcional y QA</span>
                             </span>
                           </span>
                         );
