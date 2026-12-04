@@ -167,7 +167,7 @@ export const RuedaServicios: React.FC = () => {
           onPointerMove={alMover}
           onPointerUp={alSoltar}
           onPointerCancel={alSoltar}
-          className="relative w-full max-w-[460px] aspect-square mx-auto select-none touch-none cursor-grab active:cursor-grabbing rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          className="relative w-full max-w-[460px] aspect-square mx-auto select-none touch-pan-y cursor-grab active:cursor-grabbing rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
           <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden="true">
             <circle cx="50" cy="50" r="30" fill="none" stroke="#1C3557" strokeWidth="0.4" strokeDasharray="1 2" />
