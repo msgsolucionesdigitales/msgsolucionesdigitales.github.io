@@ -203,7 +203,7 @@ export const BillingModule: React.FC = () => {
         </div>
 
         {/* Pasos: se ve uno por vez */}
-        <div role="tablist" aria-label="Pasos del presupuesto" className="grid grid-cols-3 gap-2 mb-5">
+        <div role="tablist" aria-label="Pasos del presupuesto" className="flex flex-wrap gap-2 mb-4">
           {['Equipos', 'Servicios', 'Abonos'].map((nombre, i) => (
             <button
               key={nombre}
@@ -211,9 +211,9 @@ export const BillingModule: React.FC = () => {
               role="tab"
               aria-selected={paso === i}
               onClick={() => setPaso(i)}
-              className={`flex items-center justify-center gap-2 px-3 py-3 rounded-xl border text-sm font-bold cursor-pointer ${paso === i ? 'bg-accion-400 border-accion-400 text-slate-950' : 'bg-slate-950 border-slate-700 text-slate-200 hover:border-accion-400'}`}
+              className={`flex items-center justify-center gap-1.5 pl-1.5 pr-3 py-1.5 rounded-full border text-sm font-bold cursor-pointer ${paso === i ? 'bg-accion-400 border-accion-400 text-slate-950' : 'bg-slate-950 border-slate-700 text-slate-200 hover:border-accion-400'}`}
             >
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${paso === i ? 'bg-slate-950 text-accion-400' : 'bg-slate-800 text-white'}`}>{i + 1}</span>
+              <span className={`w-6 h-6 shrink-0 rounded-full grid place-items-center text-xs leading-none tabular-nums ${paso === i ? 'bg-slate-950 text-accion-400' : 'bg-slate-800 text-white'}`}>{i + 1}</span>
               {nombre}
             </button>
           ))}
