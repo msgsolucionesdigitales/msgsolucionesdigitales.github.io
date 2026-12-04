@@ -16,3 +16,7 @@ claude.md
 CLAUDE.md
 package-lock.json
 .gitignore
+
+# Pruebas automáticas
+pruebas/informe/
+test-results/
