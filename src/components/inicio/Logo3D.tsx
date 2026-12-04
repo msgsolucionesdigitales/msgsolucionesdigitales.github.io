@@ -47,17 +47,22 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
           // Frente blanco sin sombreado, para que no se note el recuadro del texto; canto en el azul del logo.
           [new THREE.MeshBasicMaterial({ color: 0xffffff }), new THREE.MeshBasicMaterial({ color: 0x3b7bff })],
         );
-        globo.position.z = -0.21;
+        // El globo sobresale hacia afuera de los dos lados de la placa.
+        globo.position.z = 0.14;
         logo.add(globo);
+        const globoAtras = globo.clone();
+        globoAtras.rotation.y = Math.PI;
+        globoAtras.position.z = -0.14;
+        logo.add(globoAtras);
         const tex = new THREE.TextureLoader().load('/msg-logo-texto.png');
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 8;
         const cara = new THREE.Mesh(new THREE.PlaneGeometry(840 / 250, 350 / 250), new THREE.MeshBasicMaterial({ map: tex }));
-        cara.position.set((635 - 641) / 250, (650 - 605) / 250, 0.275);
+        cara.position.set((635 - 641) / 250, (650 - 605) / 250, 0.14 + 0.42 + 0.065);
         logo.add(cara);
         const dorso = cara.clone();
         dorso.rotation.y = Math.PI;
-        dorso.position.z = -0.275;
+        dorso.position.z = -cara.position.z;
         dorso.position.x = -cara.position.x;
         logo.add(dorso);
         // Placa azul marino detrás del globo, como en la imagen del logo: gira todo junto.
@@ -77,15 +82,8 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
           new THREE.ExtrudeGeometry(q, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3, curveSegments: 16 }),
           [new THREE.MeshBasicMaterial({ color: 0x0b1f3a }), new THREE.MeshBasicMaterial({ color: 0x3b7bff })],
         );
-        placa.position.z = -0.62;
+        placa.position.z = -0.11;
         logo.add(placa);
-        // Del otro lado de la placa, el logo completo.
-        const texLogo = new THREE.TextureLoader().load('/msg-logo.png');
-        texLogo.colorSpace = THREE.SRGBColorSpace;
-        const reverso = new THREE.Mesh(new THREE.PlaneGeometry(lado - 0.1, lado - 0.1), new THREE.MeshBasicMaterial({ map: texLogo }));
-        reverso.rotation.y = Math.PI;
-        reverso.position.z = -0.68;
-        logo.add(reverso);
         escena.add(logo);
 
         const medir = () => {

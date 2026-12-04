@@ -48,7 +48,7 @@ export const HeroCorto: React.FC = () => (
           <Search className="w-4 h-4" /> Diagnóstico inicial gratuito
         </p>
         <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl lg:text-[1.9rem] xl:text-[2.4rem] font-bold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
-          Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-accion-400 align-baseline" aria-hidden="true" /></span>
+          Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-[#3B7BFF] align-baseline" aria-hidden="true" /></span>
         </h1>
         <p className="mt-4 font-mono text-base sm:text-xl text-white underline underline-offset-8 decoration-white/60">&gt; escribinos y lo convertimos en software</p>
         <div className="mt-7 flex flex-wrap gap-3">

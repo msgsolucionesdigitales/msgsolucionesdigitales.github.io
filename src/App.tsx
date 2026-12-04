@@ -19,6 +19,7 @@ import { Combos } from './components/extra/Combos';
 import { Blog } from './components/extra/Blog';
 import { FondoColor } from './components/FondoColor';
 import { useAparecer } from './components/inicio/useAparecer';
+import { PanelContacto } from './components/PanelContacto';
 import { HeroCorto, CierrePagina, QueHacemos, PorQueElegirnos, ProductosInicio, RoboticaCorta, EquipoCorto, ContactoRapido } from './components/inicio/Inicio';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -119,7 +120,6 @@ export default function App() {
             <Suspense fallback={<Cargando />}>
               {CONTENIDO[ruta]}
             </Suspense>
-            {ruta !== '/contacto' && <CierrePagina />}
           </div>
         )}
       </main>
@@ -133,6 +133,7 @@ export default function App() {
 
       {/* Botón de arrepentimiento / baja (se abre con #arrepentimiento o #baja) */}
       <Arrepentimiento />
+      <PanelContacto />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { elegirContacto } from '../panelContacto';
 import React, { useEffect, useState } from 'react';
 import { propsVideo } from '../videos';
 import { irA } from '../rutas';
@@ -40,6 +41,24 @@ export interface ProjectCase {
 }
 
 export const PROJECTS_DATA: ProjectCase[] = [
+  {
+    id: 'mostrador',
+    category: 'Chatbot con IA',
+    title: 'Mostrador · Atención comercial 24/7 con datos reales',
+    highlightNumber: 'Atención continua',
+    highlightText: 'Responde horarios, precios y envíos con información verificada del negocio y deriva a una persona cuando hace falta.',
+    icon: MessageSquare,
+    badgeColor: 'text-violet-300 border-violet-500/30 bg-violet-500/10',
+    demoUrl: 'https://mostrador-axj3.onrender.com',
+    productoAnchor: 'mostrador-demo',
+    features: [
+      'Panel editable para cargar catálogo, precios y tono de respuesta.',
+      'Widget instalable en cualquier web con una sola línea de código.',
+      'Solo responde con información cargada, evitando respuestas inventadas.',
+    ],
+    pasos: [],
+    video: { src: '/proyectos/demo-mostrador.mp4', poster: '/proyectos/demo-mostrador.jpg' },
+  },
   {
     id: 'punto-de-venta',
     category: 'Comercio y Caja',
@@ -250,7 +269,7 @@ export const PortfolioSection: React.FC = () => {
               <div className="space-y-2.5">
                 <button
                   type="button"
-                  onClick={() => consultarPor('presupuesto')}
+                  onClick={() => elegirContacto({ titulo: `Consultar por: ${activeProject.title}`, mensaje: `Hola MSG Soluciones Digitales, vi el proyecto "${activeProject.title}" y quiero algo parecido para mi negocio. Les cuento: `, tema: `proyecto-${activeProject.id}` })}
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
                 >
                   <span>Consultar por un sistema similar</span>

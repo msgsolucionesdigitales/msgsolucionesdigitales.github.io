@@ -1,3 +1,4 @@
+import { elegirContacto } from '../panelContacto';
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { propsVideo } from '../videos';
 import { irA } from '../rutas';
@@ -534,8 +535,8 @@ export const ProductosPropios: React.FC = () => {
               <span className="block text-base sm:text-lg font-bold text-amber-200">Compromiso con la seguridad industrial</span>
               <span className="block mt-1 text-sm sm:text-base text-slate-300">Las demos son ilustrativas: no están certificadas ni reemplazan los sistemas de seguridad de tu planta.</span>
             </span>
-            <span className="shrink-0 text-sm font-semibold text-amber-300 mt-3 group-open/aviso:hidden">Ver más</span>
-            <span className="shrink-0 text-sm font-semibold text-amber-300 mt-3 hidden group-open/aviso:inline">Ocultar</span>
+            <span className="shrink-0 text-sm font-semibold text-amber-300 self-end group-open/aviso:hidden">Ver más</span>
+            <span className="shrink-0 text-sm font-semibold text-amber-300 self-end hidden group-open/aviso:inline">Ocultar</span>
           </summary>
           <div className="mt-3 pt-3 border-t border-slate-800 space-y-2 text-sm sm:text-base text-slate-300">
             <p>Golondrina y CHAJÁ están pensados para monitoreo, automatización y protección de entornos industriales.</p>
@@ -829,15 +830,14 @@ export const ProductosPropios: React.FC = () => {
                   <span>Configuración completa de números de WhatsApp y guardias</span>
                 </div>
               </div>
-              <a
-                href={whatsappLink('Hola MSG Soluciones Digitales, quiero contratar el *Setup y puesta en marcha* de Golondrina Automatización (instalación en planta, pago único de $300.000 a $500.000). ¿Coordinamos el diagnóstico?')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
+              <button
+                type="button"
+                onClick={() => elegirContacto({ titulo: 'Contratar Setup', mensaje: 'Hola MSG Soluciones Digitales, quiero contratar el *Setup y puesta en marcha* de Golondrina Automatización (instalación en planta, pago único de $300.000 a $500.000). ¿Coordinamos el diagnóstico?', tema: 'producto-golondrina' })}
+                className="mt-4 cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
               >
                 <Send className="w-4 h-4" />
                 <span>Contratar Setup</span>
-              </a>
+              </button>
             </div>
 
             {/* Tarjeta 2: Abono mensual recurrente (SaaS) */}
@@ -876,15 +876,14 @@ export const ProductosPropios: React.FC = () => {
                   <span>Reportes semanales automáticos consolidados en PDF</span>
                 </div>
               </div>
-              <a
-                href={whatsappLink('Hola MSG Soluciones Digitales, quiero contratar el *Monitoreo 24/7 y nube* de Golondrina Automatización (abono mensual de $80.000 a $120.000 por máquina o cámara). ¿Cómo lo activamos?')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
+              <button
+                type="button"
+                onClick={() => elegirContacto({ titulo: 'Contratar Monitoreo 24/7', mensaje: 'Hola MSG Soluciones Digitales, quiero contratar el *Monitoreo 24/7 y nube* de Golondrina Automatización (abono mensual de $80.000 a $120.000 por máquina o cámara). ¿Cómo lo activamos?', tema: 'producto-golondrina' })}
+                className="mt-4 cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
               >
                 <Send className="w-4 h-4" />
                 <span>Contratar Monitoreo 24/7</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
