@@ -325,21 +325,7 @@ export const ServicesSection: React.FC = () => {
                     onClick={() => verServicio(service.id)}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 text-xs sm:text-sm font-bold cursor-pointer hover:bg-cyan-300 whitespace-nowrap"
                   >
-                    Ver detalle
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      // En el celular va directo a WhatsApp con el mensaje ya escrito; en la compu, al formulario.
-                      if (window.matchMedia('(max-width: 1023px)').matches) {
-                        window.open(whatsappLink(`Hola MSG Soluciones Digitales, quiero consultar por el servicio "${service.title}". Les cuento qué necesito: `), '_blank', 'noopener');
-                      } else {
-                        consultarPor(`servicio-${service.id}`);
-                      }
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs sm:text-sm font-semibold cursor-pointer hover:border-cyan-400/50 whitespace-nowrap"
-                  >
-                    Consultar <ArrowRight className="w-4 h-4 text-cyan-400" />
+                    Qué ofrecemos <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
