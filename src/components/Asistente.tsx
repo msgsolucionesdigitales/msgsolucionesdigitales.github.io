@@ -933,7 +933,7 @@ export const Asistente: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold transition-colors"
                     >
-                      <Mail className="w-3.5 h-3.5" />
+                      {m.tema.id === 'soporte-tecnico' ? <Headphones className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}
                       {m.tema.id === 'soporte-tecnico' ? 'Escribir a soporte' : 'e-mail'}
                     </a>
                     {m.tema.seccion && m.tema.id !== 'persona' && m.tema.id !== 'soporte-tecnico' && (
@@ -969,7 +969,8 @@ export const Asistente: React.FC = () => {
                         onClick={() => void preguntar(t.boton, t)}
                         className="px-3 py-1.5 rounded-full border border-slate-600 bg-slate-800/60 hover:border-cyan-400 hover:text-white text-slate-300 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"
                       >
-                        {t.boton}
+                        {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}
+                        {t.boton.trim()}
                       </button>
                     ))}
                   </div>
@@ -985,7 +986,8 @@ export const Asistente: React.FC = () => {
                         onClick={() => void preguntar(t.boton, t)}
                         className="px-3 py-1.5 rounded-full border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"
                       >
-                        {t.boton}
+                        {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}
+                        {t.boton.trim()}
                       </button>
                     ))}
                   </div>
