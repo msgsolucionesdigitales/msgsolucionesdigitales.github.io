@@ -347,8 +347,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
               href={COLABORAR_FORM}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-2 py-1.5 text-[10px] leading-none font-bold text-emerald-300 border border-emerald-400/60 rounded-lg whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-1.5 text-[10px] leading-none font-bold text-emerald-300 border border-emerald-400/60 rounded-lg whitespace-nowrap shrink-0"
             >
+              <Users className="w-3 h-3 shrink-0" aria-hidden="true" />
               Sumate a colaborar
             </a>
             <a
