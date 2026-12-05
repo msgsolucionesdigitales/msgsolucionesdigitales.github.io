@@ -15,6 +15,7 @@ import { GolondrinaLogo } from '../LogosProductos';
 import { TecnorosLogo } from '../TecnorosLogo';
 import { EquipoAreas } from '../EquipoAreas';
 import { irA, navegar } from '../../rutas';
+import { consultarPor } from '../../consulta';
 import { elegirEquipo3D, type Equipo3D } from '../../equipo3d';
 import { whatsappLink, ventasMailto, VENTAS_EMAIL, COLABORAR_FORM } from '../../data/contact';
 import type { Ruta } from '../../rutas';
@@ -42,43 +43,49 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 );
 
 /* ── 1. Hero ───────────────────────────────────────────────────────────── */
+// En 5 segundos tiene que quedar claro qué hacemos, para quién y qué hacer ahora.
+// Dos acciones y nada más: pedir el diagnóstico (la principal) y probar Golondrina.
+// La frase de marca ("Todo gran proyecto empieza con un mensaje") queda como firma debajo.
 export const HeroCorto: React.FC = () => (
-  <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 overflow-hidden">
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
+  <section id="inicio" className="relative pt-[96px] pb-10 sm:pt-[128px] sm:pb-16 overflow-hidden">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-6 sm:gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
       <div className="min-w-0">
-        <p className="inline-flex items-center gap-2 mb-5 px-4 py-2 rounded-full bg-accion-400 text-slate-950 text-sm font-extrabold">
-          <Search className="w-4 h-4" /> Diagnóstico inicial gratuito
+        <p className="inline-flex items-center gap-2 mb-5 px-3.5 py-1.5 rounded-full border border-accion-400/50 bg-accion-400/10 text-accion-300 text-sm font-bold">
+          <MapPin className="w-4 h-4" aria-hidden="true" /> Para PyMEs e industrias · desde Rosario
         </p>
-        <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl lg:text-[1.9rem] xl:text-[2.4rem] font-bold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
-          Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-[#3B7BFF] align-baseline" aria-hidden="true" /></span>
+        <h1 className="text-[1.8rem] min-[400px]:text-[2.05rem] sm:text-5xl lg:text-[2.6rem] xl:text-[3.1rem] font-extrabold tracking-tight text-white leading-[1.08]">
+          Automatización, software y ciberseguridad <span className="text-cyan-400">a la medida de tu negocio</span>
         </h1>
-        <p className="mt-4 font-mono text-base sm:text-xl text-white underline underline-offset-8 decoration-white/60">&gt; escribinos y lo convertimos en software</p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a
-            href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-extrabold shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02]"
-          >
-            Escribinos <ArrowRight className="w-4 h-4" />
-          </a>
+        <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+          Bots de WhatsApp, sistemas de gestión, sensores y protección de datos. Contanos qué querés resolver y te devolvemos un <strong className="text-white font-semibold">diagnóstico sin costo</strong>.
+        </p>
+        <div className="mt-7 flex flex-col min-[480px]:flex-row min-[480px]:flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => navegar('/servicios')}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/70 border border-slate-700 hover:border-cyan-400/60 text-white font-semibold transition-colors cursor-pointer"
+            onClick={() => consultarPor('diagnostico')}
+            className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-extrabold shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02] motion-reduce:hover:scale-100 cursor-pointer"
           >
-            Ver servicios
+            <Search className="w-4 h-4" aria-hidden="true" /> Pedí tu diagnóstico gratis
           </button>
           <button
             type="button"
-            onClick={() => navegar('/productos')}
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-cyan-300 hover:text-cyan-200 font-semibold transition-colors cursor-pointer"
+            onClick={() => irA('aplicaciones-golondrina')}
+            className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3.5 rounded-xl bg-slate-900/70 border border-slate-600 hover:border-cyan-400/70 text-white font-semibold transition-colors cursor-pointer"
           >
-            Explorar productos <ArrowRight className="w-4 h-4" />
+            <span aria-hidden="true"><GolondrinaLogo className="w-5 h-5" /></span> Probá Golondrina
           </button>
         </div>
+        <p className="mt-5 text-sm text-slate-400">
+          o{' '}
+          <a href="/servicios" className="font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-4 decoration-cyan-300/40">
+            mirá todos los servicios
+          </a>
+        </p>
+        <p className="mt-7 font-mono text-sm sm:text-base text-slate-300">
+          &gt; todo gran proyecto empieza con un mensaje<span className="inline-block w-[0.55em] h-[0.14em] ml-[0.12em] rounded-sm bg-[#3B7BFF] align-baseline motion-safe:animate-pulse" aria-hidden="true" />
+        </p>
       </div>
-      <Logo3D />
+      <Logo3D className="h-[230px] sm:h-[420px]" />
     </div>
   </section>
 );
