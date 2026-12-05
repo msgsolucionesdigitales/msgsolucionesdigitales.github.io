@@ -6,7 +6,7 @@ import { ArrowRight, Eye, MessageCircle, X } from 'lucide-react';
 import { irA } from '../rutas';
 import { esperar } from './manos';
 import { SERVICES } from '../components/ServicesSection';
-import { SERVICIOS_SOFTWARE } from '../data/precios';
+import { SERVICIOS_SOFTWARE, textoPrecio } from '../data/precios';
 import { whatsappLink } from '../data/contact';
 import { ID_PRECIO, pedirA } from './funciones';
 import { EV_VER_SERVICIO, cerrarAsistentes } from './eventos';
@@ -70,7 +70,7 @@ export const VentanaServicio: React.FC = () => {
         </ul>
         {precio && (
           <p className="mt-4 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-300">
-            Precio de referencia: <b className="text-white">{precio.max ? `${pesos(precio.min)} a ${pesos(precio.max)}` : 'gratis'}</b>
+            Precio de referencia: <b className="text-white">{textoPrecio(precio)}</b>
             {/* En el diagnóstico (que es gratis) no tiene sentido decir que el precio se confirma en el diagnóstico. */}
             {s.id !== 'analisis-qa' && '. El precio final se confirma con el presupuesto definido luego del diagnóstico inicial gratuito.'}
           </p>

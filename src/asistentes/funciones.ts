@@ -233,7 +233,7 @@ export const serviciosDe = (frase: string) => {
 };
 
 // Los ids de precios no siempre coinciden con los de las tarjetas de servicio.
-export const ID_PRECIO: Record<string, string> = { 'analisis-qa': 'diagnostico', 'paginas-web': 'paginas-web', 'software-a-medida': 'automatizacion' };
+export const ID_PRECIO: Record<string, string> = { 'analisis-qa': 'diagnostico', 'paginas-web': 'paginas-web', 'software-a-medida': 'software-a-medida' };
 
 // Qué servicios (ids de precios) trae cada combo, para recomendarlo cuando piden esas cosas juntas.
 const SERVICIOS_DE_COMBO: Record<string, string[]> = {

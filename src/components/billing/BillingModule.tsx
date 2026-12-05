@@ -16,7 +16,7 @@ import {
   Info,
   DollarSign
 } from 'lucide-react';
-import { 
+import { textoPrecio, 
   DISPOSITIVOS_HARDWARE, 
   SERVICIOS_SOFTWARE, 
   ABONOS, 
@@ -160,7 +160,7 @@ export const BillingModule: React.FC = () => {
   if (seleccionSoftware.length > 0) {
     itemsMensaje.push('💻 SOFTWARE & AUTOMATIZACIONES (Pago único):');
     seleccionSoftware.forEach((s) => {
-      itemsMensaje.push(`  • ${s.servicio} (${s.consultar ? 'a consultar' : s.max === 0 ? 'gratis' : `${pesos(s.min)} a ${pesos(s.max)}`})`);
+      itemsMensaje.push(`  • ${s.servicio} (${textoPrecio(s)})`);
     });
   }
 
@@ -436,7 +436,7 @@ export const BillingModule: React.FC = () => {
                         </div>
                         <span className="block mt-1 text-xs sm:text-sm text-slate-400 leading-snug">{s.incluye}</span>
                         <span className="block mt-2.5 text-xs sm:text-sm font-semibold text-violet-300">
-                          {s.consultar ? 'A consultar' : s.max === 0 ? 'Gratis' : `${pesos(s.min)} a ${pesos(s.max)}`}
+                          {textoPrecio(s).replace(/^./, (c) => c.toUpperCase())}
                         </span>
                       </span>
                     </button>

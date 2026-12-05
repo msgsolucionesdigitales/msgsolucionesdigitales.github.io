@@ -13,6 +13,8 @@ export interface Precio {
   badge?: string;
   notaHardware?: string;
   consultar?: boolean;
+  /** Precio «a partir de»: se muestra «desde $…» en lugar de un rango. */
+  desde?: boolean;
 }
 
 export const DISPOSITIVOS_HARDWARE: Precio[] = [
@@ -43,6 +45,8 @@ export const SERVICIOS_SOFTWARE: Precio[] = [
   { id: 'diagnostico', servicio: 'Diagnóstico inicial gratuito', incluye: 'Analizamos tu problema y te decimos cómo lo resolveríamos, sin compromiso', min: 0, max: 0, tipo: 'software' },
   { id: 'automatizacion', servicio: 'Automatizaciones', incluye: 'Turnos y reservas, consultas comerciales, tareas administrativas, integración de sistemas y asistentes web', min: 500_000, max: 1_000_000, tipo: 'software' },
   { id: 'ciberseguridad', servicio: 'Ciberseguridad', incluye: 'Revisamos tus sistemas y equipos, cerramos los puntos débiles y te damos un informe', min: 500_000, max: 1_200_000, tipo: 'software' },
+  { id: 'software-a-medida', servicio: 'Software a medida', incluye: 'Un sistema hecho para tu forma de trabajar: lo relevamos, lo construimos y lo probamos con vos', min: 1_500_000, max: 1_500_000, desde: true, tipo: 'software' },
+  { id: 'paginas-web', servicio: 'Página web', incluye: 'Tu sitio desde cero: rápido, que se ve bien en el celular y pensado para que te contacten', min: 1_500_000, max: 1_500_000, desde: true, tipo: 'software' },
   { id: 'ecommerce', servicio: 'E-commerce', incluye: 'Tu tienda online con catálogo, carrito y cobros, conectada con tu stock', min: 650_000, max: 1_500_000, tipo: 'software' },
   { id: 'aplicaciones-moviles', servicio: 'Aplicaciones móviles', incluye: 'Una app a medida de tu negocio para tus clientes o tu equipo (Android y iPhone)', min: 1_500_000, max: 3_500_000, tipo: 'software' },
   { id: 'crm', servicio: 'CRM', incluye: 'Tus clientes, ventas y seguimientos en un solo lugar', min: 1_000_000, max: 2_000_000, tipo: 'software' },
@@ -89,6 +93,10 @@ export const ABONOS: Abono[] = [
 
 export const pesos = (n: number): string =>
   '$' + n.toLocaleString('es-AR', { maximumFractionDigits: 0 });
+
+/** Cómo se escribe el precio de un servicio: «gratis», «a consultar», «desde $…» o el rango. */
+export const textoPrecio = (p: Precio): string =>
+  p.consultar ? 'a consultar' : p.max === 0 ? 'gratis' : p.desde || p.min === p.max ? `desde ${pesos(p.min)}` : `${pesos(p.min)} a ${pesos(p.max)}`;
 
 export const dolares = (n: number): string =>
   'USD ' + n.toLocaleString('en-US');

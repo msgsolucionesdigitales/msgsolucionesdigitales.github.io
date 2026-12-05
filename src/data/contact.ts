@@ -35,7 +35,14 @@ export const gmailPara = (para: string, asunto: string, cuerpo: string): string 
 
 // Todo e-mail de la web abre Gmail en una pestaña nueva (antes abría el programa de correo de la
 // compu, por ejemplo Thunderbird). Se mantiene el nombre mailtoLink para no tocar cada botón.
-export const mailtoLink = (para: string, asunto: string, cuerpo: string): string => gmailPara(para, asunto, cuerpo);
+export const esCelular = (): boolean =>
+  typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+// En el celular, la redacción de Gmail web no funciona (lleva a la bandeja o a instalar la app):
+// ahí se usa mailto:, que abre la app de correo del teléfono con todo cargado.
+export const mailtoLink = (para: string, asunto: string, cuerpo: string): string =>
+  esCelular()
+    ? `mailto:${para}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`
+    : gmailPara(para, asunto, cuerpo);
 
 export const gmailLink = (subject: string, body: string): string => gmailPara(CONTACT_EMAIL, subject, body);
 export const ventasMailto = (subject: string, body: string): string => mailtoLink(CONTACT_EMAIL, subject, body);

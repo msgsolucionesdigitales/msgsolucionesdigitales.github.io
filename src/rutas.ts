@@ -1,4 +1,4 @@
-import { gmailPara, SOPORTE_EMAIL } from './data/contact';
+import { mailtoLink, SOPORTE_EMAIL } from './data/contact';
 import { useEffect, useState } from 'react';
 
 // Navegación simple entre páginas sin librerías: el inicio es un resumen corto y lo pesado
@@ -175,10 +175,12 @@ const esperarYScrollear = (id: string, resaltar: boolean, bloque: ScrollLogicalP
 export const EVENTO_SOPORTE = 'abrir-soporte';
 // Soporte técnico: abre un e-mail al área de soporte (Gmail, en el navegador) con el mensaje ya armado.
 export const MENSAJE_SOPORTE = 'Hola, soy el cliente: [nombre], contraté este [servicio o producto] en la fecha: [fecha] y tengo el siguiente problema: ';
-export const enlaceSoporte = () => gmailPara(SOPORTE_EMAIL, 'Soporte técnico - MSG Soluciones Digitales', MENSAJE_SOPORTE);
+export const enlaceSoporte = () => mailtoLink(SOPORTE_EMAIL, 'Soporte técnico - MSG Soluciones Digitales', MENSAJE_SOPORTE);
 export const abrirSoporte = () => {
   const url = enlaceSoporte();
-  // Si el navegador bloquea la pestaña nueva, se abre en la misma.
+  // En el celular es un mailto: se abre en la misma pestaña para que el teléfono lance su app de correo.
+  if (url.startsWith('mailto:')) { window.location.href = url; return; }
+  // En la compu: Gmail en una pestaña nueva; si el navegador la bloquea, en la misma.
   const pestana = window.open(url, '_blank');
   if (pestana) pestana.opener = null;
   else window.location.assign(url);

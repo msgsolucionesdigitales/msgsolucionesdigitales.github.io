@@ -132,7 +132,7 @@ export const TEMAS: Tema[] = [
       'Hacemos tu web desde cero: una página rápida, que se ve bien en el celular, pensada para que te encuentren en Google y para que el visitante termine escribiéndote. Si además querés vender, se arma como tienda online.',
     seccion: 'servicio-paginas-web',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por una página web para mi negocio.',
-    precioId: 'ecommerce',
+    precioId: 'paginas-web',
     relacionados: ['ecommerce', 'marketing', 'identidad'],
   },
   {

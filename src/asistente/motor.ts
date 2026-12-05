@@ -113,7 +113,10 @@ const frasePrecio = (tema: Tema): string | null => {
   if (p.consultar || (p.min === 0 && p.max === 0)) {
     return `El precio de ${p.servicio.toLowerCase()} lo pasamos después del diagnóstico: cambia mucho según el caso y preferimos no publicar un rango que te confunda. El diagnóstico es gratis.`;
   }
-  const rango = p.min === p.max ? `en ${pesos(p.min)}` : `entre ${pesos(p.min)} y ${pesos(p.max)}`;
+  if (p.desde || p.min === p.max) {
+    return `Como referencia, ${p.servicio.toLowerCase()} arranca desde ${pesos(p.min)}. El precio final se confirma con el presupuesto definido luego del diagnóstico inicial gratuito. En Presupuesto podés marcar servicios y ver el total.`;
+  }
+  const rango = `entre ${pesos(p.min)} y ${pesos(p.max)}`;
   return `Como referencia, ${p.servicio.toLowerCase()} está ${rango}. Es un rango estimado: el número final sale del diagnóstico, que es gratuito. En Presupuesto podés marcar servicios y ver el total.`;
 };
 
