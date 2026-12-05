@@ -1,5 +1,6 @@
 // Ventana con la información de un servicio: se abre al elegirlo (desde el asistente o la lista),
 // así se ve completo en el centro de la pantalla sin importar dónde esté su tarjeta en la página.
+import { CATEGORIAS } from '../data/categorias';
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Eye, MessageCircle, X } from 'lucide-react';
 import { irA } from '../rutas';
@@ -42,20 +43,22 @@ export const VentanaServicio: React.FC = () => {
   const Icon = s.icon;
   const precio = SERVICIOS_SOFTWARE.find((p) => p.id === (ID_PRECIO[s.id] ?? s.id));
   const nombre = s.title.split(':')[0];
+  // Mismo color que la tarjeta del servicio y que la rueda: el de su área.
+  const color = CATEGORIAS[s.categoria].hex;
 
   return (
     <div className="fixed inset-0 z-[85] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={nombre}>
       <button type="button" aria-label="Cerrar" onClick={() => setId(null)} className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
-      <div className="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto rounded-3xl bg-[#0B1F3A] border border-cyan-500/40 shadow-2xl shadow-black/60 p-5 sm:p-6">
+      <div className="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto rounded-3xl bg-[#0B1F3A] border border-t-[3px] shadow-2xl shadow-black/60 p-5 sm:p-6" style={{ borderColor: `${color}66`, borderTopColor: color }}>
         <button type="button" onClick={() => setId(null)} aria-label="Cerrar" className="absolute top-3 right-3 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
           <X className="w-5 h-5" />
         </button>
         <div className="flex items-center gap-3 pr-8">
-          <span className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0">
+          <span className="w-12 h-12 rounded-xl border flex items-center justify-center shrink-0" style={{ color, borderColor: `${color}66`, background: `${color}1f` }}>
             <Icon className="w-6 h-6" />
           </span>
           <div>
-            <span className={`inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${s.badgeColor}`}>{s.badge}</span>
+            <span className="inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded border" style={{ color, borderColor: `${color}80`, background: `${color}1a` }}>{s.badge}</span>
             <h2 className="mt-1 text-xl font-extrabold text-white leading-tight">{s.title}</h2>
           </div>
         </div>
