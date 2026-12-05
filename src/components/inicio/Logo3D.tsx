@@ -54,10 +54,27 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
         globoAtras.rotation.y = Math.PI;
         globoAtras.position.z = -0.14;
         logo.add(globoAtras);
-        const tex = new THREE.TextureLoader().load('/msg-logo-texto.png');
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = 8;
-        const cara = new THREE.Mesh(new THREE.PlaneGeometry(840 / 250, 350 / 250), new THREE.MeshBasicMaterial({ map: tex }));
+        // El texto del logo es una imagen. Mientras no termina de cargar, esa cara NO se dibuja
+        // (antes se veía un rectángulo negro); si la carga falla, se reintenta.
+        const matCara = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const cara = new THREE.Mesh(new THREE.PlaneGeometry(840 / 250, 350 / 250), matCara);
+        cara.visible = false;
+        const cargarTexto = (intento = 0) => {
+          new THREE.TextureLoader().load(
+            '/msg-logo-texto.png',
+            (tex) => {
+              if (cancelado) { tex.dispose(); return; }
+              tex.colorSpace = THREE.SRGBColorSpace;
+              tex.anisotropy = 8;
+              matCara.map = tex;
+              matCara.needsUpdate = true;
+              cara.visible = true;
+              dorso.visible = true;
+            },
+            undefined,
+            () => { if (!cancelado && intento < 4) window.setTimeout(() => cargarTexto(intento + 1), 800 * (intento + 1)); },
+          );
+        };
         cara.position.set((635 - 641) / 250, (650 - 605) / 250, 0.14 + 0.42 + 0.065);
         logo.add(cara);
         const dorso = cara.clone();
@@ -65,6 +82,7 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
         dorso.position.z = -cara.position.z;
         dorso.position.x = -cara.position.x;
         logo.add(dorso);
+        cargarTexto();
         // Placa azul marino detrás del globo, como en la imagen del logo: gira todo junto.
         const lado = 5.12;
         const r = 0.55;
@@ -144,7 +162,14 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
           cancelAnimationFrame(cuadro);
           setSin3D(true);
         };
-        const onRestored = () => setSin3D(false);
+        // Si el navegador devuelve el 3D (por ejemplo al volver a la pestaña), se retoma el dibujo.
+        const onRestored = () => {
+          setSin3D(false);
+          matCara.needsUpdate = true;
+          if (matCara.map) matCara.map.needsUpdate = true;
+          cancelAnimationFrame(cuadro);
+          cuadro = requestAnimationFrame(dibujar);
+        };
         canvas.addEventListener('webglcontextlost', onLost);
         canvas.addEventListener('webglcontextrestored', onRestored);
 
