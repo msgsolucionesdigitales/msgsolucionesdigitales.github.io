@@ -1,3 +1,5 @@
+'use client';
+
 // El logo de MSG en 3D: el visitante lo puede agarrar y girar con el mouse o con el dedo.
 // Se carga aparte (three.js) para no demorar la página; si el navegador no tiene 3D, queda la imagen del logo.
 import React, { useEffect, useRef, useState } from 'react';

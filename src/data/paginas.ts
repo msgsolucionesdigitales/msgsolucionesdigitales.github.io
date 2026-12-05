@@ -1,4 +1,4 @@
-import type { Ruta } from '../rutas';
+import { hrefDe, type Ruta } from '../rutasDatos';
 
 // Fuente única de título y descripción de cada página. La usa App.tsx al navegar y
 // scripts/generar-paginas.ts al compilar, para que cada ruta tenga su propio HTML con
@@ -24,6 +24,6 @@ export const META_PAGINAS: Record<Exclude<Ruta, '/'>, { titulo: string; descripc
 
 export const tituloDe = (ruta: Ruta) => (ruta === '/' ? TITULO_INICIO : `${META_PAGINAS[ruta].titulo} · MSG Soluciones Digitales`);
 export const descripcionDe = (ruta: Ruta) => (ruta === '/' ? DESCRIPCION_INICIO : META_PAGINAS[ruta].descripcion);
-export const urlDe = (ruta: Ruta) => SITIO + ruta;
+export const urlDe = (ruta: Ruta) => SITIO + hrefDe(ruta);
 
 export const TITULO_NO_ENCONTRADA = 'Página no encontrada · MSG Soluciones Digitales';

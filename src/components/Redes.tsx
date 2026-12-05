@@ -1,10 +1,12 @@
+'use client';
+
 import React from 'react';
 import { Linkedin } from 'lucide-react';
 import { InstagramColor } from './IconosMarca';
 import { REDES } from '../data/contact';
 
 export const LISTA_REDES = [
-  { nombre: 'Instagram', href: REDES.instagram, icon: InstagramColor, color: '', tinta: undefined as string | undefined },
+  { nombre: 'Instagram', href: REDES.instagram, icon: InstagramColor as React.FC<{ className?: string; style?: React.CSSProperties }>, color: '', tinta: undefined as string | undefined },
   { nombre: 'LinkedIn', href: REDES.linkedin, icon: Linkedin, color: 'text-[#3B7BFF]', tinta: undefined as string | undefined },
 ];
 

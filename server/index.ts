@@ -65,8 +65,8 @@ app.post('/api/asistente', async (req, res) => {
 
 app.get('/api/salud', (_req, res) => res.json({ ok: true, ia: Boolean(process.env.GEMINI_API_KEY), modelo: MODELO }));
 
-// ── Web compilada (sólo si existe dist/, o sea en producción) ─────────────────
-const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+// ── Web compilada (sólo si existe out/, o sea en producción) ─────────────────
+const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'out');
 // redirect: false: /servicios no debe redirigir a /servicios/ (el canonical es sin barra).
 app.use(express.static(dist, { index: false, redirect: false, maxAge: '1h' }));
 // Cada página tiene su propio HTML (dist/servicios/index.html, generado en el build) con su título,

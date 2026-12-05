@@ -1,3 +1,5 @@
+'use client';
+
 // Íconos propios: Instagram con sus colores y Soporte técnico (auriculares).
 import React from 'react';
 import { Headphones } from 'lucide-react';

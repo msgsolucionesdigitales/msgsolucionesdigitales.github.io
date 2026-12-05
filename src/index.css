@@ -109,8 +109,8 @@
 
 @layer base {
   :root {
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: var(--fuente-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: var(--fuente-jetbrains), 'JetBrains Mono', monospace;
   }
   html, body {
     overflow-x: clip;

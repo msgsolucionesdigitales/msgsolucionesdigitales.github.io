@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 
 // Logos de los productos propios: mismo escudo de MSG Soluciones Digitales y la inicial

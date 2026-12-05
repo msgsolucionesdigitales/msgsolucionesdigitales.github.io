@@ -1,3 +1,5 @@
+'use client';
+
 // Web manejada por asistentes: no hay menú ni páginas para recorrer.
 // Arriba: el logo y Soporte técnico. Al entrar se ven los asistentes 3D (con el chat) y solo quedan a la vista: Diseñá tu robot,
 // los videos de los productos, Cómo trabajamos, TERO (próximamente), las fotos y el mapa.

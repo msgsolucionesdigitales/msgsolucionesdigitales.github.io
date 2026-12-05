@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Linkedin } from 'lucide-react';
 import { FOUNDERS } from '../data/equipo';

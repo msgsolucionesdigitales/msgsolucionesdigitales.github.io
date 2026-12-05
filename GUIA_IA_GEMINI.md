@@ -12,7 +12,7 @@ Estado actual: **la IA todavía no existe en el sitio**. Marcio responde 100% co
 6. Importante: en el plan gratuito Google puede usar lo que se envía para mejorar sus productos. Verificalo en los términos vigentes antes de mandar datos de clientes. El asistente no debería recibir datos personales de todos modos.
 7. Recomendado: en Google Cloud Console → *APIs y servicios → Credenciales*, restringí la key a la API de Gemini y, si es posible, poné un límite de gasto/cuota.
 
-Dónde se guarda después: **sólo como variable de entorno del servidor** (`GEMINI_API_KEY` en Render → Environment). Nunca en `src/`, nunca con prefijo `VITE_` (eso la mete en el bundle público).
+Dónde se guarda después: **sólo como variable de entorno del servidor** (`GEMINI_API_KEY` en Render → Environment). Nunca en `src/`, nunca con prefijo `NEXT_PUBLIC_` (eso la mete en el bundle público).
 
 ## 2. Qué hace falta construir antes de probar
 

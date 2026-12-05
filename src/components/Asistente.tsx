@@ -1,3 +1,5 @@
+'use client';
+
 import { IconoSoporte } from './IconosMarca';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';

@@ -1,3 +1,5 @@
+'use client';
+
 // «Golondrina 100% configurable»: es lo primero con lo que se encuentra el cliente al entrar.
 // Cerrada muestra solo el botón; al tocarla aparece todo lo que se puede configurar.
 import React, { useEffect, useRef, useState } from 'react';

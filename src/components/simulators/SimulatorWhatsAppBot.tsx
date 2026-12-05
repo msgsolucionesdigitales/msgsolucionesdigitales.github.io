@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, CheckCheck, Sparkles, RefreshCw, MessageSquare } from 'lucide-react';
 import { ChatMessage } from '../../types';

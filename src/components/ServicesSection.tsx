@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { verServicio } from '../asistentes/eventos';
 import { irA } from '../rutas';

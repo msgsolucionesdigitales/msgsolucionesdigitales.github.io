@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 
 // Marcio, el asistente de MSG Soluciones Digitales. Simpático y con movimiento: sonríe, guiña un ojo,

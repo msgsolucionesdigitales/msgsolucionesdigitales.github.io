@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { INITIAL_POS_PRODUCTS } from '../../data/mockData';
 import { POSProduct, POSCartItem, POSTicket } from '../../types';

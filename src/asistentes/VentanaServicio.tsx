@@ -1,3 +1,5 @@
+'use client';
+
 // Ventana con la información de un servicio: se abre al elegirlo (desde el asistente o la lista),
 // así se ve completo en el centro de la pantalla sin importar dónde esté su tarjeta en la página.
 import React, { useEffect, useState } from 'react';

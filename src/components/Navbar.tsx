@@ -1,3 +1,5 @@
+'use client';
+
 import { IconoSoporte } from './IconosMarca';
 import { COLABORAR_FORM } from '../data/contact';
 import React, { useState, useEffect, useRef } from 'react';

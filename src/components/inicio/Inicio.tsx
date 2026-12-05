@@ -1,3 +1,5 @@
+'use client';
+
 import { EscenarioAsistentes } from '../../asistentes/AsistentesPorFuncion';
 import { GolondrinaConfigurable } from '../../asistentes/GolondrinaConfigurable';
 import { Logo3D } from './Logo3D';

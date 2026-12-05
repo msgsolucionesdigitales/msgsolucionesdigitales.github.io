@@ -1,3 +1,5 @@
+'use client';
+
 import { enlaceSoporte } from '../rutas';
 import { COLABORAR_FORM } from '../data/contact';
 import React from 'react';

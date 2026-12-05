@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { INITIAL_SHIPMENTS } from '../../data/mockData';
 import { LogisticsShipment } from '../../types';

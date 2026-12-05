@@ -1,3 +1,5 @@
+'use client';
+
 import { MundoEquipo } from './MundoEquipo';
 import React from 'react';
 import { Users, MapPin } from 'lucide-react';
