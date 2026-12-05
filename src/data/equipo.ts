@@ -10,7 +10,7 @@ export const AREAS_EQUIPO = [
   { id: 'devops', nombre: 'DevOps' },
   { id: 'frontend', nombre: 'Frontend' },
   { id: 'electronica', nombre: 'Electrónica y robótica' },
-  { id: 'diseno', nombre: 'Diseño UX/UI' },
+  { id: 'diseno', nombre: 'Diseño ux/ui' },
   { id: 'disenografico', nombre: 'Diseño gráfico' },
   { id: 'disenodigital', nombre: 'Diseño digital' },
   { id: 'animacion', nombre: 'Animación web' },
@@ -59,7 +59,7 @@ export const FOUNDERS: Founder[] = [
   {
     name: 'María Sofía Genta',
     area: 'qa',
-    role: 'Fundadora',
+    role: 'CEO y fundadora',
     specialty: 'Técnica Superior en Análisis Funcional de Sistemas Informáticos y QA manual',
     badge: 'Técnica Superior en Análisis Funcional de Sistemas Informáticos, QA Manual y estudiante de la carrera de QA Manager',
     corto: 'María Sofía Genta',
