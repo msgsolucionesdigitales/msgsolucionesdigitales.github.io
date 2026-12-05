@@ -44,7 +44,7 @@ export const HeroCorto: React.FC = () => (
   <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
       <div className="min-w-0">
-        <p className="inline-flex items-center gap-2 mb-5 px-4 py-2 rounded-full bg-accion-400 text-slate-950 text-sm font-extrabold">
+        <p className="inline-flex items-center gap-2 mb-5 px-4 py-2 rounded-full bg-amber-400 text-slate-950 text-sm font-extrabold">
           <Search className="w-4 h-4" /> Diagnóstico inicial gratuito
         </p>
         <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl lg:text-[1.9rem] xl:text-[2.4rem] font-bold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
@@ -173,9 +173,9 @@ export const PorQueElegirnos: React.FC = () => (
       <Titulo chip="Por qué elegirnos" titulo="Lo que nos hace distintos" />
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         {RAZONES.map(({ icon: Icon, titulo, linea }, i) => (
-          <li key={titulo} className={`relative flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border hover:-translate-y-1 transition-all duration-200 ${i === 0 ? 'border-accion-400 shadow-[0_0_24px_rgb(52_211_153/0.25)]' : 'border-slate-800 hover:border-slate-500'}`}>
-            {i === 0 && <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-accion-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
-            <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: COLORES_CONTRASTE[i % 4], borderColor: `${COLORES_CONTRASTE[i % 4]}66`, background: `${COLORES_CONTRASTE[i % 4]}1f` }}>
+          <li key={titulo} className={`relative flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border hover:-translate-y-1 transition-all duration-200 ${i === 0 ? 'border-amber-400 shadow-[0_0_24px_rgb(251_191_36/0.25)]' : 'border-slate-800 hover:border-slate-500'}`}>
+            {i === 0 && <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
+            <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4], borderColor: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4]}66`, background: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4]}1f` }}>
               <Icon className="w-5 h-5" />
             </span>
             <span>
@@ -331,7 +331,7 @@ export const ContactoRapido: React.FC = () => (
     <div className="max-w-md mx-auto px-5 text-center">
       <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-400">Contacto</span>
       <h2 className="mt-1 text-lg font-bold text-white">Contanos qué necesitás</h2>
-      <p className="mt-1 text-sm font-bold text-accion-300">El diagnóstico inicial es gratuito.</p>
+      <p className="mt-1 text-sm font-bold text-amber-300">El diagnóstico inicial es gratuito.</p>
       <div className="mt-3 flex flex-col sm:flex-row gap-2 justify-center">
         <a
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
