@@ -240,7 +240,7 @@ export const EquipoCorto: React.FC = () => (
       <Titulo
         chip="Quiénes somos"
         titulo="Quién está detrás"
-        bajada="La fundadora de MSG Soluciones Digitales, con un equipo formado por profesionales."
+        bajada="María Sofía Genta, CEO y fundadora, con un equipo formado por ingenieros y distintos profesionales que cubren todo el ciclo de desarrollo del software."
       />
       <EquipoAreas />
 
