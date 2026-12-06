@@ -22,7 +22,7 @@ import {
   Palette,
 } from 'lucide-react';
 import { PreguntasClave } from './PreguntasClave';
-import { CATEGORIAS } from '../data/categorias';
+import { CATEGORIAS, ORDEN_CATEGORIAS } from '../data/categorias';
 
 type ServiceCategory = 'all' | 'automation' | 'software' | 'security' | 'brand';
 
@@ -220,7 +220,9 @@ const FILTROS: { id: ServiceCategory; label: string }[] = [
 
 export const ServicesSection: React.FC = () => {
   const [filtro, setFiltro] = useState<ServiceCategory>('all');
-  const visibles = filtro === 'all' ? SERVICES : SERVICES.filter((s) => s.categoria === filtro);
+  // Mismo orden que la rueda del inicio: por área (verde, celeste, amarillo, lila).
+  const enOrden = ORDEN_CATEGORIAS.flatMap((c) => SERVICES.filter((s) => s.categoria === c));
+  const visibles = filtro === 'all' ? enOrden : enOrden.filter((s) => s.categoria === filtro);
 
   return (
     <section id="servicios" className="py-6 sm:py-10 bg-transparent relative overflow-hidden">
