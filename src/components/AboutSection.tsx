@@ -32,8 +32,8 @@ const METRICAS: Metrica[] = [
   { hasta: 0, desde: 90, escribir: (n) => `$${n ? `${n}.000` : '0'}`, dato: 'el diagnóstico inicial', detalle: 'Primero entendemos tu problema. Sin costo.', accion: 'Pedir el diagnóstico', ir: () => irA('servicio-analisis-qa', true) },
 ];
 
-/** Tarjeta de una métrica: cuenta sola al entrar en pantalla (y otra vez al pasarle por encima). */
-const TarjetaMetrica: React.FC<{ m: Metrica; color: string; turno: number }> = ({ m, color, turno }) => {
+/** Tarjeta de una métrica: cuenta una vez al entrar en pantalla y después queda fija. */
+const TarjetaMetrica: React.FC<{ m: Metrica; color: string }> = ({ m, color }) => {
   const desde = m.desde ?? 0;
   const [valor, setValor] = useState(m.hasta);
   const [contando, setContando] = useState(false);
@@ -59,21 +59,21 @@ const TarjetaMetrica: React.FC<{ m: Metrica; color: string; turno: number }> = (
   useEffect(() => {
     const el = caja.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
-    const obs = new IntersectionObserver((e) => { if (e[0].isIntersecting) { contar(); obs.disconnect(); } }, { threshold: 0.6 });
+    let adentro = false;
+    const obs = new IntersectionObserver((e) => {
+      const ahora = e[0].isIntersecting;
+      if (ahora && !adentro) contar(); // solo al llegar
+      adentro = ahora;
+    }, { threshold: 0.6 });
     obs.observe(el);
     return () => { obs.disconnect(); cancelAnimationFrame(cuadro.current); };
   }, [contar]);
-
-  // Cada tanto le toca el turno y vuelve a contar sola, sin que nadie la toque.
-  useEffect(() => { if (turno > 0) contar(); }, [turno, contar]);
 
   return (
     <button
       ref={caja}
       type="button"
       onClick={m.ir}
-      onMouseEnter={contar}
-      onFocus={contar}
       aria-label={`${m.escribir(m.hasta)} ${m.dato}. ${m.accion}`}
       className="group w-full h-full flex flex-col items-start justify-start text-left p-4 sm:p-5 rounded-2xl bg-slate-900/75 border border-slate-800 border-t-2 cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
       style={{ borderTopColor: color }}
@@ -89,28 +89,6 @@ const TarjetaMetrica: React.FC<{ m: Metrica; color: string; turno: number }> = (
 };
 
 export const AboutSection: React.FC = () => {
-  // Las métricas se mueven solas: mientras están en pantalla, cada 2,6 s una vuelve a contar.
-  const listaMetricas = useRef<HTMLUListElement>(null);
-  const [turnoDe, setTurnoDe] = useState(-1);
-  const [vuelta, setVuelta] = useState(0);
-  useEffect(() => {
-    const el = listaMetricas.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    let cada = 0;
-    let i = -1;
-    const obs = new IntersectionObserver(([e]) => {
-      window.clearInterval(cada);
-      if (!e.isIntersecting) return;
-      cada = window.setInterval(() => {
-        i = (i + 1) % METRICAS.length;
-        setTurnoDe(i);
-        setVuelta((v) => v + 1);
-      }, 2600);
-    }, { threshold: 0.3 });
-    obs.observe(el);
-    return () => { obs.disconnect(); window.clearInterval(cada); };
-  }, []);
 
   return (
     <section id="sobre-nosotros" className="py-6 sm:py-8 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
@@ -148,9 +126,9 @@ export const AboutSection: React.FC = () => {
         {/* En números: solo datos que se pueden comprobar en este mismo sitio */}
         <div id="en-numeros" className="scroll-mt-28 mb-6">
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-amber-300 mb-3">En números</p>
-          <ul ref={listaMetricas} className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+          <ul className="grid grid-cols-2 lg:grid-cols-3 gap-3">
             {METRICAS.map((m, i) => (
-              <li key={m.dato}><TarjetaMetrica m={m} color={COLORES_CONTRASTE[i % 4]} turno={turnoDe === i ? vuelta : 0} /></li>
+              <li key={m.dato}><TarjetaMetrica m={m} color={COLORES_CONTRASTE[i % 4]} /></li>
             ))}
           </ul>
         </div>
