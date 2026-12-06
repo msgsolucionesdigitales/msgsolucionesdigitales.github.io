@@ -7,7 +7,6 @@ import { COLORES_CONTRASTE } from '../data/categorias';
 import { SERVICES } from './ServicesSection';
 
 import { FOUNDERS } from '../data/equipo';
-import { EquipoAreas } from './EquipoAreas';
 
 // Se re-exportan para no cambiar los imports que ya existen.
 export { FOUNDERS, AREAS_EQUIPO, equipoPorArea } from '../data/equipo';
@@ -144,10 +143,6 @@ export const AboutSection: React.FC = () => {
             Somos un <strong className="text-white">equipo remoto de 32 personas de toda LATAM</strong> que coopera en conjunto: ingenieros y distintos profesionales de desarrollo, testing, ux/ui y ciberseguridad, entre otros. Relevamos cómo trabaja cada negocio, definimos qué tiene que hacer el sistema y lo probamos antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
           </p>
 
-          {/* Quién está detrás */}
-          <div className="mt-6 pt-6 border-t border-slate-800/80">
-            <EquipoAreas />
-          </div>
         </div>
 
         {/* En números: solo datos que se pueden comprobar en este mismo sitio */}
