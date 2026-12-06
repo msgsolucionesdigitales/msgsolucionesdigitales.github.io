@@ -494,23 +494,9 @@ export const Asistente: React.FC = () => {
     };
   }, []);
 
-  // En compu asoma a los 2,5 s. En el celular la pantalla es chica y quedaba encima del título y
-  // de los botones del inicio: espera a que la persona empiece a bajar (o 10 s como máximo).
   useEffect(() => {
-    const mostrar = () => setMarcioVisible(true);
-    if (window.matchMedia('(min-width: 640px)').matches) {
-      const id = window.setTimeout(mostrar, 2500);
-      return () => window.clearTimeout(id);
-    }
-    const alBajar = () => {
-      if (window.scrollY > window.innerHeight * 0.4) mostrar();
-    };
-    const id = window.setTimeout(mostrar, 10000);
-    window.addEventListener('scroll', alBajar, { passive: true });
-    return () => {
-      window.clearTimeout(id);
-      window.removeEventListener('scroll', alBajar);
-    };
+    const id = window.setTimeout(() => setMarcioVisible(true), 2500);
+    return () => window.clearTimeout(id);
   }, []);
   const TRUCOS = ['marcio-giro', 'marcio-voltereta', 'marcio-salto', 'marcio-flip'];
   const FRASES = ['Contame tu idea y la bajamos a tierra', 'Preguntame por software a medida', 'Te armo un presupuesto estimado', 'Podés moverme a donde no moleste', 'Podés llevarme a otra pantalla'];
