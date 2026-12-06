@@ -31,7 +31,7 @@ export const Combos: React.FC<{ id?: string }> = ({ id = 'combos' }) => (
             <ul className="mt-3 space-y-1.5 flex-1">
               {c.incluye.map((i) =>
                 i === 'Diagnóstico inicial gratuito' ? (
-                  <li key={i} className="flex items-center gap-1.5 text-[11px] font-bold text-amber-300">
+                  <li key={i} className="flex items-center justify-center gap-1.5 mb-2 px-2 py-1.5 rounded-lg bg-amber-400/10 border border-amber-400/40 text-[11px] font-bold text-amber-300 text-center">
                     <Check className="w-4 h-4 text-amber-400 shrink-0" /> {i}
                   </li>
                 ) : (
