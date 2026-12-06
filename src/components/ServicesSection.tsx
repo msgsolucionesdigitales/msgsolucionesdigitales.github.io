@@ -212,9 +212,9 @@ export const SERVICES: ServiceItem[] = [
 
 const FILTROS: { id: ServiceCategory; label: string }[] = [
   { id: 'all', label: 'Todos' },
+  { id: 'security', label: 'Diagnóstico y Seguridad' },
   { id: 'automation', label: 'Automatización e IA' },
   { id: 'software', label: 'Software y Web' },
-  { id: 'security', label: 'Diagnóstico y Seguridad' },
   { id: 'brand', label: 'Marca y Ads' },
 ];
 

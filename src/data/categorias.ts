@@ -8,7 +8,8 @@ export const CATEGORIAS: Record<CategoriaId, { nombre: string; hex: string }> = 
   brand: { nombre: 'Marca y anuncios', hex: '#A78BFA' },
 };
 
-export const ORDEN_CATEGORIAS: CategoriaId[] = ['automation', 'software', 'security', 'brand'];
+// Primero el diagnóstico gratuito y la ciberseguridad; después el resto. La rueda y Servicios usan este orden.
+export const ORDEN_CATEGORIAS: CategoriaId[] = ['security', 'automation', 'software', 'brand'];
 
 /** Los cuatro colores, para repartir en listas que no tienen área. */
-export const COLORES_CONTRASTE = ORDEN_CATEGORIAS.map((c) => CATEGORIAS[c].hex);
+export const COLORES_CONTRASTE = (['automation', 'software', 'security', 'brand'] as CategoriaId[]).map((c) => CATEGORIAS[c].hex);
