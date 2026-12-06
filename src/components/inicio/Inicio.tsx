@@ -302,38 +302,43 @@ export const SaberMas: React.FC = () => (
 export const RoboticaCorta: React.FC = () => (
   <section id="robotica" className="py-8 border-t border-slate-800 scroll-mt-20">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl bg-slate-900/75 border border-slate-800">
-        <span className="w-11 h-11 rounded-xl border border-violet-400/50 bg-violet-500/10 text-violet-300 flex items-center justify-center shrink-0">
-          <Bot className="w-5 h-5" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-mono uppercase tracking-[0.18em] text-violet-300">Robótica</p>
-          <p className="mt-1 text-base sm:text-lg font-semibold text-white leading-snug">
-            Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
-          </p>
-          <p className="mt-2 text-sm text-slate-300">
-            Terminamos 7° en la{' '}
-            <strong className="font-bold text-white">Challenge JAR 2026</strong>
-            {' '}de las XIII Jornadas Argentinas de Robótica, en Rosario, pero ya estamos pensando en la próxima edición.
-          </p>
-        </div>
-        <div className="shrink-0 self-start sm:self-center flex flex-wrap gap-2">
-          <a
-            href="https://www.instagram.com/p/DglnOkuJHhO/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-400 hover:bg-violet-300 text-slate-950 text-sm font-bold"
-          >
-            <Play className="w-4 h-4" /> Ver el video
-          </a>
-          <a
-            href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por un proyecto de robótica: ')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-white text-white text-sm font-semibold"
-          >
-            Consultar <ArrowRight className="w-4 h-4" />
-          </a>
+      <div className="rounded-2xl bg-slate-900/75 border border-slate-800 border-t-2 border-t-violet-400 overflow-hidden">
+        <div className="grid md:grid-cols-2 md:divide-x divide-y md:divide-y-0 divide-slate-800">
+          {/* 1. Lo que hacemos nosotros en robótica: para despertar el interés */}
+          <div className="p-5 sm:p-6 flex flex-col">
+            <p className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-violet-300">
+              <Bot className="w-4 h-4" /> Robótica
+            </p>
+            <h2 className="mt-2 text-xl sm:text-2xl font-extrabold text-white leading-tight">También construimos y competimos con robots</h2>
+            <p className="mt-2 mb-4 text-[15px] text-slate-300 leading-relaxed">
+              Terminamos 7° en la <strong className="font-bold text-white">Challenge JAR 2026</strong> de las XIII Jornadas Argentinas de Robótica, en Rosario, y ya estamos pensando en la próxima edición.
+            </p>
+            <a
+              href="https://www.instagram.com/p/DglnOkuJHhO/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-violet-400/70 text-violet-200 hover:bg-violet-400 hover:text-slate-950 text-sm font-bold transition-colors"
+            >
+              <Play className="w-4 h-4" /> Ver el video de la competencia
+            </a>
+          </div>
+
+          {/* 2. El servicio: esa misma experiencia, aplicada al negocio de quien lee */}
+          <div className="p-5 sm:p-6 flex flex-col">
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-slate-400">Para tu negocio</p>
+            <h3 className="mt-2 text-xl sm:text-2xl font-extrabold text-white leading-tight">Esa experiencia la ponemos en tu proyecto</h3>
+            <p className="mt-2 mb-4 text-[15px] text-slate-300 leading-relaxed">
+              Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
+            </p>
+            <a
+              href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por un proyecto de robótica: ')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-400 hover:bg-violet-300 text-slate-950 text-sm font-bold"
+            >
+              Consultar por un proyecto de robótica <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </div>
     </div>
