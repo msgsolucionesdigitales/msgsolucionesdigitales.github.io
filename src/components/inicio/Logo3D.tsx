@@ -1,5 +1,7 @@
 // El logo de MSG en 3D: el visitante lo puede agarrar y girar con el mouse o con el dedo.
 // Se carga aparte (three.js) para no demorar la página; si el navegador no tiene 3D, queda la imagen del logo.
+// La imagen del texto va incrustada en el código: no depende de una descarga aparte (que a veces llegaba tarde o fallaba).
+import logoTexto from '../../assets/msg-logo-texto.png?inline';
 import React, { useEffect, useRef, useState } from 'react';
 
 export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px] sm:h-[420px]' }) => {
@@ -61,7 +63,7 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
         cara.visible = false;
         const cargarTexto = (intento = 0) => {
           new THREE.TextureLoader().load(
-            '/msg-logo-texto.png',
+            logoTexto,
             (tex) => {
               if (cancelado) { tex.dispose(); return; }
               tex.colorSpace = THREE.SRGBColorSpace;
