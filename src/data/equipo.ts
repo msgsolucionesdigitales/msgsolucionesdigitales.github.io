@@ -59,7 +59,7 @@ export const FOUNDERS: Founder[] = [
   {
     name: 'María Sofía Genta',
     area: 'qa',
-    role: 'CEO y fundadora',
+    role: '',
     specialty: 'Técnica Superior en Análisis Funcional de Sistemas Informáticos y QA manual',
     badge: 'Técnica Superior en Análisis Funcional de Sistemas Informáticos, QA Manual y estudiante de la carrera de QA Manager',
     corto: 'María Sofía Genta',

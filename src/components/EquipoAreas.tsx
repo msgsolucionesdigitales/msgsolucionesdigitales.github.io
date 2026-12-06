@@ -13,7 +13,7 @@ export const EquipoAreas: React.FC = () => (
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-lg font-bold text-white leading-tight group-hover:text-cyan-200">{f.name}</span>
-            <span className="block text-sm text-slate-300 leading-snug mt-0.5">{f.role}</span>
+            {f.role && <span className="block text-sm text-slate-300 leading-snug mt-0.5">{f.role}</span>}
             <span className="block text-sm text-slate-400 leading-snug">{f.badge}</span>
           </span>
         </>

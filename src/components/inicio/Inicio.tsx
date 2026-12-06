@@ -240,7 +240,7 @@ export const EquipoCorto: React.FC = () => (
       <Titulo
         chip="Quiénes somos"
         titulo="Quién está detrás"
-        bajada="María Sofía Genta, CEO y fundadora, con un equipo formado por ingenieros y distintos profesionales que cubren todo el ciclo de desarrollo del software."
+        bajada="María Sofía Genta, con un equipo formado por ingenieros y distintos profesionales que cubren todo el ciclo de desarrollo del software."
       />
       <EquipoAreas />
 
