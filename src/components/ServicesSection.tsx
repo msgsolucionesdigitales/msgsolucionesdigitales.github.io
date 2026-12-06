@@ -221,7 +221,9 @@ const FILTROS: { id: ServiceCategory; label: string }[] = [
 export const ServicesSection: React.FC = () => {
   const [filtro, setFiltro] = useState<ServiceCategory>('all');
   // Mismo orden que la rueda del inicio: por área (verde, celeste, amarillo, lila).
-  const enOrden = ORDEN_CATEGORIAS.flatMap((c) => SERVICES.filter((s) => s.categoria === c));
+  // El diagnóstico inicial gratuito va siempre primero.
+  const porArea = ORDEN_CATEGORIAS.flatMap((c) => SERVICES.filter((s) => s.categoria === c));
+  const enOrden = [...porArea.filter((s) => s.id === 'analisis-qa'), ...porArea.filter((s) => s.id !== 'analisis-qa')];
   const visibles = filtro === 'all' ? enOrden : enOrden.filter((s) => s.categoria === filtro);
 
   return (
