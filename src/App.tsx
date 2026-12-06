@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Destellos } from './components/Destellos';
+import { EfectosScroll } from './components/EfectosScroll';
 import { ListaSecciones, SeccionesCelu } from './components/inicio/ListaSecciones';
 import React, { Suspense } from 'react';
 import { ProductosPropios } from './components/ProductosPropios';
@@ -96,7 +96,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen text-slate-100 flex flex-col selection:bg-cyan-500/20 selection:text-cyan-300">
       <FondoColor />
-      <Destellos />
+      <EfectosScroll ruta={ruta} />
       <Navbar />
       <ListaSecciones />
       <SeccionesCelu />
