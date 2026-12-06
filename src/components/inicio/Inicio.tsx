@@ -315,7 +315,7 @@ export const RoboticaCorta: React.FC = () => (
             <span className="inline-block mr-2 px-2 py-0.5 rounded-full bg-violet-400 text-slate-950 text-xs font-extrabold">7° puesto</span>
             Terminamos 7° en la{' '}
             <a href="https://www.instagram.com/p/DglnOkuJHhO/" target="_blank" rel="noopener noreferrer" className="font-bold text-violet-300 underline underline-offset-4 hover:text-violet-200">Challenge JAR 2026</a>
-            {' '}de las XIII Jornadas Argentinas de Robótica, en Rosario, pero quedamos muy motivados para competir en la próxima edición.
+            {' '}de las XIII Jornadas Argentinas de Robótica, en Rosario, pero ya estamos pensando en la próxima edición.
           </p>
         </div>
         <div className="shrink-0 self-start sm:self-center flex flex-wrap gap-2">
