@@ -469,3 +469,19 @@
   .cinta-pasa, .invita, .animate-work-travel { animation: none; }
   .por-aparecer { opacity: 1; transform: none; }
 }
+
+/* Destellos al desplazarse: una estrellita de cuatro puntas que aparece, brilla y se apaga */
+.destello {
+  position: absolute;
+  background: currentColor;
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  filter: drop-shadow(0 0 4px currentColor);
+  opacity: 0;
+  animation: destello 0.9s ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes destello {
+  0% { opacity: 0; transform: scale(0) rotate(var(--giro, 0deg)); }
+  35% { opacity: 0.9; transform: scale(1) rotate(calc(var(--giro, 0deg) + 20deg)); }
+  100% { opacity: 0; transform: scale(0.2) rotate(calc(var(--giro, 0deg) + 60deg)); }
+}
