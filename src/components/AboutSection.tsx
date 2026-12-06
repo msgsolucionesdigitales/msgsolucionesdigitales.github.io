@@ -14,10 +14,10 @@ export type { AreaEquipo, Founder } from '../data/equipo';
 // Métricas: únicamente números que cualquiera puede verificar recorriendo el sitio.
 // (Las de negocio —clientes, proyectos entregados, años— se agregan cuando estén los datos reales.)
 const METRICAS: { numero: string; dato: string; detalle: string }[] = [
+  { numero: '32', dato: 'personas en el equipo', detalle: 'Trabajando en remoto desde toda LATAM.' },
   { numero: String(SERVICES.length), dato: 'servicios', detalle: 'De automatización a identidad de marca.' },
   { numero: '3', dato: 'productos propios', detalle: 'Golondrina Automatización, Golondrina Personal y CHAJÁ.' },
   { numero: '5', dato: 'sistemas en demo', detalle: 'Para ver funcionando antes de decidir.' },
-  { numero: '6', dato: 'etapas de trabajo', detalle: 'Del diagnóstico a la solución en producción.' },
   { numero: '7°', dato: 'en la Challenge JAR 2026', detalle: 'XIII Jornadas Argentinas de Robótica, Rosario.' },
   { numero: '$0', dato: 'el diagnóstico inicial', detalle: 'Primero entendemos tu problema. Sin costo.' },
 ];
@@ -51,7 +51,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           <p id="nacimos-en-rosario" className="scroll-mt-28 text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
-            Somos un <strong className="text-white">equipo remoto de toda LATAM</strong> que coopera en conjunto: ingenieros y distintos profesionales de desarrollo, testing, ux/ui y ciberseguridad, entre otros. MSG Soluciones Digitales fue <strong className="text-white">fundada por María Sofía Genta</strong>, Técnica Superior en Análisis Funcional de Sistemas Informáticos, QA manual y estudiante de la carrera de QA Manager. Relevamos cómo trabaja cada negocio, definimos qué tiene que hacer el sistema y lo probamos antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
+            Somos un <strong className="text-white">equipo remoto de 32 personas de toda LATAM</strong> que coopera en conjunto: ingenieros y distintos profesionales de desarrollo, testing, ux/ui y ciberseguridad, entre otros. MSG Soluciones Digitales fue <strong className="text-white">fundada por María Sofía Genta</strong>, Técnica Superior en Análisis Funcional de Sistemas Informáticos, QA manual y estudiante de la carrera de QA Manager. Relevamos cómo trabaja cada negocio, definimos qué tiene que hacer el sistema y lo probamos antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
           </p>
 
           {/* Quién está detrás */}
