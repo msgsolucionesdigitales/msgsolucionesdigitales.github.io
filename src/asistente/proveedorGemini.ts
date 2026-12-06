@@ -30,8 +30,8 @@ const proveedorGemini: ProveedorIA = {
   },
 };
 
-// Se activa en desarrollo, o en producción sólo si se compila con VITE_ASISTENTE_IA=true
+// Se activa en desarrollo, o en producción sólo si se compila con NEXT_PUBLIC_ASISTENTE_IA=true
 // (hace falta el servidor desplegado; el static site actual no tiene /api).
 export const activarIASiCorresponde = (): void => {
-  if (import.meta.env.DEV || import.meta.env.VITE_ASISTENTE_IA === 'true') registrarProveedorIA(proveedorGemini);
+  if (process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_ASISTENTE_IA === 'true') registrarProveedorIA(proveedorGemini);
 };

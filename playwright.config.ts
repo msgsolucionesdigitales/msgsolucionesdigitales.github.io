@@ -22,9 +22,9 @@ export default defineConfig({
     { name: 'compu', use: { ...devices['Desktop Chrome'] } },
     { name: 'celular', use: { ...devices['Pixel 7'] } },
   ],
-  // Si no se indica SITIO, levanta el sitio compilado (antes hay que correr `npm run build`).
+  // Si no se indica SITIO, levanta el sitio compilado (out/; antes hay que correr `npm run build`).
   webServer: sitio ? undefined : {
-    command: 'npx vite preview --port 4173 --strictPort',
+    command: 'npx serve out -l 4173 -n',
     url: 'http://localhost:4173',
     reuseExistingServer: true,
     timeout: 60_000,

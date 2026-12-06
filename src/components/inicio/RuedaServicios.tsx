@@ -1,3 +1,5 @@
+'use client';
+
 // Rueda de servicios: los servicios giran alrededor de un centro. Se arrastra para girarla,
 // se toca un ícono para elegirlo o se usan las flechas. El elegido sube arriba y se explica al costado.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';

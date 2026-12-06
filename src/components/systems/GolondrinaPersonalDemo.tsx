@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Mic, MicOff, Send, MessageCircle, Mail, CalendarDays, Wallet, ShoppingBag, Bell } from 'lucide-react';
 import { GolondrinaLogo } from '../LogosProductos';

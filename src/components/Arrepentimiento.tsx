@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { Mail, MessageCircle, RotateCcw, X } from 'lucide-react';
 import { SOPORTE_EMAIL, whatsappLink, mailtoLink } from '../data/contact';

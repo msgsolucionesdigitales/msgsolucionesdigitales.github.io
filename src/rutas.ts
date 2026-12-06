@@ -1,44 +1,15 @@
 import { mailtoLink, SOPORTE_EMAIL } from './data/contact';
-import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
-// Navegación simple entre páginas sin librerías: el inicio es un resumen corto y lo pesado
-// (simuladores, 3D, presupuesto, tecnologías) vive en páginas propias.
-// Cada ruta tiene su propio HTML generado al compilar (scripts/generar-paginas.ts) para que el
-// servidor responda 200; cualquier otra dirección cae en 404.html y acá se muestra "no encontrada".
+// Navegación entre páginas: el inicio es un resumen corto y lo pesado (simuladores, 3D,
+// presupuesto, tecnologías) vive en páginas propias. Cada ruta es una página de Next (src/app/)
+// que se exporta como HTML estático con su contenido ya dibujado; cualquier otra dirección cae en 404.html.
+// Este archivo suma lo que Next no trae: ir a una sección esté en la página que esté (irA) y
+// que los <a href> comunes de toda la web naveguen sin recargar.
 
-export type Ruta = '/' | '/servicios' | '/productos' | '/proyectos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
+import { ATAJOS, NO_ENCONTRADA, RUTAS, hrefDe, normalizar, type Ruta, type RutaVista } from './rutasDatos';
 
-export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/proyectos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
-
-// Una dirección que no existe. Antes se mostraba la portada y la URL pasaba a "/",
-// así que un link roto parecía andar y nadie se enteraba.
-export const NO_ENCONTRADA = 'no-encontrada';
-export type RutaVista = Ruta | typeof NO_ENCONTRADA;
-
-// Direcciones cortas para compartir por WhatsApp, Instagram o un QR (msgsolucionesdigitales.github.io/golondrina, etc.).
-// Al entrar se cambian por la página real y se baja a la sección.
-export const ATAJOS: Record<string, [Ruta, string]> = {
-  '/golondrina': ['/productos', 'aplicaciones-golondrina'],
-  '/probar-golondrina': ['/productos', 'aplicaciones-golondrina'],
-  '/golondrina-personal': ['/productos', 'golondrina-personal-demo'],
-  '/equipos-3d': ['/productos', 'hardware-studio-3d'],
-  '/chaja': ['/productos', 'hardware-studio-3d'],
-  '/mostrador': ['/productos', 'mostrador-demo'],
-  '/soporte': ['/', 'soporte'],
-  '/combos': ['/presupuesto', 'combos'],
-  '/precios': ['/presupuesto', ''],
-  '/equipo': ['/nosotros', ''],
-};
-
-if (typeof window !== 'undefined') {
-  const atajo = ATAJOS[window.location.pathname.replace(/\/+$/, '').toLowerCase()];
-  if (atajo) window.history.replaceState({}, '', atajo[0] + (atajo[1] ? `#${atajo[1]}` : ''));
-}
-
-const normalizar = (p: string): RutaVista => {
-  const limpio = (p.replace(/\/+$/, '') || '/') as Ruta;
-  return RUTAS.includes(limpio) ? limpio : NO_ENCONTRADA;
-};
+export { ATAJOS, NO_ENCONTRADA, RUTAS, hrefDe, type Ruta, type RutaVista };
 
 // En qué página vive cada sección (id del elemento). Lo que no está acá se busca en la página actual o en el inicio.
 const PAGINA_DE: Record<string, Ruta> = {
@@ -66,40 +37,29 @@ const EVENTO = 'cambio-de-ruta';
 
 export const rutaActual = (): RutaVista => (typeof window === 'undefined' ? '/' : normalizar(window.location.pathname));
 
-// /servicios/ se corrige a /servicios para que Google no vea la misma página en dos URLs.
-// Una dirección inexistente se deja como está: se ve el aviso de "no encontrada" con la URL que escribió.
-const corregirURL = () => {
-  const { pathname, search, hash } = window.location;
-  const ruta = rutaActual();
-  if (ruta !== NO_ENCONTRADA && pathname !== ruta) window.history.replaceState(window.history.state, '', ruta + search + hash);
+// El router de Next sólo se consigue con un hook; PuenteRouter (en el layout) lo deja acá
+// para que irA() y navegar() puedan usarlo desde cualquier lado, incluso fuera de React.
+type RouterMinimo = { push: (href: string, o?: { scroll?: boolean }) => void; replace: (href: string, o?: { scroll?: boolean }) => void };
+let router: RouterMinimo | null = null;
+export const registrarRouter = (r: RouterMinimo) => {
+  router = r;
 };
 
-export const navegar = (ruta: Ruta, hash = '') => {
-  const destino = ruta + (hash ? `#${hash}` : '');
-  if (window.location.pathname + window.location.hash !== destino) {
-    window.history.pushState({}, '', destino);
-  }
-  window.dispatchEvent(new Event(EVENTO));
+export const navegar = (ruta: Ruta, hash = '', reemplazar = false) => {
+  const destino = hrefDe(ruta, hash);
+  // scroll: false porque el scroll lo maneja esta misma función (con el margen del header fijo).
+  if (router) (reemplazar ? router.replace : router.push)(destino, { scroll: false });
+  else window.location.assign(destino);
   // 'instant' a propósito: con scroll-smooth en <html>, la página nueva se veía "pasar" de abajo hacia arriba.
   if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
   // Con ancla (por ejemplo /presupuesto#combos): se va a esa parte de la página nueva.
   else window.setTimeout(() => esperarYScrollear(hash, false, 'start', false), 0);
 };
 
-export const useRuta = (): RutaVista => {
-  const [ruta, setRuta] = useState<RutaVista>(rutaActual());
-  useEffect(() => {
-    corregirURL();
-    const actualizar = () => setRuta(rutaActual());
-    window.addEventListener('popstate', actualizar);
-    window.addEventListener(EVENTO, actualizar);
-    return () => {
-      window.removeEventListener('popstate', actualizar);
-      window.removeEventListener(EVENTO, actualizar);
-    };
-  }, []);
-  return ruta;
-};
+export const useRuta = (): RutaVista => normalizar(usePathname() ?? '/');
+
+// Aviso para lo que no es React (el asistente reacomoda su globo al cambiar de página).
+export const avisarCambioDeRuta = () => window.dispatchEvent(new Event(EVENTO));
 
 const resaltarEl = (el: Element) => {
   // Las tarjetas de servicio titilan al llegar: el borde parpadea tres veces con el color de la tarjeta.
@@ -237,10 +197,11 @@ if (typeof window !== 'undefined' && !(window as unknown as { __rutasListas?: bo
     }
     if (href.startsWith('/') && !href.startsWith('//')) {
       const [camino, hash] = href.split('#');
-      if (!RUTAS.includes(camino as Ruta)) return; // PDFs y otros archivos
+      const ruta = normalizar(camino);
+      if (ruta === NO_ENCONTRADA) return; // PDFs y otros archivos
       e.preventDefault();
       if (hash) irA(hash);
-      else navegar(camino as Ruta);
+      else navegar(ruta);
     }
   });
   // Al entrar directo con /productos#hardware-studio-3d, ir a esa parte.

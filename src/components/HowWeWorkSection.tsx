@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { consultarPor } from '../consulta';
 import { PlegableMovil } from './PlegableMovil';

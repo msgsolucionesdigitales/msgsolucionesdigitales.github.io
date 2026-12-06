@@ -1,18 +1,23 @@
+'use client';
+
 // El logo de MSG en 3D: el visitante lo puede agarrar y girar con el mouse o con el dedo.
-// Se carga aparte (three.js) para no demorar la página; si el navegador no tiene 3D, queda la imagen del logo.
+// La imagen del logo se ve desde el primer momento; three.js (~190 KB) se descarga recién cuando el
+// navegador terminó lo importante (texto y botones), y el 3D reemplaza a la imagen con un fundido.
+// Si el navegador no tiene 3D, queda la imagen.
 // La imagen del texto va incrustada en el código: no depende de una descarga aparte (que a veces llegaba tarde o fallaba).
-import logoTexto from '../../assets/msg-logo-texto.png?inline';
+import { LOGO_TEXTO as logoTexto } from '../../assets/logoTexto';
 import React, { useEffect, useRef, useState } from 'react';
 
 export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px] sm:h-[420px]' }) => {
   const caja = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const [sin3D, setSin3D] = useState(false);
+  const [listo3D, setListo3D] = useState(false);
 
   useEffect(() => {
     let cancelado = false;
     let limpiar = () => {};
-    (async () => {
+    const arrancar = async () => {
       try {
         const THREE = await import('three');
         if (cancelado || !lienzo.current || !caja.current) return;
@@ -176,6 +181,8 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
         canvas.addEventListener('webglcontextrestored', onRestored);
 
         cuadro = requestAnimationFrame(dibujar);
+        // Un cuadro después del primero ya dibujado: recién ahí se esconde la imagen.
+        requestAnimationFrame(() => requestAnimationFrame(() => !cancelado && setListo3D(true)));
         limpiar = () => {
           cancelAnimationFrame(cuadro);
           ro.disconnect();
@@ -190,18 +197,40 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
       } catch {
         setSin3D(true);
       }
-    })();
-    return () => { cancelado = true; limpiar(); };
+    };
+    // Cuando el navegador está libre (o a los 2 s como máximo, si nunca lo está).
+    const conTiempo = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const espera = conTiempo.requestIdleCallback
+      ? conTiempo.requestIdleCallback(() => void arrancar(), { timeout: 2000 })
+      : window.setTimeout(() => void arrancar(), 600);
+    return () => {
+      cancelado = true;
+      if (conTiempo.cancelIdleCallback) conTiempo.cancelIdleCallback(espera);
+      else window.clearTimeout(espera);
+      limpiar();
+    };
   }, []);
 
   return (
     <div ref={caja} className={`relative w-full ${className}`}>
-      {sin3D ? (
-        <img src="/msg-logo.png" alt="MSG Soluciones Digitales" className="w-full h-full object-contain" />
-      ) : (
-        <canvas ref={lienzo} className="w-full h-full touch-pan-y" role="img" aria-label="Logo de MSG Soluciones Digitales en 3D: arrastralo para girarlo" />
+      {/* La imagen ocupa el lugar mientras llega el 3D: no hay salto ni hueco vacío. */}
+      {(sin3D || !listo3D) && (
+        <img
+          src="/msg-logo.png"
+          alt={sin3D ? 'MSG Soluciones Digitales' : ''}
+          aria-hidden={!sin3D}
+          className="absolute inset-0 w-full h-full object-contain p-[12%]"
+        />
       )}
       {!sin3D && (
+        <canvas
+          ref={lienzo}
+          className={`w-full h-full touch-pan-y transition-opacity duration-500 ${listo3D ? 'opacity-100' : 'opacity-0'}`}
+          role="img"
+          aria-label="Logo de MSG Soluciones Digitales en 3D: arrastralo para girarlo"
+        />
+      )}
+      {!sin3D && listo3D && (
         <p className="absolute bottom-1 inset-x-0 text-center text-xs font-mono text-slate-400 pointer-events-none">
           Arrastrá el logo 3D para girarlo
         </p>

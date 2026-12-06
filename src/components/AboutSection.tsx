@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Users, Globe2 } from 'lucide-react';
 import { irA, navegar } from '../rutas';

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 
 // Fondo institucional de MSG Soluciones Digitales: azul marino profundo con sutil viñeta y retícula técnica.

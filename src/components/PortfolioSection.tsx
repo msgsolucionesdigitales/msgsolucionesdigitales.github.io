@@ -1,3 +1,5 @@
+'use client';
+
 import { elegirContacto } from '../panelContacto';
 import React, { useEffect, useState } from 'react';
 import { propsVideo } from '../videos';

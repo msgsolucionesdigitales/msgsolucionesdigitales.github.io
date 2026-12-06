@@ -1,3 +1,5 @@
+'use client';
+
 // Escenario 3D: el logo de MSG en el centro y los asistentes como personajes 3D
 // girando siempre a su alrededor, haciendo gestos todo el tiempo (vueltas, saltos, giros, se menean).
 // Todo se puede tocar y arrastrar: tocás un asistente y hace un gesto y te abre su chat; lo arrastrás

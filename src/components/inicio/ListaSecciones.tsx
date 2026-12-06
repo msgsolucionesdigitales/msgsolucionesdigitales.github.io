@@ -1,3 +1,5 @@
+'use client';
+
 import { IconoSoporte } from '../IconosMarca';
 // Menú de secciones móvil: en pantallas chicas se abre desde el botón de la cabecera.
 import React, { useEffect, useState } from 'react';

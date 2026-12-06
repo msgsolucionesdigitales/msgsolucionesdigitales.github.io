@@ -1,3 +1,5 @@
+'use client';
+
 // Interfaz de los asistentes por función: un botón fijo abajo a la izquierda, un "hub" para elegir
 // con quién hablar y el chat de cada asistente. Golondrina (sin su propio botón) entiende lo que
 // se escribe, ejecuta la acción del asistente y aprende qué hace cada visitante para sugerírselo.

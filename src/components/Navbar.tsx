@@ -1,5 +1,6 @@
+'use client';
+
 import { IconoSoporte } from './IconosMarca';
-import { COLABORAR_FORM } from '../data/contact';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
 import { TecnorosLogo } from './TecnorosLogo';
@@ -7,6 +8,7 @@ import { EVENTO_SECCIONES } from './inicio/ListaSecciones';
 import { SERVICES } from './ServicesSection';
 import { PRODUCTOS } from './ProductosPropios';
 import { abrirSoporte, irA, navegar, useRuta } from '../rutas';
+import { consultarPor } from '../consulta';
 
 interface NavbarProps {
   onNavigate?: (sectionId: string) => void;
@@ -285,17 +287,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
             })}
           </nav>
 
-          {/* Zone 3: Action Controls (2 actions max) */}
+          {/* Zone 3: Action Controls (2 actions max): Contacto y la acción principal, el diagnóstico.
+              "Colaborá con nosotros" vive en el pie de página: no es lo que viene a hacer un cliente. */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            <a
-              href={COLABORAR_FORM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-white bg-slate-900/90 border-slate-600 hover:border-white"
-            >
-              <Users className="w-3.5 h-3.5" />
-              Colaborá con nosotros
-            </a>
             <div className="relative" onMouseEnter={() => setContactoAbierto(true)} onMouseLeave={() => setContactoAbierto(false)}>
               <button
                 type="button"
@@ -331,38 +325,29 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 </div>
               )}
             </div>
-            <a
-              href="/presupuesto"
-              onClick={(e) => handleLinkClick(e, '/presupuesto')}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-slate-950 bg-cyan-400 border-cyan-400 hover:bg-cyan-300 hover:border-cyan-300"
+            <button
+              type="button"
+              onClick={() => consultarPor('diagnostico')}
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-extrabold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-slate-950 bg-accion-400 border-accion-400 hover:bg-accion-300 hover:border-accion-300 cursor-pointer"
             >
-              <span>Cotizar</span>
+              <span>Diagnóstico gratis</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            </button>
           </div>
 
-          {/* Mobile Controls */}
+          {/* Mobile Controls: la acción principal y el menú, con tamaño cómodo para el dedo (44 px). */}
           <div className="flex items-center gap-1.5 lg:hidden shrink-0">
-            <a
-              href={COLABORAR_FORM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1 h-8 mt-1.5 px-2.5 max-[349px]:px-2 text-[11px] max-[349px]:text-[10px] leading-none font-bold border rounded-lg whitespace-nowrap shrink-0 text-emerald-300 border-emerald-400/60"
+            <button
+              type="button"
+              onClick={() => consultarPor('diagnostico')}
+              className="inline-flex items-center justify-center h-10 px-3.5 max-[349px]:px-2.5 text-[13px] max-[349px]:text-xs leading-none font-extrabold border rounded-lg whitespace-nowrap shrink-0 text-slate-950 bg-accion-400 hover:bg-accion-300 border-accion-400 cursor-pointer"
             >
-              <Users className="w-3 h-3 shrink-0" aria-hidden="true" />
-              Sumate a colaborar
-            </a>
-            <a
-              href="/presupuesto"
-              onClick={(e) => handleLinkClick(e, '/presupuesto')}
-              className="inline-flex items-center justify-center gap-1 h-8 mt-1.5 px-2.5 max-[349px]:px-2 text-[11px] max-[349px]:text-[10px] leading-none font-bold border rounded-lg whitespace-nowrap shrink-0 text-slate-950 bg-cyan-400 hover:bg-cyan-300 border-cyan-400"
-            >
-              Cotizar
-            </a>
+              Diagnóstico gratis
+            </button>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(EVENTO_SECCIONES))}
-              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none cursor-pointer"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
               aria-label="Abrir menú de navegación"
             >
               <Menu className="w-6 h-6" />

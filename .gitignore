@@ -20,3 +20,9 @@ package-lock.json
 # Pruebas automáticas
 pruebas/informe/
 test-results/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo

@@ -1,3 +1,5 @@
+'use client';
+
 // Panel que aparece al tocar «Contratar…» o «Consultar por…»: la persona elige WhatsApp o ir al presupuesto.
 import React, { useEffect, useRef, useState } from 'react';
 import { Calculator, MessageCircle, X } from 'lucide-react';

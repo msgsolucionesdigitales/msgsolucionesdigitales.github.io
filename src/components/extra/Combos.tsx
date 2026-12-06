@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Check, Sparkles, ArrowRight } from 'lucide-react';
 import { COMBOS, ahorro } from '../../data/combos';

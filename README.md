@@ -1,20 +1,24 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# MSG Soluciones Digitales — sitio web
 
-# Run and deploy your AI Studio app
+Next.js (App Router) + React 19 + TypeScript + Tailwind 4. Se exporta como sitio **estático** (`out/`) y se publica en GitHub Pages (rama `main`).
 
-This contains everything you need to run your app locally.
+## Comandos
 
-View your app in AI Studio: https://ai.studio/apps/45e7f4d2-0ee1-4221-b53e-b3e97a6ec2f9
+- `npm run dev` — desarrollo en http://localhost:3000
+- `npm run build` — genera `out/` (un HTML por página, con su contenido, título y canonical)
+- `npm run preview` — sirve `out/` en http://localhost:4173
+- `npm run lint` — chequeo de tipos
+- `npm run pruebas` — pruebas automáticas (Playwright) contra `out/`
+- `npm run server` — API del asistente con IA (Gemini) en el puerto 3001; en desarrollo Next le pasa `/api`
 
-## Run Locally
+## Estructura
 
-**Prerequisites:**  Node.js
+- `src/app/` — una carpeta por página. `[atajo]/` son las direcciones cortas para QR y redes (`/golondrina`, `/combos`…), definidas en `src/rutasDatos.ts`.
+- `src/components/Marco.tsx` — lo común a todas las páginas (menú, pie, Marcio).
+- `src/rutas.ts` — `irA(id)` lleva a una sección esté en la página que esté.
+- `src/data/paginas.ts` — título y descripción de cada página (fuente única).
+- `src/data/precios.ts` — fuente única de precios.
 
+## Publicar
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+`npm run build` y copiar el contenido de `out/` a la rama `main` (incluye `.nojekyll`, necesario para que GitHub Pages sirva la carpeta `_next/`).
