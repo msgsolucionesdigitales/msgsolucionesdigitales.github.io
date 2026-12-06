@@ -7,7 +7,7 @@ import React from 'react';
 import { Carrusel } from './Carrusel';
 import {
   ArrowRight, BookOpen, Target, Globe, Globe2, Palette, ShoppingCart, Megaphone, Compass, Search, Eye, MapPin, Package, KeyRound, CreditCard, Smile, Headset, Unlock, Smartphone, Contact, ExternalLink, Flag, Instagram, Linkedin, Workflow, Bot, ShieldCheck, Code2, Cpu, MessageCircle, Mail, Layers, Lock, Boxes, FolderKanban, Calculator, ChevronRight, Camera,
-  MessageSquare, Users,
+  MessageSquare, Users, Play,
 } from 'lucide-react';
 import { GolondrinaLogo } from '../LogosProductos';
 import { TecnorosLogo } from '../TecnorosLogo';
@@ -312,14 +312,24 @@ export const RoboticaCorta: React.FC = () => (
             Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
           </p>
         </div>
-        <a
-          href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por un proyecto de robótica: ')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-white text-white text-sm font-semibold"
-        >
-          Consultar <ArrowRight className="w-4 h-4" />
-        </a>
+        <div className="shrink-0 self-start sm:self-center flex flex-wrap gap-2">
+          <a
+            href="https://www.instagram.com/p/DglnOkuJHhO/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-400 hover:bg-violet-300 text-slate-950 text-sm font-bold"
+          >
+            <Play className="w-4 h-4" /> Ver el video
+          </a>
+          <a
+            href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por un proyecto de robótica: ')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-white text-white text-sm font-semibold"
+          >
+            Consultar <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
       </div>
     </div>
   </section>
