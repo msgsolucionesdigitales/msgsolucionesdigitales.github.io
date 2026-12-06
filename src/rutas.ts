@@ -102,7 +102,21 @@ export const useRuta = (): RutaVista => {
 };
 
 const resaltarEl = (el: Element) => {
-  // Ya no se ilumina el borde de la sección al llegar (se veía como una línea brillante arriba).
+  // Las tarjetas de servicio titilan al llegar: el borde parpadea tres veces con el color de la tarjeta.
+  if (el.id.startsWith('servicio-') && typeof (el as HTMLElement).animate === 'function') {
+    const h = el as HTMLElement;
+    const color = getComputedStyle(h).borderTopColor;
+    const apagado = `0 0 0 0 ${color}`;
+    const prendido = `0 0 0 3px ${color}, 0 0 26px 4px ${color}`;
+    window.setTimeout(() => {
+      h.animate(
+        [{ boxShadow: apagado }, { boxShadow: prendido }, { boxShadow: apagado }, { boxShadow: prendido }, { boxShadow: apagado }, { boxShadow: prendido }, { boxShadow: apagado }],
+        { duration: 1800, easing: 'ease-in-out' },
+      );
+    }, 700);
+    return;
+  }
+  // Las secciones no se iluminan al llegar (se veía como una línea brillante arriba).
   if (el) return;
   if (typeof (el as HTMLElement).animate !== 'function') return;
   window.setTimeout(() => {
