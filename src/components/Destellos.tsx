@@ -26,6 +26,14 @@ const lugarSinTexto = (): { x: number; y: number } | null => {
     // Se revisa una grilla fina (cada 8 px, 24 px para cada lado): un renglón de letra chica no se escapa entre dos puntos.
     let ok = true;
     for (let dx = -24; dx <= 24 && ok; dx += 8) for (let dy = -24; dy <= 24 && ok; dy += 8) ok = libre(x + dx, y + dy);
+    // Tampoco sobre lo que queda fijo en pantalla (barra de arriba, menú del costado, Marcio):
+    // el destello se mueve con la página y terminaría pasándoles por encima.
+    if (ok) {
+      for (let e: Element | null = document.elementFromPoint(x, y); e && ok; e = e.parentElement) {
+        const pos = getComputedStyle(e).position;
+        if (pos === 'fixed' || pos === 'sticky') ok = false;
+      }
+    }
     if (ok) return { x, y };
   }
   return null;
@@ -51,8 +59,10 @@ export const Destellos: React.FC = () => {
       if (!lugar) return; // esta vez no hubo un hueco libre: no se dibuja
       const d = document.createElement('span');
       d.className = 'destello';
-      d.style.left = `${lugar.x - lado / 2}px`;
-      d.style.top = `${lugar.y - lado / 2}px`;
+      // Se anota en coordenadas de la página (no de la pantalla): así el destello queda pegado a ese hueco
+      // y se va con él al seguir bajando, en vez de quedarse quieto mientras el texto le pasa por debajo.
+      d.style.left = `${lugar.x + window.scrollX - lado / 2}px`;
+      d.style.top = `${lugar.y + window.scrollY - lado / 2}px`;
       d.style.width = d.style.height = `${lado}px`;
       d.style.color = COLORES[Math.floor(Math.random() * COLORES.length)];
       d.style.setProperty('--giro', `${Math.random() * 90 - 45}deg`);
@@ -63,5 +73,5 @@ export const Destellos: React.FC = () => {
     return () => window.removeEventListener('scroll', alScrollear);
   }, []);
 
-  return <div ref={capa} aria-hidden="true" className="fixed inset-0 z-30 pointer-events-none overflow-hidden" />;
+  return <div ref={capa} aria-hidden="true" className="absolute top-0 left-0 w-full h-0 z-30 pointer-events-none" />;
 };
