@@ -311,6 +311,12 @@ export const RoboticaCorta: React.FC = () => (
           <p className="mt-1 text-base sm:text-lg font-semibold text-white leading-snug">
             Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
           </p>
+          <p className="mt-2 text-sm text-slate-300">
+            <span className="inline-block mr-2 px-2 py-0.5 rounded-full bg-violet-400 text-slate-950 text-xs font-extrabold">7° puesto</span>
+            Terminamos 7° en la{' '}
+            <a href="https://www.instagram.com/p/DglnOkuJHhO/" target="_blank" rel="noopener noreferrer" className="font-bold text-violet-300 underline underline-offset-4 hover:text-violet-200">#JAR2026</a>
+            {' '}en Rosario, y quedamos muy motivados para competir en la próxima edición.
+          </p>
         </div>
         <div className="shrink-0 self-start sm:self-center flex flex-wrap gap-2">
           <a
