@@ -299,10 +299,10 @@ export const ProductosPropios: React.FC = () => {
     }
     if (id === 'colibri-micro-hub') {
       setSelectedSystem('colibri');
-      irA('hardware-studio-3d');
+      irA('visor-equipo-3d'); // directo al equipo en 3D, no al título de la sección
     } else if (id === 'golondrina-automatizacion') {
       setSelectedSystem('golondrina');
-      irA('hardware-studio-3d');
+      irA('visor-equipo-3d');
     } else {
       // Carancho Robótica Autónoma -> Dirige al laboratorio de robótica
       irA('robotica-3d');
@@ -603,7 +603,7 @@ export const ProductosPropios: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
             {/* Columna Izquierda: Visor 3D Interactivo */}
-            <div className="lg:col-span-8 flex flex-col gap-3">
+            <div id="visor-equipo-3d" className="scroll-mt-24 lg:col-span-8 flex flex-col gap-3">
               <Suspense fallback={<VisorCargando />}>
                 <HardwareSystemCanvas3D
                   systemType={selectedSystem}
