@@ -235,7 +235,7 @@ export const TEMAS: Tema[] = [
       ex('trabajo', 1), ex('trabajos', 2), fr('puedo ver', 3),
     ],
     respuesta:
-      'Mirá nuestros sistemas funcionando en la sección Productos: Mostrador (chatbot con IA), punto de venta, gestión comercial, reservas de canchas y catálogo de aberturas, cada uno con su video.',
+      'Mirá nuestros sistemas funcionando en la sección Productos: punto de venta, gestión comercial, reservas de canchas y catálogo de aberturas, cada uno con su video. También está Mostrador (chatbot con IA), con lo que resuelve en el día a día.',
     seccion: 'proyectos',
     whatsapp: 'Hola MSG Soluciones Digitales, vi sus proyectos y quiero hacer una consulta.',
     relacionados: ['diagnostico', 'precio', 'persona'],

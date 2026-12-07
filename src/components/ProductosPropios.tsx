@@ -426,7 +426,7 @@ export const ProductosPropios: React.FC = () => {
         </div>
 
         {/* Mostrador: chatbot con IA (antes estaba en Proyectos; ahora es un producto propio) */}
-        <PlegableMovil titulo="Mostrador: chatbot con IA" resumen="Miralo funcionando o probalo online">
+        <PlegableMovil titulo="Mostrador: chatbot con IA" resumen="Qué resuelve en el día a día">
           <div id="mostrador-demo" className="scroll-mt-28 mb-12 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950 border border-violet-500/30">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
               <div className="flex items-start gap-4">
@@ -440,14 +440,6 @@ export const ProductosPropios: React.FC = () => {
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
                 <a
-                  href="https://mostrador-axj3.onrender.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-sm font-bold text-emerald-300 hover:bg-emerald-500/20"
-                >
-                  Probar online <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
                   href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por Mostrador, el chatbot con IA para mi negocio. Les cuento: ')}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -457,17 +449,21 @@ export const ProductosPropios: React.FC = () => {
                 </a>
               </div>
             </div>
-            <figure>
-              <video
-                src="/proyectos/demo-mostrador.mp4"
-                poster="/proyectos/demo-mostrador.jpg"
-                {...propsVideo}
-                className="w-full max-w-5xl mx-auto block aspect-[16/10] rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-violet-500/10"
-              >
-                Tu navegador no puede reproducir el video.
-              </video>
-              <figcaption className="mt-2 text-center text-xs sm:text-[11px] text-slate-500">Recorrido de Mostrador con datos ficticios.</figcaption>
-            </figure>
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/75 border border-slate-800/90">
+              <div className="text-xs font-mono uppercase tracking-[0.14em] text-violet-300 font-semibold mb-3">Qué resuelve en el día a día</div>
+              <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
+                {[
+                  'Panel editable para cargar catálogo, precios y tono de respuesta.',
+                  'Widget instalable en cualquier web con una sola línea de código.',
+                  'Solo responde con información cargada, evitando respuestas inventadas.',
+                ].map((t) => (
+                  <li key={t} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-violet-300 mt-0.5 shrink-0" aria-hidden="true" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </PlegableMovil>
 

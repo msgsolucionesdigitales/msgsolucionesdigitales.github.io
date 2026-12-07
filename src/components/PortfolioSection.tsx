@@ -51,7 +51,6 @@ export const PROJECTS_DATA: ProjectCase[] = [
     highlightText: 'Responde horarios, precios y envíos con información verificada del negocio y deriva a una persona cuando hace falta.',
     icon: MessageSquare,
     badgeColor: 'text-violet-300 border-violet-500/30 bg-violet-500/10',
-    demoUrl: 'https://mostrador-axj3.onrender.com',
     productoAnchor: 'mostrador-demo',
     features: [
       'Panel editable para cargar catálogo, precios y tono de respuesta.',
@@ -59,7 +58,6 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Solo responde con información cargada, evitando respuestas inventadas.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-mostrador.mp4', poster: '/proyectos/demo-mostrador.jpg' },
   },
   {
     id: 'punto-de-venta',
@@ -235,7 +233,7 @@ export const PortfolioSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-6 items-start">
+          <div className={`mt-6 grid grid-cols-1 gap-6 items-start ${activeProject.video ? 'lg:grid-cols-[1.45fr_1fr]' : ''}`}>
             {activeProject.video && (
               <figure>
                 <video
