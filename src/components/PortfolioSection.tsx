@@ -156,14 +156,13 @@ export const PortfolioSection: React.FC = () => {
         <div className="max-w-3xl mb-6">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-2">
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span>Sistemas en funcionamiento</span>
+            <span>Sistemas que ofrecemos</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            Lo que{' '}
-            ya hicimos
+            Sistemas para tu negocio
           </h1>
           <p className="mt-2 text-base text-slate-300 leading-relaxed">
-            Sistemas reales que reemplazan planillas y tareas manuales. Elegí un rubro para ver el recorrido en video con datos ficticios.
+            Sistemas que reemplazan planillas y tareas manuales, y que adaptamos a cada negocio. Elegí un rubro para ver qué resuelve; los videos usan datos ficticios.
           </p>
         </div>
 
@@ -269,10 +268,10 @@ export const PortfolioSection: React.FC = () => {
               <div className="space-y-2.5">
                 <button
                   type="button"
-                  onClick={() => elegirContacto({ titulo: `Consultar por: ${activeProject.title}`, mensaje: `Hola MSG Soluciones Digitales, vi el proyecto "${activeProject.title}" y quiero algo parecido para mi negocio. Les cuento: `, tema: `proyecto-${activeProject.id}` })}
+                  onClick={() => elegirContacto({ titulo: `Consultar por: ${activeProject.title}`, mensaje: `Hola MSG Soluciones Digitales, quiero consultar por el sistema "${activeProject.title}" para mi negocio. Les cuento: `, tema: `proyecto-${activeProject.id}` })}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs transition-colors cursor-pointer"
                 >
-                  <span>Consultar por un sistema similar</span>
+                  <span>Consultar por este sistema</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

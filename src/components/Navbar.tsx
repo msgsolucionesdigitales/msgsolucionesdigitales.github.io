@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
       })),
     },
     {
-      label: 'Proyectos',
+      label: 'Sistemas',
       href: '/proyectos',
       id: 'proyectos',
       items: DEMO_PROJECTS,

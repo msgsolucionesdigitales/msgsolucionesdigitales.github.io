@@ -226,7 +226,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'proyectos',
-    boton: 'Ver proyectos',
+    boton: 'Ver sistemas',
     enGrilla: true,
     patrones: [
       pre('proyecto', 4), pre('ejemplo', 4), pre('portfolio', 5), ex('demo', 4), pre('demos', 4),
@@ -237,7 +237,7 @@ export const TEMAS: Tema[] = [
     respuesta:
       'Mirá nuestros sistemas funcionando en la sección Productos: punto de venta, gestión comercial, reservas de canchas y catálogo de aberturas, cada uno con su video. También está Mostrador (chatbot con IA), con lo que resuelve en el día a día.',
     seccion: 'proyectos',
-    whatsapp: 'Hola MSG Soluciones Digitales, vi sus proyectos y quiero hacer una consulta.',
+    whatsapp: 'Hola MSG Soluciones Digitales, vi sus sistemas y quiero hacer una consulta.',
     relacionados: ['diagnostico', 'precio', 'persona'],
   },
   {

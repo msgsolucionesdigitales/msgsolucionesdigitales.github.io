@@ -29,7 +29,7 @@ const METRICAS: Metrica[] = [
   { hasta: 32, escribir: String, dato: 'personas en el equipo', detalle: 'Trabajando en remoto desde toda LATAM.', accion: 'Sumate al equipo', ir: () => window.open(COLABORAR_FORM, '_blank', 'noopener') },
   { hasta: SERVICES.length, escribir: String, dato: 'servicios', detalle: 'De automatización a identidad de marca.', accion: 'Ver los servicios', ir: () => navegar('/servicios') },
   { hasta: 3, escribir: String, dato: 'productos propios', detalle: 'Golondrina Automatización, Golondrina Personal y CHAJÁ.', accion: 'Ver los productos', ir: () => navegar('/productos') },
-  { hasta: 5, escribir: String, dato: 'sistemas en demo', detalle: 'Para ver funcionando antes de decidir.', accion: 'Ver los proyectos', ir: () => navegar('/proyectos') },
+  { hasta: 5, escribir: String, dato: 'sistemas en demo', detalle: 'Para ver funcionando antes de decidir.', accion: 'Ver los sistemas', ir: () => navegar('/proyectos') },
   { hasta: 7, desde: 20, escribir: (n) => `${n}°`, dato: 'en la Challenge JAR 2026', detalle: 'XIII Jornadas Argentinas de Robótica, Rosario.', accion: 'Ver el video', ir: () => window.open('https://www.instagram.com/p/DglnOkuJHhO/', '_blank', 'noopener') },
   { hasta: 0, desde: 90, escribir: (n) => `$${n ? `${n}.000` : '0'}`, dato: 'el diagnóstico inicial', detalle: 'Primero entendemos tu problema. Sin costo.', accion: 'Ver detalles', ir: () => irA('servicio-analisis-qa', true) },
 ];

@@ -19,7 +19,7 @@ export const SECCIONES: Seccion[] = [
   { texto: 'Inicio', ruta: '/', icono: Home },
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
   { texto: 'Productos y demos', ruta: '/productos', icono: Package },
-  { texto: 'Proyectos', ruta: '/proyectos', icono: FolderOpen },
+  { texto: 'Sistemas', ruta: '/proyectos', icono: FolderOpen },
   { texto: 'Presupuesto', ruta: '/presupuesto', icono: Calculator },
   { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos' },
   { texto: 'Quiénes somos', ruta: '/nosotros', icono: Users },

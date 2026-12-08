@@ -92,7 +92,7 @@ export const ASISTENTES: Asistente[] = [
   },
   {
     id: 'proyectos',
-    nombre: 'Proyectos',
+    nombre: 'Sistemas',
     emoji: '📁',
     color: 'sky',
     degrade: 'from-sky-400 to-blue-500',
@@ -508,11 +508,11 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
     // ───────── Proyectos ─────────
     de('proyectos', {
       id: 'ver-proyectos',
-      grupo: 'Proyectos',
-      menu: 'Ver proyectos',
-      titulo: 'Ver proyectos de {rubro}',
+      grupo: 'Sistemas',
+      menu: 'Ver sistemas',
+      titulo: 'Ver sistemas de {rubro}',
       ejemplo: 'tienen algo para comercios',
-      frases: ['proyectos de {rubro}', 'tienen algo para {rubro}', 'ver proyectos', 'qué hicieron', 'ejemplos'],
+      frases: ['sistemas de {rubro}', 'sistemas para {rubro}', 'ver sistemas', 'proyectos de {rubro}', 'tienen algo para {rubro}', 'ver proyectos', 'qué hicieron', 'ejemplos'],
       parametros: [{ nombre: 'rubro', libre: true, completo: true, memorizable: false }],
       ejecutar: (p: Parametros) => {
         const verProyecto = (id: string) => {
@@ -538,7 +538,7 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
         ofrecer({ texto: 'Ver Mostrador', alHacer: verMostrador });
         PROJECTS_DATA.forEach((x) => ofrecer({ texto: `Ver ${x.title.split(':')[0]}`, alHacer: () => verProyecto(x.id) }));
         return (
-          'Estos son nuestros proyectos funcionando:\n' +
+          'Estos son los sistemas que ofrecemos:\n' +
           '• **Mostrador**: un chatbot con IA que atiende a los clientes de tu negocio 24/7 con tu información (precios, horarios, productos).\n' +
           '• **Punto de venta, gestión comercial, reservas de canchas y catálogo**: sistemas a medida con Golondrina Automatización integrada (en Productos).\n' +
           'Elegí cuál querés ver.'

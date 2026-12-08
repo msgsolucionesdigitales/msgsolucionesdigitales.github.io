@@ -28,9 +28,9 @@ export const temas = (): Tema[] => [
   { id: 'producto-mostrador', grupo: 'Productos', etiqueta: 'Mostrador (chatbot con IA)', mensaje: 'Hola, quiero consultar por Mostrador, el chatbot con IA para mi negocio. Les cuento qué consultas recibo: ' },
   ...PROJECTS_DATA.map((p) => ({
     id: `proyecto-${p.id}`,
-    grupo: 'Proyectos',
+    grupo: 'Sistemas',
     etiqueta: p.title,
-    mensaje: `Hola, vi el proyecto "${p.title}" y quiero algo parecido para mi clínica/negocio. Les cuento: `,
+    mensaje: `Hola, quiero consultar por el sistema "${p.title}" para mi negocio. Les cuento: `,
   })),
   ...COMBOS.map((c) => ({
     id: `combo-${c.id}`,

@@ -11,7 +11,7 @@ import { BotonesRedes } from './Redes';
 const NAV_LINKS = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/productos', label: 'Productos' },
-  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/proyectos', label: 'Sistemas' },
   { href: '/nosotros#como-trabajamos', label: 'Cómo trabajamos' },
   { href: '/presupuesto', label: 'Presupuesto' },
   { href: '/nosotros', label: 'Nosotros' },
