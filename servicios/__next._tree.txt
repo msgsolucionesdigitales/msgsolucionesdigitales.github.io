@@ -4,4 +4,4 @@
 :HL["/_next/static/media/plus_jakarta_sans_latin_wght_normal-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"servicios","h":96,"c":"$Q2"}]]
-0:{"b":"UjgtIl9-VOoMLdEDvaXMJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"3i0ctmgoYZPAr9tt2aeIG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
