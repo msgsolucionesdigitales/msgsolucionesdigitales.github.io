@@ -108,7 +108,7 @@ export const PRODUCTOS: ProductoPropio[] = [
   {
     id: 'colibri-micro-hub',
     icon: Cpu,
-    title: 'CHAJÁ • Protege tus equipos y automatiza tus tareas',
+    title: 'CHAJÁ • Protege tus sistemas y automatiza tus procesos',
     queEs: 'Un equipo chiquito que se instala en tu planta, galpón o comercio.',
     queHace: 'Cuida tu red y tus equipos, y te notifica cuando algo cambia por correo o por WhatsApp.',
     tagline: 'Un equipo chiquito que cuida tu empresa y te avisa con 1 clic.',
