@@ -52,6 +52,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
     icon: MessageSquare,
     badgeColor: 'text-violet-300 border-violet-500/30 bg-violet-500/10',
     productoAnchor: 'mostrador-demo',
+    video: { src: '/proyectos/demo-mostrador.mp4', poster: '/proyectos/demo-mostrador.jpg' },
     features: [
       'Panel editable para cargar catálogo, precios y tono de respuesta.',
       'Widget instalable en cualquier web con una sola línea de código.',
