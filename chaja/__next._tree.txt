@@ -4,4 +4,4 @@
 :HL["/_next/static/media/plus_jakarta_sans_latin_wght_normal-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"atajo","t":"d","k":"chaja","s":["blog","contacto","nosotros","presupuesto","productos","proyectos","servicios","tecnologias"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"7yQluvbDJni5prbt31-Og","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"uWYgAsuuJP1Drzs4hpHxr","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
