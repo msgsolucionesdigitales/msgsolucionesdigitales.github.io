@@ -497,12 +497,15 @@
 }
 
 
-/* ── Golondrina (dibujo animado) ───────────────────────────────────────── */
-.golondrina { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
-.golondrina-ave { position: relative; display: block; width: 100%; aspect-ratio: 560 / 425; transform-origin: 38% 82%; animation: golondrina-vive 6s ease-in-out infinite; }
-.golondrina-ave img { display: block; width: 100%; height: 100%; user-select: none; filter: drop-shadow(0 0 1.5px rgba(226, 232, 240, 0.55)); }
+/* ── Golondrina (dibujo animado, en capas) ─────────────────────────────── */
+.golondrina { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; cursor: pointer; perspective: 600px; }
+.golondrina-ave { position: relative; display: block; width: 100%; aspect-ratio: 560 / 425; transform-origin: 38% 82%; animation: golondrina-vive 6s ease-in-out infinite; filter: drop-shadow(0 0 1.5px rgba(226, 232, 240, 0.55)); }
+.golondrina-ave img { display: block; width: 100%; height: 100%; user-select: none; }
+.golondrina-capa { position: absolute; inset: 0; display: block; }
+.golondrina-cabeza { transform-origin: 27.8% 19.8%; }
+.golondrina-ala { transform-origin: 27.2% 31.4%; }
 .golondrina-parpado { position: absolute; left: 20.04%; top: 11.58%; width: 5.8%; height: 6.6%; margin: -3.3% 0 0 -2.9%; border-radius: 50%; background: #0a3d52; box-shadow: 0 0 0 1px #000; transform: scaleY(0); animation: golondrina-parpadea 4.6s linear infinite; }
-/* respira, inclina la cabeza y da dos saltitos */
+/* sola: respira, se inclina y da dos saltitos */
 @keyframes golondrina-vive {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   20% { transform: translateY(1.5%) rotate(-1.5deg); }
@@ -519,6 +522,29 @@
   0%, 44%, 50%, 90%, 100% { transform: scaleY(0); }
   47%, 93%, 96% { transform: scaleY(1); }
 }
-.golondrina:hover .golondrina-ave { animation-duration: 2.2s; }
+/* al hacerle clic: baja el pico dos veces, abre y bate el ala, y gira sobre sí misma */
+.golondrina-accion .golondrina-ave { animation: golondrina-gira 3.4s ease-in-out 1; }
+.golondrina-accion .golondrina-cabeza { animation: golondrina-pico 3.4s ease-in-out 1; }
+.golondrina-accion .golondrina-ala { animation: golondrina-aletea 3.4s ease-in-out 1; }
+@keyframes golondrina-pico {
+  0%, 26%, 100% { transform: rotate(0deg); }
+  7% { transform: rotate(-20deg); }
+  12% { transform: rotate(-7deg); }
+  18% { transform: rotate(-20deg); }
+}
+@keyframes golondrina-aletea {
+  0%, 24%, 68%, 100% { transform: rotate(0deg); }
+  34% { transform: rotate(-40deg); }
+  41% { transform: rotate(-20deg); }
+  48% { transform: rotate(-40deg); }
+  55% { transform: rotate(-20deg); }
+  61% { transform: rotate(-38deg); }
+}
+@keyframes golondrina-gira {
+  0%, 66% { transform: translateY(0) rotateY(0deg); }
+  83% { transform: translateY(-10%) rotateY(180deg); }
+  100% { transform: translateY(0) rotateY(360deg); }
+}
+.golondrina-quieta { cursor: inherit; }
 .golondrina-quieta .golondrina-ave, .golondrina-quieta .golondrina-parpado { animation: none; }
-@media (prefers-reduced-motion: reduce) { .golondrina-ave, .golondrina-parpado { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .golondrina-ave, .golondrina-parpado, .golondrina-accion .golondrina-cabeza, .golondrina-accion .golondrina-ala { animation: none !important; } }

@@ -1,4 +1,4 @@
-import { mailtoLink, SOPORTE_EMAIL } from './data/contact';
+import { whatsappLink } from './data/contact';
 import { usePathname } from 'next/navigation';
 
 // Navegación entre páginas: el inicio es un resumen corto y lo pesado (simuladores, 3D,
@@ -147,14 +147,12 @@ const esperarYScrollear = (id: string, resaltar: boolean, bloque: ScrollLogicalP
 // Lleva a una sección esté en la página que esté.
 // Soporte técnico no es una sección: es el panel que sale del costado (lo maneja el asistente).
 export const EVENTO_SOPORTE = 'abrir-soporte';
-// Soporte técnico: abre un e-mail al área de soporte (Gmail, en el navegador) con el mensaje ya armado.
+// Soporte técnico: abre WhatsApp con el mensaje ya armado para que el cliente complete sus datos.
 export const MENSAJE_SOPORTE = 'Hola, soy el cliente: [nombre], contraté este [servicio o producto] en la fecha: [fecha] y tengo el siguiente problema: ';
-export const enlaceSoporte = () => mailtoLink(SOPORTE_EMAIL, 'Soporte técnico - MSG Soluciones Digitales', MENSAJE_SOPORTE);
+export const enlaceSoporte = () => whatsappLink(MENSAJE_SOPORTE);
 export const abrirSoporte = () => {
   const url = enlaceSoporte();
-  // En el celular es un mailto: se abre en la misma pestaña para que el teléfono lance su app de correo.
-  if (url.startsWith('mailto:')) { window.location.href = url; return; }
-  // En la compu: Gmail en una pestaña nueva; si el navegador la bloquea, en la misma.
+  // En una pestaña nueva; si el navegador la bloquea (o es un celular que abre la app), en la misma.
   const pestana = window.open(url, '_blank');
   if (pestana) pestana.opener = null;
   else window.location.assign(url);

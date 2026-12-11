@@ -18,15 +18,35 @@ export const TeroLogo: React.FC<Props> = ({ className, title = 'TERO Security' }
   </svg>
 );
 
-// Golondrina: el dibujo de la golondrina robot (public/golondrina.webp), con movimiento propio.
-// Respira, cada tanto da un saltito y parpadea; el párpado es un óvalo del color de la cabeza sobre el ojo.
+// Golondrina: el dibujo de la golondrina robot, separado en capas (cuerpo, cabeza y ala) para poder moverlo.
+// Sola: respira, da saltitos y parpadea. Al hacerle clic: baja el pico, abre el ala y gira sobre sí misma.
 // `quieta` la deja sin movimiento (para lugares muy chicos o donde distrae).
-export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = ({ className, title = 'Golondrina', quieta = false }) => (
-  <span className={`golondrina ${quieta ? 'golondrina-quieta' : ''} ${className ?? ''}`} role="img" aria-label={title}>
-    <span className="golondrina-ave">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/golondrina.webp" alt="" width={560} height={425} draggable={false} />
-      <i className="golondrina-parpado" aria-hidden="true" />
+export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = ({ className, title = 'Golondrina', quieta = false }) => {
+  const [accion, setAccion] = React.useState(false);
+  const reloj = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  React.useEffect(() => () => { if (reloj.current) clearTimeout(reloj.current); }, []);
+  const actuar = () => {
+    if (quieta || accion) return;
+    setAccion(true);
+    reloj.current = setTimeout(() => setAccion(false), 3400);
+  };
+  return (
+    <span
+      className={`golondrina ${quieta ? 'golondrina-quieta' : ''} ${accion ? 'golondrina-accion' : ''} ${className ?? ''}`}
+      role="img"
+      aria-label={title}
+      onClick={actuar}
+    >
+      <span className="golondrina-ave">
+        {/* eslint-disable @next/next/no-img-element */}
+        <img src="/golondrina-cuerpo.webp" alt="" width={560} height={425} draggable={false} />
+        <span className="golondrina-capa golondrina-ala"><img src="/golondrina-ala.webp" alt="" draggable={false} /></span>
+        <span className="golondrina-capa golondrina-cabeza">
+          <img src="/golondrina-cabeza.webp" alt="" draggable={false} />
+          <i className="golondrina-parpado" aria-hidden="true" />
+        </span>
+        {/* eslint-enable @next/next/no-img-element */}
+      </span>
     </span>
-  </span>
-);
+  );
+};
