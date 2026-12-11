@@ -3,7 +3,7 @@
 import React from 'react';
 
 // Logos de los productos propios: mismo escudo de MSG Soluciones Digitales y la inicial
-// dibujada como circuito (T de TERO Security, G de Golondrina).
+// dibujada como circuito (T de TERO Security). Golondrina usa su propio dibujo.
 const ESCUDO = 'M 50 6 L 89 19 C 89 62 80 92 50 110 C 20 92 11 62 11 19 Z';
 
 type Props = { className?: string; title?: string };
@@ -18,12 +18,15 @@ export const TeroLogo: React.FC<Props> = ({ className, title = 'TERO Security' }
   </svg>
 );
 
-export const GolondrinaLogo: React.FC<Props> = ({ className, title = 'Golondrina Automatización' }) => (
-  <svg viewBox="0 0 100 100" fill="none" className={className} role="img" aria-label={title}>
-    <circle cx="50" cy="50" r="46" fill="#0B1F3A" stroke="#3B7BFF" strokeWidth="5" />
-    {/* golondrina en vuelo: alas abiertas y cola en horquilla */}
-    <path d="M12 38 C26 36 38 40 47 49 C52 40 62 30 84 26 C74 36 66 46 62 56 L80 78 L60 64 L56 84 L50 62 C40 52 26 44 12 38 Z" fill="#FFFFFF" />
-    <circle cx="57" cy="45" r="2.6" fill="#0B1F3A" />
-    <path d="M62 40 L72 39 L64 45 Z" fill="#FFC928" />
-  </svg>
+// Golondrina: el dibujo de la golondrina robot (public/golondrina.webp), con movimiento propio.
+// Respira, cada tanto da un saltito y parpadea; el párpado es un óvalo del color de la cabeza sobre el ojo.
+// `quieta` la deja sin movimiento (para lugares muy chicos o donde distrae).
+export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = ({ className, title = 'Golondrina', quieta = false }) => (
+  <span className={`golondrina ${quieta ? 'golondrina-quieta' : ''} ${className ?? ''}`} role="img" aria-label={title}>
+    <span className="golondrina-ave">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/golondrina.webp" alt="" width={560} height={425} draggable={false} />
+      <i className="golondrina-parpado" aria-hidden="true" />
+    </span>
+  </span>
 );

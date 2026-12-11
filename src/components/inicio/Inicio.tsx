@@ -76,7 +76,7 @@ export const HeroCorto: React.FC = () => (
             onClick={() => irA('producto-golondrina-automatizacion')}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/70 border border-slate-600 hover:border-cyan-400/70 text-white font-semibold transition-colors cursor-pointer"
           >
-            <span aria-hidden="true"><GolondrinaLogo className="w-5 h-5" /></span> Probá Golondrina
+            <span aria-hidden="true"><GolondrinaLogo className="w-8 h-6" /></span> Probá Golondrina
           </button>
         </div>
       </div>
@@ -213,7 +213,7 @@ export const ProductosInicio: React.FC = () => (
             <div className="h-full p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-400/40 transition-colors flex flex-col">
               <div className="flex items-center justify-between gap-2">
                 <span className="w-11 h-11 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-cyan-300">
-                  <Logo className="w-6 h-6" />
+                  <Logo className="w-9 h-8" />
                 </span>
                 <span className={`text-xs font-mono font-semibold ${acento}`}>{estado}</span>
               </div>

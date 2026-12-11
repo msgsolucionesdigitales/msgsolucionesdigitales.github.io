@@ -38,7 +38,7 @@ export const GolondrinaConfigurable: React.FC = () => {
         onClick={() => { setC(guardada); setAbierta((a) => !a); }}
         className="w-full flex items-center gap-3 p-3 sm:p-4 text-left cursor-pointer"
       >
-        <GolondrinaLogo className="w-9 h-10 sm:w-10 sm:h-11 shrink-0" />
+        <GolondrinaLogo className="w-13 h-10 sm:w-14 sm:h-11 shrink-0" />
         <span className="flex-1 min-w-0">
           <span className="block text-base sm:text-lg font-extrabold text-white leading-tight">
             Golondrina <span className="text-cyan-300">100% configurable</span>

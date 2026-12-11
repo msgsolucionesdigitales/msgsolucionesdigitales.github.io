@@ -496,3 +496,29 @@
   .resplandor-scroll { transition: none; }
 }
 
+
+/* ── Golondrina (dibujo animado) ───────────────────────────────────────── */
+.golondrina { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+.golondrina-ave { position: relative; display: block; width: 100%; aspect-ratio: 560 / 425; transform-origin: 38% 82%; animation: golondrina-vive 6s ease-in-out infinite; }
+.golondrina-ave img { display: block; width: 100%; height: 100%; user-select: none; filter: drop-shadow(0 0 1.5px rgba(226, 232, 240, 0.55)); }
+.golondrina-parpado { position: absolute; left: 20.04%; top: 11.58%; width: 5.8%; height: 6.6%; margin: -3.3% 0 0 -2.9%; border-radius: 50%; background: #0a3d52; box-shadow: 0 0 0 1px #000; transform: scaleY(0); animation: golondrina-parpadea 4.6s linear infinite; }
+/* respira, inclina la cabeza y da dos saltitos */
+@keyframes golondrina-vive {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(1.5%) rotate(-1.5deg); }
+  40% { transform: translateY(0) rotate(0deg); }
+  52% { transform: translateY(0) rotate(3deg); }
+  60% { transform: translateY(0) rotate(3deg); }
+  68% { transform: translateY(0) rotate(0deg); }
+  76% { transform: translateY(-9%) rotate(-3deg); }
+  82% { transform: translateY(0) rotate(0deg); }
+  88% { transform: translateY(-6%) rotate(-2deg); }
+  93% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes golondrina-parpadea {
+  0%, 44%, 50%, 90%, 100% { transform: scaleY(0); }
+  47%, 93%, 96% { transform: scaleY(1); }
+}
+.golondrina:hover .golondrina-ave { animation-duration: 2.2s; }
+.golondrina-quieta .golondrina-ave, .golondrina-quieta .golondrina-parpado { animation: none; }
+@media (prefers-reduced-motion: reduce) { .golondrina-ave, .golondrina-parpado { animation: none; } }

@@ -156,7 +156,7 @@ export const GolondrinaPersonalDemo: React.FC = () => {
   return (
     <div id="golondrina-personal-demo" className="scroll-mt-28 mb-12 p-5 sm:p-7 rounded-3xl bg-gradient-to-br from-emerald-950/30 via-slate-900 to-slate-950 border border-emerald-500/30">
       <div className="flex items-center gap-3 mb-5">
-        <GolondrinaLogo className="w-11 h-12 shrink-0" />
+        <GolondrinaLogo className="w-16 h-12 shrink-0" />
         <div>
           <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Golondrina Personal: así de fácil</h3>
           <p className="text-sm text-slate-300">Elegís qué conectar y le decís qué avisarte, escribiendo o hablando.</p>
@@ -259,7 +259,7 @@ export const GolondrinaPersonalDemo: React.FC = () => {
               <div className="mt-3" aria-live="polite">
                 <p className="text-xs sm:text-[11px] font-mono text-slate-400 mb-1.5">ASÍ TE VA A LLEGAR {permisos.whatsapp ? 'POR WHATSAPP' : 'AL CELULAR'}</p>
                 <div className="flex items-start gap-3 p-3 rounded-2xl bg-white/95 text-slate-900 shadow-xl animate-[aparecer_0.4s_ease-out]">
-                  <GolondrinaLogo className="w-8 h-9 shrink-0" />
+                  <GolondrinaLogo className="w-11 h-9 shrink-0" quieta />
                   <span className="min-w-0">
                     <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-500">
                       <span>Golondrina{permisos.whatsapp ? ' · WhatsApp' : ''}</span>

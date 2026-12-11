@@ -372,7 +372,7 @@ export const ProductosPropios: React.FC = () => {
           return (
             <div id="producto-golondrina-automatizacion" className="scroll-mt-28 mb-8 rounded-3xl border border-slate-700 bg-slate-950 overflow-hidden">
               <div className="flex items-center gap-4 px-6 sm:px-8 py-6 border-b border-slate-800">
-                <GolondrinaLogo className="w-16 h-16 sm:w-20 sm:h-20 shrink-0" title="Golondrina" />
+                <GolondrinaLogo className="w-24 h-20 sm:w-32 sm:h-24 shrink-0" title="Golondrina" />
                 <div className="min-w-0">
                   <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">Golondrina</h2>
                   <p className="text-sm sm:text-base text-slate-300">Te avisa a tiempo y hace por vos lo que se repite. Elegí la versión que te sirve.</p>
@@ -513,7 +513,7 @@ export const ProductosPropios: React.FC = () => {
 
         {/* Golondrina Automatización se suma a cualquiera de estos sistemas: el pedido va una sola vez */}
         <div className="mb-12 flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl bg-slate-950 border border-emerald-500/40">
-          <GolondrinaLogo className="w-12 h-12 shrink-0" />
+          <GolondrinaLogo className="w-16 h-12 shrink-0" />
           <p className="flex-1 text-base text-slate-200 leading-snug">Todos estos sistemas pueden llevar <strong className="text-white">Golondrina Automatización</strong>, que aprende cómo trabajás y te sugiere el próximo paso.</p>
           <a
             href={whatsappLink('Hola MSG Soluciones Digitales, quiero sumar Golondrina Automatización a mi sistema. Les cuento: ')}
