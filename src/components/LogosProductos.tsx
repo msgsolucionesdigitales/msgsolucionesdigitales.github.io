@@ -19,7 +19,7 @@ export const TeroLogo: React.FC<Props> = ({ className, title = 'TERO Security' }
 );
 
 // Golondrina: el dibujo de la golondrina robot, separado en capas (cuerpo, cabeza y ala) para poder moverlo.
-// Sola: respira, da saltitos y parpadea. Al hacerle clic: baja el pico, abre el ala y gira sobre sí misma.
+// Sola: respira, da saltitos y parpadea. Al hacerle clic: baja el pico y abre el ala.
 // `quieta` la deja sin movimiento (para lugares muy chicos o donde distrae).
 export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = ({ className, title = 'Golondrina', quieta = false }) => {
   const [accion, setAccion] = React.useState(false);
@@ -28,7 +28,7 @@ export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = ({ classNa
   const actuar = () => {
     if (quieta || accion) return;
     setAccion(true);
-    reloj.current = setTimeout(() => setAccion(false), 3400);
+    reloj.current = setTimeout(() => setAccion(false), 2400);
   };
   return (
     <span
