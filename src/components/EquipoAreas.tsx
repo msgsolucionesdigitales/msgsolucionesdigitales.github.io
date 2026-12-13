@@ -10,7 +10,7 @@ export const EquipoAreas: React.FC = () => (
     {FOUNDERS.map((f) => {
       const contenido = (
         <>
-          <span className="blanco-fijo w-12 h-12 rounded-full bg-gradient-to-br from-cyan-600 to-violet-600 flex items-center justify-center text-sm font-extrabold tracking-wide text-white shrink-0 shadow-sm">
+          <span className="blanco-fijo w-12 h-12 rounded-full bg-gradient-to-br from-cyan-600 to-violet-600 flex items-center justify-center text-sm font-extrabold tracking-wide text-white shrink-0 shadow-sm" style={{ color: '#FFFFFF', backgroundImage: 'linear-gradient(135deg, #2563EB, #7C3AED)' }}>
             {f.name.split(' ').map((p) => p[0]).slice(0, 2).join('')}
           </span>
           <span className="min-w-0 flex-1">
