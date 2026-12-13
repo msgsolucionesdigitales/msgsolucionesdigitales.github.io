@@ -1,8 +1,8 @@
 :HL["/_next/static/chunks/0npygjf66926l.css","style"]
-:HL["/_next/static/chunks/0nq3iusgesbwa.css","style"]
+:HL["/_next/static/chunks/1ucl9a-dbf_kc.css","style"]
 :HL["/_next/static/chunks/02irsb326n-w4.css","style"]
 :HL["/_next/static/media/jetbrains_mono_latin_wght_normal-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/plus_jakarta_sans_latin_wght_normal-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"atajo","t":"d","k":"probar-golondrina","s":["blog","contacto","nosotros","presupuesto","productos","proyectos","servicios","tecnologias"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"Iwny-SUT-l9bNaeFtRAHS","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"taVYpNtt_whTMFcnRCmIt","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
