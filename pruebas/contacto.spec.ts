@@ -47,6 +47,7 @@ test.describe('Formulario de contacto', () => {
 
   test('CT-05 · elegir un tema escribe el mensaje solo, y se puede cambiar', async ({ page }) => {
     const form = page.locator('#consulta-directa');
+    await form.getByRole('button', { name: /Elegir un tema/ }).click();
     await form.getByRole('button', { name: 'Otras consultas' }).click();
     const opcion = form.getByRole('button', { name: /Diagnóstico inicial gratuito/ }).or(form.getByRole('option', { name: /Diagnóstico inicial gratuito/ })).first();
     if (await opcion.isVisible().catch(() => false)) await opcion.click();

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Mail, MessageCircle, Copy, Check, Sparkles, CornerRightDown, Linkedin, Instagram } from 'lucide-react';
+import { Mail, MessageCircle, Copy, Check, Sparkles, CornerRightDown, Linkedin, Instagram, Plus, X } from 'lucide-react';
 import { CONTACT_EMAIL, VENTAS_EMAIL, REDES, whatsappLink, gmailPara, mailtoLink } from '../data/contact';
 import { temas, temaPorId, tomarTemaPendiente, EVENTO_TEMA } from '../consulta';
 import { enfocarPrimero, limpiarNombre, nombreValido, MENSAJE_NOMBRE_INVALIDO, contactoValido, MENSAJE_CONTACTO_INVALIDO } from '../validacion';
@@ -46,29 +46,49 @@ export const ContactSection: React.FC = () => {
     email: '',
     mensaje: '',
   });
-  const [tema, setTema] = useState('');
+  // Temas elegidos (pueden ser varios). El selector de temas, con sus mensajes ya escritos, no se muestra
+  // hasta que la persona lo pide; después puede «Agregar otra consulta» para sumar más temas.
+  const [elegidos, setElegidos] = useState<string[]>([]);
+  const [selectorAbierto, setSelectorAbierto] = useState(false);
   const [grupoAbierto, setGrupoAbierto] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+  const tema = elegidos[0] ?? '';
 
-  // Elegir un tema reescribe el mensaje con el texto de ese tema (después se puede editar).
-  // Si la persona escribe sin elegir tema, lo elegimos solos según lo que escribe
+  // El mensaje que corresponde a los temas elegidos: con uno, el texto de ese tema; con varios, la lista.
+  const mensajeDe = (ids: string[]) => {
+    const ts = ids.map((id) => temaPorId(id)).filter((t): t is NonNullable<typeof t> => !!t);
+    if (ts.length === 0) return '';
+    if (ts.length === 1) return ts[0].mensaje;
+    return `Hola, quiero consultar por varias cosas:\n${ts.map((t) => `• ${t.etiqueta}`).join('\n')}\nLes cuento qué necesito: `;
+  };
+
+  // Si la persona escribe sin elegir tema, lo elegimos solos según lo que escribe.
   const [temaAuto, setTemaAuto] = useState(false);
   const escribirMensaje = (texto: string) => {
     setFormData((f) => ({ ...f, mensaje: texto }));
-    if (tema && !temaAuto) return; // eligió un tema a mano: no lo tocamos
+    if (elegidos.length && !temaAuto) return; // eligió temas a mano: no los tocamos
     const t = texto.toLowerCase();
     const hallado = PALABRAS_TEMA.find(([, palabras]) => palabras.some((p) => contienePalabra(t, p)));
     if (hallado) {
-      setTema(hallado[0]);
+      setElegidos([hallado[0]]);
       setTemaAuto(true);
     }
   };
 
+  // Cambiar los temas reescribe el mensaje solo si la persona no lo había tocado.
+  const ponerTemas = (nuevos: string[]) => {
+    const anteriores = temaAuto ? [] : elegidos;
+    setTemaAuto(false);
+    setElegidos(nuevos);
+    setFormData((f) => (f.mensaje.trim() === '' || f.mensaje === mensajeDe(anteriores) ? { ...f, mensaje: mensajeDe(nuevos) } : f));
+  };
+  const agregarTema = (id: string) => ponerTemas((temaAuto ? [] : elegidos).includes(id) ? elegidos : [...(temaAuto ? [] : elegidos), id]);
+  const quitarTema = (id: string) => ponerTemas(elegidos.filter((x) => x !== id));
+  // Llegar desde un botón «Consultar por…» deja ese único tema, con su mensaje.
   const elegirTema = (id: string) => {
     setTemaAuto(false);
-    setTema(id);
-    const t = temaPorId(id);
-    setFormData((f) => ({ ...f, mensaje: t ? t.mensaje : '' }));
+    setElegidos([id]);
+    setFormData((f) => ({ ...f, mensaje: temaPorId(id)?.mensaje ?? '' }));
   };
 
   // Si se llegó desde un botón "Consultar por…", el tema ya viene elegido.
@@ -83,6 +103,7 @@ export const ContactSection: React.FC = () => {
     return () => window.removeEventListener(EVENTO_TEMA, onTema);
   }, []);
 
+  const etiquetasTemas = elegidos.map((id) => temaPorId(id)?.etiqueta).filter((x): x is string => !!x);
   const grupos = temas().reduce<Record<string, ReturnType<typeof temas>>>((acc, t) => {
     (acc[t.grupo] ||= []).push(t);
     return acc;
@@ -133,7 +154,8 @@ export const ContactSection: React.FC = () => {
     const emailStr = email ? `• *Contacto (e-mail o celular):* ${email}\n` : '';
     const msgStr = formData.mensaje.trim() || DEFAULT_MESSAGE;
     
-    const formattedText = `Hola equipo de MSG Soluciones Digitales,\n\n${nameStr}${emailStr}• *Consulta:* ${msgStr}`;
+    const temasStr = etiquetasTemas.length ? `• *Tema${etiquetasTemas.length > 1 ? 's' : ''}:* ${etiquetasTemas.join(', ')}\n` : '';
+    const formattedText = `Hola equipo de MSG Soluciones Digitales,\n\n${nameStr}${emailStr}${temasStr}• *Consulta:* ${msgStr}`;
     const waUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(formattedText)}`;
     window.open(waUrl, '_blank');
   };
@@ -145,9 +167,9 @@ export const ContactSection: React.FC = () => {
     const messageText = formData.mensaje.trim() || DEFAULT_MESSAGE;
 
     // Solo se incluyen los datos que la persona completó.
-    const etiquetaTema = temaPorId(tema)?.etiqueta;
+    const etiquetaTema = etiquetasTemas.length > 1 ? `${etiquetasTemas.length} temas` : etiquetasTemas[0];
     const subject = `${etiquetaTema ? `Consulta: ${etiquetaTema}` : 'Consulta desde la web'}${nombre ? ` - ${nombre}` : ''} - MSG Soluciones Digitales`;
-    const datos = [nombre && `Nombre / Empresa: ${nombre}`, email && `Contacto (e-mail o celular): ${email}`].filter(Boolean).join('\n');
+    const datos = [nombre && `Nombre / Empresa: ${nombre}`, email && `Contacto (e-mail o celular): ${email}`, etiquetasTemas.length > 0 && `Tema${etiquetasTemas.length > 1 ? 's' : ''}: ${etiquetasTemas.join(', ')}`].filter(Boolean).join('\n');
     const bodyText = `Hola equipo de MSG Soluciones Digitales,\n\n${datos ? `${datos}\n\n` : ''}${messageText}`;
 
     window.open(mailtoLink(CONTACT_EMAIL, subject, bodyText), '_blank', 'noopener');
@@ -202,7 +224,7 @@ export const ContactSection: React.FC = () => {
           {/* Derecha: el formulario */}
           <div id="consulta-directa" className="p-5 sm:p-7 rounded-3xl bg-slate-950 border border-slate-700 scroll-mt-24 sm:scroll-mt-28">
             <h2 className="text-lg font-bold text-white">O dejanos tu consulta</h2>
-            <p className="text-sm text-slate-400 mb-4">Elegí el tema y el mensaje se escribe solo. Después lo cambiás como quieras.</p>
+            <p className="text-sm text-slate-400 mb-4">Escribí tu mensaje o, si preferís, elegí un tema y el mensaje se escribe solo.</p>
 
           {/* method="post" + noValidate: el envío es sólo por JS (validar() en cada botón). Con GET,
               si el JS fallara, nombre, e-mail y mensaje quedarían en la URL, el historial y los logs. */}
@@ -263,45 +285,63 @@ export const ContactSection: React.FC = () => {
               </label>
               {/* Elegir el motivo con botones (más rápido que un desplegable largo): primero el tipo y después el tema. */}
               <div id="contacto-tema" role="group" aria-label="Motivo de la consulta" className="space-y-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {Object.keys(grupos).map((g) => {
-                    // Solo queda marcado un grupo: el que tenés abierto o, si no hay ninguno abierto, el del tema elegido.
-                    const activo = grupoAbierto ? grupoAbierto === g : temaPorId(tema)?.grupo === g;
-                    return (
-                      <button
-                        key={g}
-                        type="button"
-                        onClick={() => setGrupoAbierto((v) => (v === g ? null : g))}
-                        aria-expanded={grupoAbierto === g}
-                        className={`px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition-colors ${activo ? 'bg-cyan-400 text-slate-950 border-cyan-400' : 'bg-slate-950/80 border-slate-700 text-slate-200 hover:border-cyan-500/60'}`}
-                      >
-                        {g === 'Otros' ? 'Otras consultas' : g}
-                      </button>
-                    );
-                  })}
-                </div>
-                {grupoAbierto && (
-                  <div className="flex flex-wrap gap-1.5 p-2 rounded-xl bg-slate-950/60 border border-slate-800">
-                    {grupos[grupoAbierto].map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => {
-                          elegirTema(t.id);
-                          setGrupoAbierto(null);
-                        }}
-                        className={`px-2.5 py-1 rounded-lg border text-xs cursor-pointer transition-colors ${tema === t.id ? 'bg-cyan-400/15 border-cyan-400 text-cyan-200' : 'border-slate-700 text-slate-300 hover:border-cyan-500/60 hover:text-white'}`}
-                      >
-                        {t.etiqueta}
-                      </button>
+                {/* Temas ya elegidos: cada uno se puede quitar */}
+                {elegidos.length > 0 && (
+                  <ul className="flex flex-wrap gap-1.5" aria-label="Temas elegidos">
+                    {elegidos.map((id) => (
+                      <li key={id} className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-lg border border-cyan-400 bg-cyan-400/15 text-xs font-semibold text-cyan-200">
+                        {temaPorId(id)?.etiqueta}
+                        <button type="button" onClick={() => quitarTema(id)} aria-label={`Quitar ${temaPorId(id)?.etiqueta}`} className="p-0.5 rounded hover:bg-cyan-400/20 cursor-pointer">
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 )}
-                {tema && !grupoAbierto && (
-                  <p className="text-xs text-slate-400">
-                    Elegiste: <b className="text-cyan-200">{temaPorId(tema)?.etiqueta}</b>{' '}
-                    <button type="button" onClick={() => setGrupoAbierto(temaPorId(tema)?.grupo ?? null)} className="ml-1 underline underline-offset-2 hover:text-white cursor-pointer">cambiar</button>
-                  </p>
+                {/* El selector no aparece hasta que se pide */}
+                {!selectorAbierto ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelectorAbierto(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-700 bg-slate-950/80 text-xs font-semibold text-slate-200 hover:border-cyan-500/60 cursor-pointer transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> {elegidos.length > 0 && !temaAuto ? 'Agregar otra consulta' : 'Elegir un tema (mensaje ya escrito)'}
+                  </button>
+                ) : (
+                  <div className="space-y-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {Object.keys(grupos).map((g) => (
+                        <button
+                          key={g}
+                          type="button"
+                          onClick={() => setGrupoAbierto((v) => (v === g ? null : g))}
+                          aria-expanded={grupoAbierto === g}
+                          className={`px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition-colors ${grupoAbierto === g ? 'bg-cyan-400 text-slate-950 border-cyan-400' : 'bg-slate-950/80 border-slate-700 text-slate-200 hover:border-cyan-500/60'}`}
+                        >
+                          {g === 'Otros' ? 'Otras consultas' : g}
+                        </button>
+                      ))}
+                      <button type="button" onClick={() => { setSelectorAbierto(false); setGrupoAbierto(null); }} className="ml-auto text-xs text-slate-400 underline underline-offset-2 hover:text-white cursor-pointer">Cerrar</button>
+                    </div>
+                    {grupoAbierto && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {grupos[grupoAbierto].map((t) => (
+                          <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => {
+                              agregarTema(t.id);
+                              setGrupoAbierto(null);
+                              setSelectorAbierto(false);
+                            }}
+                            className={`px-2.5 py-1 rounded-lg border text-xs cursor-pointer transition-colors ${elegidos.includes(t.id) ? 'bg-cyan-400/15 border-cyan-400 text-cyan-200' : 'border-slate-700 text-slate-300 hover:border-cyan-500/60 hover:text-white'}`}
+                          >
+                            {t.etiqueta}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
             </div>
