@@ -349,32 +349,34 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-1.5 max-[349px]:gap-1 lg:hidden shrink-0">
+          <div className="flex items-center gap-1 lg:hidden shrink-0">
+            {/* Tema claro u oscuro, a la vista */}
+            <BotonTema className="inline-flex items-center justify-center w-7 h-7 mt-1.5 rounded-lg border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white cursor-pointer shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5" />
             <a
               href={COLABORAR_FORM}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1 h-8 mt-1.5 px-2.5 max-[349px]:px-1.5 text-[11px] max-[349px]:text-[9px] leading-none font-bold border rounded-lg whitespace-nowrap shrink-0 text-emerald-300 border-emerald-400/60"
+              className="inline-flex items-center justify-center gap-1 h-7 mt-1.5 px-1.5 text-[9.5px] max-[349px]:text-[8.5px] leading-[1.05] text-center font-bold border rounded-lg shrink-0 text-emerald-300 border-emerald-400/60"
             >
               <Users className="w-3 h-3 shrink-0" aria-hidden="true" />
-              Sumate a colaborar
+              <span>Sumate a<br />colaborar</span>
             </a>
             <a
               href={whatsappWebLink(MENSAJE_DIAGNOSTICO)}
               onClick={(e) => { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); }}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-8 mt-1.5 px-2 max-[349px]:px-1.5 text-[10px] max-[349px]:text-[9px] leading-[1.05] text-center font-bold border rounded-lg shrink-0 text-slate-950 bg-amber-400 hover:bg-amber-300 border-amber-400"
+              className="inline-flex items-center justify-center h-7 mt-1.5 px-1.5 text-[9.5px] max-[349px]:text-[8.5px] leading-[1.05] text-center font-bold border rounded-lg shrink-0 text-slate-950 bg-amber-400 hover:bg-amber-300 border-amber-400"
             >
               Diagnóstico<br />inicial gratuito
             </a>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(EVENTO_SECCIONES))}
-              className="p-2 max-[349px]:p-1 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none cursor-pointer"
+              className="p-1 mt-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none cursor-pointer"
               aria-label="Abrir menú de navegación"
             >
-              <Menu className="w-6 h-6" />
+              <Menu className="w-5 h-5" />
             </button>
           </div>
         </div>
