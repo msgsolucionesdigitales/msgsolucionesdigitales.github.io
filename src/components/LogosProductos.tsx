@@ -18,16 +18,33 @@ export const TeroLogo: React.FC<Props> = ({ className, title = 'TERO Security' }
   </svg>
 );
 
-// Golondrina: el dibujo de la golondrina robot, separado en capas (cuerpo, cabeza y ala) para poder moverlo.
-// Sola: respira, da saltitos y parpadea. Al hacerle clic: baja el pico y abre el ala.
-// Arrastrándola (mouse o dedo) se la gira: de costado sigue al puntero y al soltarla queda mirando
-// para el lado más cercano; hacia arriba o abajo se inclina y vuelve sola.
-// `quieta` la deja sin movimiento (para lugares muy chicos o donde distrae).
-export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = ({ className, title = 'Golondrina', quieta = false }) => {
+// Las aves de los productos (Golondrina y CHAJÁ): cada dibujo está separado en capas (cuerpo, cabeza y ala)
+// para poder moverlo. Solas: respiran, dan saltitos y parpadean. Con un clic: bajan el pico y abren el ala.
+// Arrastrándolas (mouse o dedo) se las gira: de costado siguen al puntero y al soltarlas quedan mirando
+// para el lado más cercano; hacia arriba o abajo se inclinan y vuelven solas.
+// `quieta` las deja sin movimiento (para lugares muy chicos o donde distrae).
+type DatosAve = {
+  archivo: string;          // prefijo de las capas en /public: <archivo>-cuerpo.webp, -cabeza.webp, -ala.webp
+  ancho: number; alto: number;
+  nombre: string;
+  // posiciones dentro del dibujo, en porcentaje: ejes de giro de la cabeza y del ala, y el párpado
+  estilo: React.CSSProperties;
+};
+const GOLONDRINA: DatosAve = { archivo: 'golondrina', ancho: 560, alto: 425, nombre: 'Golondrina', estilo: {} };
+const CHAJA: DatosAve = {
+  archivo: 'chaja', ancho: 520, alto: 622, nombre: 'CHAJÁ',
+  estilo: {
+    '--ave-ancho': '84%', '--ave-proporcion': '520 / 622', '--ave-cabeza': '20.6% 18.4%', '--ave-ala': '20% 40.9%',
+    '--ave-ojo-x': '22.2%', '--ave-ojo-y': '9.9%', '--ave-ojo-ancho': '5.6%', '--ave-ojo-alto': '3.1%',
+    '--ave-ojo-margen': '-1.85% 0 0 -2.8%', '--ave-ojo-color': '#dc3a44',
+  } as React.CSSProperties,
+};
+
+const Ave: React.FC<Props & { quieta?: boolean; ave: DatosAve }> = ({ className, title, quieta = false, ave }) => {
   const [accion, setAccion] = React.useState(false);
   const reloj = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const giro = React.useRef<HTMLSpanElement>(null);
-  // base: hacia dónde quedó mirando (múltiplos de 180°); arrastre: el gesto en curso
+  // base: hacia dónde quedó mirando (múltiplos de 180°); el resto es el gesto en curso
   const estado = React.useRef({ base: 0, x: 0, y: 0, activo: false, movio: false });
   React.useEffect(() => () => { if (reloj.current) clearTimeout(reloj.current); }, []);
 
@@ -71,8 +88,9 @@ export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = ({ classNa
   return (
     <span
       className={`golondrina ${quieta ? 'golondrina-quieta' : ''} ${accion ? 'golondrina-accion' : ''} ${className ?? ''}`}
+      style={ave.estilo}
       role="img"
-      aria-label={title}
+      aria-label={title ?? ave.nombre}
       title={quieta ? undefined : 'Tocala para que se mueva o arrastrala para girarla'}
       onClick={actuar}
       onPointerDown={empezar}
@@ -83,10 +101,10 @@ export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = ({ classNa
       <span className="golondrina-giro" ref={giro}>
         <span className="golondrina-ave">
           {/* eslint-disable @next/next/no-img-element */}
-          <img src="/golondrina-cuerpo.webp" alt="" width={560} height={425} draggable={false} />
-          <span className="golondrina-capa golondrina-ala"><img src="/golondrina-ala.webp" alt="" draggable={false} /></span>
+          <img src={`/${ave.archivo}-cuerpo.webp`} alt="" width={ave.ancho} height={ave.alto} draggable={false} />
+          <span className="golondrina-capa golondrina-ala"><img src={`/${ave.archivo}-ala.webp`} alt="" draggable={false} /></span>
           <span className="golondrina-capa golondrina-cabeza">
-            <img src="/golondrina-cabeza.webp" alt="" draggable={false} />
+            <img src={`/${ave.archivo}-cabeza.webp`} alt="" draggable={false} />
             <i className="golondrina-parpado" aria-hidden="true" />
           </span>
           {/* eslint-enable @next/next/no-img-element */}
@@ -95,3 +113,7 @@ export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = ({ classNa
     </span>
   );
 };
+
+export const GolondrinaLogo: React.FC<Props & { quieta?: boolean }> = (p) => <Ave {...p} ave={GOLONDRINA} />;
+// CHAJÁ: el dibujo del chajá robot, con los mismos movimientos que Golondrina.
+export const ChajaLogo: React.FC<Props & { quieta?: boolean }> = (p) => <Ave {...p} ave={CHAJA} />;

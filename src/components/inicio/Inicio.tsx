@@ -11,7 +11,7 @@ import {
   ArrowRight, BookOpen, Target, Globe, Globe2, Palette, ShoppingCart, Megaphone, Compass, Search, Eye, MapPin, Package, KeyRound, CreditCard, Smile, Headset, Unlock, Smartphone, Contact, ExternalLink, Flag, Instagram, Linkedin, Workflow, Bot, ShieldCheck, Code2, Cpu, MessageCircle, Mail, Layers, Lock, Boxes, FolderKanban, Calculator, ChevronRight, Camera,
   MessageSquare, Users, Play,
 } from 'lucide-react';
-import { GolondrinaLogo } from '../LogosProductos';
+import { ChajaLogo, GolondrinaLogo } from '../LogosProductos';
 import { TecnorosLogo } from '../TecnorosLogo';
 import { EquipoAreas } from '../EquipoAreas';
 import { irA, navegar } from '../../rutas';
@@ -198,7 +198,7 @@ export const PorQueElegirnos: React.FC = () => (
 const PRODUCTOS_CORTOS: { logo: React.ElementType; nombre: string; linea: string; boton: string; ir: string; equipo?: Equipo3D; estado: string; acento: string }[] = [
   { logo: GolondrinaLogo, nombre: 'Golondrina Automatización', linea: 'Vigila tus máquinas y te avisa por WhatsApp si algo falla. Lo resolvés con 1 clic. También instalamos los sensores.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'golondrina', estado: 'Disponible', acento: 'text-emerald-300' },
   { logo: GolondrinaLogo, nombre: 'Golondrina Personal', linea: 'Le escribís qué avisarte. Conectás tus apps sin aprender nada.', boton: 'Probar la demo', ir: 'golondrina-personal-demo', estado: 'Disponible', acento: 'text-emerald-300' },
-  { logo: Cpu, nombre: 'CHAJÁ', linea: 'Protege tus sistemas y automatiza tus procesos. Un equipo chiquito que te avisa si algo cambia.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'colibri', estado: 'A demanda', acento: 'text-cyan-300' },
+  { logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Protege tus sistemas y automatiza tus procesos. Un equipo chiquito que te avisa si algo cambia.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'colibri', estado: 'A demanda', acento: 'text-cyan-300' },
 ];
 
 export const ProductosInicio: React.FC = () => (

@@ -31,7 +31,7 @@ import {
 } from 'lucide-react';
 import { GolondrinaAplicacionesShowcase } from './systems/GolondrinaAplicacionesShowcase';
 import { whatsappLink } from '../data/contact';
-import { GolondrinaLogo } from './LogosProductos';
+import { ChajaLogo, GolondrinaLogo } from './LogosProductos';
 import { GolondrinaPersonalDemo } from './systems/GolondrinaPersonalDemo';
 import { PlegableMovil } from './PlegableMovil';
 import { CalendarCheck as IconoCanchas, DoorOpen as IconoCatalogo, ShoppingCart as IconoPos, Store as IconoGestion } from 'lucide-react';
@@ -107,7 +107,7 @@ export const PRODUCTOS: ProductoPropio[] = [
   },
   {
     id: 'colibri-micro-hub',
-    icon: Cpu,
+    icon: ChajaLogo,
     title: 'CHAJÁ • Protege tus sistemas y automatiza tus procesos',
     queEs: 'Un equipo chiquito que se instala en tu planta, galpón o comercio.',
     queHace: 'Cuida tu red y tus equipos, y te notifica cuando algo cambia por correo o por WhatsApp.',
@@ -406,7 +406,7 @@ export const ProductosPropios: React.FC = () => {
             return (
               <li key={prod.id} id={`producto-${prod.id}`} className="scroll-mt-28 flex flex-col sm:flex-row sm:items-center gap-4 p-6 sm:px-8">
                 <span className="hidden sm:block w-8 font-mono text-sm text-slate-500">{String(n + 1).padStart(2, '0')}</span>
-                <span className="w-12 h-12 rounded-xl border border-slate-700 bg-slate-900 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-6 h-6" /></span>
+                <span className="w-20 h-20 rounded-2xl border border-slate-700 bg-slate-900 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-[4.5rem] h-[4.5rem]" /></span>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-lg font-bold text-white leading-snug">{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
                   <p className="mt-0.5 text-[15px] text-slate-300 leading-snug">{prod.queEs} {prod.queHace}</p>

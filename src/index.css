@@ -502,13 +502,13 @@
 .golondrina:active { cursor: grabbing; }
 button .golondrina, a .golondrina { cursor: inherit; }
 /* la capa que gira cuando la arrastran; adentro sigue el movimiento propio */
-.golondrina-giro { display: block; width: 100%; transform-style: preserve-3d; will-change: transform; }
-.golondrina-ave { position: relative; display: block; width: 100%; aspect-ratio: 560 / 425; transform-origin: 38% 82%; animation: golondrina-vive 6s ease-in-out infinite; filter: drop-shadow(0 0 1.5px rgba(226, 232, 240, 0.55)); }
+.golondrina-giro { display: block; width: var(--ave-ancho, 100%); flex-shrink: 0; transform-style: preserve-3d; will-change: transform; }
+.golondrina-ave { position: relative; display: block; width: 100%; aspect-ratio: var(--ave-proporcion, 560 / 425); transform-origin: 38% 82%; animation: golondrina-vive 6s ease-in-out infinite; filter: drop-shadow(0 0 1.5px rgba(226, 232, 240, 0.55)); }
 .golondrina-ave img { display: block; width: 100%; height: 100%; user-select: none; }
 .golondrina-capa { position: absolute; inset: 0; display: block; }
-.golondrina-cabeza { transform-origin: 27.8% 19.8%; }
-.golondrina-ala { transform-origin: 27.2% 31.4%; }
-.golondrina-parpado { position: absolute; left: 20.04%; top: 11.58%; width: 5.8%; height: 6.6%; margin: -3.3% 0 0 -2.9%; border-radius: 50%; background: #0a3d52; box-shadow: 0 0 0 1px #000; transform: scaleY(0); animation: golondrina-parpadea 4.6s linear infinite; }
+.golondrina-cabeza { transform-origin: var(--ave-cabeza, 27.8% 19.8%); }
+.golondrina-ala { transform-origin: var(--ave-ala, 27.2% 31.4%); }
+.golondrina-parpado { position: absolute; left: var(--ave-ojo-x, 20.04%); top: var(--ave-ojo-y, 11.58%); width: var(--ave-ojo-ancho, 5.8%); height: var(--ave-ojo-alto, 6.6%); margin: var(--ave-ojo-margen, -3.3% 0 0 -2.9%); border-radius: 50%; background: var(--ave-ojo-color, #0a3d52); box-shadow: 0 0 0 1px #000; transform: scaleY(0); animation: golondrina-parpadea 4.6s linear infinite; }
 /* sola: respira, se inclina y da dos saltitos */
 @keyframes golondrina-vive {
   0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -547,3 +547,24 @@ button .golondrina, a .golondrina { cursor: inherit; }
 .golondrina-quieta { cursor: inherit; }
 .golondrina-quieta .golondrina-ave, .golondrina-quieta .golondrina-parpado { animation: none; }
 @media (prefers-reduced-motion: reduce) { .golondrina-ave, .golondrina-parpado, .golondrina-accion .golondrina-cabeza, .golondrina-accion .golondrina-ala { animation: none !important; } }
+
+/* ── Marcio (el robot asistente, en capas) ─────────────────────────────── */
+.marcio { display: inline-block; position: relative; }
+.marcio-cuerpo { position: relative; display: block; height: 100%; aspect-ratio: 500 / 602; margin: 0 auto; animation: marcio-rebote 2.2s ease-in-out infinite; }
+.marcio-cuerpo img { display: block; width: 100%; height: 100%; user-select: none; }
+.marcio-base { position: relative; z-index: 1; }
+.marcio-capa { position: absolute; inset: 0; display: block; }
+.marcio-cabeza { z-index: 2; transform-origin: 50% 28.6%; animation: marcio-cabeza 3.6s ease-in-out infinite; }
+.marcio-brazo-der { transform-origin: 69.2% 35.3%; animation: marcio-brazo 3s ease-in-out infinite reverse; }
+.marcio-brazo-izq { transform-origin: 30.8% 35.3%; animation: marcio-brazo 3s ease-in-out infinite; }
+.marcio-saluda .marcio-brazo-der { animation: marcio-saludo 1.6s ease-in-out infinite; }
+.marcio-ojo { position: absolute; top: 17%; width: 7%; aspect-ratio: 1; margin: -3.5% 0 0 -3.5%; border-radius: 50%; background: #b7c4cb; box-shadow: 0 0 0 1px #000; transform: scaleY(0); animation: marcio-parpadeo 4.5s linear infinite; }
+.marcio-ojo-izq { left: 43.5%; }
+.marcio-ojo-der { left: 56.5%; animation-name: marcio-guino; animation-duration: 6s; }
+@keyframes marcio-rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.8%); } }
+@keyframes marcio-cabeza { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes marcio-brazo { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
+@keyframes marcio-saludo { 0%, 100% { transform: rotate(-150deg); } 25% { transform: rotate(-118deg); } 50% { transform: rotate(-146deg); } 75% { transform: rotate(-118deg); } }
+@keyframes marcio-parpadeo { 0%, 91%, 97%, 100% { transform: scaleY(0); } 94% { transform: scaleY(1); } }
+@keyframes marcio-guino { 0%, 60%, 72%, 100% { transform: scaleY(0); } 66% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .marcio-cuerpo, .marcio-cabeza, .marcio-brazo-izq, .marcio-brazo-der, .marcio-ojo { animation: none !important; } .marcio-saluda .marcio-brazo-der { transform: rotate(-135deg); } }
