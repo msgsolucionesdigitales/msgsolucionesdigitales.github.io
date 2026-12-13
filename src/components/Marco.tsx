@@ -12,6 +12,7 @@ import { Asistente } from './Asistente';
 import { VentanaServicio } from '../asistentes/VentanaServicio';
 import { Arrepentimiento } from './Arrepentimiento';
 import { PanelContacto } from './PanelContacto';
+import { FormularioRobotica } from './FormularioRobotica';
 import { useAparecer } from './inicio/useAparecer';
 import { EfectosScroll } from './EfectosScroll';
 import { avisarCambioDeRuta, registrarRouter, useRuta } from '../rutas';
@@ -51,6 +52,7 @@ export const Marco: React.FC<{ children: React.ReactNode }> = ({ children }) => 
       {/* Botón de arrepentimiento / baja (se abre con #arrepentimiento o #baja) */}
       <Arrepentimiento />
       <PanelContacto />
+      <FormularioRobotica />
     </div>
   );
 };

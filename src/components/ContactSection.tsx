@@ -1,17 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { 
-  Mail, 
-  MessageCircle, 
-  Send, 
-  Copy, 
-  Check, 
-  Sparkles,
-  CornerRightDown,
-  Linkedin,
-  Instagram
-} from 'lucide-react';
+import { Mail, MessageCircle, Copy, Check, Sparkles, CornerRightDown, Linkedin, Instagram } from 'lucide-react';
 import { CONTACT_EMAIL, VENTAS_EMAIL, REDES, whatsappLink, gmailPara, mailtoLink } from '../data/contact';
 import { temas, temaPorId, tomarTemaPendiente, EVENTO_TEMA } from '../consulta';
 import { enfocarPrimero, limpiarNombre, nombreValido, MENSAJE_NOMBRE_INVALIDO, contactoValido, MENSAJE_CONTACTO_INVALIDO } from '../validacion';
@@ -346,20 +336,20 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSendFormWhatsApp}
-                  className="px-5 py-3 rounded-xl border border-white/40 hover:border-accion-400 text-white font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="px-5 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                   title="Abre WhatsApp con tu nombre, e-mail y consulta pre-cargados"
                 >
-                  <MessageCircle className="w-4 h-4 fill-emerald-400/20" />
+                  <MessageCircle className="w-4 h-4 fill-current" />
                   <span>Enviar por WhatsApp</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleSendFormEmail}
-                  className="px-6 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="px-5 py-3 rounded-xl border border-slate-700 hover:border-cyan-400 hover:bg-slate-800/50 text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                   title="Abre Gmail con tu nombre, e-mail y consulta pre-cargados"
                 >
-                  <Send className="w-4 h-4 fill-slate-950" />
+                  <Mail className="w-4 h-4" />
                   <span>Enviar por e-mail</span>
                 </button>
               </div>

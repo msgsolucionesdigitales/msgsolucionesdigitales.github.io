@@ -423,6 +423,17 @@ export const Asistente: React.FC = () => {
   // Vuelve cuando ella abre el asistente, y desde ahí se queda en la web aunque después cierre el chat.
   // Si la persona lo cierra con la X, se va hasta que recargue o cambie de página: después vuelve.
   const [marcioOculto, setMarcioOculto] = useState(false);
+  // Un toque en Marcio: se va y vuelve a los 2 segundos. `llegadas` cuenta cada vez que llega a su lugar
+  // (al entrar y al volver), para que repita las dos patadas.
+  const [escondido, setEscondido] = useState(false);
+  const [llegadas, setLlegadas] = useState(0);
+  const relojEscondido = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (relojEscondido.current) clearTimeout(relojEscondido.current); }, []);
+  const esconderYVolver = () => {
+    if (relojEscondido.current) clearTimeout(relojEscondido.current);
+    setEscondido(true);
+    relojEscondido.current = setTimeout(() => { setEscondido(false); setLlegadas((n) => n + 1); }, 2000);
+  };
   useEffect(() => { try { sessionStorage.removeItem('marcio_oculto'); } catch { /* sin almacenamiento */ } }, []);
   // Marcio (el asistente general) abre su propio chat, como siempre. Los asistentes de cada sección
   // se abren desde la lista de secciones (doble clic) o tocándolos en el inicio.
@@ -591,10 +602,11 @@ export const Asistente: React.FC = () => {
   useEffect(() => () => { if (ventana && !ventana.closed) ventana.close(); }, [ventana]);
 
   // Marcio se puede arrastrar (mouse o dedo), tanto el del costado como el que sale del chat.
-  // Un click (o toque) en Marcio abre el asistente; si lo mantenés apretado y lo arrastrás, se mueve.
+  // Un click (o toque) en Marcio lo hace irse y volver a los 2 segundos; si lo mantenés apretado y lo arrastrás, se mueve.
+  // El chat se abre desde «Abrir chat» en su globo o desde el botón de MSG.
   // Si lo llevan dando una vuelta entera, pide que lo suelten.
   const lateral = useArrastre({
-    alTocar: abrirChat,
+    alTocar: esconderYVolver,
     alAgarrar: () => { setMareado(false); registrarJuego(); },
     alChocar: chocar,
     alDarVuelta: () => setMareado(true),
@@ -1056,8 +1068,8 @@ export const Asistente: React.FC = () => {
           className={`fixed z-[70] flex items-end gap-2 pointer-events-none ${globoALaDerecha ? 'flex-row-reverse' : ''} ${
             lateral.retornando ? 'transition-all duration-700 ease-out' : ''
           } ${
-            pos ? '' : `right-1 sm:right-3 bottom-28 sm:bottom-32 transition-transform duration-700 ease-out motion-reduce:transition-none ${marcioVisible ? 'translate-x-0' : 'translate-x-[110%]'}`
-          }`}
+            pos ? '' : `right-1 sm:right-3 bottom-28 sm:bottom-32 transition-transform duration-700 ease-out motion-reduce:transition-none ${marcioVisible && !escondido ? 'translate-x-0' : 'translate-x-[110%]'}`
+          } ${escondido && pos ? 'invisible' : ''}`}
           style={pos ? { left: pos.x, top: pos.y } : undefined}
           aria-hidden={!marcioVisible}
         >
@@ -1086,7 +1098,7 @@ export const Asistente: React.FC = () => {
           <button
             type="button"
             {...lateral.handlers}
-            aria-label="Asistente de MSG Soluciones Digitales. Tocalo para abrir el chat o arrastralo"
+            aria-label="Marcio, el asistente de MSG Soluciones Digitales. Tocalo para que se esconda y vuelva, o arrastralo"
             className="relative px-1 cursor-grab active:cursor-grabbing select-none touch-none pointer-events-auto"
           >
             {(oing || lateral.afuera || (lateral.agarrado && !(cansado && trasOing))) && (
@@ -1121,7 +1133,7 @@ export const Asistente: React.FC = () => {
                 className="block motion-reduce:!animate-none"
                 style={truco.nombre ? { animation: `${truco.nombre} 0.9s ease-in-out` } : undefined}
               >
-                <Marcianito className="w-[5.5rem] h-[6.6rem] sm:w-28 sm:h-[8.4rem]" />
+                <Marcianito key={`${marcioVisible}-${llegadas}`} className="w-[5.5rem] h-[6.6rem] sm:w-28 sm:h-[8.4rem]" />
               </span>
               </span>
             </span>

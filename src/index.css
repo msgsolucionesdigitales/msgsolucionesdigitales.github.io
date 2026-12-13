@@ -513,10 +513,10 @@ button .golondrina, a .golondrina { cursor: inherit; }
 /* en reposo el cuerpo no sube ni baja: solo mueve apenas la cabeza cada tanto */
 @keyframes golondrina-mira { 0%, 58%, 80%, 100% { transform: rotate(0deg); } 64%, 74% { transform: rotate(-6deg); } }
 .golondrina-ala { transform-origin: var(--ave-ala, 27.2% 31.4%); }
-.golondrina-parpado { position: absolute; left: var(--ave-ojo-x, 20.04%); top: var(--ave-ojo-y, 11.58%); width: var(--ave-ojo-ancho, 5.8%); height: var(--ave-ojo-alto, 6.6%); margin: var(--ave-ojo-margen, -3.3% 0 0 -2.9%); border-radius: 50%; background: var(--ave-ojo-color, #0a3d52); box-shadow: 0 0 0 1px #000; transform: scaleY(0); animation: golondrina-parpadea 4.6s linear infinite; }
+.golondrina-parpado { position: absolute; left: var(--ave-ojo-x, 20.04%); top: var(--ave-ojo-y, 11.58%); width: var(--ave-ojo-ancho, 5.8%); height: var(--ave-ojo-alto, 6.6%); margin: var(--ave-ojo-margen, -3.3% 0 0 -2.9%); border-radius: 50%; background: var(--ave-ojo-color, #0a3d52); box-shadow: 0 0 0 1px #000; transform: scaleY(0); animation: golondrina-parpadea 3.5s ease-in-out infinite; }
 @keyframes golondrina-parpadea {
-  0%, 44%, 50%, 90%, 100% { transform: scaleY(0); }
-  47%, 93%, 96% { transform: scaleY(1); }
+  0%, 78%, 100% { transform: scaleY(0); }
+  82%, 94% { transform: scaleY(1); }
 }
 /* al hacerle clic: baja el pico dos veces y abre y bate el ala (se queda en su lugar) */
 .golondrina-accion .golondrina-cabeza { animation: golondrina-pico 2.4s ease-in-out 1; }
@@ -551,8 +551,8 @@ button .golondrina, a .golondrina { cursor: inherit; }
 .marcio-antena { transform-origin: 49.8% 11.6%; animation: marcio-antena 1.4s ease-in-out infinite; }
 .marcio-brazo-izq { transform-origin: 30.8% 35.3%; animation: marcio-brazo-izq 2.4s ease-in-out infinite; }
 .marcio-brazo-der { transform-origin: 69.2% 35.3%; animation: marcio-brazo-der 2.4s ease-in-out infinite; }
-.marcio-pierna-izq { transform-origin: 43% 65.6%; animation: marcio-patada-izq 4.8s ease-in-out 1; }
-.marcio-pierna-der { transform-origin: 57.2% 65.6%; animation: marcio-patada-der 4.8s ease-in-out 1; }
+.marcio-pierna-izq { transform-origin: 43% 65.6%; animation: marcio-patada-izq 4.8s ease-in-out 0.8s 1; }
+.marcio-pierna-der { transform-origin: 57.2% 65.6%; animation: marcio-patada-der 4.8s ease-in-out 0.8s 1; }
 @keyframes marcio-cabeza { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
 @keyframes marcio-antena { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 @keyframes marcio-brazo-izq { 0%, 100% { transform: rotate(1deg); } 50% { transform: rotate(9deg); } }

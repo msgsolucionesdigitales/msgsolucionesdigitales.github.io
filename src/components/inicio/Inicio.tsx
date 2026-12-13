@@ -12,6 +12,7 @@ import {
   MessageSquare, Users, Play,
 } from 'lucide-react';
 import { ChajaLogo, GolondrinaLogo } from '../LogosProductos';
+import { abrirFormularioRobotica } from '../FormularioRobotica';
 import { TecnorosLogo } from '../TecnorosLogo';
 import { EquipoAreas } from '../EquipoAreas';
 import { irA, navegar } from '../../rutas';
@@ -353,14 +354,13 @@ export const RoboticaCorta: React.FC = () => (
             <p className="mt-2 mb-4 text-[15px] text-slate-300 leading-relaxed">
               Diseñamos el software de tu sistema. Y si vemos que es viable, también desarrollamos el hardware.
             </p>
-            <a
-              href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por un proyecto de robótica: ')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-auto self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-400 hover:bg-violet-300 text-slate-950 text-sm font-bold"
+            <button
+              type="button"
+              onClick={abrirFormularioRobotica}
+              className="mt-auto self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-400 hover:bg-violet-300 text-slate-950 text-sm font-bold cursor-pointer"
             >
               Consultar por un proyecto de robótica <ArrowRight className="w-4 h-4" />
-            </a>
+            </button>
           </div>
         </div>
       </div>
