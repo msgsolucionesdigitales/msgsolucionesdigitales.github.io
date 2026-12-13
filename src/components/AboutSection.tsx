@@ -34,7 +34,23 @@ const METRICAS: Metrica[] = [
   { hasta: 0, desde: 90, escribir: (n) => `$${n ? `${n}.000` : '0'}`, dato: 'el diagnóstico inicial', detalle: 'Primero entendemos tu problema. Sin costo.', accion: 'Ver detalles', ir: () => irA('servicio-analisis-qa', true) },
 ];
 
-/** Tarjeta de una métrica: cuenta una vez al entrar en pantalla y después queda fija. */
+// Las métricas cuentan una sola vez: la primera vez que la persona llega a verlas. Después quedan fijas,
+// aunque suba, baje, cambie de página y vuelva (se recuerda mientras dure la visita al sitio).
+const CLAVE_METRICAS = 'msg-metricas-vistas';
+const yaContadas = new Set<string>();
+const yaConto = (dato: string) => {
+  if (yaContadas.has(dato)) return true;
+  try { return (sessionStorage.getItem(CLAVE_METRICAS) ?? '').split('|').includes(dato); } catch { return false; }
+};
+const anotarConteo = (dato: string) => {
+  yaContadas.add(dato);
+  try {
+    const antes = (sessionStorage.getItem(CLAVE_METRICAS) ?? '').split('|').filter(Boolean);
+    sessionStorage.setItem(CLAVE_METRICAS, [...new Set([...antes, ...yaContadas])].join('|'));
+  } catch { /* sin almacenamiento: vale por esta carga */ }
+};
+
+/** Tarjeta de una métrica: cuenta una sola vez, al llegar, y después queda fija. */
 const TarjetaMetrica: React.FC<{ m: Metrica; color: string }> = ({ m, color }) => {
   const desde = m.desde ?? 0;
   const [valor, setValor] = useState(m.hasta);
@@ -61,15 +77,17 @@ const TarjetaMetrica: React.FC<{ m: Metrica; color: string }> = ({ m, color }) =
   useEffect(() => {
     const el = caja.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
-    let adentro = false;
+    if (yaConto(m.dato)) return;
     const obs = new IntersectionObserver((e) => {
-      const ahora = e[0].isIntersecting;
-      if (ahora && !adentro) contar(); // solo al llegar
-      adentro = ahora;
+      if (!e[0].isIntersecting) return;
+      obs.disconnect();            // una sola vez
+      if (yaConto(m.dato)) return;
+      anotarConteo(m.dato);
+      contar();
     }, { threshold: 0.6 });
     obs.observe(el);
     return () => { obs.disconnect(); cancelAnimationFrame(cuadro.current); };
-  }, [contar]);
+  }, [contar, m.dato]);
 
   return (
     <button

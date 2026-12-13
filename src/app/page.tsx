@@ -9,9 +9,9 @@ export default function Inicio() {
   return (
     <>
       <HeroCorto />
+      <AvesInicio />
       <QueHacemos />
       <PorQueElegirnos />
-      <AvesInicio />
       <ProductosInicio />
       <RoboticaCorta />
       <HowWeWorkSection />

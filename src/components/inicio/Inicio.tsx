@@ -201,7 +201,7 @@ const AVES: { Logo: React.ElementType; para: string; nombre: string; linea: stri
 ];
 
 export const AvesInicio: React.FC = () => (
-  <section id="aves-inicio" className="py-14 sm:py-20 border-t border-slate-800 scroll-mt-20">
+  <section id="aves-inicio" className="pb-14 sm:pb-20 scroll-mt-24">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <Titulo chip="Hechos por nosotros" titulo="Conocé a Golondrina y a CHAJÁ" bajada="Tocalos para que se muevan o arrastralos para girarlos." />
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">

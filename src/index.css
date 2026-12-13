@@ -503,31 +503,19 @@
 button .golondrina, a .golondrina { cursor: inherit; }
 /* la capa que gira cuando la arrastran; adentro sigue el movimiento propio */
 .golondrina-giro { display: block; width: var(--ave-ancho, 100%); flex-shrink: 0; transform-style: preserve-3d; will-change: transform; }
-.golondrina-ave { position: relative; display: block; width: 100%; aspect-ratio: var(--ave-proporcion, 560 / 425); transform-origin: 38% 82%; animation: golondrina-vive 6s ease-in-out infinite; filter: drop-shadow(0 0 1.5px rgba(226, 232, 240, 0.55)); }
+.golondrina-ave { position: relative; display: block; width: 100%; aspect-ratio: var(--ave-proporcion, 560 / 425); transform-origin: 38% 82%; filter: drop-shadow(0 0 1.5px rgba(226, 232, 240, 0.55)); }
 .golondrina-ave img { display: block; width: 100%; height: 100%; user-select: none; }
 .golondrina-capa { position: absolute; inset: 0; display: block; }
-.golondrina-cabeza { transform-origin: var(--ave-cabeza, 27.8% 19.8%); }
+.golondrina-cabeza { transform-origin: var(--ave-cabeza, 27.8% 19.8%); animation: golondrina-mira 7s ease-in-out infinite; }
+/* en reposo el cuerpo no sube ni baja: solo mueve apenas la cabeza cada tanto */
+@keyframes golondrina-mira { 0%, 58%, 80%, 100% { transform: rotate(0deg); } 64%, 74% { transform: rotate(-6deg); } }
 .golondrina-ala { transform-origin: var(--ave-ala, 27.2% 31.4%); }
 .golondrina-parpado { position: absolute; left: var(--ave-ojo-x, 20.04%); top: var(--ave-ojo-y, 11.58%); width: var(--ave-ojo-ancho, 5.8%); height: var(--ave-ojo-alto, 6.6%); margin: var(--ave-ojo-margen, -3.3% 0 0 -2.9%); border-radius: 50%; background: var(--ave-ojo-color, #0a3d52); box-shadow: 0 0 0 1px #000; transform: scaleY(0); animation: golondrina-parpadea 4.6s linear infinite; }
-/* sola: respira, se inclina y da dos saltitos */
-@keyframes golondrina-vive {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  20% { transform: translateY(1.5%) rotate(-1.5deg); }
-  40% { transform: translateY(0) rotate(0deg); }
-  52% { transform: translateY(0) rotate(3deg); }
-  60% { transform: translateY(0) rotate(3deg); }
-  68% { transform: translateY(0) rotate(0deg); }
-  76% { transform: translateY(-9%) rotate(-3deg); }
-  82% { transform: translateY(0) rotate(0deg); }
-  88% { transform: translateY(-6%) rotate(-2deg); }
-  93% { transform: translateY(0) rotate(0deg); }
-}
 @keyframes golondrina-parpadea {
   0%, 44%, 50%, 90%, 100% { transform: scaleY(0); }
   47%, 93%, 96% { transform: scaleY(1); }
 }
 /* al hacerle clic: baja el pico dos veces y abre y bate el ala (se queda en su lugar) */
-.golondrina-accion .golondrina-ave { animation: none; }
 .golondrina-accion .golondrina-cabeza { animation: golondrina-pico 2.4s ease-in-out 1; }
 .golondrina-accion .golondrina-ala { animation: golondrina-aletea 2.4s ease-in-out 1; }
 @keyframes golondrina-pico {
@@ -545,11 +533,11 @@ button .golondrina, a .golondrina { cursor: inherit; }
   61% { transform: rotate(-38deg); }
 }
 .golondrina-quieta { cursor: inherit; }
-.golondrina-quieta .golondrina-ave, .golondrina-quieta .golondrina-parpado { animation: none; }
-@media (prefers-reduced-motion: reduce) { .golondrina-ave, .golondrina-parpado, .golondrina-accion .golondrina-cabeza, .golondrina-accion .golondrina-ala { animation: none !important; } }
+.golondrina-quieta .golondrina-cabeza, .golondrina-quieta .golondrina-parpado { animation: none; }
+@media (prefers-reduced-motion: reduce) { .golondrina-cabeza, .golondrina-parpado, .golondrina-accion .golondrina-cabeza, .golondrina-accion .golondrina-ala { animation: none !important; } }
 
 /* ── Marcio (el robot asistente, en capas) ─────────────────────────────── */
-/* Ladea la cabeza, mueve la antena, separa apenas los brazos y patea hacia adelante, una pierna por vez.
+/* Ladea la cabeza, mueve la antena, separa apenas los brazos y, solo al aparecer, patea hacia adelante una vez con cada pierna.
    No sube ni baja: el cuerpo queda en su lugar. */
 .marcio { display: inline-block; position: relative; }
 .marcio-cuerpo { position: relative; display: block; height: 100%; aspect-ratio: 500 / 602; margin: 0 auto; }
@@ -560,8 +548,8 @@ button .golondrina, a .golondrina { cursor: inherit; }
 .marcio-antena { transform-origin: 49.8% 11.6%; animation: marcio-antena 1.4s ease-in-out infinite; }
 .marcio-brazo-izq { transform-origin: 30.8% 35.3%; animation: marcio-brazo-izq 2.4s ease-in-out infinite; }
 .marcio-brazo-der { transform-origin: 69.2% 35.3%; animation: marcio-brazo-der 2.4s ease-in-out infinite; }
-.marcio-pierna-izq { transform-origin: 43% 65.6%; animation: marcio-patada-izq 4.8s ease-in-out infinite; }
-.marcio-pierna-der { transform-origin: 57.2% 65.6%; animation: marcio-patada-der 4.8s ease-in-out infinite; }
+.marcio-pierna-izq { transform-origin: 43% 65.6%; animation: marcio-patada-izq 4.8s ease-in-out 1; }
+.marcio-pierna-der { transform-origin: 57.2% 65.6%; animation: marcio-patada-der 4.8s ease-in-out 1; }
 @keyframes marcio-cabeza { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
 @keyframes marcio-antena { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 @keyframes marcio-brazo-izq { 0%, 100% { transform: rotate(1deg); } 50% { transform: rotate(9deg); } }

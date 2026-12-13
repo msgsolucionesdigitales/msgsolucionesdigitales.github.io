@@ -19,7 +19,7 @@ export const TeroLogo: React.FC<Props> = ({ className, title = 'TERO Security' }
 );
 
 // Las aves de los productos (Golondrina y CHAJÁ): cada dibujo está separado en capas (cuerpo, cabeza y ala)
-// para poder moverlo. Solas: respiran, dan saltitos y parpadean. Con un clic: bajan el pico y abren el ala.
+// para poder moverlo. Solas: se balancean apenas (sin subir ni bajar) y parpadean. Con un clic: bajan el pico y abren el ala.
 // Arrastrándolas (mouse o dedo) se las gira: de costado siguen al puntero y al soltarlas quedan mirando
 // para el lado más cercano; hacia arriba o abajo se inclinan y vuelven solas.
 // `quieta` las deja sin movimiento (para lugares muy chicos o donde distrae).
@@ -29,10 +29,11 @@ type DatosAve = {
   nombre: string;
   // posiciones dentro del dibujo, en porcentaje: ejes de giro de la cabeza y del ala, y el párpado
   estilo: React.CSSProperties;
+  parpadea: boolean;        // Golondrina no parpadea (parecía un guiño); CHAJÁ sí
 };
-const GOLONDRINA: DatosAve = { archivo: 'golondrina', ancho: 560, alto: 425, nombre: 'Golondrina', estilo: {} };
+const GOLONDRINA: DatosAve = { archivo: 'golondrina', ancho: 560, alto: 425, nombre: 'Golondrina', estilo: {}, parpadea: false };
 const CHAJA: DatosAve = {
-  archivo: 'chaja', ancho: 520, alto: 622, nombre: 'CHAJÁ',
+  archivo: 'chaja', ancho: 520, alto: 622, nombre: 'CHAJÁ', parpadea: true,
   estilo: {
     '--ave-ancho': '84%', '--ave-proporcion': '520 / 622', '--ave-cabeza': '20.6% 18.4%', '--ave-ala': '20% 40.9%',
     '--ave-ojo-x': '22.2%', '--ave-ojo-y': '9.9%', '--ave-ojo-ancho': '5.6%', '--ave-ojo-alto': '3.1%',
@@ -105,7 +106,7 @@ const Ave: React.FC<Props & { quieta?: boolean; ave: DatosAve }> = ({ className,
           <span className="golondrina-capa golondrina-ala"><img src={`/${ave.archivo}-ala.webp`} alt="" draggable={false} /></span>
           <span className="golondrina-capa golondrina-cabeza">
             <img src={`/${ave.archivo}-cabeza.webp`} alt="" draggable={false} />
-            <i className="golondrina-parpado" aria-hidden="true" />
+            {ave.parpadea && <i className="golondrina-parpado" aria-hidden="true" />}
           </span>
           {/* eslint-enable @next/next/no-img-element */}
         </span>
