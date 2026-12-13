@@ -9,7 +9,7 @@ export const whatsappLink = (message: string): string => {
 
 // Diagnóstico inicial gratuito: igual que Soporte técnico, abre WhatsApp en otra pestaña
 // con un mensaje armado para que la persona complete sus datos.
-export const MENSAJE_DIAGNOSTICO = 'Hola, soy: [nombre], de [empresa o rubro] y quiero el diagnóstico inicial gratuito. Necesito: ';
+export const MENSAJE_DIAGNOSTICO = 'Hola, soy: [nombre], de [empresa o rubro] y quiero el diagnóstico inicial gratuito.';
 export const whatsappWebLink = (message: string): string => whatsappLink(message);
 export const abrirWhatsappWeb = (message: string) => {
   const url = whatsappLink(message);
