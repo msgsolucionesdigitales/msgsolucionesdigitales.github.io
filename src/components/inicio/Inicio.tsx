@@ -194,6 +194,39 @@ export const PorQueElegirnos: React.FC = () => (
   </section>
 );
 
+/* ── Golondrina y CHAJÁ, en grande ─────────────────────────────────────── */
+const AVES: { Logo: React.ElementType; para: string; nombre: string; linea: string; boton: string; ir: string; color: string; borde: string }[] = [
+  { Logo: GolondrinaLogo, para: 'Te avisa a tiempo', nombre: 'Golondrina', linea: 'Automatiza el control de tu empresa o te ordena el día a vos, y te avisa lo que le pidas.', boton: 'Conocer Golondrina', ir: 'producto-golondrina-automatizacion', color: 'text-emerald-300', borde: 'hover:border-emerald-400/50' },
+  { Logo: ChajaLogo, para: 'Cuida lo tuyo', nombre: 'CHAJÁ', linea: 'Protege tus sistemas y automatiza tus procesos. Un equipo chiquito que te avisa si algo cambia.', boton: 'Conocer CHAJÁ', ir: 'producto-colibri-micro-hub', color: 'text-amber-300', borde: 'hover:border-amber-400/50' },
+];
+
+export const AvesInicio: React.FC = () => (
+  <section id="aves-inicio" className="py-14 sm:py-20 border-t border-slate-800 scroll-mt-20">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <Titulo chip="Hechos por nosotros" titulo="Conocé a Golondrina y a CHAJÁ" bajada="Tocalos para que se muevan o arrastralos para girarlos." />
+      <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        {AVES.map(({ Logo, para, nombre, linea, boton, ir, color, borde }) => (
+          <li key={nombre} className={`p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 ${borde} transition-colors flex flex-col items-center text-center`}>
+            <div className="h-48 sm:h-64 flex items-center justify-center">
+              <Logo className="w-48 h-48 sm:w-64 sm:h-64" />
+            </div>
+            <span className={`mt-4 text-xs font-mono uppercase tracking-[0.18em] font-semibold ${color}`}>{para}</span>
+            <h3 className="mt-1 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{nombre}</h3>
+            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-sm">{linea}</p>
+            <button
+              type="button"
+              onClick={() => irA(ir, true)}
+              className="mt-5 h-11 inline-flex items-center justify-center gap-1.5 px-5 rounded-xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-sm font-bold whitespace-nowrap hover:bg-cyan-400/20 cursor-pointer transition-colors"
+            >
+              {boton} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
 /* ── 3. Productos (carrusel en celular, 4 columnas parejas en compu) ───── */
 const PRODUCTOS_CORTOS: { logo: React.ElementType; nombre: string; linea: string; boton: string; ir: string; equipo?: Equipo3D; estado: string; acento: string }[] = [
   { logo: GolondrinaLogo, nombre: 'Golondrina Automatización', linea: 'Vigila tus máquinas y te avisa por WhatsApp si algo falla. Lo resolvés con 1 clic. También instalamos los sensores.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'golondrina', estado: 'Disponible', acento: 'text-emerald-300' },

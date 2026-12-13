@@ -549,9 +549,10 @@ button .golondrina, a .golondrina { cursor: inherit; }
 @media (prefers-reduced-motion: reduce) { .golondrina-ave, .golondrina-parpado, .golondrina-accion .golondrina-cabeza, .golondrina-accion .golondrina-ala { animation: none !important; } }
 
 /* ── Marcio (el robot asistente, en capas) ─────────────────────────────── */
-/* Ladea la cabeza, mueve la antena, separa apenas los brazos y tira patadas al aire, una pierna por vez. */
+/* Ladea la cabeza, mueve la antena, separa apenas los brazos y patea hacia adelante, una pierna por vez.
+   No sube ni baja: el cuerpo queda en su lugar. */
 .marcio { display: inline-block; position: relative; }
-.marcio-cuerpo { position: relative; display: block; height: 100%; aspect-ratio: 500 / 602; margin: 0 auto; animation: marcio-salto 4.8s ease-in-out infinite; }
+.marcio-cuerpo { position: relative; display: block; height: 100%; aspect-ratio: 500 / 602; margin: 0 auto; }
 .marcio-cuerpo img { display: block; width: 100%; height: 100%; user-select: none; }
 .marcio-base { position: relative; z-index: 1; }
 .marcio-capa { position: absolute; inset: 0; display: block; }
@@ -565,9 +566,8 @@ button .golondrina, a .golondrina { cursor: inherit; }
 @keyframes marcio-antena { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 @keyframes marcio-brazo-izq { 0%, 100% { transform: rotate(1deg); } 50% { transform: rotate(9deg); } }
 @keyframes marcio-brazo-der { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(-9deg); } }
-/* una patada con cada pierna por ciclo: sube rápido, se sostiene un instante y baja */
-@keyframes marcio-patada-izq { 0%, 8%, 34%, 100% { transform: rotate(0deg); } 16% { transform: rotate(40deg); } 21% { transform: rotate(28deg); } 26% { transform: rotate(40deg); } }
-@keyframes marcio-patada-der { 0%, 54%, 80%, 100% { transform: rotate(0deg); } 62% { transform: rotate(-40deg); } 67% { transform: rotate(-28deg); } 72% { transform: rotate(-40deg); } }
-/* acompaña cada patada con un saltito */
-@keyframes marcio-salto { 0%, 8%, 34%, 54%, 80%, 100% { transform: translateY(0); } 18%, 26% { transform: translateY(-3%); } 64%, 72% { transform: translateY(-3%); } }
+/* una patada hacia adelante con cada pierna por ciclo: la pierna gira hacia quien mira (se acorta y el pie se agranda),
+   se sostiene un instante y baja */
+@keyframes marcio-patada-izq { 0%, 8%, 34%, 100% { transform: perspective(14em) rotateX(0deg); } 16% { transform: perspective(14em) rotateX(64deg); } 21% { transform: perspective(14em) rotateX(48deg); } 26% { transform: perspective(14em) rotateX(64deg); } }
+@keyframes marcio-patada-der { 0%, 54%, 80%, 100% { transform: perspective(14em) rotateX(0deg); } 62% { transform: perspective(14em) rotateX(64deg); } 67% { transform: perspective(14em) rotateX(48deg); } 72% { transform: perspective(14em) rotateX(64deg); } }
 @media (prefers-reduced-motion: reduce) { .marcio-cuerpo, .marcio-capa { animation: none !important; } }

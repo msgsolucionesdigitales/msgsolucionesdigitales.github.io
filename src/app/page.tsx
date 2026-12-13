@@ -1,4 +1,4 @@
-import { ContactoRapido, EquipoCorto, HeroCorto, PorQueElegirnos, ProductosInicio, QueHacemos, RoboticaCorta } from '../components/inicio/Inicio';
+import { AvesInicio, ContactoRapido, EquipoCorto, HeroCorto, PorQueElegirnos, ProductosInicio, QueHacemos, RoboticaCorta } from '../components/inicio/Inicio';
 import { HowWeWorkSection } from '../components/HowWeWorkSection';
 import { metaDe } from './meta';
 
@@ -11,6 +11,7 @@ export default function Inicio() {
       <HeroCorto />
       <QueHacemos />
       <PorQueElegirnos />
+      <AvesInicio />
       <ProductosInicio />
       <RoboticaCorta />
       <HowWeWorkSection />

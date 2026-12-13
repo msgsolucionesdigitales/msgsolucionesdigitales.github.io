@@ -853,7 +853,7 @@ export const Asistente: React.FC = () => {
               </span>
             )}
             <span
-              className={`block transition-transform duration-200 ease-out ${delChat.agarrado ? 'scale-[1.18] -rotate-12 drop-shadow-[0_22px_22px_rgba(94,147,255,0.45)]' : 'motion-safe:animate-[marcio-flota_3.5s_ease-in-out_infinite]'}`}
+              className={`block transition-transform duration-200 ease-out ${delChat.agarrado ? 'scale-[1.18] -rotate-12 drop-shadow-[0_22px_22px_rgba(94,147,255,0.45)]' : ''}`}
             >
               <span
                 key={oing ? `aplastado-${oing.n}` : 'normal'}
@@ -1109,7 +1109,7 @@ export const Asistente: React.FC = () => {
               </span>
             )}
             <span
-              className={`block transition-transform duration-200 ease-out ${lateral.agarrado ? 'scale-[1.18] -rotate-12 drop-shadow-[0_22px_22px_rgba(94,147,255,0.45)]' : 'motion-safe:animate-[marcio-flota_3.5s_ease-in-out_infinite]'}`}
+              className={`block transition-transform duration-200 ease-out ${lateral.agarrado ? 'scale-[1.18] -rotate-12 drop-shadow-[0_22px_22px_rgba(94,147,255,0.45)]' : ''}`}
             >
               <span
                 key={oing ? `aplastado-${oing.n}` : 'normal'}
@@ -1184,7 +1184,7 @@ export const Asistente: React.FC = () => {
               aria-label="Asistente de MSG Soluciones Digitales"
               className="cursor-pointer bg-transparent border-0 p-0"
             >
-              <span className="block motion-safe:animate-[marcio-flota_3.5s_ease-in-out_infinite]">
+              <span className="block">
                 <span
                   key={truco.n}
                   className="block"
