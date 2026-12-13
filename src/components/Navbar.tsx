@@ -1,7 +1,7 @@
 'use client';
 
 import { IconoSoporte } from './IconosMarca';
-import { COLABORAR_FORM, whatsappLink } from '../data/contact';
+import { COLABORAR_FORM, MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappWebLink } from '../data/contact';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
 import { TecnorosLogo } from './TecnorosLogo';
@@ -335,7 +335,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
             </div>
             {/* La acción principal: pedir el diagnóstico inicial gratuito por WhatsApp (amarillo, el color del diagnóstico) */}
             <a
-              href={whatsappLink('Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito. Les cuento qué necesito: ')}
+              href={whatsappWebLink(MENSAJE_DIAGNOSTICO)}
+              onClick={(e) => { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); }}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-slate-950 bg-amber-400 border-amber-400 hover:bg-amber-300 hover:border-amber-300"
@@ -357,7 +358,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
               Sumate a colaborar
             </a>
             <a
-              href={whatsappLink('Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito. Les cuento qué necesito: ')}
+              href={whatsappWebLink(MENSAJE_DIAGNOSTICO)}
+              onClick={(e) => { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); }}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center h-8 mt-1.5 px-2 max-[349px]:px-1.5 text-[10px] max-[349px]:text-[9px] leading-[1.05] text-center font-bold border rounded-lg shrink-0 text-slate-950 bg-amber-400 hover:bg-amber-300 border-amber-400"

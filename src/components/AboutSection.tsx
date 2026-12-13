@@ -5,7 +5,7 @@ import { ArrowRight, Users, Globe2 } from 'lucide-react';
 import { irA, navegar } from '../rutas';
 import { COLABORAR_FORM } from '../data/contact';
 import { RAZONES } from './inicio/Inicio';
-import { COLORES_CONTRASTE } from '../data/categorias';
+import { COLORES_CONTRASTE, tintaDe } from '../data/categorias';
 import { SERVICES } from './ServicesSection';
 
 import { FOUNDERS } from '../data/equipo';
@@ -165,7 +165,7 @@ export const AboutSection: React.FC = () => {
               const color = i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4];
               return (
                 <li key={titulo} className="flex sm:flex-col items-start gap-3 p-4 rounded-2xl bg-slate-900/75 border border-slate-800">
-                  <span className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0" style={{ color, borderColor: `${color}66`, background: `${color}1f` }}>
+                  <span className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0" style={{ color: tintaDe(color), borderColor: `${color}66`, background: `${color}1f` }}>
                     <Icono className="w-5 h-5" />
                   </span>
                   <span>

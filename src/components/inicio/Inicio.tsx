@@ -17,7 +17,7 @@ import { EquipoAreas } from '../EquipoAreas';
 import { irA, navegar } from '../../rutas';
 import { consultarPor } from '../../consulta';
 import { elegirEquipo3D, type Equipo3D } from '../../equipo3d';
-import { whatsappLink, ventasMailto, VENTAS_EMAIL, COLABORAR_FORM } from '../../data/contact';
+import { MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappLink, ventasMailto, VENTAS_EMAIL, COLABORAR_FORM } from '../../data/contact';
 import type { Ruta } from '../../rutas';
 
 // Inicio corto: cada bloque dice una sola cosa y tiene un botón que lleva al detalle.
@@ -44,6 +44,30 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 
 /* ── 1. Hero ───────────────────────────────────────────────────────────── */
 // La frase de marca, dos formas de seguir (escribirnos o ver servicios) y la prueba de Golondrina.
+// Golondrina y CHAJÁ dentro de la portada: se ven apenas se entra, como parte de la marca.
+const AVES_HERO: { Logo: React.ElementType; nombre: string; linea: string; ir: string }[] = [
+  { Logo: GolondrinaLogo, nombre: 'Golondrina', linea: 'Te avisa a tiempo', ir: 'producto-golondrina-automatizacion' },
+  { Logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Cuida tus sistemas', ir: 'producto-colibri-micro-hub' },
+];
+const AvesHero: React.FC = () => (
+  <div id="aves-inicio" className="mt-6 max-w-xl rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3 sm:px-5 sm:py-4">
+    <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-cyan-400 font-semibold text-center">Productos propios de MSG Soluciones Digitales</p>
+    <ul className="mt-2 grid grid-cols-2 gap-3">
+      {AVES_HERO.map(({ Logo, nombre, linea, ir }) => (
+        <li key={nombre} className="flex flex-col items-center text-center">
+          <div className="h-24 sm:h-32 flex items-center justify-center">
+            <Logo className="w-24 h-24 sm:w-32 sm:h-32" />
+          </div>
+          <button type="button" onClick={() => irA(ir, true)} className="mt-1 inline-flex items-center gap-1 text-base sm:text-lg font-extrabold text-white hover:text-cyan-300 cursor-pointer">
+            {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <span className="text-xs sm:text-sm text-slate-400">{linea}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
 export const HeroCorto: React.FC = () => (
   <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
@@ -79,6 +103,8 @@ export const HeroCorto: React.FC = () => (
             <span aria-hidden="true"><GolondrinaLogo className="w-8 h-6" /></span> Probá Golondrina
           </button>
         </div>
+        {/* Los dos productos propios, a la vista apenas se entra (al lado del logo; en el celular, antes de él) */}
+        <AvesHero />
       </div>
       <Logo3D />
     </div>
@@ -177,7 +203,7 @@ export const PorQueElegirnos: React.FC = () => (
       <Titulo chip="Por qué elegirnos" titulo="Lo que nos hace distintos" />
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         {RAZONES.map(({ icon: Icon, titulo, linea }, i) => (
-          <li key={titulo} className={`relative flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border hover:-translate-y-1 transition-all duration-200 ${i === 0 ? 'border-amber-400 shadow-[0_0_24px_rgb(251_191_36/0.25)]' : 'border-slate-800 hover:border-slate-500'}`}>
+          <li key={titulo} {...(i === 0 ? { role: 'link', tabIndex: 0, title: 'Pedir el diagnóstico inicial gratuito por WhatsApp', onClick: () => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO), onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); } } } : {})} className={`${i === 0 ? 'cursor-pointer ' : ''}relative flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border hover:-translate-y-1 transition-all duration-200 ${i === 0 ? 'border-amber-400 shadow-[0_0_24px_rgb(251_191_36/0.25)]' : 'border-slate-800 hover:border-slate-500'}`}>
             {i === 0 && <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
             <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4], borderColor: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4]}66`, background: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4]}1f` }}>
               <Icon className="w-5 h-5" />
@@ -190,39 +216,6 @@ export const PorQueElegirnos: React.FC = () => (
         ))}
       </ul>
       <VerMas onClick={() => navegar('/presupuesto', 'combos')}>Ver combos con precio</VerMas>
-    </div>
-  </section>
-);
-
-/* ── Golondrina y CHAJÁ, en grande ─────────────────────────────────────── */
-const AVES: { Logo: React.ElementType; para: string; nombre: string; linea: string; boton: string; ir: string; color: string; borde: string }[] = [
-  { Logo: GolondrinaLogo, para: 'Te avisa a tiempo', nombre: 'Golondrina', linea: 'Automatiza el control de tu empresa o te ordena el día a vos, y te avisa lo que le pidas.', boton: 'Conocer Golondrina', ir: 'producto-golondrina-automatizacion', color: 'text-emerald-300', borde: 'hover:border-emerald-400/50' },
-  { Logo: ChajaLogo, para: 'Cuida lo tuyo', nombre: 'CHAJÁ', linea: 'Protege tus sistemas y automatiza tus procesos. Un equipo chiquito que te avisa si algo cambia.', boton: 'Conocer CHAJÁ', ir: 'producto-colibri-micro-hub', color: 'text-amber-300', borde: 'hover:border-amber-400/50' },
-];
-
-export const AvesInicio: React.FC = () => (
-  <section id="aves-inicio" className="pb-14 sm:pb-20 scroll-mt-24">
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-      <Titulo chip="Hechos por nosotros" titulo="Conocé a Golondrina y a CHAJÁ" bajada="Tocalos para que se muevan o arrastralos para girarlos." />
-      <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-        {AVES.map(({ Logo, para, nombre, linea, boton, ir, color, borde }) => (
-          <li key={nombre} className={`p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 ${borde} transition-colors flex flex-col items-center text-center`}>
-            <div className="h-48 sm:h-64 flex items-center justify-center">
-              <Logo className="w-48 h-48 sm:w-64 sm:h-64" />
-            </div>
-            <span className={`mt-4 text-xs font-mono uppercase tracking-[0.18em] font-semibold ${color}`}>{para}</span>
-            <h3 className="mt-1 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{nombre}</h3>
-            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-sm">{linea}</p>
-            <button
-              type="button"
-              onClick={() => irA(ir, true)}
-              className="mt-5 h-11 inline-flex items-center justify-center gap-1.5 px-5 rounded-xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-sm font-bold whitespace-nowrap hover:bg-cyan-400/20 cursor-pointer transition-colors"
-            >
-              {boton} <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 );

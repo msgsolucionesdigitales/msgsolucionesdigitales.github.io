@@ -29,9 +29,9 @@ type DatosAve = {
   nombre: string;
   // posiciones dentro del dibujo, en porcentaje: ejes de giro de la cabeza y del ala, y el párpado
   estilo: React.CSSProperties;
-  parpadea: boolean;        // Golondrina no parpadea (parecía un guiño); CHAJÁ sí
+  parpadea: boolean;        // si guiña el ojo cada tanto
 };
-const GOLONDRINA: DatosAve = { archivo: 'golondrina', ancho: 560, alto: 425, nombre: 'Golondrina', estilo: {}, parpadea: false };
+const GOLONDRINA: DatosAve = { archivo: 'golondrina', ancho: 560, alto: 425, nombre: 'Golondrina', estilo: {}, parpadea: true };
 const CHAJA: DatosAve = {
   archivo: 'chaja', ancho: 520, alto: 622, nombre: 'CHAJÁ', parpadea: true,
   estilo: {

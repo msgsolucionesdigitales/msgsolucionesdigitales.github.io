@@ -7,6 +7,18 @@ export const whatsappLink = (message: string): string => {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 };
 
+// En la compu abre WhatsApp Web directo, con el mensaje ya escrito; en el celular, la app de WhatsApp.
+export const MENSAJE_DIAGNOSTICO = 'Hola MSG Soluciones Digitales, quiero el diagnóstico inicial gratuito. Les cuento qué necesito: ';
+export const whatsappWebLink = (message: string): string =>
+  `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBERS[0]}&text=${encodeURIComponent(message)}`;
+export const abrirWhatsappWeb = (message: string) => {
+  const celu = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const url = celu ? whatsappLink(message) : whatsappWebLink(message);
+  const pestana = window.open(url, '_blank');
+  if (pestana) pestana.opener = null;
+  else window.location.assign(url);
+};
+
 // Casillas del dominio (Cloudflare Email Routing las reenvía al Gmail).
 // Redes de MSG Soluciones Digitales
 export const REDES = {

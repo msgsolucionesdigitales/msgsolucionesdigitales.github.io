@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import { Marco } from '../components/Marco';
 import { DESCRIPCION_INICIO, SITIO, TITULO_INICIO } from '../data/paginas';
 import '../index.css';
+import '../tema-claro.css';
 
 // Las fuentes van dentro del proyecto (src/fuentes/, son variables: un archivo cubre todos los grosores).
 // Así el sitio no le pide nada a Google en cada visita, no hay salto de letra al cargar
@@ -28,7 +29,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0B1F3A',
+  themeColor: '#F4F7FB',
 };
 
 // Datos de la empresa para Google (ficha de negocio en los resultados).

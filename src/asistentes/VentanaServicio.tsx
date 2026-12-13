@@ -2,7 +2,7 @@
 
 // Ventana con la información de un servicio: se abre al elegirlo (desde el asistente o la lista),
 // así se ve completo en el centro de la pantalla sin importar dónde esté su tarjeta en la página.
-import { CATEGORIAS } from '../data/categorias';
+import { CATEGORIAS, tintaDe } from '../data/categorias';
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Eye, MessageCircle, X } from 'lucide-react';
 import { irA } from '../rutas';
@@ -56,11 +56,11 @@ export const VentanaServicio: React.FC = () => {
           <X className="w-5 h-5" />
         </button>
         <div className="flex items-center gap-3 pr-8">
-          <span className="w-12 h-12 rounded-xl border flex items-center justify-center shrink-0" style={{ color, borderColor: `${color}66`, background: `${color}1f` }}>
+          <span className="w-12 h-12 rounded-xl border flex items-center justify-center shrink-0" style={{ color: tintaDe(color), borderColor: `${color}66`, background: `${color}1f` }}>
             <Icon className="w-6 h-6" />
           </span>
           <div>
-            <span className="inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded border" style={{ color, borderColor: `${color}80`, background: `${color}1a` }}>{s.badge}</span>
+            <span className="inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded border" style={{ color: tintaDe(color), borderColor: `${color}80`, background: `${color}1a` }}>{s.badge}</span>
             <h2 className="mt-1 text-xl font-extrabold text-white leading-tight">{s.title}</h2>
           </div>
         </div>

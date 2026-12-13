@@ -24,7 +24,7 @@ import {
   Palette,
 } from 'lucide-react';
 import { PreguntasClave } from './PreguntasClave';
-import { CATEGORIAS, ORDEN_CATEGORIAS } from '../data/categorias';
+import { CATEGORIAS, ORDEN_CATEGORIAS, tintaDe } from '../data/categorias';
 
 type ServiceCategory = 'all' | 'automation' | 'software' | 'security' | 'brand';
 
@@ -296,7 +296,7 @@ export const ServicesSection: React.FC = () => {
                 {service.id === 'analisis-qa' && <span style={{ background: color }} className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color, borderColor: `${color}66`, background: `${color}1f` }}>
+                    <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: tintaDe(color), borderColor: `${color}66`, background: `${color}1f` }}>
                       <Icon className="w-5 h-5" />
                     </span>
                     <div className="min-w-0">

@@ -1,11 +1,12 @@
 // Áreas de servicio y su color de contraste: verde, celeste, amarillo y lila.
 export type CategoriaId = 'automation' | 'software' | 'security' | 'brand';
 
-export const CATEGORIAS: Record<CategoriaId, { nombre: string; hex: string }> = {
-  automation: { nombre: 'Automatización e IA', hex: '#34D399' },
-  software: { nombre: 'Software y web', hex: '#38BDF8' },
-  security: { nombre: 'Diagnóstico y seguridad', hex: '#FBBF24' },
-  brand: { nombre: 'Marca y anuncios', hex: '#A78BFA' },
+// `hex` es el color para rellenos, bordes y puntos; `texto` es el mismo color, más oscuro, para letras e íconos sobre fondo claro.
+export const CATEGORIAS: Record<CategoriaId, { nombre: string; hex: string; texto: string }> = {
+  automation: { nombre: 'Automatización e IA', hex: '#34D399', texto: '#047857' },
+  software: { nombre: 'Software y web', hex: '#38BDF8', texto: '#0369A1' },
+  security: { nombre: 'Diagnóstico y seguridad', hex: '#FBBF24', texto: '#B45309' },
+  brand: { nombre: 'Marca y anuncios', hex: '#A78BFA', texto: '#6D28D9' },
 };
 
 // Primero el diagnóstico gratuito y la ciberseguridad; después el resto. La rueda y Servicios usan este orden.
@@ -13,3 +14,7 @@ export const ORDEN_CATEGORIAS: CategoriaId[] = ['security', 'automation', 'softw
 
 /** Los cuatro colores, para repartir en listas que no tienen área. */
 export const COLORES_CONTRASTE = (['automation', 'software', 'security', 'brand'] as CategoriaId[]).map((c) => CATEGORIAS[c].hex);
+
+/** El tono oscuro (para texto) que le corresponde a un color de área. */
+export const tintaDe = (hex: string): string =>
+  (Object.values(CATEGORIAS).find((c) => c.hex.toLowerCase() === hex.toLowerCase())?.texto) ?? hex;

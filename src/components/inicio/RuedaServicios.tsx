@@ -145,7 +145,7 @@ export const RuedaServicios: React.FC = () => {
                 if (nueva) elegir(ITEMS.findIndex((x) => x.categoria === nueva));
               }}
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
-              style={activa ? { background: k.hex, borderColor: k.hex, color: '#071426' } : { borderColor: `${k.hex}66`, color: '#E2E8F0' }}
+              style={activa ? { background: k.hex, borderColor: k.hex, color: '#071426' } : { borderColor: `${k.hex}`, color: '#1E293B' }}
             >
               <span className="w-2.5 h-2.5 rounded-full" style={{ background: activa ? '#071426' : k.hex }} />
               {k.nombre}
@@ -215,8 +215,8 @@ export const RuedaServicios: React.FC = () => {
                   width: es ? '15.5%' : '11.5%',
                   height: es ? '15.5%' : '11.5%',
                   borderColor: k.hex,
-                  background: es ? k.hex : '#0B1F3A',
-                  color: es ? '#071426' : k.hex,
+                  background: es ? k.hex : '#FFFFFF',
+                  color: es ? '#071426' : k.texto,
                   opacity: apagado ? 0.25 : 1,
                   boxShadow: es ? `0 0 0 6px ${k.hex}22, 0 0 28px ${k.hex}66` : 'none',
                   zIndex: es ? 2 : 1,
@@ -229,15 +229,13 @@ export const RuedaServicios: React.FC = () => {
 
           {/* Centro: el servicio elegido */}
           <div className="absolute inset-[24%] rounded-full bg-[#071426] border flex flex-col items-center justify-center text-center px-3 pointer-events-none" style={{ borderColor: `${cat.hex}88`, boxShadow: `inset 0 0 40px ${cat.hex}22` }}>
-            <Icono className="w-8 h-8 sm:w-10 sm:h-10" style={{ color: cat.hex }} strokeWidth={1.75} />
-            <span className="mt-2 text-[13px] sm:text-base font-bold text-white leading-tight">{s.title}</span>
-            <span className="mt-1 text-[10px] sm:text-xs font-mono tabular-nums text-slate-400">{String(elegido + 1).padStart(2, '0')} / {N}</span>
+            <span className="text-sm sm:text-lg font-extrabold text-white leading-tight">{s.title}</span>
           </div>
         </div>
 
         {/* El detalle */}
         <div aria-live="polite" className="min-w-0">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-[0.14em] border" style={{ color: cat.hex, borderColor: `${cat.hex}66`, background: `${cat.hex}14` }}>
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-[0.14em] border" style={{ color: cat.texto, borderColor: `${cat.hex}`, background: `${cat.hex}22` }}>
             <span className="w-2 h-2 rounded-full" style={{ background: cat.hex }} />
             {cat.nombre}
           </span>
@@ -246,7 +244,7 @@ export const RuedaServicios: React.FC = () => {
           <ul className="mt-4 space-y-2">
             {s.bullets.map((b) => (
               <li key={b} className="flex items-start gap-2.5 text-[15px] text-slate-300 leading-snug">
-                <Check className="w-4 h-4 shrink-0 mt-1" style={{ color: cat.hex }} />
+                <Check className="w-4 h-4 shrink-0 mt-1" style={{ color: cat.texto }} />
                 <span>{b}</span>
               </li>
             ))}
