@@ -11,7 +11,6 @@ export const abrirFormularioRobotica = () => window.dispatchEvent(new Event(EVEN
 const OPCIONES = [
   { id: 'movil', titulo: 'Robot móvil', detalle: 'Con ruedas u orugas: que se desplace solo o a control remoto.' },
   { id: 'brazo', titulo: 'Brazo robótico', detalle: 'Para mover, sostener o acomodar piezas.' },
-  { id: 'competencia', titulo: 'Robot de competencia', detalle: 'Sumo, seguidor de línea, carreras y otras categorías.' },
   { id: 'educativo', titulo: 'Robot educativo', detalle: 'Para escuelas, talleres o para aprender a programar.' },
   { id: 'automatizacion', titulo: 'Automatización de una máquina', detalle: 'Sensores, motores y el software que los maneja.' },
   { id: 'software', titulo: 'Solo el software', detalle: 'Ya tengo el robot o el equipo y necesito programarlo.' },

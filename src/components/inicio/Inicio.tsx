@@ -59,7 +59,7 @@ const AvesHero: React.FC = () => (
           <div className="h-24 sm:h-32 flex items-center justify-center">
             <Logo className="w-24 h-24 sm:w-32 sm:h-32" />
           </div>
-          <button type="button" onClick={() => irA(ir, true)} className="mt-1 inline-flex items-center gap-1 text-base sm:text-lg font-extrabold text-white hover:text-cyan-300 cursor-pointer">
+          <button type="button" onClick={() => irA(ir, true)} className="nombre-ave mt-1 inline-flex items-center gap-1 text-base sm:text-lg font-extrabold text-white hover:text-cyan-300 cursor-pointer">
             {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <span className="text-xs sm:text-sm text-slate-400">{linea}</span>

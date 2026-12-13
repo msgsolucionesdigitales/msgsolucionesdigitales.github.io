@@ -7,13 +7,13 @@ export const whatsappLink = (message: string): string => {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 };
 
-// En la compu abre WhatsApp Web directo, con el mensaje ya escrito; en el celular, la app de WhatsApp.
-export const MENSAJE_DIAGNOSTICO = 'Hola MSG Soluciones Digitales, quiero el diagnóstico inicial gratuito. Les cuento qué necesito: ';
-export const whatsappWebLink = (message: string): string =>
-  `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBERS[0]}&text=${encodeURIComponent(message)}`;
+// Diagnóstico inicial gratuito: igual que Soporte técnico, abre WhatsApp en otra pestaña
+// con un mensaje armado para que la persona complete sus datos.
+export const MENSAJE_DIAGNOSTICO = 'Hola, soy: [nombre], de [empresa o rubro] y quiero el diagnóstico inicial gratuito. Necesito: ';
+export const whatsappWebLink = (message: string): string => whatsappLink(message);
 export const abrirWhatsappWeb = (message: string) => {
-  const celu = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-  const url = celu ? whatsappLink(message) : whatsappWebLink(message);
+  const url = whatsappLink(message);
+  // En una pestaña nueva; si el navegador la bloquea (o es un celular que abre la app), en la misma.
   const pestana = window.open(url, '_blank');
   if (pestana) pestana.opener = null;
   else window.location.assign(url);

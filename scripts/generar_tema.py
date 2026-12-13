@@ -97,8 +97,11 @@ body { background: var(--papel) !important; color: #0F172A; }
 .boton-barra:hover { background-color: #D1FAE5 !important; border-color: #10B981 !important; color: #065F46 !important; }
 /* sombras: sobre claro, las negras fuertes quedan pesadas */
 [class*="shadow-black"] { --tw-shadow-color: rgb(11 31 58 / 0.14); }
-/* las aves: sobre oscuro llevan un resplandor claro; sobre claro, el mismo efecto en azul de la marca */
-.golondrina-ave:not(.zona-oscura *) { filter: drop-shadow(0 0 1.5px rgba(59, 123, 255, 0.95)) drop-shadow(0 0 7px rgba(59, 123, 255, 0.45)); }
+/* las aves: el borde de luz solo hace falta sobre fondo oscuro */
+.golondrina-ave:not(.zona-oscura *) { filter: none; }
+/* los nombres «Golondrina» y «CHAJÁ» de la portada: en azul de la marca y, al pasar el mouse, cambian de color como en tema oscuro */
+.nombre-ave { color: #2563EB !important; }
+.nombre-ave:hover { color: #047857 !important; }
 
 /* los tintes muy oscuros de color (fondos de avisos y tarjetas destacadas) pasan a su tinte claro */
 :root { --color-emerald-950: var(--color-emerald-100); --color-violet-950: var(--color-violet-100); --color-amber-950: var(--color-amber-100); --color-red-950: var(--color-red-100); --color-rose-950: var(--color-rose-100); --color-green-950: var(--color-green-100); --color-indigo-950: var(--color-indigo-100); --color-blue-950: var(--color-blue-100); --color-sky-950: var(--color-sky-100); --color-purple-950: var(--color-purple-100); --color-cyan-950: var(--color-cyan-100); }
