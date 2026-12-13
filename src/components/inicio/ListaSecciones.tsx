@@ -2,6 +2,7 @@
 
 import { IconoSoporte } from '../IconosMarca';
 // Menú de secciones móvil: en pantallas chicas se abre desde el botón de la cabecera.
+import { BotonTema } from '../BotonTema';
 import React, { useEffect, useState } from 'react';
 import { Boxes, Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
 import { abrirSoporte, irA, navegar, useRuta, type Ruta } from '../../rutas';
@@ -87,6 +88,9 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean }> = ({ alEl
           <IconoSoporte className="w-5 h-5 text-emerald-400" />
           <span>Soporte técnico</span>
         </button>
+      </li>)}
+      {conSoporte && (<li>
+        <BotonTema conTexto className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-slate-300 hover:bg-slate-800/60 transition-colors cursor-pointer [&>svg]:w-5 [&>svg]:h-5" />
       </li>)}
     </ul>
   );

@@ -1,6 +1,5 @@
 'use client';
 
-import { abrirSoporte, enlaceSoporte } from '../rutas';
 import { COLABORAR_FORM } from '../data/contact';
 import React from 'react';
 import { LogoMSG } from './TecnorosLogo';
@@ -57,8 +56,6 @@ export const Footer: React.FC = () => {
           >
             Botón de arrepentimiento
           </a>
-          <a href={enlaceSoporte()} onClick={(e) => { e.preventDefault(); abrirSoporte(); }} className="text-emerald-300 hover:text-emerald-200 underline underline-offset-4 py-1">Soporte técnico</a>
-          <a href="/contrato-de-servicios.pdf" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-cyan-300 underline underline-offset-4 py-1">Contrato de servicios</a>
           <a href="/politica-de-privacidad.pdf" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-cyan-300 underline underline-offset-4 py-1">Política de privacidad</a>
         </div>
 
@@ -74,9 +71,9 @@ export const Footer: React.FC = () => {
           <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-2">
             {/* El Monumento Nacional a la Bandera sobre el río Paraná */}
-            <svg viewBox="0 0 40 24" className="w-9 h-5 shrink-0" aria-hidden="true" fill="none">
-              <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="#FFFFFF" />
-              <path d="M12 15h16v2H12zM23 12h9v3h-9z" fill="#FFFFFF" />
+            <svg viewBox="0 0 40 24" className="w-9 h-5 shrink-0 text-white" aria-hidden="true" fill="none">
+              <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="currentColor" />
+              <path d="M12 15h16v2H12zM23 12h9v3h-9z" fill="currentColor" />
               <path d="M2 21c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0" stroke="#3B7BFF" strokeWidth="2" strokeLinecap="round" />
             </svg>
             Hecho en Rosario, Santa Fe, a orillas del río Paraná

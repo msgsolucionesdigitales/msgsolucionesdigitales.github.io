@@ -2,6 +2,7 @@
 
 import { IconoSoporte } from './IconosMarca';
 import { COLABORAR_FORM, MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappWebLink } from '../data/contact';
+import { BotonTema } from './BotonTema';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
 import { TecnorosLogo } from './TecnorosLogo';
@@ -289,6 +290,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
           {/* Zone 3: Action Controls (2 actions max) */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <BotonTema className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white hover:border-cyan-400/60 transition-colors cursor-pointer shrink-0" />
             <a
               href={COLABORAR_FORM}
               target="_blank"

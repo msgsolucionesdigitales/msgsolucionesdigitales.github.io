@@ -5,7 +5,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Hand } from 'lucide-react';
 import { SERVICES } from '../ServicesSection';
-import { CATEGORIAS, ORDEN_CATEGORIAS, type CategoriaId } from '../../data/categorias';
+import { dosTonos, CATEGORIAS, ORDEN_CATEGORIAS, type CategoriaId } from '../../data/categorias';
 import { irA, navegar } from '../../rutas';
 import { consultarPor } from '../../consulta';
 
@@ -145,7 +145,7 @@ export const RuedaServicios: React.FC = () => {
                 if (nueva) elegir(ITEMS.findIndex((x) => x.categoria === nueva));
               }}
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
-              style={activa ? { background: k.hex, borderColor: k.hex, color: '#071426' } : { borderColor: `${k.hex}`, color: '#1E293B' }}
+              style={activa ? { background: k.hex, borderColor: k.hex, color: '#071426' } : { borderColor: `${k.hex}`, color: dosTonos('#1E293B', '#E2E8F0') }}
             >
               <span className="w-2.5 h-2.5 rounded-full" style={{ background: activa ? '#071426' : k.hex }} />
               {k.nombre}
@@ -215,8 +215,8 @@ export const RuedaServicios: React.FC = () => {
                   width: es ? '15.5%' : '11.5%',
                   height: es ? '15.5%' : '11.5%',
                   borderColor: k.hex,
-                  background: es ? k.hex : '#FFFFFF',
-                  color: es ? '#071426' : k.texto,
+                  background: es ? k.hex : dosTonos('#FFFFFF', '#0B1F3A'),
+                  color: es ? '#071426' : dosTonos(k.texto, k.hex),
                   opacity: apagado ? 0.25 : 1,
                   boxShadow: es ? `0 0 0 6px ${k.hex}22, 0 0 28px ${k.hex}66` : 'none',
                   zIndex: es ? 2 : 1,
@@ -235,7 +235,7 @@ export const RuedaServicios: React.FC = () => {
 
         {/* El detalle */}
         <div aria-live="polite" className="min-w-0">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-[0.14em] border" style={{ color: cat.texto, borderColor: `${cat.hex}`, background: `${cat.hex}22` }}>
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-[0.14em] border" style={{ color: dosTonos(cat.texto, cat.hex), borderColor: `${cat.hex}`, background: `${cat.hex}22` }}>
             <span className="w-2 h-2 rounded-full" style={{ background: cat.hex }} />
             {cat.nombre}
           </span>
@@ -244,7 +244,7 @@ export const RuedaServicios: React.FC = () => {
           <ul className="mt-4 space-y-2">
             {s.bullets.map((b) => (
               <li key={b} className="flex items-start gap-2.5 text-[15px] text-slate-300 leading-snug">
-                <Check className="w-4 h-4 shrink-0 mt-1" style={{ color: cat.texto }} />
+                <Check className="w-4 h-4 shrink-0 mt-1" style={{ color: dosTonos(cat.texto, cat.hex) }} />
                 <span>{b}</span>
               </li>
             ))}

@@ -2,8 +2,7 @@
 //  1. una línea de avance debajo de la barra de arriba,
 //  2. un botón «volver arriba» con un anillo que se completa,
 //  3. un subrayado que se dibuja en cada título al entrar en pantalla,
-//  4. un resplandor de fondo, muy suave, que va cambiando de color,
-//  5. el logo de la barra, que se inclina apenas al moverse y vuelve a su lugar.
+//  4. un resplandor de fondo, muy suave, que va cambiando de color.
 // Nada de esto se dibuja encima del texto.
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
@@ -17,13 +16,9 @@ export const EfectosScroll: React.FC<{ ruta: string }> = ({ ruta }) => {
   const [altoBarra, setAltoBarra] = useState(0);
   const resplandor = useRef<HTMLDivElement>(null);
 
-  // 1, 2, 4 y 5: todo sale de cuánto se bajó.
+  // 1, 2 y 4: todo sale de cuánto se bajó.
   useEffect(() => {
-    const quieto = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     let pedido = 0;
-    let ultimaY = window.scrollY;
-    let vuelve = 0;
-    const logo = () => document.querySelector<HTMLElement>('header img, header svg');
     const medir = () => {
       pedido = 0;
       const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -33,18 +28,6 @@ export const EfectosScroll: React.FC<{ ruta: string }> = ({ ruta }) => {
       setAltoBarra(document.querySelector('header')?.getBoundingClientRect().bottom ?? 0);
       const color = COLORES[Math.min(COLORES.length - 1, Math.floor(a * COLORES.length))];
       resplandor.current?.style.setProperty('--tono', color);
-      if (!quieto) {
-        // El logo se inclina según la velocidad (como mucho 14°) y vuelve solo al frenar.
-        const l = logo();
-        if (l) {
-          const giro = Math.max(-14, Math.min(14, (y - ultimaY) * 0.35));
-          l.style.transition = 'transform 0.25s ease-out';
-          l.style.transform = `rotate(${giro}deg)`;
-          window.clearTimeout(vuelve);
-          vuelve = window.setTimeout(() => { l.style.transition = 'transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1)'; l.style.transform = 'rotate(0deg)'; }, 140);
-        }
-      }
-      ultimaY = y;
     };
     const pedir = () => { if (!pedido) pedido = requestAnimationFrame(medir); };
     medir();
@@ -55,10 +38,7 @@ export const EfectosScroll: React.FC<{ ruta: string }> = ({ ruta }) => {
       window.removeEventListener('scroll', pedir);
       window.removeEventListener('resize', pedir);
       window.clearInterval(cada);
-      window.clearTimeout(vuelve);
       cancelAnimationFrame(pedido);
-      const l = logo();
-      if (l) l.style.transform = '';
     };
   }, [ruta]);
 

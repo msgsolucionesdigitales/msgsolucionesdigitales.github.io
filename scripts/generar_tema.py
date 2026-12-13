@@ -2,7 +2,8 @@
 Invierte la escala de grises (slate), oscurece los textos de color pensados para fondo oscuro
 y cambia los fondos azul marino fijos por blancos. Se vuelve a correr si se agregan clases nuevas."""
 import re, glob, collections
-SRC = '/home/claude/msg-fuente/src'
+import os
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src')
 ACENTOS = 'cyan emerald amber violet sky rose red accion blue green yellow orange pink indigo purple teal lime fuchsia'.split()
 MAPA = {'50': '900', '100': '900', '200': '800', '300': '700', '400': '600'}
 MEDIOS = {'sm': '40rem', 'md': '48rem', 'lg': '64rem', 'xl': '80rem', '2xl': '96rem'}
@@ -100,4 +101,9 @@ body { background: var(--papel) !important; color: #0F172A; }
 
 /* textos blancos y de color claro → versión oscura (lista generada) */
 ''' + '\n'.join(reglas) + '\n'
+# Todo el tema va adentro de html[data-tema="claro"]: así se puede elegir entre claro y oscuro.
+cabecera, cuerpo = css.split('*/', 1)
+cuerpo = re.sub(r'^:root \{', '& {', cuerpo, flags=re.M)
+cuerpo = '\n'.join(('  ' + l if l.strip() else l) for l in cuerpo.splitlines())
+css = cabecera + '*/\nhtml[data-tema="claro"] {' + cuerpo + '\n}\n'
 open(SRC + '/tema-claro.css', 'w').write(css); print(len(reglas), 'reglas')

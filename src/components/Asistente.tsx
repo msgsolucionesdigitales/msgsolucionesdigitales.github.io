@@ -865,7 +865,7 @@ export const Asistente: React.FC = () => {
                 className="block motion-reduce:!animate-none"
                 style={truco.nombre ? { animation: `${truco.nombre} 0.9s ease-in-out` } : undefined}
               >
-                <Marcianito className="w-[5.5rem] h-[6.6rem] sm:w-28 sm:h-[8.4rem] drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]" />
+                <Marcianito className="w-[5.5rem] h-[6.6rem] sm:w-28 sm:h-[8.4rem]" />
               </span>
               </span>
             </span>
@@ -1121,7 +1121,7 @@ export const Asistente: React.FC = () => {
                 className="block motion-reduce:!animate-none"
                 style={truco.nombre ? { animation: `${truco.nombre} 0.9s ease-in-out` } : undefined}
               >
-                <Marcianito className="w-[5.5rem] h-[6.6rem] sm:w-28 sm:h-[8.4rem] drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]" />
+                <Marcianito className="w-[5.5rem] h-[6.6rem] sm:w-28 sm:h-[8.4rem]" />
               </span>
               </span>
             </span>
@@ -1190,7 +1190,7 @@ export const Asistente: React.FC = () => {
                   className="block"
                   style={truco.nombre ? { animation: `${truco.nombre} 0.9s ease-in-out` } : undefined}
                 >
-                  <Marcianito className="w-32 h-[9.6rem] drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]" />
+                  <Marcianito className="w-32 h-[9.6rem]" />
                 </span>
               </span>
             </button>

@@ -15,6 +15,9 @@ export const ORDEN_CATEGORIAS: CategoriaId[] = ['security', 'automation', 'softw
 /** Los cuatro colores, para repartir en listas que no tienen área. */
 export const COLORES_CONTRASTE = (['automation', 'software', 'security', 'brand'] as CategoriaId[]).map((c) => CATEGORIAS[c].hex);
 
-/** El tono oscuro (para texto) que le corresponde a un color de área. */
+/** Un color para el tema claro y otro para el oscuro: el navegador usa el que corresponde al tema activo. */
+export const dosTonos = (claro: string, oscuro: string): string => `light-dark(${claro}, ${oscuro})`;
+
+/** El color de texto de un área: oscuro sobre tema claro, el original sobre tema oscuro. */
 export const tintaDe = (hex: string): string =>
-  (Object.values(CATEGORIAS).find((c) => c.hex.toLowerCase() === hex.toLowerCase())?.texto) ?? hex;
+  dosTonos(Object.values(CATEGORIAS).find((c) => c.hex.toLowerCase() === hex.toLowerCase())?.texto ?? hex, hex);
