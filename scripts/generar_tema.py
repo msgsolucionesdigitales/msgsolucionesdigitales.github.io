@@ -36,7 +36,9 @@ for (pref, prop, color, tono, op), clase in vistos.items():
     if not ok: continue
     valor = 'var(--tinta)' if color == 'white' else f'var(--color-{color}-{MAPA[tono]})'
     if op: valor = f'color-mix(in oklab, {valor} {max(int(op), 70) if color == "white" else int(op)}%, transparent)'
-    sel_final = sel if color != 'white' else f'{sel}:not({sobre_pleno}):not(.blanco-fijo)'
+    # dentro de una .zona-oscura los textos conservan su color original
+    fuera = '' if ('selection' in partes or 'placeholder' in partes) else ':not(.zona-oscura *)'
+    sel_final = sel + fuera if color != 'white' else f'{sel}:not({sobre_pleno}):not(.blanco-fijo){fuera}'
     if prop == 'placeholder': sel_final += '::placeholder'
     regla = f'{sel_final} {{ {PROP[prop]}: {valor}; }}'
     reglas.append(f'@media (min-width: {medio}) {{ {regla} }}' if medio else regla)
@@ -69,7 +71,7 @@ css = '''/* ── TEMA CLARO de MSG Soluciones Digitales ───────�
 .zona-oscura {
   --color-slate-950: #020617; --color-slate-900: #0F172A; --color-slate-800: #1E293B; --color-slate-700: #334155; --color-slate-600: #475569;
   --color-slate-500: #64748B; --color-slate-400: #94A3B8; --color-slate-300: #CBD5E1; --color-slate-200: #E2E8F0; --color-slate-100: #F1F5F9; --color-slate-50: #F8FAFC;
-  --tinta: #FFFFFF; color: #F1F5F9;
+  --tinta: #FFFFFF; color: #F1F5F9; color-scheme: dark;
 }
 body { background: var(--papel) !important; color: #0F172A; }
 ::-webkit-scrollbar-track { background: #E3E9F2; }
@@ -84,12 +86,15 @@ body { background: var(--papel) !important; color: #0F172A; }
 .hover\\:text-slate-950:hover { color: #0B1F3A; }
 .fill-slate-950 { fill: #0B1F3A; }
 /* fondos azul marino fijos */
-.bg-\\[\\#071426\\] { background-color: #FFFFFF; } .bg-\\[\\#071426\\]\\/90 { background-color: rgb(255 255 255 / 0.92); }
-.bg-\\[\\#081729\\] { background-color: #EEF2F8; } .bg-\\[\\#081729\\]\\/60 { background-color: rgb(238 242 248 / 0.6); } .bg-\\[\\#081729\\]\\/85 { background-color: rgb(238 242 248 / 0.85); } .bg-\\[\\#081729\\]\\/90 { background-color: rgb(238 242 248 / 0.9); }
-.bg-\\[\\#091A32\\] { background-color: #FFFFFF; } .bg-\\[\\#091A32\\]\\/98 { background-color: rgb(255 255 255 / 0.98); }
-.bg-\\[\\#0B1F3A\\] { background-color: #FFFFFF; } .bg-\\[\\#0B1F3A\\]\\/90 { background-color: rgb(255 255 255 / 0.9); } .bg-\\[\\#0B1F3A\\]\\/95 { background-color: rgb(255 255 255 / 0.95); }
-.hover\\:bg-\\[\\#0F2644\\]:hover { background-color: #E3E9F2; }
+.bg-\\[\\#071426\\]:not(.zona-oscura *) { background-color: #FFFFFF; } .bg-\\[\\#071426\\]\\/90:not(.zona-oscura *) { background-color: rgb(255 255 255 / 0.92); }
+.bg-\\[\\#081729\\]:not(.zona-oscura *) { background-color: #EEF2F8; } .bg-\\[\\#081729\\]\\/60:not(.zona-oscura *) { background-color: rgb(238 242 248 / 0.6); } .bg-\\[\\#081729\\]\\/85:not(.zona-oscura *) { background-color: rgb(238 242 248 / 0.85); } .bg-\\[\\#081729\\]\\/90:not(.zona-oscura *) { background-color: rgb(238 242 248 / 0.9); }
+.bg-\\[\\#091A32\\]:not(.zona-oscura *) { background-color: #FFFFFF; } .bg-\\[\\#091A32\\]\\/98:not(.zona-oscura *) { background-color: rgb(255 255 255 / 0.98); }
+.bg-\\[\\#0B1F3A\\]:not(.zona-oscura *) { background-color: #FFFFFF; } .bg-\\[\\#0B1F3A\\]\\/90:not(.zona-oscura *) { background-color: rgb(255 255 255 / 0.9); } .bg-\\[\\#0B1F3A\\]\\/95:not(.zona-oscura *) { background-color: rgb(255 255 255 / 0.95); }
+.hover\\:bg-\\[\\#0F2644\\]:hover:not(.zona-oscura *) { background-color: #E3E9F2; }
 .to-\\[\\#081729\\] { --tw-gradient-to: #EEF2F8; } .via-\\[\\#0F2644\\] { --tw-gradient-via: #E3E9F2; }
+/* botones de la barra de arriba (Colaborá con nosotros, Contacto): verdes sobre tema claro */
+.boton-barra { background-color: #ECFDF5 !important; border-color: #34D399 !important; color: #047857 !important; }
+.boton-barra:hover { background-color: #D1FAE5 !important; border-color: #10B981 !important; color: #065F46 !important; }
 /* sombras: sobre claro, las negras fuertes quedan pesadas */
 [class*="shadow-black"] { --tw-shadow-color: rgb(11 31 58 / 0.14); }
 /* las aves y Marcio ya no necesitan el borde claro que los separaba del fondo oscuro */

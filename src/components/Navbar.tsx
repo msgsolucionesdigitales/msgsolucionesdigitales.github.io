@@ -295,7 +295,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               href={COLABORAR_FORM}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-white bg-slate-900/90 border-slate-600 hover:border-white"
+              className="boton-barra inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-white bg-slate-900/90 border-slate-600 hover:border-white"
             >
               <Users className="w-3.5 h-3.5" />
               Colaborá con nosotros
@@ -307,7 +307,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 onClick={() => setContactoAbierto((v) => !v)}
                 aria-expanded={contactoAbierto}
                 aria-haspopup="true"
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-white bg-slate-900/90 border-slate-600 hover:border-white cursor-pointer"
+                className="boton-barra inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-white bg-slate-900/90 border-slate-600 hover:border-white cursor-pointer"
               >
                 <span>Contacto</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${contactoAbierto ? 'rotate-180' : ''}`} />

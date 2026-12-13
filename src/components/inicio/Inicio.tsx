@@ -43,14 +43,14 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 );
 
 /* ── 1. Hero ───────────────────────────────────────────────────────────── */
-// La frase de marca, dos formas de seguir (escribirnos o ver servicios) y la prueba de Golondrina.
+// La frase de marca, dos formas de seguir (escribirnos o ver servicios) y los dos productos propios a la vista.
 // Golondrina y CHAJÁ dentro de la portada: se ven apenas se entra, como parte de la marca.
 const AVES_HERO: { Logo: React.ElementType; nombre: string; linea: string; ir: string }[] = [
   { Logo: GolondrinaLogo, nombre: 'Golondrina', linea: 'Te avisa a tiempo', ir: 'producto-golondrina-automatizacion' },
   { Logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Cuida tus sistemas', ir: 'producto-colibri-micro-hub' },
 ];
 const AvesHero: React.FC = () => (
-  <div id="aves-inicio" className="mt-6 max-w-xl rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3 sm:px-5 sm:py-4">
+  <div id="aves-inicio" className="mt-5 max-w-xl rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3 sm:px-5 sm:py-4">
     <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-cyan-400 font-semibold text-center">Productos propios de MSG Soluciones Digitales</p>
     <ul className="mt-2 grid grid-cols-2 gap-3">
       {AVES_HERO.map(({ Logo, nombre, linea, ir }) => (
@@ -94,13 +94,6 @@ export const HeroCorto: React.FC = () => (
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/70 border border-slate-700 hover:border-cyan-400/60 text-white font-semibold transition-colors cursor-pointer"
           >
             Ver servicios
-          </button>
-          <button
-            type="button"
-            onClick={() => irA('producto-golondrina-automatizacion')}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/70 border border-slate-600 hover:border-cyan-400/70 text-white font-semibold transition-colors cursor-pointer"
-          >
-            <span aria-hidden="true"><GolondrinaLogo className="w-8 h-6" /></span> Probá Golondrina
           </button>
         </div>
         {/* Los dos productos propios, a la vista apenas se entra (al lado del logo; en el celular, antes de él) */}

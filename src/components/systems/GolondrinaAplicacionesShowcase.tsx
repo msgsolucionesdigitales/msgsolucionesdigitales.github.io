@@ -1104,7 +1104,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
             <span className="text-xs sm:text-[10px] text-slate-500">1 Clic para resolver</span>
           </div>
 
-          <div className={`p-4 sm:p-5 rounded-3xl bg-[#0b141a] border ${alertPulse ? 'border-red-400 shadow-red-500/30' : 'border-[#202c33]'} shadow-2xl relative transition-all duration-300`}>
+          <div className={`zona-oscura p-4 sm:p-5 rounded-3xl bg-[#0b141a] border ${alertPulse ? 'border-red-400 shadow-red-500/30' : 'border-[#202c33]'} shadow-2xl relative transition-all duration-300`}>
             {/* Cabecera del Chat */}
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#202c33] text-xs">
               <div className="flex items-center gap-2.5">
