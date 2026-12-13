@@ -551,14 +551,14 @@ button .golondrina, a .golondrina { cursor: inherit; }
 .marcio-antena { transform-origin: 49.8% 11.6%; animation: marcio-antena 1.4s ease-in-out infinite; }
 .marcio-brazo-izq { transform-origin: 30.8% 35.3%; animation: marcio-brazo-izq 2.4s ease-in-out infinite; }
 .marcio-brazo-der { transform-origin: 69.2% 35.3%; animation: marcio-brazo-der 2.4s ease-in-out infinite; }
-.marcio-pierna-izq { transform-origin: 43% 65.6%; animation: marcio-patada-izq 4.8s ease-in-out 0.8s 1; }
-.marcio-pierna-der { transform-origin: 57.2% 65.6%; animation: marcio-patada-der 4.8s ease-in-out 0.8s 1; }
+.marcio-pierna-izq { transform-origin: 43% 65.6%; animation: marcio-patada-izq 3s ease-in-out 0.8s 1; }
+.marcio-pierna-der { transform-origin: 57.2% 65.6%; animation: marcio-patada-der 3s ease-in-out 0.8s 1; }
 @keyframes marcio-cabeza { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
 @keyframes marcio-antena { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 @keyframes marcio-brazo-izq { 0%, 100% { transform: rotate(1deg); } 50% { transform: rotate(9deg); } }
 @keyframes marcio-brazo-der { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(-9deg); } }
-/* una patada hacia adelante con cada pierna por ciclo: la pierna gira hacia quien mira (se acorta y el pie se agranda),
-   se sostiene un instante y baja */
-@keyframes marcio-patada-izq { 0%, 8%, 34%, 100% { transform: perspective(14em) rotateX(0deg); } 16% { transform: perspective(14em) rotateX(64deg); } 21% { transform: perspective(14em) rotateX(48deg); } 26% { transform: perspective(14em) rotateX(64deg); } }
-@keyframes marcio-patada-der { 0%, 54%, 80%, 100% { transform: perspective(14em) rotateX(0deg); } 62% { transform: perspective(14em) rotateX(64deg); } 67% { transform: perspective(14em) rotateX(48deg); } 72% { transform: perspective(14em) rotateX(64deg); } }
+/* dos patadas hacia adelante, una con cada pie: primero la pierna izquierda y después la derecha.
+   La pierna gira hacia quien mira (se acorta y el pie se agranda), se sostiene un instante y baja. */
+@keyframes marcio-patada-izq { 0%, 6%, 40%, 100% { transform: perspective(14em) rotateX(0deg); } 20%, 27% { transform: perspective(14em) rotateX(64deg); } }
+@keyframes marcio-patada-der { 0%, 52%, 86%, 100% { transform: perspective(14em) rotateX(0deg); } 66%, 73% { transform: perspective(14em) rotateX(64deg); } }
 @media (prefers-reduced-motion: reduce) { .marcio-cuerpo, .marcio-capa { animation: none !important; } }

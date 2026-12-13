@@ -3,8 +3,7 @@
 import React, { useState } from 'react';
 import { verServicio } from '../asistentes/eventos';
 import { irA } from '../rutas';
-import { consultarPor } from '../consulta';
-import { whatsappLink } from '../data/contact';
+import { MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappLink } from '../data/contact';
 import {
   Workflow,
   ShieldCheck,
@@ -351,7 +350,7 @@ export const ServicesSection: React.FC = () => {
           </div>
           <button
             type="button"
-            onClick={() => consultarPor('diagnostico')}
+            onClick={() => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO)}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer shrink-0 group"
           >
             <span>Agendar Diagnóstico Inicial Gratuito</span>

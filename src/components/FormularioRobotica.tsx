@@ -1,7 +1,6 @@
 'use client';
 
-// Formulario que se abre con «Consultar por un proyecto de robótica»: la persona elige qué tipo de proyecto
-// tiene en mente, cuenta lo que necesita y lo envía por WhatsApp o por e-mail con todo ya escrito.
+// Formulario que se abre con «Consultar por un proyecto de robótica»: la persona elige qué le gustaría fabricar, cuenta lo que necesita y lo envía por WhatsApp o por e-mail con todo ya escrito.
 import React, { useEffect, useRef, useState } from 'react';
 import { Mail, MessageCircle, X } from 'lucide-react';
 import { ventasMailto, whatsappLink } from '../data/contact';
@@ -10,11 +9,13 @@ export const EVENTO_ROBOTICA = 'msg-formulario-robotica';
 export const abrirFormularioRobotica = () => window.dispatchEvent(new Event(EVENTO_ROBOTICA));
 
 const OPCIONES = [
-  { id: 'software', titulo: 'Software para un robot o sistema que ya tengo', detalle: 'Diseñamos y programamos el software de tu sistema.' },
-  { id: 'completo', titulo: 'Software y hardware: el proyecto completo', detalle: 'Si vemos que es viable, también desarrollamos el hardware.' },
-  { id: 'competencia', titulo: 'Robot para una competencia o un proyecto educativo', detalle: 'Con la experiencia de haber competido en el Challenge JAR.' },
-  { id: 'idea', titulo: 'Tengo una idea y quiero saber si es viable', detalle: 'La revisamos juntos en el diagnóstico inicial gratuito.' },
-  { id: 'otro', titulo: 'Otra cosa', detalle: 'Contanos abajo qué necesitás.' },
+  { id: 'movil', titulo: 'Robot móvil', detalle: 'Con ruedas u orugas: que se desplace solo o a control remoto.' },
+  { id: 'brazo', titulo: 'Brazo robótico', detalle: 'Para mover, sostener o acomodar piezas.' },
+  { id: 'competencia', titulo: 'Robot de competencia', detalle: 'Sumo, seguidor de línea, carreras y otras categorías.' },
+  { id: 'educativo', titulo: 'Robot educativo', detalle: 'Para escuelas, talleres o para aprender a programar.' },
+  { id: 'automatizacion', titulo: 'Automatización de una máquina', detalle: 'Sensores, motores y el software que los maneja.' },
+  { id: 'software', titulo: 'Solo el software', detalle: 'Ya tengo el robot o el equipo y necesito programarlo.' },
+  { id: 'otro', titulo: 'Otra idea', detalle: 'Contanos abajo qué te gustaría fabricar.' },
 ];
 
 export const FormularioRobotica: React.FC = () => {
@@ -42,7 +43,7 @@ export const FormularioRobotica: React.FC = () => {
   const elegida = OPCIONES.find((o) => o.id === opcion);
   const mensaje = () =>
     `Hola MSG Soluciones Digitales, quiero consultar por un proyecto de robótica.\n` +
-    `Tipo de proyecto: ${elegida?.titulo ?? ''}\n` +
+    `Me gustaría fabricar: ${elegida?.titulo ?? ''}\n` +
     (nombre.trim() ? `Nombre: ${nombre.trim()}\n` : '') +
     (detalle.trim() ? `Detalle: ${detalle.trim()}` : '');
   const enviar = (medio: 'whatsapp' | 'mail') => {
@@ -66,11 +67,11 @@ export const FormularioRobotica: React.FC = () => {
         </button>
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-violet-300">Robótica</p>
         <h2 id="titulo-robotica" className="mt-1 pr-8 text-xl font-bold text-white leading-snug">Consultar por un proyecto de robótica</h2>
-        <p className="mt-1 text-sm text-slate-400">Elegí qué tenés en mente y contanos un poco. El diagnóstico inicial es gratuito.</p>
+        <p className="mt-1 text-sm text-slate-400">Elegí qué te gustaría fabricar y contanos un poco. Diseñamos el software y, si vemos que es viable, también el hardware. El diagnóstico inicial es gratuito.</p>
 
         <fieldset className="mt-4">
-          <legend className="text-sm font-semibold text-white">¿Qué tipo de proyecto es?</legend>
-          <div className="mt-2 space-y-2">
+          <legend className="text-sm font-semibold text-white">¿Qué te gustaría fabricar?</legend>
+          <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
             {OPCIONES.map((o) => (
               <label key={o.id} className={`flex items-start gap-3 px-3.5 py-3 rounded-xl border cursor-pointer transition-colors ${opcion === o.id ? 'border-violet-400 bg-violet-500/10' : 'border-slate-700 hover:border-slate-500'}`}>
                 <input type="radio" name="tipo-robotica" value={o.id} checked={opcion === o.id} onChange={() => { setOpcion(o.id); setAviso(''); }} className="mt-1 accent-violet-500" />
