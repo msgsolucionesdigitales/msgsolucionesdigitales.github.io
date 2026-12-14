@@ -71,16 +71,21 @@ const Ave: React.FC<Props & { quieta?: boolean; ave: DatosAve }> = ({ className,
     if (!s.activo) return;
     const dx = e.clientX - s.x;
     const dy = e.clientY - s.y;
-    if (!s.movio && Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    if (!s.movio) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      // Con el dedo, deslizar la página hacia arriba o abajo no la gira: solo un gesto claramente de costado.
+      if (e.pointerType !== 'mouse' && Math.abs(dx) < Math.abs(dy) * 1.5) { s.activo = false; return; }
+    }
     s.movio = true;
-    pintar(s.base + dx * 1.1, Math.max(-35, Math.min(35, -dy * 0.5)), false);
+    pintar(s.base + dx * 1.1, e.pointerType === 'mouse' ? Math.max(-35, Math.min(35, -dy * 0.5)) : 0, false);
   };
   const soltar = (e: React.PointerEvent<HTMLSpanElement>) => {
     const s = estado.current;
     if (!s.activo) return;
     s.activo = false;
     if (s.movio) {
-      s.base = Math.round((s.base + (e.clientX - s.x) * 1.1) / 180) * 180;
+      // Si el navegador cortó el gesto (porque la página empezó a deslizarse), vuelve a como estaba.
+      if (e.type !== 'pointercancel') s.base = Math.round((s.base + (e.clientX - s.x) * 1.1) / 180) * 180;
       pintar(s.base, 0, true);
       // el clic que llega justo después del arrastre no cuenta como toque
       window.setTimeout(() => { estado.current.movio = false; }, 0);
