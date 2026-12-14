@@ -51,7 +51,7 @@ const AVES_HERO: { Logo: React.ElementType; nombre: string; linea: string; ir: s
   { Logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Cuida tus sistemas', ir: 'producto-colibri-micro-hub' },
 ];
 const AvesHero: React.FC = () => (
-  <div id="aves-inicio" className="mt-5 max-w-xl rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3 sm:px-5 sm:py-4">
+  <div id="aves-inicio" className="max-lg:col-span-2 mt-5 max-w-xl rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3 sm:px-5 sm:py-4">
     <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-cyan-400 font-semibold text-center">Productos propios de MSG Soluciones Digitales</p>
     <ul className="mt-2 grid grid-cols-2 gap-3">
       {AVES_HERO.map(({ Logo, nombre, linea, ir }) => (
@@ -71,16 +71,18 @@ const AvesHero: React.FC = () => (
 
 export const HeroCorto: React.FC = () => (
   <section id="inicio" className="relative pt-[104px] pb-12 sm:pt-[128px] sm:pb-16 overflow-hidden">
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
-      <div className="min-w-0">
-        <p className="inline-flex items-center gap-2 mb-5 px-3.5 py-1.5 rounded-full border border-accion-400/50 bg-accion-400/10 text-accion-300 text-sm font-bold">
+    {/* En el celular el logo va a la derecha del título, igual que en la notebook: los bloques de texto pasan a ser
+        celdas de la misma grilla (max-lg:contents) y el logo ocupa la segunda columna de la fila del título. */}
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-[minmax(0,1fr)_36%] sm:grid-cols-[minmax(0,1fr)_40%] gap-x-2 lg:gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
+      <div className="min-w-0 max-lg:contents">
+        <p className="max-lg:col-span-2 max-lg:justify-self-start inline-flex items-center gap-2 mb-5 px-3.5 py-1.5 rounded-full border border-accion-400/50 bg-accion-400/10 text-accion-300 text-sm font-bold">
           <MapPin className="w-4 h-4" aria-hidden="true" /> Para PyMEs e industrias · desde toda LATAM
         </p>
         <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl lg:text-[1.9rem] xl:text-[2.4rem] font-bold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
           Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-[#3B7BFF] align-baseline" aria-hidden="true" /></span>
         </h1>
-        <p className="mt-4 font-mono text-base sm:text-xl text-white underline underline-offset-8 decoration-white/60">&gt; escribinos y lo convertimos en software</p>
-        <div className="mt-7 flex flex-wrap gap-3">
+        <p className="max-lg:col-span-2 mt-4 font-mono text-base sm:text-xl text-white underline underline-offset-8 decoration-white/60">&gt; escribinos y lo convertimos en software</p>
+        <div className="max-lg:col-span-2 mt-7 flex flex-wrap gap-3">
           <a
             href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
             target="_blank"
@@ -97,10 +99,10 @@ export const HeroCorto: React.FC = () => (
             Ver servicios
           </button>
         </div>
-        {/* Los dos productos propios, a la vista apenas se entra (al lado del logo; en el celular, antes de él) */}
+        {/* Los dos productos propios, a la vista apenas se entra */}
         <AvesHero />
       </div>
-      <Logo3D />
+      <Logo3D className="max-lg:col-start-2 max-lg:row-start-2 h-[150px] sm:h-[260px] lg:h-[420px]" />
     </div>
   </section>
 );

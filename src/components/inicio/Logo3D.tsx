@@ -231,7 +231,7 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
         />
       )}
       {!sin3D && listo3D && (
-        <p className="absolute bottom-1 inset-x-0 text-center text-xs font-mono text-slate-400 pointer-events-none">
+        <p className="hidden sm:block absolute bottom-1 inset-x-0 text-center text-xs font-mono text-slate-400 pointer-events-none">
           Arrastrá el logo 3D para girarlo
         </p>
       )}
