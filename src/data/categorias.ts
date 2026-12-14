@@ -7,7 +7,7 @@ export const CATEGORIAS: Record<CategoriaId, { nombre: string; hex: string; text
   software: { nombre: 'Software y web', hex: '#38BDF8', texto: '#0369A1' },
   security: { nombre: 'Diagnóstico y ciberseguridad', hex: '#FBBF24', texto: '#B45309' },
   brand: { nombre: 'Marca y anuncios', hex: '#A78BFA', texto: '#6D28D9' },
-  // Los asistentes ilustrados son diseño, no automatización: van en su propia área.
+  // Los asistentes digitales personalizados no son automatización: van en su propia área.
   design: { nombre: 'Asistentes digitales y animación web', hex: '#FB7185', texto: '#BE123C' },
 };
 

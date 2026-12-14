@@ -51,7 +51,7 @@ export const SERVICIOS_SOFTWARE: Precio[] = [
   { id: 'aplicaciones-moviles', servicio: 'Aplicaciones móviles', incluye: 'Una app a medida de tu negocio para tus clientes o tu equipo (Android y iPhone)', min: 1_500_000, max: 3_500_000, tipo: 'software' },
   { id: 'crm', servicio: 'CRM', incluye: 'Tus clientes, ventas y seguimientos en un solo lugar', min: 1_000_000, max: 2_000_000, tipo: 'software' },
   { id: 'bots-whatsapp', servicio: 'Bots de WhatsApp', incluye: 'Tu WhatsApp responde solo: pedidos, turnos y consultas, y te pasa a una persona cuando hace falta', min: 600_000, max: 850_000, tipo: 'software' },
-  { id: 'asistentes', servicio: 'Asistentes ilustrados y animados', incluye: 'Un personaje dibujado y animado para tu web que guía a tus clientes', min: 500_000, max: 1_200_000, tipo: 'software' },
+  { id: 'asistentes', servicio: 'Asistentes digitales personalizados', incluye: 'Un personaje dibujado y animado para tu web que guía a tus clientes', min: 500_000, max: 1_200_000, tipo: 'software' },
   { id: 'campanas-ads', servicio: 'Campañas en Meta y Google Ads', incluye: 'Gestión mensual de campañas en Instagram, Facebook y Google, con informes. La inversión en publicidad va aparte', min: 250_000, max: 450_000, tipo: 'software', badge: 'Por mes' },
   { id: 'estrategia-marca', servicio: 'Estrategia y análisis de marca', incluye: 'Análisis de tu marca y un plan para redes, web y campañas', min: 180_000, max: 350_000, tipo: 'software' },
   { id: 'identidad-marca', servicio: 'Identidad visual', incluye: 'Logo, colores, tipografías y manual de marca', min: 220_000, max: 450_000, tipo: 'software' },
