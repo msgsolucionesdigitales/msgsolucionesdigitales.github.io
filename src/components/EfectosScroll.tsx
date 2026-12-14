@@ -7,7 +7,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
-const COLORES = ['#FBBF24', '#34D399', '#38BDF8', '#A78BFA']; // el orden de las áreas en la rueda
+const COLORES = ['#FBBF24', '#34D399', '#38BDF8', '#A78BFA', '#FB7185']; // el orden de las áreas en la rueda
 const RADIO = 20;
 const LARGO = 2 * Math.PI * RADIO;
 
@@ -84,7 +84,7 @@ export const EfectosScroll: React.FC<{ ruta: string }> = ({ ruta }) => {
           className="h-full origin-left"
           style={{
             width: `${avance * 100}%`,
-            backgroundImage: `linear-gradient(90deg, ${COLORES.map((c, i) => `${c} ${i * 25}vw, ${c} ${(i + 1) * 25}vw`).join(', ')})`,
+            backgroundImage: `linear-gradient(90deg, ${COLORES.map((c, i) => `${c} ${(i * 100) / COLORES.length}vw, ${c} ${((i + 1) * 100) / COLORES.length}vw`).join(', ')})`,
             backgroundSize: '100vw 100%',
             backgroundRepeat: 'no-repeat',
           }}

@@ -217,7 +217,7 @@ const FILTROS: { id: ServiceCategory; label: string }[] = [
   { id: 'automation', label: 'Automatización e IA' },
   { id: 'software', label: 'Software y Web' },
   { id: 'brand', label: 'Marca y Ads' },
-  { id: 'design', label: 'Asistentes digitales y Diseño gráfico' },
+  { id: 'design', label: 'Asistentes digitales y Animación web' },
 ];
 
 export const ServicesSection: React.FC = () => {

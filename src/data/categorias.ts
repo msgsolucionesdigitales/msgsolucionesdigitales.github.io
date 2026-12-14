@@ -8,14 +8,14 @@ export const CATEGORIAS: Record<CategoriaId, { nombre: string; hex: string; text
   security: { nombre: 'Diagnóstico y ciberseguridad', hex: '#FBBF24', texto: '#B45309' },
   brand: { nombre: 'Marca y anuncios', hex: '#A78BFA', texto: '#6D28D9' },
   // Los asistentes ilustrados son diseño, no automatización: van en su propia área.
-  design: { nombre: 'Asistentes digitales y diseño gráfico', hex: '#FB7185', texto: '#BE123C' },
+  design: { nombre: 'Asistentes digitales y animación web', hex: '#FB7185', texto: '#BE123C' },
 };
 
 // Primero el diagnóstico gratuito y la ciberseguridad; después el resto. La rueda y Servicios usan este orden.
 export const ORDEN_CATEGORIAS: CategoriaId[] = ['security', 'automation', 'software', 'brand', 'design'];
 
-/** Los cuatro colores, para repartir en listas que no tienen área. */
-export const COLORES_CONTRASTE = (['automation', 'software', 'security', 'brand'] as CategoriaId[]).map((c) => CATEGORIAS[c].hex);
+/** Los cinco colores, para repartir en listas que no tienen área. */
+export const COLORES_CONTRASTE = (['automation', 'software', 'security', 'brand', 'design'] as CategoriaId[]).map((c) => CATEGORIAS[c].hex);
 
 /** Un color para el tema claro y otro para el oscuro: el navegador usa el que corresponde al tema activo. */
 export const dosTonos = (claro: string, oscuro: string): string => `light-dark(${claro}, ${oscuro})`;

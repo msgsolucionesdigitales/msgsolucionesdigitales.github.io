@@ -201,7 +201,7 @@ export const PorQueElegirnos: React.FC = () => (
         {RAZONES.map(({ icon: Icon, titulo, linea }, i) => (
           <li key={titulo} {...(i === 0 ? { role: 'link', tabIndex: 0, title: 'Pedir el diagnóstico inicial gratuito por WhatsApp', onClick: () => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO), onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); } } } : {})} className={`${i === 0 ? 'cursor-pointer ' : ''}relative flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border hover:-translate-y-1 transition-all duration-200 ${i === 0 ? 'border-amber-400 shadow-[0_0_24px_rgb(251_191_36/0.25)]' : 'border-slate-800 hover:border-slate-500'}`}>
             {i === 0 && <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
-            <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4], borderColor: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4]}66`, background: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % 4]}1f` }}>
+            <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length], borderColor: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length]}66`, background: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length]}1f` }}>
               <Icon className="w-5 h-5" />
             </span>
             <span>
