@@ -20,7 +20,7 @@ const NAV_LINKS = [
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-14 pb-28 sm:pt-16 sm:pb-16">
+    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-14 pb-44 sm:pt-16 sm:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Fila superior: marca + navegación */}
