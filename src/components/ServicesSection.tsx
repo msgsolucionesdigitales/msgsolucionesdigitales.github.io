@@ -25,7 +25,7 @@ import {
 import { PreguntasClave } from './PreguntasClave';
 import { CATEGORIAS, ORDEN_CATEGORIAS, tintaDe } from '../data/categorias';
 
-type ServiceCategory = 'all' | 'automation' | 'software' | 'security' | 'brand';
+type ServiceCategory = 'all' | 'automation' | 'software' | 'security' | 'brand' | 'design';
 
 interface ServiceItem {
   id: string;
@@ -162,7 +162,7 @@ export const SERVICES: ServiceItem[] = [
     icon: Bot,
     badge: 'Asistentes',
     badgeColor: 'text-violet-300',
-    categoria: 'automation',
+    categoria: 'design',
     title: 'Asistentes ilustrados y con animación digital',
     description: 'Un personaje propio que guía a tus clientes en tu web.',
     bullets: [
@@ -213,10 +213,11 @@ export const SERVICES: ServiceItem[] = [
 
 const FILTROS: { id: ServiceCategory; label: string }[] = [
   { id: 'all', label: 'Todos' },
-  { id: 'security', label: 'Diagnóstico y Seguridad' },
+  { id: 'security', label: 'Diagnóstico y Ciberseguridad' },
   { id: 'automation', label: 'Automatización e IA' },
   { id: 'software', label: 'Software y Web' },
   { id: 'brand', label: 'Marca y Ads' },
+  { id: 'design', label: 'Asistentes digitales y Diseño gráfico' },
 ];
 
 export const ServicesSection: React.FC = () => {
