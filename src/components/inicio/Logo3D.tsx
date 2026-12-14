@@ -235,6 +235,12 @@ export const Logo3D: React.FC<{ className?: string }> = ({ className = 'h-[320px
           Arrastrá el logo 3D para girarlo
         </p>
       )}
+      {/* En el celular el logo es chico: la leyenda va debajo, en un renglón, para no encimarse con el dibujo */}
+      {!sin3D && listo3D && (
+        <p className="sm:hidden absolute top-full right-0 -mt-1 whitespace-nowrap text-[10px] font-mono text-slate-400 pointer-events-none">
+          Arrastrá el logo para girarlo
+        </p>
+      )}
     </div>
   );
 };
