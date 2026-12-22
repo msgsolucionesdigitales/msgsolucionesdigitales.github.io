@@ -562,3 +562,10 @@ button .golondrina, a .golondrina { cursor: inherit; }
 @keyframes marcio-patada-izq { 0%, 6%, 40%, 100% { transform: perspective(14em) rotateX(0deg); } 20%, 27% { transform: perspective(14em) rotateX(64deg); } }
 @keyframes marcio-patada-der { 0%, 52%, 86%, 100% { transform: perspective(14em) rotateX(0deg); } 66%, 73% { transform: perspective(14em) rotateX(64deg); } }
 @media (prefers-reduced-motion: reduce) { .marcio-cuerpo, .marcio-capa { animation: none !important; } }
+
+/* ── Navidad: bolas que se hamacan y destellos que titilan ─────────────── */
+.bola-navidad { animation: bola-hamaca 3.6s ease-in-out infinite; }
+@keyframes bola-hamaca { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.destello-navidad { opacity: 0; filter: drop-shadow(0 0 3px currentColor); animation: destello-titila 4.4s ease-in-out infinite; }
+@keyframes destello-titila { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); } 12% { opacity: 1; transform: scale(1) rotate(20deg); } 24% { opacity: 0; transform: scale(0.3) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .bola-navidad { animation: none; } .destello-navidad { animation: none; opacity: 0.7; } }

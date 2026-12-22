@@ -15,6 +15,7 @@ import { PanelContacto } from './PanelContacto';
 import { FormularioRobotica } from './FormularioRobotica';
 import { useAparecer } from './inicio/useAparecer';
 import { EfectosScroll } from './EfectosScroll';
+import { AdornosNavidad } from './Navidad';
 import { avisarCambioDeRuta, registrarRouter, useRuta } from '../rutas';
 import { activarIASiCorresponde } from '../asistente/proveedorGemini';
 
@@ -34,6 +35,7 @@ export const Marco: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     <div className="relative min-h-screen text-slate-100 flex flex-col selection:bg-cyan-500/20 selection:text-cyan-300">
       <FondoColor />
       <EfectosScroll ruta={ruta} />
+      <AdornosNavidad />
       <Navbar />
       <ListaSecciones />
       <SeccionesCelu />

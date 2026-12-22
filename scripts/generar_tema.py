@@ -95,6 +95,8 @@ body { background: var(--papel) !important; color: #0F172A; }
 /* botones de la barra de arriba (Colaborá con nosotros, Contacto): verdes sobre tema claro */
 .boton-barra { background-color: #ECFDF5 !important; border-color: #34D399 !important; color: #047857 !important; }
 .boton-barra:hover { background-color: #D1FAE5 !important; border-color: #10B981 !important; color: #065F46 !important; }
+/* los destellos blancos de Navidad no se verían sobre claro: pasan a dorado */
+.destello-navidad[style*="rgb(255, 255, 255)"], .destello-navidad[style*="#FFFFFF"] { color: #F59E0B !important; }
 /* sombras: sobre claro, las negras fuertes quedan pesadas */
 [class*="shadow-black"] { --tw-shadow-color: rgb(11 31 58 / 0.14); }
 /* las aves: el borde de luz solo hace falta sobre fondo oscuro */
