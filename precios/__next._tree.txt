@@ -1,8 +1,8 @@
 :HL["/_next/static/chunks/0npygjf66926l.css","style"]
-:HL["/_next/static/chunks/0gne1jcc0kqbt.css","style"]
+:HL["/_next/static/chunks/1n1vd67gsaiu5.css","style"]
 :HL["/_next/static/chunks/2hjg16em7r7xd.css","style"]
 :HL["/_next/static/media/jetbrains_mono_latin_wght_normal-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/plus_jakarta_sans_latin_wght_normal-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"atajo","t":"d","k":"precios","s":["blog","contacto","nosotros","presupuesto","productos","proyectos","servicios","tecnologias"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"5j6D49xSZVO4v6Jq7egZW","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"g1qXlr-X7tpjd2ENUC8y_","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
