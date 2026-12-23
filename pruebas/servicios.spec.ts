@@ -19,6 +19,16 @@ test.describe('Páginas de servicios', () => {
     });
   }
 
+  test('SV-04 · «Otros servicios» no repite ninguno ni muestra el de la propia página', async ({ page }) => {
+    for (const slug of ['ciberseguridad', 'diagnostico-inicial-gratuito', 'asistentes-digitales', 'software-a-medida']) {
+      await page.goto(`/servicios/${slug}/`);
+      const enlaces = await page.locator('section', { has: page.getByRole('heading', { name: 'Otros servicios' }) }).locator('ul a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      expect(enlaces.length).toBeGreaterThanOrEqual(3);
+      expect(new Set(enlaces).size).toBe(enlaces.length);
+      expect(enlaces).not.toContain(`/servicios/${slug}/`);
+    }
+  });
+
   test('SV-02 · desde la tarjeta del servicio se llega a su página', async ({ page }) => {
     await page.goto('/servicios/');
     await page.locator('#servicio-crm').getByRole('link', { name: 'Ver página' }).click();

@@ -34,8 +34,10 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
   const esDiagnostico = s.id === 'analisis-qa';
   const nombre = s.title.split(':')[0];
   const mensaje = esDiagnostico ? MENSAJE_DIAGNOSTICO : `Hola MSG Soluciones Digitales, quiero consultar por ${nombre}.`;
-  const relacionados = SERVICES.filter((x) => x.categoria === s.categoria && x.id !== s.id);
-  const otros = relacionados.length >= 2 ? relacionados : [...relacionados, ...SERVICES.filter((x) => x.id === 'analisis-qa' && x.id !== s.id)];
+  // Primero los de la misma área; si son pocos, se completa con el diagnóstico y con otros servicios.
+  // Sin repetir ninguno ni mostrar el de esta misma página.
+  const candidatos = [...SERVICES.filter((x) => x.categoria === s.categoria), ...SERVICES.filter((x) => x.id === 'analisis-qa'), ...SERVICES];
+  const otros = candidatos.filter((x, i) => x.id !== s.id && candidatos.findIndex((y) => y.id === x.id) === i).slice(0, Math.max(3, SERVICES.filter((x) => x.categoria === s.categoria).length - 1));
 
   return (
     <article className="py-6 sm:py-10">
