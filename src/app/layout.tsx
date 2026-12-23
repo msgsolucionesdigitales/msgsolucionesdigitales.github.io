@@ -40,16 +40,22 @@ const DATOS_EMPRESA = {
   url: `${SITIO}/`,
   logo: `${SITIO}/msg-logo.svg`,
   image: `${SITIO}/og-image.jpg`,
-  description: 'Startup colaborativa nacida en Rosario. Automatización inteligente, ciberseguridad, robótica a medida, electrónica y machine learning para empresas y la agroindustria.',
+  description: DESCRIPCION_INICIO,
   slogan: 'Startup colaborativa nacida en Rosario',
   foundingLocation: { '@type': 'Place', name: 'Rosario, Santa Fe, Argentina' },
   email: 'msgsolucionesdigitales@gmail.com',
   telephone: ['+54 9 341 313-0336'],
   address: { '@type': 'PostalAddress', addressLocality: 'Rosario', addressRegion: 'Santa Fe', addressCountry: 'AR' },
-  areaServed: 'AR',
+  areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'Place', name: 'Latinoamérica' }],
+  knowsLanguage: 'es',
   priceRange: '$$',
   sameAs: ['https://www.instagram.com/msgsolucionesdigitales/', 'https://www.linkedin.com/in/msg-soluciones-digitales-b44301453/'],
-  makesOffer: ['Automatización Industrial e Inteligente', 'Ciberseguridad', 'Robótica a Medida', 'Electrónica y Sensores', 'Machine Learning e Inteligencia Contextual'].map((name) => ({
+  // Los servicios reales del sitio, con las palabras con que se buscan.
+  makesOffer: [
+    'Desarrollo de software a medida', 'Diseño y desarrollo de páginas web', 'Tiendas online (e-commerce)', 'Aplicaciones móviles', 'CRM para empresas',
+    'Bots de WhatsApp', 'Automatización de procesos', 'Asistentes digitales personalizados', 'Ciberseguridad para empresas', 'Diagnóstico inicial gratuito',
+    'Campañas en Meta y Google Ads', 'Estrategia y análisis de marca', 'Identidad visual',
+  ].map((name) => ({
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name },
   })),

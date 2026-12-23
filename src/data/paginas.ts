@@ -8,21 +8,23 @@ import { hrefDe, type Ruta } from '../rutasDatos';
 // robots.txt y sitemap.xml tienen que usar este mismo.
 export const SITIO = 'https://msgsolucionesdigitales.github.io';
 
-export const TITULO_INICIO = 'MSG Soluciones Digitales | Automatización | Ciberseguridad | Robótica | Electrónica | Machine Learning';
-export const DESCRIPCION_INICIO = 'Startup colaborativa nacida en Rosario. Automatización inteligente, ciberseguridad, robótica a medida, electrónica y machine learning para empresas y la agroindustria. Diagnóstico inicial gratuito.';
+// Títulos y descripciones pensados para cómo busca la gente en Google: qué hacemos + para quién + dónde.
+// El título va primero con lo que se busca y cierra con la marca; la descripción es el texto gris del resultado.
+export const TITULO_INICIO = 'MSG Soluciones Digitales | Software a medida, automatización y ciberseguridad en Rosario';
+export const DESCRIPCION_INICIO = 'Desarrollo de software a medida, páginas web, tiendas online, bots de WhatsApp, automatización y ciberseguridad para PyMEs e industrias. Startup colaborativa nacida en Rosario, Argentina, con equipo en toda LATAM. Diagnóstico inicial gratuito.';
 
 export const META_PAGINAS: Record<Exclude<Ruta, '/'>, { titulo: string; descripcion: string }> = {
-  '/servicios': { titulo: 'Servicios', descripcion: 'Automatizaciones, ciberseguridad, e-commerce, apps, CRM, bots de WhatsApp y robótica. Mirá qué hacemos y cómo trabajamos.' },
-  '/productos': { titulo: 'Productos propios', descripcion: 'Golondrina Automatización, Golondrina Personal y CHAJÁ: nuestros sistemas y equipos propios. Probá las demos y miralos en 3D.' },
-  '/proyectos': { titulo: 'Sistemas', descripcion: 'Sistemas que ofrecemos y adaptamos a cada negocio: chatbot con IA, punto de venta, gestión, reservas y catálogo.' },
-  '/presupuesto': { titulo: 'Presupuesto', descripcion: 'Calculá cuánto cuesta lo que necesitás, con precios de referencia y combos.' },
+  '/servicios': { titulo: 'Servicios: software a medida, páginas web, bots de WhatsApp y ciberseguridad', descripcion: 'Software a medida, páginas web, e-commerce, aplicaciones móviles, CRM, bots de WhatsApp, automatizaciones, ciberseguridad, campañas en Meta y Google Ads e identidad visual para PyMEs e industrias. Empezamos con un diagnóstico inicial gratuito.' },
+  '/productos': { titulo: 'Golondrina y CHAJÁ: automatización y seguridad para tu empresa', descripcion: 'Productos propios de MSG Soluciones Digitales: Golondrina Automatización avisa por WhatsApp cuando algo falla en tu empresa, Golondrina Personal te ordena el día y CHAJÁ protege tus sistemas y automatiza tus procesos. Probá las demos.' },
+  '/proyectos': { titulo: 'Sistemas para comercios: punto de venta, gestión, reservas y catálogo online', descripcion: 'Sistemas que adaptamos a cada negocio: punto de venta para comercios, gestión comercial, reservas de canchas, catálogo online y chatbot con inteligencia artificial. Miralos funcionando en video.' },
+  '/presupuesto': { titulo: 'Presupuesto y precios: página web, software a medida y automatización', descripcion: 'Armá tu presupuesto en tres pasos y mirá precios de referencia de páginas web, software a medida, bots de WhatsApp, automatizaciones y combos para PyMEs. El precio final se confirma después del diagnóstico inicial gratuito.' },
   '/tecnologias': { titulo: 'Tecnologías', descripcion: 'Las tecnologías con las que trabajamos.' },
-  '/nosotros': { titulo: 'Nosotros', descripcion: 'Somos una startup colaborativa nacida en Rosario. María Sofía Genta, fundadora y Técnica Superior en Análisis Funcional de Sistemas Informáticos: ciberseguridad, QA, automatización, electrónica y machine learning.' },
-  '/contacto': { titulo: 'Contacto', descripcion: 'Contanos qué necesitás por WhatsApp o e-mail. El diagnóstico es sin costo.' },
-  '/blog': { titulo: 'Blog', descripcion: 'Notas cortas y prácticas para tu negocio: automatización, ciberseguridad y más.' },
+  '/nosotros': { titulo: 'Quiénes somos: startup de software y automatización de Rosario', descripcion: 'Somos una startup colaborativa nacida en Rosario, con un equipo remoto de 32 personas de toda LATAM: ingenieros y profesionales de desarrollo, testing, ux/ui y ciberseguridad.' },
+  '/contacto': { titulo: 'Contacto: pedí tu diagnóstico inicial gratuito', descripcion: 'Escribinos por WhatsApp o e-mail y contanos qué necesita tu negocio: software, página web, automatización o ciberseguridad. El diagnóstico inicial es gratuito. Atendemos Rosario, Argentina y toda LATAM.' },
+  '/blog': { titulo: 'Blog: automatización, ciberseguridad y software para PyMEs', descripcion: 'Notas cortas y prácticas para tu negocio: qué es un CRM, cómo automatizar tareas, cómo cuidar tus datos y cuándo conviene un sistema a medida.' },
 };
 
-export const tituloDe = (ruta: Ruta) => (ruta === '/' ? TITULO_INICIO : `${META_PAGINAS[ruta].titulo} · MSG Soluciones Digitales`);
+export const tituloDe = (ruta: Ruta) => (ruta === '/' ? TITULO_INICIO : `${META_PAGINAS[ruta].titulo} | MSG Soluciones Digitales`);
 export const descripcionDe = (ruta: Ruta) => (ruta === '/' ? DESCRIPCION_INICIO : META_PAGINAS[ruta].descripcion);
 export const urlDe = (ruta: Ruta) => SITIO + hrefDe(ruta);
 
