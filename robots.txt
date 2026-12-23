@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://msgsolucionesdigitales.github.io/sitemap.xml
+Sitemap: https://msgsolucionesdigitales.com.ar/sitemap.xml
