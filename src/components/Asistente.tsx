@@ -812,7 +812,7 @@ export const Asistente: React.FC = () => {
   }, [soporteAbierto]);
   const enlacesSoporte = enlacesDe(temaPorId('soporte-tecnico')!);
   useEffect(() => {
-    // Entró con msgsolucionesdigitales.github.io/soporte (o #soporte): va directo al e-mail de soporte.
+    // Entró con msgsolucionesdigitales.com.ar/soporte (o #soporte): va directo al e-mail de soporte.
     if (window.location.hash === '#soporte') abrirSoporteMail();
   }, []);
   useEffect(() => {

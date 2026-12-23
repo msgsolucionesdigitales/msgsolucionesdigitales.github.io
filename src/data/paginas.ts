@@ -6,7 +6,7 @@ import { hrefDe, type Ruta } from '../rutasDatos';
 
 // Dominio definitivo: sin www, que es a donde redirige el sitio. canonical, og:url,
 // robots.txt y sitemap.xml tienen que usar este mismo.
-export const SITIO = 'https://msgsolucionesdigitales.github.io';
+export const SITIO = 'https://msgsolucionesdigitales.com.ar';
 
 // Títulos y descripciones pensados para cómo busca la gente en Google: qué hacemos + para quién + dónde.
 // El título va primero con lo que se busca y cierra con la marca; la descripción es el texto gris del resultado.

@@ -10,7 +10,7 @@ export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/proyectos', '/p
 export const NO_ENCONTRADA = 'no-encontrada';
 export type RutaVista = Ruta | typeof NO_ENCONTRADA;
 
-// Direcciones cortas para compartir por WhatsApp, Instagram o un QR (msgsolucionesdigitales.github.io/golondrina, etc.).
+// Direcciones cortas para compartir por WhatsApp, Instagram o un QR (msgsolucionesdigitales.com.ar/golondrina, etc.).
 // Cada atajo es una página propia (src/app/[atajo]) que lleva a la real y baja a la sección.
 export const ATAJOS: Record<string, [Ruta, string]> = {
   '/golondrina': ['/productos', 'aplicaciones-golondrina'],
