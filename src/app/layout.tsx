@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   title: TITULO_INICIO,
   description: DESCRIPCION_INICIO,
   icons: { icon: '/favicon.png' },
+  // Verificación de propiedad en Google Search Console (prefijo https://msgsolucionesdigitales.com.ar).
+  verification: { google: 'UMjw8U8EgBD0W_NX-fPW9Aw45fdVFyX_G75n-tnlluI' },
   openGraph: {
     type: 'website',
     locale: 'es_AR',
