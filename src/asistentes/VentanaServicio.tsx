@@ -4,6 +4,8 @@
 // así se ve completo en el centro de la pantalla sin importar dónde esté su tarjeta en la página.
 import { CATEGORIAS, tintaDe } from '../data/categorias';
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { hrefServicio } from '../data/serviciosPaginas';
 import { ArrowRight, Eye, MessageCircle, X } from 'lucide-react';
 import { irA } from '../rutas';
 import { esperar } from './manos';
@@ -86,6 +88,13 @@ export const VentanaServicio: React.FC = () => {
           >
             <MessageCircle className="w-4 h-4" /> Consultar
           </a>
+          <Link
+            href={hrefServicio(s.id)}
+            onClick={() => setId(null)}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold hover:border-cyan-500/50"
+          >
+            Ver página completa <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </div>

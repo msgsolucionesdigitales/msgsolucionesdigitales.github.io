@@ -1,0 +1,163 @@
+'use client';
+
+// Página propia de un servicio: qué es, para quién, qué incluye, cómo trabajamos y preguntas.
+// Los textos están en data/serviciosPaginas.ts; el ícono, el color y el precio salen de donde ya estaban.
+import React from 'react';
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, MessageCircle } from 'lucide-react';
+import { SERVICES } from './ServicesSection';
+import { CATEGORIAS, tintaDe } from '../data/categorias';
+import { SERVICIOS_SOFTWARE, textoPrecio } from '../data/precios';
+import { ID_PRECIO } from '../asistentes/funciones';
+import { MENSAJE_DIAGNOSTICO, whatsappLink } from '../data/contact';
+import { hrefServicio, paginaDeServicio } from '../data/serviciosPaginas';
+
+// Los mismos seis pasos de «Cómo trabajamos» (Quiénes somos), resumidos.
+const PASOS = [
+  ['Análisis', 'Entendemos cómo trabajás y qué necesitás.'],
+  ['Prototipo', 'Te mostramos cómo va a funcionar antes de hacerlo completo.'],
+  ['Revisión con vos', 'Lo vemos juntos y seguimos cuando estás de acuerdo.'],
+  ['Desarrollo y pruebas', 'Lo hacemos por entregas cortas y lo probamos en cada etapa.'],
+  ['Puesta en marcha', 'Lo dejamos funcionando y capacitamos a tu equipo.'],
+  ['Soporte', 'Te acompañamos después del lanzamiento.'],
+];
+
+const TARJETA = 'p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800';
+
+export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
+  const p = paginaDeServicio(slug);
+  const s = SERVICES.find((x) => x.id === p?.id);
+  if (!p || !s) return null;
+  const Icon = s.icon;
+  const color = CATEGORIAS[s.categoria].hex;
+  const precio = SERVICIOS_SOFTWARE.find((x) => x.id === (ID_PRECIO[s.id] ?? s.id));
+  const esDiagnostico = s.id === 'analisis-qa';
+  const nombre = s.title.split(':')[0];
+  const mensaje = esDiagnostico ? MENSAJE_DIAGNOSTICO : `Hola MSG Soluciones Digitales, quiero consultar por ${nombre}.`;
+  const relacionados = SERVICES.filter((x) => x.categoria === s.categoria && x.id !== s.id);
+  const otros = relacionados.length >= 2 ? relacionados : [...relacionados, ...SERVICES.filter((x) => x.id === 'analisis-qa' && x.id !== s.id)];
+
+  return (
+    <article className="py-6 sm:py-10">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Camino: Inicio > Servicios > este servicio */}
+        <nav aria-label="Estás en" className="flex flex-wrap items-center gap-1 text-xs sm:text-sm text-slate-400 mb-5">
+          <Link href="/" className="hover:text-white underline-offset-4 hover:underline">Inicio</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <Link href="/servicios/" className="hover:text-white underline-offset-4 hover:underline">Servicios</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-slate-300">{nombre}</span>
+        </nav>
+
+        <header className="flex items-start gap-4">
+          <span className="w-14 h-14 rounded-2xl border flex items-center justify-center shrink-0" style={{ color: tintaDe(color), borderColor: `${color}66`, background: `${color}1f` }}>
+            <Icon className="w-7 h-7" />
+          </span>
+          <div className="min-w-0">
+            <span className="inline-block text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border" style={{ color: tintaDe(color), borderColor: `${color}80`, background: `${color}1a` }}>
+              {CATEGORIAS[s.categoria].nombre}
+            </span>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">{p.h1}</h1>
+            <p className="mt-2 text-lg text-slate-300">{s.description}</p>
+          </div>
+        </header>
+
+        <div className="mt-6 space-y-4 text-base text-slate-300 leading-relaxed">
+          {p.parrafos.map((t) => <p key={t}>{t}</p>)}
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">
+            <MessageCircle className="w-4 h-4" /> {esDiagnostico ? 'Pedir el diagnóstico por WhatsApp' : 'Consultar por WhatsApp'}
+          </a>
+          <Link href="/contacto/" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-white font-semibold text-sm hover:border-cyan-500/50">
+            Ir al formulario de contacto <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <section className={TARJETA} style={{ borderTopColor: color, borderTopWidth: 2 }}>
+            <h2 className="text-xl font-bold text-white">¿Es para vos?</h2>
+            <ul className="mt-3 space-y-2">
+              {p.paraQuien.map((t) => (
+                <li key={t} className="flex items-start gap-2 text-sm sm:text-base text-slate-300 leading-snug">
+                  <Check className="w-4 h-4 shrink-0 mt-1" style={{ color }} /> <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className={TARJETA} style={{ borderTopColor: color, borderTopWidth: 2 }}>
+            <h2 className="text-xl font-bold text-white">Qué incluye</h2>
+            <ul className="mt-3 space-y-2">
+              {p.incluye.map((t) => (
+                <li key={t} className="flex items-start gap-2 text-sm sm:text-base text-slate-300 leading-snug">
+                  <Check className="w-4 h-4 shrink-0 mt-1" style={{ color }} /> <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        {precio && (
+          <section className={`mt-5 ${TARJETA}`}>
+            <h2 className="text-xl font-bold text-white">Precio de referencia</h2>
+            <p className="mt-2 text-base text-slate-300">
+              <b className="text-white">{textoPrecio(precio).replace(/^./, (c) => c.toUpperCase())}</b>
+              {precio.badge === 'Por mes' && ' por mes'}
+              {esDiagnostico ? '. No tiene costo ni te compromete a contratar.' : '. El precio final se confirma con el presupuesto definido luego del diagnóstico inicial gratuito.'}
+            </p>
+            {!esDiagnostico && (
+              <p className="mt-2 text-sm text-slate-400">
+                Podés armar un presupuesto estimado en <Link href="/presupuesto/" className="text-cyan-300 underline underline-offset-4">Presupuesto</Link>.
+              </p>
+            )}
+          </section>
+        )}
+
+        <section className="mt-8">
+          <h2 className="text-2xl font-bold text-white">Cómo trabajamos</h2>
+          <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {PASOS.map(([titulo, texto], i) => (
+              <li key={titulo} className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <span className="font-mono text-xs" style={{ color: tintaDe(color) }}>{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-1 text-base font-bold text-white">{titulo}</h3>
+                <p className="mt-1 text-sm text-slate-400 leading-snug">{texto}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-sm text-slate-400">
+            Somos una startup colaborativa nacida en Rosario, con equipo remoto en toda LATAM. Trabajamos con PyMEs e industrias de Rosario, de toda Argentina y de Latinoamérica.
+          </p>
+        </section>
+
+        <section className="mt-8">
+          <h2 className="text-2xl font-bold text-white">Preguntas frecuentes</h2>
+          <div className="mt-4 space-y-3">
+            {p.preguntas.map(({ p: pregunta, r }) => (
+              <div key={pregunta} className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <h3 className="text-base font-bold text-white">{pregunta}</h3>
+                <p className="mt-1 text-sm sm:text-base text-slate-300 leading-relaxed">{r}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-8">
+          <h2 className="text-xl font-bold text-white">Otros servicios</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {otros.map((x) => (
+              <li key={x.id}>
+                <Link href={hrefServicio(x.id)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-sm text-slate-200 hover:border-cyan-500/50 hover:text-white">
+                  {x.title.split(':')[0]} <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/servicios/" className="mt-5 inline-flex items-center gap-1.5 text-sm text-cyan-300 underline underline-offset-4">
+            <ArrowLeft className="w-4 h-4" /> Ver todos los servicios
+          </Link>
+        </section>
+      </div>
+    </article>
+  );
+};

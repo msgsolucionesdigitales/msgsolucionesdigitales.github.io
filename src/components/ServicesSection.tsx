@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { hrefServicio } from '../data/serviciosPaginas';
 import { verServicio } from '../asistentes/eventos';
 import { irA } from '../rutas';
 import { MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappLink } from '../data/contact';
@@ -333,6 +335,13 @@ export const ServicesSection: React.FC = () => {
                   >
                     Qué ofrecemos <ArrowRight className="w-4 h-4" />
                   </button>
+                  {/* Enlace real a la página propia del servicio: es el que siguen los buscadores. */}
+                  <Link
+                    href={hrefServicio(service.id)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-700 text-white text-xs sm:text-sm font-semibold hover:border-cyan-500/50 whitespace-nowrap"
+                  >
+                    Ver página
+                  </Link>
                 </div>
               </div>
             );
