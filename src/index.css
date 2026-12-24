@@ -569,3 +569,8 @@ button .golondrina, a .golondrina { cursor: inherit; }
 .destello-navidad { opacity: 0; filter: drop-shadow(0 0 3px currentColor); animation: destello-titila 4.4s ease-in-out infinite; }
 @keyframes destello-titila { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); } 12% { opacity: 1; transform: scale(1) rotate(20deg); } 24% { opacity: 0; transform: scale(0.3) rotate(45deg); } }
 @media (prefers-reduced-motion: reduce) { .bola-navidad { animation: none; } .destello-navidad { animation: none; opacity: 0.7; } }
+
+/* Menú del celular: entra deslizándose desde la derecha. */
+@keyframes menu-celu-entra { from { transform: translateX(100%); } to { transform: none; } }
+.menu-celu { animation: menu-celu-entra 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) { .menu-celu { animation: none; } }

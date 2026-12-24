@@ -124,7 +124,8 @@ export const SeccionesCelu: React.FC = () => {
   return (
     <div className="lg:hidden fixed inset-0 z-[80]" role="dialog" aria-label="Menú de navegación">
       <button type="button" aria-label="Cerrar menú" onClick={() => setAbierta(false)} className="absolute inset-0 bg-black/65 backdrop-blur-xs" />
-      <nav className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#081729] border-r border-slate-800 p-4 overflow-y-auto shadow-2xl">
+      {/* Se abre desde la derecha, del lado del botón de menú. */}
+      <nav className="menu-celu absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#081729] border-l border-slate-800 p-4 overflow-y-auto shadow-2xl">
         <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <TecnorosLogo className="w-8 h-8 shrink-0" />
