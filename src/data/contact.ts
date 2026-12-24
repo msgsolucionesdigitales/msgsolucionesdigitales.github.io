@@ -22,7 +22,7 @@ export const abrirWhatsappWeb = (message: string) => {
 // Casillas del dominio (Cloudflare Email Routing las reenvía al Gmail).
 // Redes de MSG Soluciones Digitales
 export const REDES = {
-  linkedin: 'https://www.linkedin.com/in/msg-soluciones-digitales-b44301453/',
+  linkedin: 'https://www.linkedin.com/company/msg-soluciones-digitales/',
   instagram: 'https://www.instagram.com/msgsolucionesdigitales/',
 };
 

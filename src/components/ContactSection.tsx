@@ -215,7 +215,7 @@ export const ContactSection: React.FC = () => {
                 <a href={REDES.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3.5 hover:bg-slate-900">
                   <Linkedin className="w-5 h-5 text-amber-400 shrink-0" />
                   <span className="flex-1 text-sm font-bold text-white">LinkedIn</span>
-                  <span className="text-xs text-slate-400">Ver perfil →</span>
+                  <span className="text-xs text-slate-400">Ver página →</span>
                 </a>
               </li>
             </ul>

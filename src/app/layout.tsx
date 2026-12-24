@@ -51,7 +51,7 @@ const DATOS_EMPRESA = {
   areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'Place', name: 'Latinoamérica' }],
   knowsLanguage: 'es',
   priceRange: '$$',
-  sameAs: ['https://www.instagram.com/msgsolucionesdigitales/', 'https://www.linkedin.com/in/msg-soluciones-digitales-b44301453/'],
+  sameAs: ['https://www.instagram.com/msgsolucionesdigitales/', 'https://www.linkedin.com/company/msg-soluciones-digitales/'],
   // Los servicios reales del sitio, con las palabras con que se buscan.
   makesOffer: [
     'Desarrollo de software a medida', 'Diseño y desarrollo de páginas web', 'Tiendas online (e-commerce)', 'Aplicaciones móviles', 'CRM para empresas',
