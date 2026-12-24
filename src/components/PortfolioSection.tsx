@@ -109,7 +109,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Confirmación inmediata y panel simple para encargados del complejo.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-andro-golondrina.mp4?v=10', poster: '/proyectos/demo-andro-golondrina.jpg?v=8' },
+    video: { src: '/proyectos/demo-andro-golondrina.mp4?v=11', poster: '/proyectos/demo-andro-golondrina.jpg?v=8' },
   },
   {
     id: 'catalogo-aberturas',
