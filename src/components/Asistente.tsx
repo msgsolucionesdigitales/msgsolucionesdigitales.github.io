@@ -783,7 +783,7 @@ export const Asistente: React.FC = () => {
 
   const irA = (id: string) => {
     cerrarChat();
-    irASeccion(id);
+    irASeccion(id, true);
   };
 
   const verOpciones = () => {

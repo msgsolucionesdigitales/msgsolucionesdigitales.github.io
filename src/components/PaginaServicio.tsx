@@ -2,7 +2,7 @@
 
 // Página propia de un servicio: qué es, para quién, qué incluye, cómo trabajamos y preguntas.
 // Los textos están en data/serviciosPaginas.ts; el ícono, el color y el precio salen de donde ya estaban.
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, ChevronRight, MessageCircle } from 'lucide-react';
 import { SERVICES } from './ServicesSection';
@@ -26,6 +26,12 @@ const TARJETA = 'p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800'
 
 export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
   const p = paginaDeServicio(slug);
+  // Al llegar, la página arranca desde arriba de todo: así se ve el camino «Inicio > Servicios > …».
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const t = window.setTimeout(() => window.scrollTo(0, 0), 120);
+    return () => window.clearTimeout(t);
+  }, [slug]);
   const s = SERVICES.find((x) => x.id === p?.id);
   if (!p || !s) return null;
   const Icon = s.icon;

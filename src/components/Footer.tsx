@@ -10,6 +10,7 @@ import { BotonesRedes } from './Redes';
 const NAV_LINKS = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/productos', label: 'Productos' },
+  { href: '/proyectos', label: 'Sistemas' },
   { href: '/presupuesto', label: 'Precios' },
   { href: '/nosotros', label: 'Nosotros' },
   { href: '/blog', label: 'Blog' },
@@ -29,7 +30,7 @@ export const Footer: React.FC = () => {
 
           <nav
             aria-label="Secciones del sitio"
-            className="grid grid-cols-2 max-sm:w-full max-sm:max-w-[16rem] max-sm:mx-auto max-sm:[&>a:last-child]:col-span-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-x-8 gap-y-1 sm:gap-x-4 xl:gap-x-5 text-[13px] text-slate-300 text-center"
+            className="grid grid-cols-2 max-sm:w-full max-sm:max-w-[19rem] max-sm:mx-auto max-sm:gap-x-14 max-sm:[&>a:last-child]:col-span-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-x-8 gap-y-1 sm:gap-x-4 xl:gap-x-5 text-[13px] text-slate-300 text-center"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -54,9 +55,13 @@ export const Footer: React.FC = () => {
 
         {/* Créditos */}
         <div className="mt-8 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center font-mono text-xs sm:text-xs text-slate-500">
-          <span>© {new Date().getFullYear()} MSG<span className="text-cyan-400"> Soluciones Digitales</span> · Todos los derechos reservados</span>
+          {/* En el celular: el nombre centrado y, abajo, «Todos los derechos reservados». */}
+          <span className="max-sm:flex max-sm:flex-col max-sm:items-center">
+            <span>© {new Date().getFullYear()} MSG<span className="text-cyan-400"> Soluciones Digitales</span></span>
+            <span><span className="max-sm:hidden"> · </span>Todos los derechos reservados</span>
+          </span>
           <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-2 max-sm:mt-2 max-sm:max-w-[16.5rem] max-sm:text-left max-sm:mr-16">
             {/* El Monumento Nacional a la Bandera sobre el río Paraná */}
             <svg viewBox="0 0 40 24" className="w-9 h-5 shrink-0 text-white" aria-hidden="true" fill="none">
               <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="currentColor" />

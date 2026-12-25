@@ -98,7 +98,7 @@ export const ASISTENTES: Asistente[] = [
     degrade: 'from-sky-400 to-blue-500',
     rol: 'Te muestro sistemas que ya hicimos',
     saludo: 'Te muestro sistemas que ya están funcionando. Decime tu rubro («comercio», «canchas») y te enseño el más parecido.',
-    paginas: ['/productos'],
+    paginas: ['/proyectos'],
   },
   {
     id: 'equipo',

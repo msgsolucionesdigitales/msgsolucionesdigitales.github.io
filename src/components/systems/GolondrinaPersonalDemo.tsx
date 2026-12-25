@@ -197,22 +197,23 @@ export const GolondrinaPersonalDemo: React.FC = () => {
         {/* 2. Pedidos por texto o voz, con transcriptor */}
         <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col">
           <p className="text-xs font-mono font-bold text-emerald-300 mb-3">2 · DECIME QUÉ QUERÉS QUE TE AVISE</p>
-          <div className="flex gap-2">
-            <input
+          <div className="flex flex-wrap sm:flex-nowrap gap-2">
+            <textarea
+              rows={2}
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && agregarRegla(texto)}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); agregarRegla(texto); } }}
               placeholder="Ej: avisame cuando me entre un e-mail de un nuevo cliente"
               aria-label="Escribí qué querés que te avise"
-              className="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder:text-slate-500"
+              className="max-sm:basis-full flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm leading-snug text-white placeholder:text-slate-500 resize-none min-h-[3.5rem]"
             />
-            <button type="button" onClick={() => agregarRegla(texto)} aria-label="Agregar" className="px-3 rounded-xl bg-emerald-500 text-slate-950 cursor-pointer"><Send className="w-4 h-4" /></button>
+            <button type="button" onClick={() => agregarRegla(texto)} aria-label="Agregar" className="max-sm:flex-1 max-sm:h-10 grid place-items-center px-3 rounded-xl bg-emerald-500 text-slate-950 cursor-pointer"><Send className="w-4 h-4" /></button>
             <button
               type="button"
               onClick={hablar}
               aria-pressed={escuchando}
               aria-label={escuchando ? 'Dejar de escuchar' : 'Decirlo por voz'}
-              className={`px-3 rounded-xl border cursor-pointer ${escuchando ? 'bg-red-500 text-white border-red-400 animate-pulse' : 'bg-slate-800 text-cyan-300 border-slate-700'}`}
+              className={`max-sm:flex-1 max-sm:h-10 grid place-items-center px-3 rounded-xl border cursor-pointer ${escuchando ? 'bg-red-500 text-white border-red-400 animate-pulse' : 'bg-slate-800 text-cyan-300 border-slate-700'}`}
             >
               {escuchando ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
             </button>
@@ -302,7 +303,7 @@ export const GolondrinaPersonalDemo: React.FC = () => {
       <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs text-slate-400">Es una demo: no se conecta a tus cuentas ni guarda nada.</p>
         <a
-          href={whatsappLink('Hola MSG Soluciones Digitales, quiero mi Golondrina Personal. Mi negocio es: ')}
+          href={whatsappLink('Hola MSG Soluciones Digitales, quiero averiguar por Golondrina Personal. Mi negocio es: ')}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 font-bold text-sm"

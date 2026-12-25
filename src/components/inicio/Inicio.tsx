@@ -18,7 +18,6 @@ import { EquipoAreas } from '../EquipoAreas';
 import { irA, navegar } from '../../rutas';
 import { consultarPor } from '../../consulta';
 import { elegirEquipo3D, type Equipo3D } from '../../equipo3d';
-import { CLAVE_AREA_SERVICIOS } from '../ServicesSection';
 import { MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappLink, ventasMailto, VENTAS_EMAIL, COLABORAR_FORM } from '../../data/contact';
 import type { Ruta } from '../../rutas';
 
@@ -50,12 +49,6 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 const AVES_HERO: { Logo: React.ElementType; nombre: string; linea: string; ir: string }[] = [
   { Logo: GolondrinaLogo, nombre: 'Golondrina', linea: 'Te avisa a tiempo', ir: 'producto-golondrina-automatizacion' },
   { Logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Cuida tus sistemas', ir: 'producto-colibri-micro-hub' },
-];
-// Las tres puertas de la portada: cada una abre Servicios ya filtrado por esa área.
-const PUERTAS: { icono: React.ElementType; texto: string; area: string }[] = [
-  { icono: Code2, texto: 'Un sistema o una web', area: 'software' },
-  { icono: Workflow, texto: 'Automatizar tareas', area: 'automation' },
-  { icono: ShieldCheck, texto: 'Proteger mi negocio', area: 'security' },
 ];
 const AvesHero: React.FC = () => (
   <div id="aves-inicio" className="max-lg:col-span-2 mt-3 max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/80 px-3 py-2.5 sm:px-4 sm:py-3">
@@ -91,31 +84,23 @@ export const HeroCorto: React.FC = () => (
         <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl lg:text-[1.9rem] xl:text-[2.4rem] font-bold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
           Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-[#3B7BFF] align-baseline" aria-hidden="true" /></span>
         </h1>
-        <p className="max-lg:col-span-2 mt-3 font-mono text-[12.5px] min-[380px]:text-sm sm:text-xl text-white underline underline-offset-[6px] decoration-white/60 whitespace-nowrap">&gt; escribinos y lo convertimos en software</p>
-        {/* Tres puertas según lo que busca cada visitante, y el botón para escribirnos. */}
-        <div className="max-lg:col-span-2 mt-5 sm:mt-4 max-w-2xl">
-          <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-slate-400">¿Qué necesitás?</p>
-          <div className="mt-1.5 grid grid-cols-3 sm:grid-cols-[repeat(3,minmax(0,1fr))_auto] gap-1.5 sm:gap-2">
-            {PUERTAS.map(({ icono: Icono, texto, area }) => (
-              <button
-                key={area}
-                type="button"
-                onClick={() => { try { sessionStorage.setItem(CLAVE_AREA_SERVICIOS, area); } catch { /* sin almacenamiento */ } navegar('/servicios'); }}
-                className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2 px-1.5 py-1.5 sm:px-3 sm:py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 hover:border-cyan-400/60 text-white text-[11px] min-[380px]:text-xs sm:text-[13px] font-semibold leading-tight text-center sm:text-left cursor-pointer"
-              >
-                <Icono className="w-4 h-4 shrink-0 text-cyan-300" aria-hidden="true" />
-                <span>{texto}</span>
-              </button>
-            ))}
-            <a
-              href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="max-sm:col-span-3 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-extrabold transition-colors whitespace-nowrap"
-            >
-              Escribinos <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
+        <p className="max-lg:col-span-2 mt-8 sm:mt-3 font-mono text-[12.5px] min-[380px]:text-sm sm:text-xl text-white underline underline-offset-[6px] decoration-white/60 whitespace-nowrap">&gt; escribinos y lo convertimos en software</p>
+        <div className="max-lg:col-span-2 mt-5 flex flex-wrap gap-3">
+          <a
+            href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-extrabold transition-colors"
+          >
+            Escribinos <ArrowRight className="w-4 h-4" />
+          </a>
+          <button
+            type="button"
+            onClick={() => navegar('/servicios')}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900/70 border border-slate-700 hover:border-cyan-400/60 text-white font-semibold transition-colors cursor-pointer"
+          >
+            Ver servicios
+          </button>
         </div>
         {/* Los dos productos propios, a la vista apenas se entra */}
         <AvesHero />
@@ -308,7 +293,8 @@ export const EquipoCorto: React.FC = () => (
 /* ── 5. ¿Querés saber más? ─────────────────────────────────────────────── */
 const SECCIONES: { icon: React.ElementType; titulo: string; linea: string; ruta: string }[] = [
   { icon: Layers, titulo: 'Servicios', linea: 'Lo que hacemos a medida', ruta: '/servicios' },
-  { icon: Boxes, titulo: 'Productos', linea: 'Golondrina, CHAJÁ y sistemas listos para adaptar', ruta: '/productos' },
+  { icon: Boxes, titulo: 'Productos', linea: 'Golondrina, CHAJÁ y Mostrador', ruta: '/productos' },
+  { icon: FolderKanban, titulo: 'Sistemas', linea: 'Listos para adaptar a tu negocio', ruta: '/proyectos' },
   { icon: Calculator, titulo: 'Precios', linea: 'Combos y presupuesto a tu medida', ruta: '/presupuesto' },
   { icon: Users, titulo: 'Nosotros', linea: 'Quiénes somos y cómo trabajamos', ruta: '/nosotros' },
   { icon: BookOpen, titulo: 'Blog', linea: 'Ideas cortas para tu negocio', ruta: '/blog' },

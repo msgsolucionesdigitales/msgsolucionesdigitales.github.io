@@ -209,7 +209,7 @@ export const BillingModule: React.FC = () => {
 
   return (
     <section id="facturacion" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-x-clip scroll-mt-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
         {/* Título y pasos en un solo renglón, para que el paso entero entre en la pantalla. */}
         <div id="pasos-presupuesto" className="scroll-mt-20 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
           <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight">Armá tu presupuesto en 3 pasos</h2>
@@ -233,26 +233,26 @@ export const BillingModule: React.FC = () => {
         </div>
         {/* Las flechas van a los costados del cuerpo, a media altura de la pantalla, y acompañan al bajar. */}
         <div className="relative">
-          <div className="absolute inset-y-0 -left-[18px] sm:-left-12 z-10 pointer-events-none flex flex-col justify-center">
+          <div className="absolute inset-y-0 -left-[15px] sm:-left-12 z-10 pointer-events-none flex flex-col justify-center">
             <button
               type="button"
               aria-label="Paso anterior"
               title="Paso anterior"
               onClick={() => setPaso((x) => Math.max(0, x - 1))}
               disabled={paso === 0}
-              className="pointer-events-auto sticky top-[40vh] bottom-[40vh] w-9 h-9 grid place-items-center rounded-full bg-slate-950 border border-slate-600 text-white shadow-lg hover:border-accion-400 disabled:opacity-30 cursor-pointer disabled:cursor-default"
+              className="pointer-events-auto sticky top-[40vh] bottom-[40vh] w-7 h-7 sm:w-9 sm:h-9 grid place-items-center rounded-full bg-slate-950 border border-slate-600 text-white shadow-lg hover:border-accion-400 disabled:opacity-30 cursor-pointer disabled:cursor-default"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
           </div>
-          <div className="absolute inset-y-0 -right-[18px] sm:-right-12 z-10 pointer-events-none flex flex-col justify-center">
+          <div className="absolute inset-y-0 -right-[15px] sm:-right-12 z-10 pointer-events-none flex flex-col justify-center">
             <button
               type="button"
               aria-label={paso === 2 ? 'Ver el resumen' : 'Paso siguiente'}
               title={paso === 2 ? 'Ver el resumen' : 'Paso siguiente'}
               onClick={() => setPaso((x) => Math.min(PASOS.length - 1, x + 1))}
               disabled={paso === PASOS.length - 1}
-              className="pointer-events-auto sticky top-[40vh] bottom-[40vh] w-9 h-9 grid place-items-center rounded-full bg-accion-400 hover:bg-accion-300 text-slate-950 shadow-lg disabled:opacity-30 cursor-pointer disabled:cursor-default"
+              className="pointer-events-auto sticky top-[40vh] bottom-[40vh] w-7 h-7 sm:w-9 sm:h-9 grid place-items-center rounded-full bg-accion-400 hover:bg-accion-300 text-slate-950 shadow-lg disabled:opacity-30 cursor-pointer disabled:cursor-default"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -270,7 +270,7 @@ export const BillingModule: React.FC = () => {
               </div>
 
               {/* Lista de precios: Golondrina Automatización y CHAJÁ (en ese orden) */}
-              <ul className="grid grid-cols-2 gap-1.5 sm:gap-2.5 items-start">
+              <ul className="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-2.5 items-start">
                 {[
                   {
                     id: 'dispositivo-golondrina',
@@ -291,7 +291,7 @@ export const BillingModule: React.FC = () => {
                     servicio: 'Voz hablada desde $35.000 por mes (opcional)',
                   },
                 ].map((pr) => (
-                  <li key={pr.nombre} className="p-2 sm:p-3 rounded-2xl bg-slate-950/70 border border-slate-800 min-w-0">
+                  <li key={pr.nombre} className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h4 className="text-sm sm:text-base font-extrabold text-white leading-tight">{pr.nombre}</h4>
                       <span className={`hidden sm:inline text-xs font-bold px-2.5 py-1 rounded-full border ${
@@ -300,7 +300,7 @@ export const BillingModule: React.FC = () => {
                         : 'text-cyan-300 border-cyan-500/40 bg-cyan-500/10'
                       }`}>{pr.estado}</span>
                     </div>
-                    <dl className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 text-xs sm:text-[13px] leading-snug">
+                    <dl className="mt-2 grid grid-cols-2 gap-2 text-[13px] leading-snug">
                       <div className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
                         <dt className="text-[11px] text-slate-400">Equipo (pago único)</dt>
                         <dd className="mt-0.5 font-bold text-white">{pr.equipo}</dd>
@@ -324,7 +324,7 @@ export const BillingModule: React.FC = () => {
                               : 'border border-cyan-500/50 text-cyan-300 hover:bg-cyan-500/10'
                           }`}
                         >
-                          {hardwareElegidos.includes(pr.id) ? <>✓ Sumado<span className="max-sm:hidden"> al presupuesto</span></> : <>+ Sumar<span className="max-sm:hidden"> al presupuesto</span></>}
+                          {hardwareElegidos.includes(pr.id) ? '✓ Sumado al presupuesto' : '+ Sumar al presupuesto'}
                         </button>
                         {pr.id === 'dispositivo-chaja' && chajaSeleccionado && (
                           <label className="flex items-center gap-2 text-sm text-slate-300">
@@ -346,11 +346,11 @@ export const BillingModule: React.FC = () => {
                       <div className="mt-2.5 pt-2.5 border-t border-slate-800">
                         {/* En el celular los planes de voz se abren con un toque, para que el paso entre en la pantalla. */}
                         <button type="button" onClick={() => setVozAbierta((v) => !v)} aria-expanded={vozAbierta} className="lg:hidden w-full flex items-center justify-between gap-2 text-sm font-bold text-white cursor-pointer">
-                          <span className="text-xs">Voz (opcional)</span> <span className="text-cyan-300 text-xs">{vozAbierta ? 'Ocultar' : 'Ver planes'}</span>
+                          Voz hablada (opcional) <span className="text-cyan-300 text-xs">{vozAbierta ? 'Ocultar planes' : 'Ver planes'}</span>
                         </button>
                         <h5 className="hidden lg:block text-sm font-bold text-white">Planes de voz hablada (opcional, por equipo)</h5>
                         <div className={`${vozAbierta || cantidadVoz > 0 ? '' : 'max-lg:hidden'}`}>
-                        <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5" role="radiogroup" aria-label="Plan de voz de CHAJÁ">
+                        <div className="mt-2 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Plan de voz de CHAJÁ">
                           {([
                             { id: 'esencial', nombre: 'Esencial' },
                             { id: 'profesional', nombre: 'Profesional' },

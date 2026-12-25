@@ -16,12 +16,13 @@ interface Seccion {
   ancla?: string;
 }
 
-// Seis entradas: lo que hacemos a medida (Servicios), lo que ya está hecho (Productos), cuánto sale (Precios),
+// Siete entradas: lo que hacemos a medida (Servicios), lo propio (Productos), los sistemas para adaptar, cuánto sale (Precios),
 // quiénes somos y cómo escribirnos. El blog y «Sumate a colaborar» están en el pie.
 export const SECCIONES: Seccion[] = [
   { texto: 'Inicio', ruta: '/', icono: Home },
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
   { texto: 'Productos', ruta: '/productos', icono: Package },
+  { texto: 'Sistemas', ruta: '/proyectos', icono: FolderOpen },
   { texto: 'Precios', ruta: '/presupuesto', icono: Calculator },
   { texto: 'Nosotros', ruta: '/nosotros', icono: Users },
   { texto: 'Contacto', ruta: '/contacto', icono: Mail },
