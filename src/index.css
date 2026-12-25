@@ -617,3 +617,19 @@ button .golondrina, a .golondrina { cursor: inherit; }
 }
 /* El botón de quitar sigue distinguiéndose en rojo. */
 :is(button, a)[class*=" bg-red-5"][class*="px-"] { border-color: light-dark(#DC2626, #F87171) !important; color: light-dark(#B91C1C, #FCA5A5) !important; }
+
+/* ── Excepciones a la paleta institucional ────────────────────────────────── */
+/* Combos: con sus colores de siempre (celeste y verde). */
+.colores-originales { --color-cyan-50: oklch(98.4% 0.019 200.873); --color-cyan-100: oklch(95.6% 0.045 203.388); --color-cyan-200: oklch(91.7% 0.08 205.041); --color-cyan-300: oklch(86.5% 0.127 207.078); --color-cyan-400: oklch(78.9% 0.154 211.53); --color-cyan-500: oklch(71.5% 0.143 215.221); --color-cyan-600: oklch(60.9% 0.126 221.723); --color-cyan-700: oklch(52% 0.105 223.128); --color-cyan-800: oklch(45% 0.085 224.283); --color-cyan-900: oklch(39.8% 0.07 227.392); --color-cyan-950: oklch(30.2% 0.056 229.695); --color-emerald-50: oklch(97.9% 0.021 166.113); --color-emerald-100: oklch(95% 0.052 163.051); --color-emerald-200: oklch(90.5% 0.093 164.15); --color-emerald-300: oklch(84.5% 0.143 164.978); --color-emerald-400: oklch(76.5% 0.177 163.223); --color-emerald-500: oklch(69.6% 0.17 162.48); --color-emerald-600: oklch(59.6% 0.145 163.225); --color-emerald-700: oklch(50.8% 0.118 165.612); --color-emerald-800: oklch(43.2% 0.095 166.913); --color-emerald-900: oklch(37.8% 0.077 168.94); --color-emerald-950: oklch(26.2% 0.051 172.552); }
+/* Botones de WhatsApp: verde con letras negras. */
+.boton-verde, .boton-verde :is(svg, span) { color: #020617 !important; }
+.boton-verde { background-color: #10B981 !important; border: 1.5px solid #10B981 !important; }
+.boton-verde:hover { background-color: #34D399 !important; border-color: #34D399 !important; }
+/* Diagnóstico inicial gratuito: ámbar con letras oscuras. */
+.boton-ambar, .boton-ambar :is(svg, span) { color: #020617 !important; }
+.boton-ambar { background-color: #FBBF24 !important; border: 1.5px solid #FBBF24 !important; }
+.boton-ambar:hover { background-color: #FCD34D !important; border-color: #FCD34D !important; }
+/* Toques de color: soporte técnico en verde, Marcio en rosa. */
+.texto-verde, .texto-verde svg { color: light-dark(#047857, #6EE7B7) !important; }
+.texto-rosa { color: light-dark(#BE185D, #F9A8D4) !important; }
+.globo-rosa { background-color: #F9A8D4 !important; color: #020617 !important; }

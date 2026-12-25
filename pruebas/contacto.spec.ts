@@ -86,11 +86,11 @@ test.describe('Formulario de contacto', () => {
     expect(textoDelEnlace((await abiertos())[0])).toContain('3415551234');
   });
 
-  test('CT-08 · en compu se ven todos los canales; en el celular, solo el botón de WhatsApp y el formulario', async ({ page, isMobile }) => {
+  test('CT-08 · en compu se ven todos los canales; en el celular, solo el formulario', async ({ page, isMobile }) => {
     const canales = page.locator('section#contacto, main').first();
-    await expect(canales.getByRole('link', { name: /WhatsApp/ }).locator('visible=true').first()).toHaveAttribute('href', /wa\.me\/5493413130336/);
+    if (!isMobile) await expect(canales.getByRole('link', { name: /WhatsApp/ }).locator('visible=true').first()).toHaveAttribute('href', /wa\.me\/5493413130336/);
     if (isMobile) {
-      await expect(canales.getByRole('link', { name: 'Contactar por WhatsApp' })).toBeVisible();
+      await expect(canales.getByRole('button', { name: 'Enviar por WhatsApp' })).toBeVisible();
       await expect(canales.getByRole('link', { name: /Instagram/ }).locator('visible=true')).toHaveCount(0);
       return;
     }

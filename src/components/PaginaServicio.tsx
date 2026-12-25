@@ -75,7 +75,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400">
+          <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl boton-verde font-bold text-sm">
             <MessageCircle className="w-4 h-4" /> {esDiagnostico ? 'Pedir el diagnóstico por WhatsApp' : 'Consultar por WhatsApp'}
           </a>
         </div>
@@ -143,7 +143,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
                 <h3 className="text-base font-bold text-white">{pregunta}</h3>
                 <p className="mt-1 text-sm sm:text-base text-slate-300 leading-relaxed">{r}</p>
                 {/^¿Cómo lo pido/.test(pregunta) && (
-                  <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400">
+                  <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl boton-verde font-bold text-sm">
                     <MessageCircle className="w-4 h-4" /> Escribir por WhatsApp
                   </a>
                 )}

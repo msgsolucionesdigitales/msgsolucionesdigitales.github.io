@@ -158,7 +158,17 @@ export const abrirSoporte = () => {
   else window.location.assign(url);
 };
 
+// Aviso de adónde se está yendo: la página de Precios lo usa para mostrar Combos o el presupuestador en el celular.
+export const EVENTO_DESTINO = 'msg-ir-a';
+let destinoReciente = { id: '', cuando: 0 };
+export const ultimoDestino = () => (Date.now() - destinoReciente.cuando < 4000 ? destinoReciente.id : '');
+const avisarDestino = (id: string) => {
+  destinoReciente = { id, cuando: Date.now() };
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(EVENTO_DESTINO, { detail: id }));
+};
+
 export const irA = (id: string, resaltar = false, bloque: ScrollLogicalPosition = 'start') => {
+  avisarDestino(id);
   if (id === 'soporte') {
     abrirSoporte();
     return;

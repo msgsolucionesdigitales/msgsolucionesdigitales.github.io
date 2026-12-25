@@ -87,9 +87,9 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: bool
             alElegir?.();
             abrirSoporte();
           }}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-amber-300 hover:bg-amber-500/10 transition-colors cursor-pointer"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-semibold texto-verde hover:bg-white/5 transition-colors cursor-pointer"
         >
-          <IconoSoporte className="w-5 h-5 text-amber-400" />
+          <IconoSoporte className="w-5 h-5" />
           <span>Soporte técnico</span>
         </button>
       </li>)}
@@ -146,7 +146,7 @@ export const SeccionesCelu: React.FC = () => {
           </button>
         </div>
         <Items celu alElegir={() => setAbierta(false)} />
-        <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 px-3 text-sm font-semibold text-emerald-300">
+        <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 px-3 text-sm font-semibold text-amber-300">
           <Users className="w-4 h-4" /> Sumate a colaborar
         </a>
       </nav>

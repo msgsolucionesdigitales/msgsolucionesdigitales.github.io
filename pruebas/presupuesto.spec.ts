@@ -11,7 +11,7 @@ const sumarServicio = async (page: Page, nombre: string) => {
 
 test.describe('Presupuesto', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/presupuesto');
+    await page.goto('/presupuesto#facturacion');
     await expect(paso(page, 'Equipos')).toBeVisible();
   });
 

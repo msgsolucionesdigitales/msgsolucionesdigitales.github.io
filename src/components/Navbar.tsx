@@ -2,6 +2,7 @@
 
 import { IconoSoporte } from './IconosMarca';
 import { COLABORAR_FORM, MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappWebLink } from '../data/contact';
+import { BotonTema } from './BotonTema';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
 import { TecnorosLogo } from './TecnorosLogo';
@@ -299,6 +300,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
           {/* Zone 3: Action Controls (2 actions max) */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <BotonTema className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white hover:border-cyan-400/60 transition-colors cursor-pointer shrink-0" />
             <div className="relative" onMouseEnter={() => setContactoAbierto(true)} onMouseLeave={() => setContactoAbierto(false)}>
               <button
                 type="button"
@@ -327,7 +329,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                       onClick={() => { setContactoAbierto(false); abrirSoporte(); }}
                       className="text-left px-3 py-2.5 rounded-lg hover:bg-slate-800/80 transition-colors cursor-pointer"
                     >
-                      <span className="flex items-center gap-2 text-sm font-semibold text-emerald-300"><IconoSoporte className="w-4 h-4" /> Soporte técnico</span>
+                      <span className="flex items-center gap-2 text-sm font-semibold texto-verde"><IconoSoporte className="w-4 h-4" /> Soporte técnico</span>
                       <span className="block text-xs text-slate-400">¿Ya sos cliente y algo no anda? Escribinos acá</span>
                     </button>
                   </div>
@@ -349,6 +351,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
           {/* Mobile Controls */}
           <div className="flex items-center justify-end gap-1.5 lg:hidden flex-1 min-w-0">
+            <BotonTema className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white cursor-pointer shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5" />
             <a
               href={whatsappWebLink(MENSAJE_DIAGNOSTICO)}
               onClick={(e) => { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); }}

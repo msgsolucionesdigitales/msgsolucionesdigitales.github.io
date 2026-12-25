@@ -47,8 +47,8 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 // La frase de marca, dos formas de seguir (escribirnos o ver servicios) y los dos productos propios a la vista.
 // Golondrina y CHAJÁ dentro de la portada: se ven apenas se entra, como parte de la marca.
 const AVES_HERO: { Logo: React.ElementType; nombre: string; linea: string; ir: string; color: string }[] = [
-  { Logo: GolondrinaLogo, nombre: 'Golondrina', linea: 'Te avisa a tiempo', ir: 'producto-golondrina-automatizacion', color: '#5EEAD4' },
-  { Logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Cuida tus sistemas', ir: 'producto-colibri-micro-hub', color: '#FBBF24' },
+  { Logo: GolondrinaLogo, nombre: 'Golondrina', linea: 'Te avisa a tiempo', ir: 'producto-golondrina-automatizacion', color: 'light-dark(#0F766E, #5EEAD4)' },
+  { Logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Cuida tus sistemas', ir: 'producto-colibri-micro-hub', color: 'light-dark(#B45309, #FBBF24)' },
 ];
 const AvesHero: React.FC = () => (
   <div id="aves-inicio" className="max-lg:col-span-2 mt-3 max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/80 px-3 py-2.5 sm:px-4 sm:py-3">
@@ -242,7 +242,7 @@ export const ProductosInicio: React.FC = () => (
                 </span>
                 <span className={`text-xs font-mono font-semibold ${acento}`}>{estado}</span>
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-white leading-snug">{nombre}</h3>
+              <h3 style={{ color: /CHAJ/.test(nombre) ? 'light-dark(#B45309, #FBBF24)' : 'light-dark(#0F766E, #5EEAD4)' }} className="mt-4 text-lg font-extrabold text-white leading-snug">{nombre}</h3>
               <p className="mt-1.5 text-sm text-slate-400 leading-relaxed flex-1">{linea}</p>
               <button
                 type="button"

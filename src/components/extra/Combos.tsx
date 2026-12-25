@@ -8,7 +8,7 @@ import { whatsappLink } from '../../data/contact';
 
 // Combos de servicios con precio "desde" y cuánto ahorrás frente a contratarlos por separado.
 export const Combos: React.FC<{ id?: string; titulo?: 'h1' | 'h2' }> = ({ id = 'combos', titulo: Titulo = 'h2' }) => (
-  <section id={id} className="scroll-mt-24 py-6 sm:py-8 border-t border-slate-800/50 lg:min-h-[calc(100dvh-74px)]">
+  <section id={id} className="colores-originales scroll-mt-24 py-6 sm:py-8 border-t border-slate-800/50 lg:min-h-[calc(100dvh-74px)]">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-400">Combos</span>
       <Titulo className="mt-1.5 text-xl sm:text-2xl font-extrabold text-white tracking-tight">Juntos te salen menos</Titulo>
@@ -59,7 +59,7 @@ export const Combos: React.FC<{ id?: string; titulo?: 'h1' | 'h2' }> = ({ id = '
               href={whatsappLink(`Hola MSG Soluciones Digitales, quiero el combo «${c.nombre}» (${c.incluye.filter((i) => i !== 'Diagnóstico inicial gratuito').join(', ')}). Quisiera que me confirmen si está disponible. Mi negocio es: `)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-auto inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold hover:bg-emerald-400 cursor-pointer transition-colors"
+              className="mt-auto inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl boton-verde text-xs font-bold cursor-pointer transition-colors"
             >
               <MessageCircle className="w-4 h-4" /> Quiero este combo
             </a>

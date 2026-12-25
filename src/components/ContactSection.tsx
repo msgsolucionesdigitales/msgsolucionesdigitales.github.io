@@ -188,11 +188,7 @@ export const ContactSection: React.FC = () => {
             <p className="mt-2 text-base text-slate-300 leading-snug">
               Contanos qué querés resolver. Te orientamos sin costo.
             </p>
-
-            {/* En el celular: un solo botón de WhatsApp y el formulario. La lista de redes queda para pantallas grandes. */}
-            <a href={whatsappLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener noreferrer" className="lg:hidden mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">
-              <MessageCircle className="w-5 h-5" /> Contactar por WhatsApp
-            </a>
+            {/* En el celular: sólo el formulario. La lista de redes queda para pantallas grandes. */}
             <ul className="hidden lg:block mt-6 rounded-2xl border border-slate-700 bg-slate-950 divide-y divide-slate-800 overflow-hidden">
               <li>
                 <a href={whatsappLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3.5 hover:bg-slate-900">
@@ -380,7 +376,7 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSendFormWhatsApp}
-                  className="px-5 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="px-5 py-3 rounded-xl boton-verde font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
                   title="Abre WhatsApp con tu nombre, e-mail y consulta pre-cargados"
                 >
                   <MessageCircle className="w-4 h-4 fill-current" />

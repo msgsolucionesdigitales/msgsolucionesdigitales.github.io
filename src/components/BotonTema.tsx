@@ -6,10 +6,10 @@ import React, { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 
 type Tema = 'claro' | 'oscuro';
-const leerTema = (): Tema => (document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro');
+const leerTema = (): Tema => (document.documentElement.dataset.tema === 'claro' ? 'claro' : 'oscuro');
 
 export const BotonTema: React.FC<{ conTexto?: boolean; className?: string }> = ({ conTexto = false, className = '' }) => {
-  const [tema, setTema] = useState<Tema>('claro');
+  const [tema, setTema] = useState<Tema>('oscuro');
   useEffect(() => {
     setTema(leerTema());
     // si se cambia desde otro botón de la página, este también se entera

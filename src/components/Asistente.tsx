@@ -736,7 +736,8 @@ export const Asistente: React.FC = () => {
   useEffect(() => {
     // Al terminar de responder el foco vuelve al campo, así se puede seguir escribiendo.
     if (!abierto || pensando) return;
-    inputRef.current?.focus({ preventScroll: true });
+    // En el celular no: el foco abre el teclado y el chat se achica, tapando las opciones.
+    if (window.matchMedia('(min-width: 640px) and (pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') cerrarChat();
     };
@@ -886,7 +887,7 @@ export const Asistente: React.FC = () => {
                 key={oing ? `oing-${oing.n}` : 'agarrado'}
                 aria-hidden="true"
                 className={`pointer-events-none absolute ${ladoGlobo(delChat.pos, 'right-0 sm:right-auto sm:left-0')} bottom-full mb-2 ${GLOBO_CHICO} rounded-2xl rounded-b-md px-3 py-1.5 text-sm font-bold shadow-xl motion-safe:animate-[marcio-globo_0.25s_ease-out] ${
-                  oing ? 'bg-amber-300 text-slate-950 text-base font-black' : pideSoltar ? 'bg-rose-200 text-slate-950' : 'bg-white text-slate-900'
+                  oing ? 'bg-amber-300 text-slate-950 text-base font-black' : pideSoltar ? 'globo-rosa' : 'bg-white text-slate-900'
                 }`}
               >
                 {oing ? '¡Oing! 💥' : pideSoltar ? '¿Por favor, me soltás? 🥺' : '¡Wiii, me llevás! 🚀'}
@@ -916,7 +917,7 @@ export const Asistente: React.FC = () => {
           <div className="flex items-center gap-3 px-4 py-2 border-b border-slate-800 bg-slate-900/80">
             <TecnorosContactIcon className="assistant-avatar-breathe w-9 h-9 shrink-0" />
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-bold text-white truncate">Marcio · Asistente MSG</div>
+              <div className="text-sm font-bold text-white truncate"><span className="texto-rosa">Marcio</span> · Asistente MSG</div>
               <div className="flex items-center gap-1.5 text-xs text-emerald-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                 <span>Respuestas al instante</span>
@@ -1135,7 +1136,7 @@ export const Asistente: React.FC = () => {
                 key={oing ? `oing-${oing.n}` : 'agarrado'}
                 aria-hidden="true"
                 className={`pointer-events-none absolute ${ladoGlobo(pos, 'right-0')} bottom-full mb-2 ${GLOBO_CHICO} rounded-2xl rounded-b-md px-3 py-1.5 text-sm font-bold shadow-xl motion-safe:animate-[marcio-globo_0.25s_ease-out] ${
-                  lateral.afuera ? 'bg-violet-300 text-slate-950' : oing ? 'bg-amber-300 text-slate-950 text-base font-black' : pideSoltar ? 'bg-rose-200 text-slate-950' : 'bg-white text-slate-900'
+                  lateral.afuera ? 'bg-violet-300 text-slate-950' : oing ? 'bg-amber-300 text-slate-950 text-base font-black' : pideSoltar ? 'globo-rosa' : 'bg-white text-slate-900'
                 }`}
               >
                 {lateral.afuera ? 'Si me soltás acá, me paso a la otra pantalla 🖥️' : oing ? '¡Oing! 💥' : pideSoltar ? '¿Por favor, me soltás? 🥺' : '¡Wiii, me llevás! 🚀'}
