@@ -22,8 +22,7 @@ import { responder, respuestaDeTema, esModificador, temasDeGrilla, temaPorId, ha
 // ese módulo es el único lugar donde se enchufaría una IA más adelante.
 // Acá sólo queda la pantalla: no guarda nada y deriva a WhatsApp o e-mail.
 
-const SALUDO =
-  'Hola, soy el asistente de MSG Soluciones Digitales. Todo gran proyecto empieza con un mensaje: contame qué necesitás, o elegí una opción:';
+const SALUDO = 'Hola, soy Marcio, el asistente de MSG Soluciones Digitales. Contame qué necesitás o elegí una opción:';
 
 interface Mensaje {
   id: number;
@@ -145,12 +144,14 @@ interface OpcionesArrastre {
   alDarVuelta?: () => void;
   /** Lo soltaron afuera de la ventana: la persona lo quiere llevar a otra pantalla. */
   alSacarDeLaVentana?: (lado: Lado) => void;
+  /** Terminó de volver solo a su lugar. */
+  alVolver?: () => void;
 }
 
 // Arrastrar con el mouse o el dedo a cualquier parte de la pantalla.
 // Si se mueve menos de 6px cuenta como clic.
 // Cuando se suelta, después de 5 segundos de inactividad, Marcio regresa a su origen.
-const useArrastre = ({ alTocar, alAgarrar, alChocar, alSacarDeLaVentana, alDarVuelta }: OpcionesArrastre) => {
+const useArrastre = ({ alTocar, alAgarrar, alChocar, alSacarDeLaVentana, alDarVuelta, alVolver }: OpcionesArrastre) => {
   // Para saber si lo están llevando en círculo: se va sumando cuánto gira la dirección del arrastre.
   const giro = useRef<{ x: number; y: number; ang: number | null; total: number }>({ x: 0, y: 0, ang: null, total: 0 });
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
@@ -209,6 +210,7 @@ const useArrastre = ({ alTocar, alAgarrar, alChocar, alSacarDeLaVentana, alDarVu
       retornoTimer.current = window.setTimeout(() => {
         setPos(null);
         setRetornando(false);
+        alVolver?.();
       }, 850);
     }, 5000);
   };
@@ -227,8 +229,6 @@ const useArrastre = ({ alTocar, alAgarrar, alChocar, alSacarDeLaVentana, alDarVu
         giro.current = { x: clientX, y: clientY, ang: null, total: 0 };
         pegado.current = null;
         try { el.setPointerCapture(pointerId); } catch { /* el dedo ya se levantó */ }
-        setAgarrado(true);
-        alAgarrar?.();
       };
       // Con el dedo también se agarra enseguida (antes había que mantenerlo apretado y el celu
       // lo tomaba como desplazar la página, así que no se podía mover).
@@ -244,6 +244,8 @@ const useArrastre = ({ alTocar, alAgarrar, alChocar, alSacarDeLaVentana, alDarVu
       const a = arrastre.current;
       if (!a) return;
       if (!a.movio && Math.hypot(e.clientX - a.x0, e.clientY - a.y0) < 6) return;
+      // Recién acá cuenta como agarrado: un clic solo no hace nada.
+      if (!a.movio) { setAgarrado(true); alAgarrar?.(); }
       a.movio = true;
       // ¿Dio una vuelta entera? (la dirección del movimiento giró 360°)
       const g = giro.current;
@@ -614,6 +616,10 @@ export const Asistente: React.FC = () => {
   const lateral = useArrastre({
     alTocar: () => {},
     alAgarrar: () => { setMareado(false); registrarJuego(); },
+    alVolver: () => {
+      setFrase('Listo, seguimos cuando quieras.');
+      window.setTimeout(() => setFrase((f) => (f === 'Listo, seguimos cuando quieras.' ? 'Hola, soy Marcio. Contame tu idea.' : f)), 6000);
+    },
     alChocar: chocar,
     alDarVuelta: () => setMareado(true),
     alSacarDeLaVentana: (lado) => {
@@ -621,7 +627,7 @@ export const Asistente: React.FC = () => {
       void llevarAOtraPantalla(lado);
     },
   });
-  const delChat = useArrastre({ alTocar: hacerTruco, alAgarrar: () => { setMareado(false); registrarJuego(); }, alChocar: chocar, alDarVuelta: () => setMareado(true) });
+  const delChat = useArrastre({ alTocar: () => {}, alAgarrar: () => { setMareado(false); registrarJuego(); }, alChocar: chocar, alDarVuelta: () => setMareado(true) });
   const pos = lateral.pos;
   const contRef = lateral.ref;
   useEffect(() => {
@@ -850,7 +856,7 @@ export const Asistente: React.FC = () => {
   // Lo último que dijo Marcio, para que el lector de pantalla anuncie sólo eso
   // y no relea toda la conversación cada vez que llega un mensaje.
   const ultimoDelBot = [...mensajes].reverse().find((m) => m.de === 'bot');
-  // Lo que la persona escribió (no lo que eligió con un botón) se muestra solo si es lo último que se contestó.
+  // Lo que la persona escribió o eligió se muestra solo si es lo último que se contestó.
   const penultimo = mensajes[mensajes.length - 2];
   const ultimaEscrita = penultimo?.de === 'persona' && mensajes[mensajes.length - 1]?.de === 'bot' ? penultimo : undefined;
 
@@ -906,7 +912,7 @@ export const Asistente: React.FC = () => {
           </button>
           <div
             style={teclado ? { maxHeight: teclado.alto } : undefined}
-            className="assistant-panel-enter relative max-h-[calc(100dvh-12.5rem)] sm:max-h-[calc(100dvh-8rem)] [@media(max-height:520px)]:max-h-[calc(100dvh-4rem)] flex flex-col rounded-2xl bg-[#0B1F3A] border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
+            className="assistant-panel-enter relative max-h-[calc(100dvh-10.5rem)] sm:max-h-[calc(100dvh-8rem)] [@media(max-height:520px)]:max-h-[calc(100dvh-4rem)] flex flex-col rounded-2xl bg-[#0B1F3A] border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
           <div className="flex items-center gap-3 px-4 py-2 border-b border-slate-800 bg-slate-900/80">
             <TecnorosContactIcon className="assistant-avatar-breathe w-9 h-9 shrink-0" />
             <div className="flex-1 min-w-0">
@@ -941,7 +947,7 @@ export const Asistente: React.FC = () => {
 
           <div ref={listaRef} className="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5">
             {mensajes.map((m) => (
-              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? (!m.deBoton && m.id === ultimaEscrita?.id ? 'flex justify-end' : 'hidden') : `${m.id === ultimoDelBot?.id ? 'flex' : 'hidden'} flex-col items-start gap-2`}`}>
+              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? (m.id === ultimaEscrita?.id ? 'flex justify-end' : 'hidden') : `${m.id === ultimoDelBot?.id ? 'flex' : 'hidden'} flex-col items-start gap-2`}`}>
                 <div
                   className={`max-w-[92%] px-3 py-2 rounded-2xl text-[13px] leading-snug ${
                     m.de === 'persona'
@@ -982,15 +988,6 @@ export const Asistente: React.FC = () => {
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     )}
-                    {!m.opciones && (
-                      <button
-                        type="button"
-                        onClick={verOpciones}
-                        className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
-                      >
-                        Otras opciones
-                      </button>
-                    )}
                   </div>
                 )}
 
@@ -1010,6 +1007,16 @@ export const Asistente: React.FC = () => {
                       </button>
                     ))}
                   </div>
+                )}
+                {/* «Otras opciones» va siempre abajo de todo, en su propio renglón. */}
+                {m.de === 'bot' && !m.opciones && m.id === ultimoDelBot?.id && !pensando && (
+                  <button
+                    type="button"
+                    onClick={verOpciones}
+                    className="self-stretch mt-1 inline-flex items-center justify-center px-3 py-1.5 rounded-full border border-slate-700 text-xs font-semibold text-slate-300 hover:border-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                  >
+                    Otras opciones
+                  </button>
                 )}
 
                 {m.opciones && (

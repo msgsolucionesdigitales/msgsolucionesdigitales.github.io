@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Mic, MicOff, Send, MessageCircle, Mail, CalendarDays, Wallet, ShoppingBag, Bell, X } from 'lucide-react';
+import { Check, Mic, MicOff, Send, MessageCircle, Mail, CalendarDays, Wallet, ShoppingBag, Bell, X, RotateCcw } from 'lucide-react';
 import { GolondrinaLogo } from '../LogosProductos';
 import { whatsappLink } from '../../data/contact';
 
@@ -238,7 +238,15 @@ export const GolondrinaPersonalDemo: React.FC = () => {
           </div>
 
           <div className="mt-3 flex-1">
-            <p className="text-xs sm:text-[11px] font-mono text-slate-400 mb-2">LO QUE GOLONDRINA VA A HACER</p>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <p className="text-xs sm:text-[11px] font-mono text-slate-400">LO QUE GOLONDRINA VA A HACER</p>
+              {/* Empezar de nuevo: borra los avisos de la demo. */}
+              {reglas.length > 0 && (
+                <button type="button" onClick={() => { setReglas([]); setMostrarAviso(false); setTexto(''); setTranscripcion(''); }} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-600 text-xs font-bold text-slate-200 hover:border-cyan-400 hover:text-white cursor-pointer">
+                  <RotateCcw className="w-3.5 h-3.5" /> Empezar de nuevo
+                </button>
+              )}
+            </div>
             {reglas.length === 0 ? (
               <p className="text-sm text-slate-500">Todavía nada. Escribilo o decilo.</p>
             ) : (
@@ -294,7 +302,7 @@ export const GolondrinaPersonalDemo: React.FC = () => {
       <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs text-slate-400">Es una demo: no se conecta a tus cuentas ni guarda nada.</p>
         <a
-          href={whatsappLink('Hola MSG Soluciones Digitales, quiero mi Golondrina Personal.')}
+          href={whatsappLink('Hola MSG Soluciones Digitales, quiero mi Golondrina Personal. Mi negocio es: ')}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 font-bold text-sm"

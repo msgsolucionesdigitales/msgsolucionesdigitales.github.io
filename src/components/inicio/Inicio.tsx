@@ -67,7 +67,7 @@ const AvesHero: React.FC = () => (
       ))}
     </ul>
     <p className="mt-3 text-xs sm:text-sm text-slate-300 text-center leading-snug">
-      Son dibujos hechos a mano y después digitalizados. <b className="text-white">Hacé clic en cada uno para ver su animación.</b> Si querés uno para tu marca, elegís el asistente que te guste y lo animamos a tu gusto, igual que a Marcio.
+      Golondrina, Chajá y Marcio son dibujos hechos a mano y después digitalizados. <b className="text-white">Hacé clic en cada uno para ver su animación.</b> Si querés uno para tu marca, elegís el asistente que te guste y lo animamos a tu gusto.
     </p>
   </div>
 );

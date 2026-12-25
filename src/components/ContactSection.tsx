@@ -59,7 +59,7 @@ export const ContactSection: React.FC = () => {
     const ts = ids.map((id) => temaPorId(id)).filter((t): t is NonNullable<typeof t> => !!t);
     if (ts.length === 0) return '';
     if (ts.length === 1) return ts[0].mensaje;
-    return `Hola, quiero consultar por varias cosas:\n${ts.map((t) => `• ${t.etiqueta}`).join('\n')}\nQuisiera que me confirmen si están disponibles y me pasen el precio final. Mi negocio es: `;
+    return `Hola, quiero consultar por varias cosas:\n${ts.map((t) => `• ${t.etiqueta}`).join('\n')}\nQuisiera que me confirmen si están disponibles. Mi negocio es: `;
   };
 
   // Si la persona escribe sin elegir tema, lo elegimos solos según lo que escribe.
