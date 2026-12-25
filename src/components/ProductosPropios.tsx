@@ -733,10 +733,10 @@ export const ProductosPropios: React.FC = () => {
                     onClick={handleWhatsAppQuote}
                     className={`w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer ${
                       selectedSystem === 'colibri'
-                        ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-cyan-500/20 hover:scale-[1.02] active:scale-[0.98]'
+                        ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-cyan-500/20'
                         : selectedSystem === 'golondrina'
-                        ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98]'
-                        : 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 hover:scale-[1.01]'
+                        ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-emerald-500/20'
+                        : 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40'
                     }`}
                   >
                     <Send className="w-4 h-4" />

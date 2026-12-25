@@ -61,7 +61,7 @@ export const PlegableMovil: React.FC<Props> = ({ titulo, resumen, children, clas
           }
         }}
         aria-expanded={abierto}
-        className="sm:hidden w-full mb-3 flex items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-left cursor-pointer active:scale-[0.99] transition-transform"
+        className="sm:hidden w-full mb-3 flex items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-left cursor-pointer transition-transform"
       >
         <span className="min-w-0">
           <span className="block text-base font-bold text-white">{titulo}</span>

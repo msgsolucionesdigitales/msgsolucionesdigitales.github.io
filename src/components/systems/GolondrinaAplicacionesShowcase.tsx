@@ -489,7 +489,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
           <button
             type="button"
             onClick={verDemo}
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 text-base font-extrabold shadow-lg shadow-emerald-500/25 cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-transform"
+            className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 text-base font-extrabold shadow-lg shadow-emerald-500/25 cursor-pointer transition-transform"
           >
             <Play className="w-5 h-5 fill-slate-950" />
             {demoPaso === 0 ? 'Mirá cómo funciona (20 segundos)' : demoPaso === 3 ? 'Verlo de nuevo' : 'Reproduciendo…'}
@@ -1294,7 +1294,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
           {/* Botón Directo para el Cliente B2B */}
           <div className="mt-3">
             <a
-              href={whatsappLink(`Hola MSG Soluciones Digitales, probé el simulador de Golondrina Automatización en la web para ${companyName.trim()} y quiero coordinar una prueba piloto de 7 días.`)}
+              href={whatsappLink(`Hola MSG Soluciones Digitales, probé el simulador de Golondrina Automatización en la web y lo quiero para mi empresa/negocio: “${companyName.trim()}” y quiero coordinar una prueba piloto de 7 días.`)}
               onClick={(e) => {
                 if (!companyName.trim()) {
                   e.preventDefault();
@@ -1306,7 +1306,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
               }}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-slate-950 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-slate-950 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>Pedir Prueba Piloto de 7 Días en mi Empresa</span>
@@ -1379,7 +1379,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-slate-800/90 border border-slate-700/80 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                    <div className="w-11 h-11 rounded-xl bg-slate-800/90 border border-slate-700/80 flex items-center justify-center text-emerald-400 transition-transform">
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-xs sm:text-[10.5px] font-mono px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700 text-slate-300">

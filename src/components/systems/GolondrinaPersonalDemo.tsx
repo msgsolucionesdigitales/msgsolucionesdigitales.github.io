@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Mic, MicOff, Send, MessageCircle, Mail, CalendarDays, Wallet, ShoppingBag, Bell } from 'lucide-react';
+import { Check, Mic, MicOff, Send, MessageCircle, Mail, CalendarDays, Wallet, ShoppingBag, Bell, X } from 'lucide-react';
 import { GolondrinaLogo } from '../LogosProductos';
 import { whatsappLink } from '../../data/contact';
 
@@ -67,6 +67,8 @@ export const GolondrinaPersonalDemo: React.FC = () => {
   const [escuchando, setEscuchando] = useState(false);
   const [reglas, setReglas] = useState<Regla[]>([]);
   const [mostrarAviso, setMostrarAviso] = useState(false);
+  // Aviso que se pidió quitar con la cruz: se confirma (o se cancela) en un cartel.
+  const [aQuitar, setAQuitar] = useState<number | null>(null);
   const avisoRef = useRef<number | null>(null);
   const recRef = useRef<Reconocedor | null>(null);
   const simRef = useRef<number | null>(null);
@@ -244,7 +246,8 @@ export const GolondrinaPersonalDemo: React.FC = () => {
                 {reglas.map((r, i) => {
                   const falta = r.app && !permisos[r.app] ? APPS.find((a) => a.id === r.app)?.nombre : null;
                   return (
-                    <li key={i} className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <li key={i} className="relative p-2.5 pr-10 rounded-xl bg-slate-950/70 border border-slate-800">
+                      <button type="button" onClick={() => setAQuitar(i)} aria-label={`Quitar el aviso: ${r.texto}`} title="Quitar" className="absolute top-2 right-2 w-6 h-6 grid place-items-center rounded-md border border-slate-700 text-slate-300 hover:border-red-400 hover:text-red-300 cursor-pointer"><X className="w-3.5 h-3.5" /></button>
                       <span className="flex items-start gap-2 text-sm text-emerald-200"><Bell className="w-4 h-4 mt-0.5 shrink-0" />{r.texto}</span>
                       <span className="block mt-1 pl-6 text-sm text-cyan-300">🕒 Te aviso: {r.cuando}</span>
                       {falta && <span className="block mt-0.5 pl-6 text-xs text-amber-300">Para esto, conectá {falta} en el paso 1.</span>}
@@ -274,10 +277,24 @@ export const GolondrinaPersonalDemo: React.FC = () => {
         </div>
       </div>
 
+      {aQuitar !== null && reglas[aQuitar] && (
+        <div className="fixed inset-0 z-[90] grid place-items-center p-4">
+          <button type="button" aria-label="Cancelar" onClick={() => setAQuitar(null)} className="absolute inset-0 bg-black/75 cursor-default" />
+          <div role="alertdialog" aria-modal="true" aria-labelledby="titulo-quitar-aviso" className="relative w-[min(26rem,100%)] p-5 rounded-2xl bg-slate-950 border border-slate-600 shadow-2xl">
+            <h3 id="titulo-quitar-aviso" className="text-lg font-bold text-white">¿Quitar este aviso?</h3>
+            <p className="mt-2 text-sm text-slate-300">Golondrina no te va a avisar más por: <b className="text-white">{reglas[aQuitar].texto}</b></p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button type="button" autoFocus onClick={() => setAQuitar(null)} className="px-4 py-2 rounded-xl border border-slate-600 hover:border-white text-sm font-bold text-white cursor-pointer">Cancelar</button>
+              <button type="button" onClick={() => { setReglas((r) => r.filter((_, k) => k !== aQuitar)); setAQuitar(null); }} className="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-400 text-sm font-bold text-white blanco-fijo cursor-pointer">Confirmar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs text-slate-400">Es una demo: no se conecta a tus cuentas ni guarda nada.</p>
         <a
-          href={whatsappLink('Hola MSG Soluciones Digitales, quiero Golondrina Personal: que aprenda mi contexto y me avise donde yo le dé permiso.')}
+          href={whatsappLink('Hola MSG Soluciones Digitales, quiero mi Golondrina Personal.')}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 font-bold text-sm"

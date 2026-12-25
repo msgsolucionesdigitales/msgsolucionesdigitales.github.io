@@ -191,14 +191,14 @@ export const Arrepentimiento: React.FC = () => {
   const malCampo = (mal: boolean) => (mal ? campo.replace('border-slate-700', 'border-rose-500') : campo);
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-sm" onClick={cerrar}>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-3 bg-black/70 backdrop-blur-sm" onClick={cerrar}>
       <div
         ref={dialogo}
         onKeyDown={atraparTab}
         role="dialog"
         aria-modal="true"
         aria-labelledby="arrep-titulo"
-        className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-5 sm:p-7 text-slate-200"
+        className="w-full max-w-2xl max-h-[97dvh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-4 sm:p-5 text-slate-200"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -211,7 +211,7 @@ export const Arrepentimiento: React.FC = () => {
           </button>
         </div>
 
-        <div role="tablist" aria-label="Tipo de pedido" className="mt-4 grid grid-cols-2 gap-2 text-sm">
+        <div role="tablist" aria-label="Tipo de pedido" className="mt-3 grid grid-cols-2 gap-2 text-sm">
           {(['arrepentimiento', 'baja'] as Tipo[]).map((t) => (
             <button
               key={t}
@@ -226,14 +226,14 @@ export const Arrepentimiento: React.FC = () => {
           ))}
         </div>
 
-        <p className="mt-4 text-sm text-slate-300 leading-relaxed">
+        <p className="mt-3 text-[13px] text-slate-300 leading-snug">
           {tipo === 'arrepentimiento'
             ? 'Si contrataste un servicio a distancia (web, WhatsApp o email), podés arrepentirte dentro de los 10 días corridos, sin costo y sin dar explicaciones. Te devolvemos lo pagado por el mismo medio.'
             : 'Podés dar de baja un abono mensual cuando quieras, sin penalidad. Se cancela el próximo cobro y seguís con acceso hasta el final del período ya pagado.'}{' '}
           No hace falta registrarte. <b className="text-white">Te enviamos un código de trámite dentro de las 24 horas.</b>
         </p>
 
-        <form method="post" noValidate className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3" onSubmit={(e) => e.preventDefault()}>
+        <form method="post" noValidate className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2" onSubmit={(e) => e.preventDefault()}>
           <label className="sm:col-span-2 text-xs text-slate-400">Nombre o empresa *
             <input ref={primerCampo} className={`${malCampo(!!tocados.nombre && nombreMal)} mt-1`} value={datos.nombre} onChange={set('nombre')} onBlur={tocar('nombre')} autoComplete="name" required />
             {tocados.nombre && nombreMal && <span className="block mt-1 text-xs text-rose-300">{MENSAJE_NOMBRE_INVALIDO}</span>}
@@ -294,7 +294,7 @@ export const Arrepentimiento: React.FC = () => {
             {fechaMal && <span className="block mt-1 text-xs text-rose-300">Tiene que ser de 2026 en adelante y no posterior a hoy.</span>}
           </label>
           <label className="sm:col-span-2 text-xs text-slate-400">Comentario (opcional, solo palabras)
-            <textarea className={`${campo} mt-1 min-h-[70px]`} value={datos.comentario} onChange={set('comentario')} />
+            <textarea className={`${campo} mt-1 min-h-[48px] h-12`} value={datos.comentario} onChange={set('comentario')} />
           </label>
 
           <div className="sm:col-span-2 mt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">

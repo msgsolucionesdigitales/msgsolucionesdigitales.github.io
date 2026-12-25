@@ -149,7 +149,7 @@ export const HowWeWorkSection: React.FC<{ id?: string }> = ({ id = 'como-trabaja
                     className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-all duration-200 relative z-10 ${
                       active
                         ? 'bg-cyan-400 border-cyan-300 text-slate-950 scale-110 shadow-lg shadow-cyan-500/25'
-                        : 'bg-[#081729] border-cyan-500/40 text-cyan-400 group-hover:border-cyan-300 group-hover:scale-105 group-hover:text-cyan-200'
+                        : 'bg-[#081729] border-cyan-500/40 text-cyan-400 group-hover:border-cyan-300 group-hover:text-cyan-200'
                     }`}
                   >
                     <NodeIcon className="w-5 h-5" />
@@ -259,10 +259,10 @@ export const HowWeWorkSection: React.FC<{ id?: string }> = ({ id = 'como-trabaja
           <button
             type="button"
             onClick={() => consultarPor('proyecto-nuevo')}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer shrink-0 group"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all whitespace-nowrap cursor-pointer shrink-0 group"
           >
-            <span>Iniciar Proyecto con Nosotros</span>
-            <ArrowRight className="w-4 h-4 text-slate-950 shrink-0 group-hover:translate-x-1 transition-transform" />
+            <span>Iniciar proyecto con nosotros</span>
+            <ArrowRight className="w-4 h-4 text-slate-950 shrink-0 transition-transform" />
           </button>
         </div>
 

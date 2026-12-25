@@ -41,10 +41,10 @@ export const Hero: React.FC = () => {
           <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <button
               onClick={() => scrollTo('contacto')}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 rounded-xl shadow-lg shadow-cyan-500/25 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer group"
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 rounded-xl shadow-lg shadow-cyan-500/25 transition-all duration-200 cursor-pointer group"
             >
               <span>Pedí tu diagnóstico inicial gratuito</span>
-              <ArrowRight className="w-4 h-4 text-slate-950 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-slate-950 transition-transform" />
             </button>
 
             <button
@@ -52,7 +52,7 @@ export const Hero: React.FC = () => {
               className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-slate-900/90 border border-slate-700 hover:border-slate-500 hover:bg-slate-800 rounded-xl transition-all duration-200 cursor-pointer group"
             >
               <span>Ver nuestros proyectos</span>
-              <ArrowRight className="w-4 h-4 text-cyan-400 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-cyan-400 transition-transform" />
             </button>
           </div>
 

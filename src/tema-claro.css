@@ -74,7 +74,6 @@ html[data-tema="claro"] {
   .hover\:text-cyan-400:hover:not(.zona-oscura *) { color: var(--color-cyan-600); }
   .text-emerald-300:not(.zona-oscura *) { color: var(--color-emerald-700); }
   .hover\:text-emerald-200:hover:not(.zona-oscura *) { color: var(--color-emerald-800); }
-  .hover\:text-cyan-300:hover:not(.zona-oscura *) { color: var(--color-cyan-700); }
   .text-cyan-400:not(.zona-oscura *) { color: var(--color-cyan-600); }
   .text-amber-400:not(.zona-oscura *) { color: var(--color-amber-600); }
   .text-rose-300:not(.zona-oscura *) { color: var(--color-rose-700); }
@@ -95,6 +94,7 @@ html[data-tema="claro"] {
   .group:hover .group-hover\:text-cyan-400:not(.zona-oscura *) { color: var(--color-cyan-600); }
   .decoration-cyan-400\/50:not(.zona-oscura *) { text-decoration-color: color-mix(in oklab, var(--color-cyan-600) 50%, transparent); }
   .hover\:decoration-cyan-300:hover:not(.zona-oscura *) { text-decoration-color: var(--color-cyan-700); }
+  .hover\:text-cyan-300:hover:not(.zona-oscura *) { color: var(--color-cyan-700); }
   .text-orange-300:not(.zona-oscura *) { color: var(--color-orange-700); }
   .text-blue-300:not(.zona-oscura *) { color: var(--color-blue-700); }
   .text-green-300:not(.zona-oscura *) { color: var(--color-green-700); }
@@ -107,6 +107,7 @@ html[data-tema="claro"] {
   .decoration-white\/60:not(:is([class*="bg-cyan-5"],[class*="bg-cyan-6"],[class*="bg-cyan-7"],[class*="bg-blue-5"],[class*="bg-blue-6"],[class*="bg-blue-7"],[class*="bg-emerald-5"],[class*="bg-emerald-6"],[class*="bg-emerald-7"],[class*="bg-red-5"],[class*="bg-red-6"],[class*="bg-violet-5"],[class*="bg-violet-6"],[class*="bg-violet-7"],[class*="bg-rose-5"],[class*="bg-rose-6"],[class*="bg-sky-5"],[class*="bg-sky-6"],[class*="bg-green-5"],[class*="bg-green-6"],[class*="bg-accion-5"],[class*="bg-accion-6"],[class*="bg-pink-5"],[class*="bg-indigo-5"],[class*="bg-orange-5"],[class*="bg-[#3B7BFF]"],[class*="bg-[#0A66C2]"],[class*="bg-black"],[class*="from-cyan-5"],[class*="from-blue-"],[class*="from-emerald-5"],[class*="from-violet-5"]):not([class*="bg-cyan-500/"]):not([class*="bg-cyan-600/"]):not([class*="bg-blue-500/"]):not([class*="bg-blue-600/"]):not([class*="bg-emerald-500/"]):not([class*="bg-emerald-600/"]):not([class*="bg-red-500/"]):not([class*="bg-violet-500/"]):not([class*="bg-violet-600/"]):not([class*="bg-rose-500/"]):not([class*="bg-sky-500/"]):not([class*="bg-accion-500/"]):not([class*="bg-black00/"])):not(.blanco-fijo):not(.zona-oscura *) { text-decoration-color: color-mix(in oklab, var(--tinta) 70%, transparent); }
   .text-violet-100:not(.zona-oscura *) { color: var(--color-violet-900); }
   .text-cyan-100\/90:not(.zona-oscura *) { color: color-mix(in oklab, var(--color-cyan-900) 90%, transparent); }
+  .hover\:text-red-300:hover:not(.zona-oscura *) { color: var(--color-red-700); }
   .text-emerald-200:not(.zona-oscura *) { color: var(--color-emerald-800); }
   .text-amber-200\/90:not(.zona-oscura *) { color: color-mix(in oklab, var(--color-amber-800) 90%, transparent); }
   .text-red-400:not(.zona-oscura *) { color: var(--color-red-600); }
@@ -116,7 +117,6 @@ html[data-tema="claro"] {
   .text-sky-400:not(.zona-oscura *) { color: var(--color-sky-600); }
   .text-accion-400:not(.zona-oscura *) { color: var(--color-accion-600); }
   .text-sky-200:not(.zona-oscura *) { color: var(--color-sky-800); }
-  .hover\:text-red-300:hover:not(.zona-oscura *) { color: var(--color-red-700); }
   .text-cyan-400\/90:not(.zona-oscura *) { color: color-mix(in oklab, var(--color-cyan-600) 90%, transparent); }
   .hover\:text-rose-400:hover:not(.zona-oscura *) { color: var(--color-rose-600); }
   .text-emerald-100:not(.zona-oscura *) { color: var(--color-emerald-900); }

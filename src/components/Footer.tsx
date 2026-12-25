@@ -48,17 +48,6 @@ export const Footer: React.FC = () => {
           </nav>
         </div>
 
-        {/* Derechos del consumidor: siempre visibles */}
-        <div className="pt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]">
-          <a
-            href="#arrepentimiento"
-            className="inline-flex items-center px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-300 font-semibold hover:bg-cyan-500/10 transition-colors"
-          >
-            Botón de arrepentimiento
-          </a>
-          <a href="/politica-de-privacidad.pdf" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-cyan-300 underline underline-offset-4 py-1">Política de privacidad</a>
-        </div>
-
         {/* Redes de MSG Soluciones Digitales */}
         <div className="mt-8 pt-8 border-t border-slate-800 flex flex-col items-center gap-4">
           <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">Seguinos</span>

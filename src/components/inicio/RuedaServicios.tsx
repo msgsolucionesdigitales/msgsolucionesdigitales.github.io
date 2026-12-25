@@ -239,6 +239,8 @@ export const RuedaServicios: React.FC = () => {
             <span className="w-2 h-2 rounded-full" style={{ background: cat.hex }} />
             {cat.nombre}
           </span>
+          {/* Alto fijo: al pasar de un servicio a otro, los botones de abajo no se mueven. */}
+          <div data-detalle-rueda className="min-h-[230px] sm:min-h-[175px] lg:min-h-[450px] xl:min-h-[185px]" >
           <h3 className="mt-3 text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">{s.title}</h3>
           <p className="mt-2 text-base sm:text-lg text-slate-200 leading-relaxed">{s.description}</p>
           <ul className="mt-4 space-y-2">
@@ -249,9 +251,10 @@ export const RuedaServicios: React.FC = () => {
               </li>
             ))}
           </ul>
+          </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <button type="button" onClick={() => irA(`servicio-${s.id}`, true)} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-slate-950 cursor-pointer transition-transform hover:scale-[1.02]" style={{ background: cat.hex }}>
+            <button type="button" onClick={() => irA(`servicio-${s.id}`, true)} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-slate-950 cursor-pointer transition-transform" style={{ background: cat.hex }}>
               Ver este servicio <ArrowRight className="w-4 h-4" />
             </button>
             <button type="button" onClick={() => consultarPor(`servicio-${s.id}`)} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-600 hover:border-white text-white font-semibold cursor-pointer">

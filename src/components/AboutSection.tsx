@@ -95,14 +95,14 @@ const TarjetaMetrica: React.FC<{ m: Metrica; color: string }> = ({ m, color }) =
       type="button"
       onClick={m.ir}
       aria-label={`${m.escribir(m.hasta)} ${m.dato}. ${m.accion}`}
-      className="group w-full h-full flex flex-col items-start justify-start text-left p-4 sm:p-5 rounded-2xl bg-slate-900/75 border border-slate-800 border-t-2 cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+      className="group w-full h-full flex flex-col items-start justify-start text-left p-4 sm:p-5 rounded-2xl bg-slate-900/75 border border-slate-800 border-t-2 cursor-pointer transition-all duration-200 hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
       style={{ borderTopColor: color }}
     >
       <span className={`block text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums transition-transform duration-200 origin-left ${contando ? 'scale-110' : ''}`} style={{ color }}>{m.escribir(valor)}</span>
       <span className="block mt-1 text-sm sm:text-base font-bold text-white leading-snug">{m.dato}</span>
       <span className="block mt-0.5 text-xs sm:text-sm text-slate-400 leading-snug">{m.detalle}</span>
       <span className="mt-auto pt-2 inline-flex items-center gap-1 text-xs sm:text-sm font-bold opacity-80 group-hover:opacity-100" style={{ color }}>
-        {m.accion} <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+        {m.accion} <ArrowRight className="w-3.5 h-3.5 transition-transform" />
       </span>
     </button>
   );

@@ -12,6 +12,7 @@ import { Marcianito } from './Marcianito';
 // Marcio, el asistente flotante, en su versión sobria.
 const MARCIO_VISIBLE: boolean = true;
 
+import { usePathname } from 'next/navigation';
 import { EV_CHAT_MARCIO, EV_ESTADO } from '../asistentes/eventos';
 import { whatsappLink, gmailLink, ventasMailto, soporteWhatsappLink, mailtoLink, gmailPara, SOPORTE_EMAIL } from '../data/contact';
 import { responder, respuestaDeTema, esModificador, temasDeGrilla, temaPorId, hayProveedorIA, type Respuesta, type Tema, type Turno } from '../asistente';
@@ -31,6 +32,8 @@ interface Mensaje {
   tema?: Tema;
   sugerencias?: Tema[];
   opciones?: boolean;
+  /** La persona eligió un botón: no hace falta repetirlo como mensaje. */
+  deBoton?: boolean;
   /** Se calculan una sola vez al crear el mensaje: whatsappLink reparte al azar
    *  entre los dos números de ventas y no queremos que cambie en cada re-render. */
   enlaces?: { wa: string; mail: string; gmail: string };
@@ -389,7 +392,7 @@ const KEYFRAMES = `
   @keyframes marcio-voltereta { 0% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-40px) rotate(-180deg); } 100% { transform: translateY(0) rotate(-360deg); } }
   @keyframes marcio-salto { 0%,100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-36px) scale(1.05, .95); } 60% { transform: translateY(0) scale(1.1, .9); } }
   @keyframes marcio-flip { 0% { transform: scaleX(1); } 25% { transform: scaleX(0) rotate(10deg); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(0) rotate(-10deg); } 100% { transform: scaleX(1); } }
-  @keyframes marcio-mareo { 0%,100% { transform: rotate(0deg) translateX(0); } 20% { transform: rotate(-14deg) translateX(-6px); } 40% { transform: rotate(12deg) translateX(6px); } 60% { transform: rotate(-8deg) translateX(-3px); } 80% { transform: rotate(6deg) translateX(2px); } }
+  @keyframes marcio-mareo { 0%,100% { transform: none; } }
   @keyframes marcio-sale { 0% { transform: translate(60px, 40px) scale(.3) rotate(0deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translate(0,0) scale(1) rotate(720deg); opacity: 1; } }
   @keyframes marcio-globo { from { transform: translateY(8px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes marcio-flota { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
@@ -422,6 +425,7 @@ export const Asistente: React.FC = () => {
   // Si la persona cierra a Marcio con la X del globo, no vuelve a aparecer solo (en esta visita).
   // Vuelve cuando ella abre el asistente, y desde ahí se queda en la web aunque después cierre el chat.
   // Si la persona lo cierra con la X, se va hasta que recargue o cambie de página: después vuelve.
+  const reinicio = useRef<(() => void) | null>(null);
   const [marcioOculto, setMarcioOculto] = useState(false);
   // Un toque en Marcio: se va y vuelve a los 2 segundos. `llegadas` cuenta cada vez que llega a su lugar
   // (al entrar y al volver), para que repita las dos patadas.
@@ -438,6 +442,8 @@ export const Asistente: React.FC = () => {
   // Marcio (el asistente general) abre su propio chat, como siempre. Los asistentes de cada sección
   // se abren desde la lista de secciones (doble clic) o tocándolos en el inicio.
   const abrirChatPropio = () => {
+    // Cada vez que se abre, la charla empieza de nuevo.
+    reinicio.current?.();
     setAbierto(true);
     setMarcioOculto(false);
     setMarcioVisible(true);
@@ -529,7 +535,7 @@ export const Asistente: React.FC = () => {
     if (cansadoTimer.current) window.clearTimeout(cansadoTimer.current);
     cansadoTimer.current = window.setTimeout(() => {
       setCansado(false);
-      setFrase('Listo. Seguimos cuando quieras.');
+      setFrase('Hola, soy Marcio. Contame tu idea.');
     }, PAUSA_JUEGO_MS);
   };
   useEffect(() => () => { if (cansadoTimer.current) window.clearTimeout(cansadoTimer.current); }, []);
@@ -606,7 +612,7 @@ export const Asistente: React.FC = () => {
   // El chat se abre desde «Abrir chat» en su globo o desde el botón de MSG.
   // Si lo llevan dando una vuelta entera, pide que lo suelten.
   const lateral = useArrastre({
-    alTocar: esconderYVolver,
+    alTocar: () => {},
     alAgarrar: () => { setMareado(false); registrarJuego(); },
     alChocar: chocar,
     alDarVuelta: () => setMareado(true),
@@ -735,10 +741,13 @@ export const Asistente: React.FC = () => {
   // Una pausa corta antes de contestar: instantáneo se siente a máquina y se lee peor.
   const PAUSA_MS = 450;
 
+  // El último tema elegido con un botón: no se vuelve a ofrecer en «otras opciones».
+  const [ultimoElegido, setUltimoElegido] = useState<string | null>(null);
   const preguntar = async (pregunta: string, tema?: Tema) => {
     if (pensando) return;
     // El id se pide en orden de aparición: primero el mensaje de la persona, después la respuesta.
-    const mio: Mensaje = { id: siguienteId++, de: 'persona', texto: pregunta };
+    const mio: Mensaje = { id: siguienteId++, de: 'persona', texto: pregunta, deBoton: !!tema };
+    if (tema) setUltimoElegido(tema.id);
     const historial: Turno[] = [...mensajes, mio].map((m) => ({ de: m.de, texto: m.texto }));
     setMensajes((m) => [...m, mio]);
     setPensando(true);
@@ -779,9 +788,19 @@ export const Asistente: React.FC = () => {
   const reiniciarChat = () => {
     if (pensando) return;
     temaPrevio.current = undefined;
+    setUltimoElegido(null);
     setTexto('');
     setMensajes([{ id: siguienteId++, de: 'bot', texto: SALUDO, opciones: true }]);
   };
+  reinicio.current = reiniciarChat;
+  // Si la persona se va a otra sección de la web (un enlace, el menú, «Ver página»), el chat se cierra.
+  const camino = usePathname();
+  const caminoPrevio = useRef(camino);
+  useEffect(() => {
+    if (caminoPrevio.current === camino) return;
+    caminoPrevio.current = camino;
+    setAbierto(false);
+  }, [camino]);
 
   // Panel de soporte técnico que baja desde arriba (menú Contacto, "Ver soporte técnico" del chat,
   // links /soporte y "Soporte técnico" del menú y del pie).
@@ -831,6 +850,9 @@ export const Asistente: React.FC = () => {
   // Lo último que dijo Marcio, para que el lector de pantalla anuncie sólo eso
   // y no relea toda la conversación cada vez que llega un mensaje.
   const ultimoDelBot = [...mensajes].reverse().find((m) => m.de === 'bot');
+  // Lo que la persona escribió (no lo que eligió con un botón) se muestra solo si es lo último que se contestó.
+  const penultimo = mensajes[mensajes.length - 2];
+  const ultimaEscrita = penultimo?.de === 'persona' && mensajes[mensajes.length - 1]?.de === 'bot' ? penultimo : undefined;
 
   return (
     <>
@@ -884,8 +906,8 @@ export const Asistente: React.FC = () => {
           </button>
           <div
             style={teclado ? { maxHeight: teclado.alto } : undefined}
-            className="assistant-panel-enter relative max-h-[calc(100dvh-18.5rem)] sm:max-h-[min(600px,calc(100dvh-13rem))] [@media(max-height:520px)]:max-h-[calc(100dvh-4rem)] flex flex-col rounded-2xl bg-[#0B1F3A] border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
-          <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800 bg-slate-900/80">
+            className="assistant-panel-enter relative max-h-[calc(100dvh-12.5rem)] sm:max-h-[calc(100dvh-8rem)] [@media(max-height:520px)]:max-h-[calc(100dvh-4rem)] flex flex-col rounded-2xl bg-[#0B1F3A] border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
+          <div className="flex items-center gap-3 px-4 py-2 border-b border-slate-800 bg-slate-900/80">
             <TecnorosContactIcon className="assistant-avatar-breathe w-9 h-9 shrink-0" />
             <div className="flex-1 min-w-0">
               <div className="text-sm font-bold text-white truncate">Marcio · Asistente MSG</div>
@@ -917,11 +939,11 @@ export const Asistente: React.FC = () => {
             </button>
           </div>
 
-          <div ref={listaRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+          <div ref={listaRef} className="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5">
             {mensajes.map((m) => (
-              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? 'hidden sm:flex justify-end' : `${m.id === ultimoDelBot?.id ? 'flex' : 'hidden sm:flex'} flex-col items-start gap-2`}`}>
+              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? (!m.deBoton && m.id === ultimaEscrita?.id ? 'flex justify-end' : 'hidden') : `${m.id === ultimoDelBot?.id ? 'flex' : 'hidden'} flex-col items-start gap-2`}`}>
                 <div
-                  className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
+                  className={`max-w-[92%] px-3 py-2 rounded-2xl text-[13px] leading-snug ${
                     m.de === 'persona'
                       ? 'bg-cyan-400 text-slate-950 rounded-br-md'
                       : 'bg-slate-800/80 text-slate-100 rounded-bl-md'
@@ -974,14 +996,14 @@ export const Asistente: React.FC = () => {
 
                 {/* Temas relacionados: para que la charla pueda seguir sin tener que escribir. */}
                 {!!m.sugerencias?.length && (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {m.sugerencias.map((t) => (
                       <button
                         key={t.id}
                         type="button"
                         disabled={pensando}
                         onClick={() => void preguntar(t.boton, t)}
-                        className="px-3 py-1.5 rounded-full border border-slate-600 bg-slate-800/60 hover:border-cyan-400 hover:text-white text-slate-300 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"
+                        className="px-2.5 py-1 rounded-full border border-slate-600 bg-slate-800/60 hover:border-cyan-400 hover:text-white text-slate-300 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"
                       >
                         {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}
                         {t.boton.trim()}
@@ -991,14 +1013,14 @@ export const Asistente: React.FC = () => {
                 )}
 
                 {m.opciones && (
-                  <div className="flex flex-wrap gap-2">
-                    {temasDeGrilla().map((t) => (
+                  <div className="flex flex-wrap gap-1.5">
+                    {temasDeGrilla().filter((t) => t.id !== ultimoElegido).map((t) => (
                       <button
                         key={t.id}
                         type="button"
                         disabled={pensando}
                         onClick={() => void preguntar(t.boton, t)}
-                        className="px-3 py-1.5 rounded-full border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"
+                        className="px-2.5 py-[3px] rounded-full border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"
                       >
                         {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}
                         {t.boton.trim()}
@@ -1222,7 +1244,7 @@ export const Asistente: React.FC = () => {
                 onClick={volverDeLaVentana}
                 className="px-3 py-1.5 rounded-full border border-slate-500 text-slate-200 text-xs font-semibold cursor-pointer"
               >
-                Volver a la web
+                Cerrar
               </button>
             </div>
           </div>,

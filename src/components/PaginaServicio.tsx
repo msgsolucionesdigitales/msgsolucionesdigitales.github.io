@@ -33,7 +33,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
   const precio = SERVICIOS_SOFTWARE.find((x) => x.id === (ID_PRECIO[s.id] ?? s.id));
   const esDiagnostico = s.id === 'analisis-qa';
   const nombre = s.title.split(':')[0];
-  const mensaje = esDiagnostico ? MENSAJE_DIAGNOSTICO : `Hola MSG Soluciones Digitales, quiero consultar por ${nombre}.`;
+  const mensaje = esDiagnostico ? MENSAJE_DIAGNOSTICO : `Hola MSG Soluciones Digitales, quiero consultar por el servicio «${nombre}». Quisiera que me confirmen si está disponible y me pasen el precio final. Mi negocio es: `;
   // Primero los de la misma área; si son pocos, se completa con el diagnóstico y con otros servicios.
   // Sin repetir ninguno ni mostrar el de esta misma página.
   const candidatos = [...SERVICES.filter((x) => x.categoria === s.categoria), ...SERVICES.filter((x) => x.id === 'analisis-qa'), ...SERVICES];
@@ -69,12 +69,9 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">
+          <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400">
             <MessageCircle className="w-4 h-4" /> {esDiagnostico ? 'Pedir el diagnóstico por WhatsApp' : 'Consultar por WhatsApp'}
           </a>
-          <Link href="/contacto/" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-white font-semibold text-sm hover:border-cyan-500/50">
-            Ir al formulario de contacto <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
 
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -139,6 +136,11 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
               <div key={pregunta} className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
                 <h3 className="text-base font-bold text-white">{pregunta}</h3>
                 <p className="mt-1 text-sm sm:text-base text-slate-300 leading-relaxed">{r}</p>
+                {/^¿Cómo lo pido/.test(pregunta) && (
+                  <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400">
+                    <MessageCircle className="w-4 h-4" /> Escribir por WhatsApp
+                  </a>
+                )}
               </div>
             ))}
           </div>

@@ -96,7 +96,7 @@ test.describe('Presupuesto', () => {
     await expect(resumen(page)).toContainText('CRM');
   });
 
-  test('PR-08 · el pedido por WhatsApp y por e-mail lleva lo elegido', async ({ page }) => {
+  test('PR-08 · el pedido sale solo por WhatsApp y lleva lo elegido', async ({ page }) => {
     await sumarServicio(page, 'Automatizaciones');
     await paso(page, 'Resumen').click();
     const whatsapp = resumen(page).getByRole('link', { name: 'Pedir por WhatsApp' });
@@ -104,10 +104,7 @@ test.describe('Presupuesto', () => {
     expect(textoDelEnlace((await whatsapp.getAttribute('href'))!)).toContain('Automatizaciones');
     expect(textoDelEnlace((await whatsapp.getAttribute('href'))!)).toContain('Quedo a la espera de que me confirmen el presupuesto');
     expect(textoDelEnlace((await whatsapp.getAttribute('href'))!)).not.toContain('Quiero solicitar el diagnóstico inicial');
-    const mail = resumen(page).getByRole('link', { name: 'Pedir por e-mail' });
-    const destino = textoDelEnlace((await mail.getAttribute('href'))!);
-    expect(destino).toContain('msgsolucionesdigitales@gmail.com');
-    expect(destino).toContain('Automatizaciones');
+    await expect(resumen(page).getByRole('link', { name: 'Pedir por e-mail' })).toHaveCount(0);
   });
 
   test('PR-09 · sumar un equipo lo agrega al resumen', async ({ page }) => {

@@ -946,7 +946,7 @@ export const RobotStudioSection: React.FC = () => {
                 type="button"
                 data-sin-ir
                 onClick={() => cotizarPor(WHATSAPP_NUMBERS[Math.floor(Math.random() * WHATSAPP_NUMBERS.length)])}
-                className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition-all cursor-pointer"
               >
                 <Send className="w-4 h-4 text-slate-950" />
                 <span>Cotizar mi robot</span>

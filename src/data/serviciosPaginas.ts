@@ -49,7 +49,7 @@ export const PAGINAS_SERVICIOS: PaginaServicio[] = [
     ],
     preguntas: [
       { p: '¿De verdad es gratis?', r: 'Sí. El diagnóstico inicial no tiene costo y no te obliga a contratar ningún servicio.' },
-      { p: '¿Cómo lo pido?', r: 'Escribinos por WhatsApp o por e-mail con tu nombre y el rubro de tu empresa, y coordinamos la reunión.' },
+      { p: '¿Cómo lo pido?', r: 'Escribinos por WhatsApp con tu nombre y el rubro de tu empresa, y coordinamos la reunión.' },
     ],
   },
   {

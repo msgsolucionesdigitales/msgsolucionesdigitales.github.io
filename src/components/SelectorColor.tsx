@@ -199,7 +199,7 @@ export const SelectorColor: React.FC<{
                   type="button"
                   onClick={() => elegir(hexAHsv(c))}
                   aria-label={`Color ${c}`}
-                  className="aspect-square rounded border border-slate-300 cursor-pointer hover:scale-110 transition-transform"
+                  className="aspect-square rounded border border-slate-300 cursor-pointer transition-transform"
                   style={{ background: c }}
                 />
               ))}

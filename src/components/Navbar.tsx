@@ -200,7 +200,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             onClick={(e) => handleLinkClick(e, '/')}
             className="flex items-center gap-2.5 group py-1 shrink-0"
           >
-            <TecnorosLogo className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" />
+            <TecnorosLogo className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-200" />
             <span className="max-[479px]:hidden flex flex-col leading-none">
               <span className="text-sm sm:text-base font-extrabold tracking-tight text-white whitespace-nowrap">
                 MSG <span className="text-cyan-400">Soluciones</span>

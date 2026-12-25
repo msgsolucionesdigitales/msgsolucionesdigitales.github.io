@@ -2,16 +2,21 @@ import { test, expect, type Page } from '@playwright/test';
 import { hoyISO, textoDelEnlace } from './ayudas';
 
 const abrir = async (page: Page) => {
+  // El pie ya no tiene el enlace: el formulario se abre con su dirección (#arrepentimiento).
   await page.goto('/contacto');
-  await page.locator('footer').getByText(/arrepentimiento/i).first().click();
   const panel = page.getByRole('dialog').filter({ hasText: 'Nombre o empresa' });
-  await expect(panel).toBeVisible();
+  // Se reintenta por si la página todavía no terminó de cargar cuando cambia la dirección.
+  await expect(async () => {
+    await page.evaluate(() => { history.replaceState(null, '', location.pathname); location.hash = 'arrepentimiento'; });
+    await expect(panel).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 15000 });
   return panel;
 };
 
 test.describe('Botón de arrepentimiento', () => {
-  test('AR-01 · se abre desde el pie de la página y se cierra con la X y con Escape', async ({ page }) => {
+  test('AR-01 · se abre con su dirección, no está en el pie, y se cierra con la X y con Escape', async ({ page }) => {
     let panel = await abrir(page);
+    await expect(page.locator('footer').getByText(/arrepentimiento|privacidad/i)).toHaveCount(0);
     await expect(panel.getByRole('heading', { name: /arrepentimiento/i })).toBeVisible();
     await panel.getByRole('button', { name: 'Cerrar' }).click();
     await expect(panel).toBeHidden();

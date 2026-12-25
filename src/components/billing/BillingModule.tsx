@@ -32,11 +32,16 @@ import { textoPrecio,
   dolares,
   Precio 
 } from '../../data/precios';
-import { whatsappLink, ventasMailto } from '../../data/contact';
+import { whatsappLink } from '../../data/contact';
 
 // Presupuestador: separa con total claridad la compra de DISPOSITIVOS FÍSICOS (Hardware pago único),
 // DESARROLLO DE SOFTWARE y los ABONOS MENSUALES (servicios recurrentes opcionales de nube y soporte).
 const PASOS = ['Equipos', 'Servicios', 'Abonos', 'Resumen'];
+// Colores de carcasa para elegir. «Otro» deja elegir cualquiera; la disponibilidad se confirma en el diagnóstico.
+const COLORES_CARCASA = [
+  { nombre: 'Rojo', hex: '#DC2626' }, { nombre: 'Naranja', hex: '#F97316' }, { nombre: 'Amarillo', hex: '#FACC15' }, { nombre: 'Verde', hex: '#16A34A' },
+  { nombre: 'Celeste', hex: '#38BDF8' }, { nombre: 'Azul', hex: '#1D4ED8' }, { nombre: 'Violeta', hex: '#7C3AED' }, { nombre: 'Blanco', hex: '#F8FAFC' }, { nombre: 'Gris', hex: '#6B7280' },
+];
 
 export const BillingModule: React.FC = () => {
   const [paso, setPaso] = useState(0);
@@ -58,6 +63,8 @@ export const BillingModule: React.FC = () => {
   const [softwareElegidos, setSoftwareElegidos] = useState<string[]>([]);
   const [abonosElegidos, setAbonosElegidos] = useState<string[]>([]);
   const [filamentoPersonalizado, setFilamentoPersonalizado] = useState(false);
+  // Color elegido para la carcasa (solo si se marca «con el color de mi marca»).
+  const [colorCarcasa, setColorCarcasa] = useState(COLORES_CARCASA[0]);
   const [cantidadChaja, setCantidadChaja] = useState(1);
   const [cantidadVoz, setCantidadVoz] = useState(0);
   const [planVoz, setPlanVoz] = useState<'esencial' | 'profesional' | 'industrial'>('profesional');
@@ -153,7 +160,7 @@ export const BillingModule: React.FC = () => {
     });
     if (conGolondrina) itemsMensaje.push(`  • Puesta en marcha de Golondrina: ${pesos(PUESTA_EN_MARCHA_GOLONDRINA.min)} a ${pesos(PUESTA_EN_MARCHA_GOLONDRINA.max)}`);
     if (aplicarFilamento) {
-      itemsMensaje.push(`  • Carcasa en color a medida: +${pesos(OPCION_FILAMENTO_HARDWARE.min)}`);
+      itemsMensaje.push(`  • Carcasa en color a medida (${colorCarcasa.nombre}, ${colorCarcasa.hex}): +${pesos(OPCION_FILAMENTO_HARDWARE.min)}`);
     } else {
       itemsMensaje.push(`  • Carcasa: Color Negro Mate industrial de serie (incluido)`);
     }
@@ -208,46 +215,50 @@ export const BillingModule: React.FC = () => {
           <p className="mt-2 text-base text-slate-300 leading-snug">Marcá lo que necesitás y mirá el total al instante.</p>
         </div>
 
-        {/* Pasos: se ve uno por vez. Flechas a los costados para ir al anterior o al siguiente. */}
-        <div id="pasos-presupuesto" className="scroll-mt-24 flex items-center gap-1.5 sm:gap-2 mb-5 max-w-xl">
-          <button
-            type="button"
-            aria-label="Paso anterior"
-            title="Paso anterior"
-            onClick={() => setPaso((x) => Math.max(0, x - 1))}
-            disabled={paso === 0}
-            className="shrink-0 w-9 h-9 grid place-items-center rounded-full border border-slate-700 text-white hover:border-accion-400 disabled:opacity-30 cursor-pointer disabled:cursor-default"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <div role="tablist" aria-label="Pasos del presupuesto" className="flex-1 min-w-0 flex items-center justify-center gap-1.5">
-            {PASOS.map((nombre, i) => (
-              <button
-                key={nombre}
-                type="button"
-                role="tab"
-                aria-selected={paso === i}
-                aria-label={nombre}
-                onClick={() => setPaso(i)}
-                className={`flex items-center gap-1 min-w-0 p-1 rounded-full border text-xs font-bold cursor-pointer ${paso === i ? 'pr-2.5 bg-accion-400 border-accion-400 text-slate-950' : 'sm:pr-2.5 bg-slate-950 border-slate-700 text-slate-200 hover:border-accion-400'}`}
-              >
-                <span className={`w-5 h-5 shrink-0 rounded-full grid place-items-center text-[11px] leading-none tabular-nums ${paso === i ? 'bg-slate-950 text-accion-400' : 'bg-slate-800 text-white'}`}>{i + 1}</span>
-                {/* En el celular solo el paso actual muestra el nombre; los demás, el número. */}
-                <span className={`truncate ${paso === i ? '' : 'hidden sm:inline'}`}>{nombre}</span>
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            aria-label={paso === 2 ? 'Ver el resumen' : 'Paso siguiente'}
-            title={paso === 2 ? 'Ver el resumen' : 'Paso siguiente'}
-            onClick={() => setPaso((x) => Math.min(PASOS.length - 1, x + 1))}
-            disabled={paso === PASOS.length - 1}
-            className="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-accion-400 hover:bg-accion-300 text-slate-950 disabled:opacity-30 cursor-pointer disabled:cursor-default"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
+        {/* Pasos: se ve uno por vez. */}
+        <div id="pasos-presupuesto" role="tablist" aria-label="Pasos del presupuesto" className="scroll-mt-24 flex items-center flex-wrap gap-1.5 mb-5">
+          {PASOS.map((nombre, i) => (
+            <button
+              key={nombre}
+              type="button"
+              role="tab"
+              aria-selected={paso === i}
+              aria-label={nombre}
+              onClick={() => setPaso(i)}
+              className={`flex items-center gap-1 min-w-0 p-1 rounded-full border text-xs font-bold cursor-pointer ${paso === i ? 'pr-2.5 bg-accion-400 border-accion-400 text-slate-950' : 'sm:pr-2.5 bg-slate-950 border-slate-700 text-slate-200 hover:border-accion-400'}`}
+            >
+              <span className={`w-5 h-5 shrink-0 rounded-full grid place-items-center text-[11px] leading-none tabular-nums ${paso === i ? 'bg-slate-950 text-accion-400' : 'bg-slate-800 text-white'}`}>{i + 1}</span>
+              {/* En el celular solo el paso actual muestra el nombre; los demás, el número. */}
+              <span className={`truncate ${paso === i ? '' : 'hidden sm:inline'}`}>{nombre}</span>
+            </button>
+          ))}
         </div>
+        {/* Las flechas van a los costados del cuerpo, a media altura de la pantalla, y acompañan al bajar. */}
+        <div className="relative">
+          <div className="absolute inset-y-0 -left-3 sm:-left-12 z-10 pointer-events-none">
+            <button
+              type="button"
+              aria-label="Paso anterior"
+              title="Paso anterior"
+              onClick={() => setPaso((x) => Math.max(0, x - 1))}
+              disabled={paso === 0}
+              className="pointer-events-auto sticky top-[45vh] w-9 h-9 grid place-items-center rounded-full bg-slate-950 border border-slate-600 text-white shadow-lg hover:border-accion-400 disabled:opacity-30 cursor-pointer disabled:cursor-default"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="absolute inset-y-0 -right-3 sm:-right-12 z-10 pointer-events-none">
+            <button
+              type="button"
+              aria-label={paso === 2 ? 'Ver el resumen' : 'Paso siguiente'}
+              title={paso === 2 ? 'Ver el resumen' : 'Paso siguiente'}
+              onClick={() => setPaso((x) => Math.min(PASOS.length - 1, x + 1))}
+              disabled={paso === PASOS.length - 1}
+              className="pointer-events-auto sticky top-[45vh] w-9 h-9 grid place-items-center rounded-full bg-accion-400 hover:bg-accion-300 text-slate-950 shadow-lg disabled:opacity-30 cursor-pointer disabled:cursor-default"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         <div className="space-y-6">
           {/* Columna Izquierda: Opciones estructuradas */}
           <div className="space-y-8">
@@ -379,7 +390,7 @@ export const BillingModule: React.FC = () => {
                           })}
                         </div>
                         <label className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-300">
-                          ¿En cuántos equipos? (0 = sin voz)
+                          ¿En cuántos equipos? <span className="text-slate-400">(opcional)</span>
                           <input
                             aria-label="Equipos CHAJÁ con voz"
                             type="number"
@@ -404,6 +415,37 @@ export const BillingModule: React.FC = () => {
                   <input type="checkbox" checked={filamentoPersonalizado} onChange={(e) => setFilamentoPersonalizado(e.target.checked)} className="w-4 h-4 accent-cyan-400" />
                   Carcasa con el color de mi marca (+{pesos(OPCION_FILAMENTO_HARDWARE.min)})
                 </label>
+              )}
+              {aplicarFilamento && (
+                <div className="mt-3 p-3 rounded-xl bg-slate-900 border border-slate-700">
+                  <p className="text-sm font-bold text-white">Elegí el color</p>
+                  <div role="radiogroup" aria-label="Color de la carcasa" className="mt-2 flex flex-wrap items-center gap-2">
+                    {COLORES_CARCASA.map((c) => (
+                      <button
+                        key={c.nombre}
+                        type="button"
+                        role="radio"
+                        aria-checked={colorCarcasa.hex === c.hex}
+                        aria-label={c.nombre}
+                        title={c.nombre}
+                        onClick={() => setColorCarcasa(c)}
+                        className={`w-8 h-8 rounded-full border-2 cursor-pointer ${colorCarcasa.hex === c.hex ? 'border-accion-400 ring-2 ring-accion-400' : 'border-slate-500'}`}
+                        style={{ background: c.hex }}
+                      />
+                    ))}
+                    <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+                      <input
+                        type="color"
+                        aria-label="Otro color"
+                        value={colorCarcasa.hex}
+                        onChange={(e) => setColorCarcasa({ nombre: 'A medida', hex: e.target.value.toUpperCase() })}
+                        className="w-8 h-8 p-0 rounded-md border border-slate-500 bg-transparent cursor-pointer"
+                      />
+                      Otro
+                    </label>
+                  </div>
+                  <p className="mt-2 text-xs text-slate-400">Elegiste: <b className="text-white">{colorCarcasa.nombre}</b> ({colorCarcasa.hex}). Confirmamos la disponibilidad del color en el diagnóstico.</p>
+                </div>
               )}
               <p className="mt-4 text-xs text-slate-400">
                 De serie se entregan en negro mate. Color de tu marca: +{pesos(OPCION_FILAMENTO_HARDWARE.min)}. El servicio mensual se da de baja cuando quieras.
@@ -583,7 +625,7 @@ export const BillingModule: React.FC = () => {
                     )}
                     {aplicarFilamento && (
                       <div className="flex justify-between items-center gap-2 text-sm text-cyan-300 pl-2 border-l-2 border-cyan-400">
-                        <span className="flex-1">🎨 Color de carcasa a medida</span>
+                        <span className="flex-1 flex items-center gap-1.5"><span className="w-3.5 h-3.5 rounded-full border border-slate-400 shrink-0" style={{ background: colorCarcasa.hex }} /> Carcasa color {colorCarcasa.nombre.toLowerCase()}</span>
                         <span className="font-mono text-white shrink-0">+{pesos(OPCION_FILAMENTO_HARDWARE.min)}</span>
                         <button type="button" onClick={() => setAQuitar({ nombre: 'el color de carcasa a medida', quitar: () => setFilamentoPersonalizado(false) })} aria-label={`Quitar ${'el color de carcasa a medida'} del presupuesto`} title="Quitar" className="shrink-0 w-6 h-6 grid place-items-center rounded-md border border-slate-700 text-slate-300 hover:border-red-400 hover:text-red-300 cursor-pointer"><X className="w-3.5 h-3.5" /></button>
                       </div>
@@ -671,21 +713,13 @@ export const BillingModule: React.FC = () => {
                 <MessageCircle className="w-4 h-4 fill-current" />
                 Pedir por WhatsApp
               </a>
-              <a
-                href={ventasMailto('Presupuesto de ingeniería - MSG Soluciones Digitales', tieneSeleccion ? mensaje : 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 hover:border-cyan-400 text-slate-200 font-semibold text-xs transition-colors cursor-pointer hover:bg-slate-800/50"
-              >
-                <Mail className="w-4 h-4" />
-                Pedir por e-mail
-              </a>
             </div>
 
             <p className="mt-4 text-xs sm:text-[11px] leading-relaxed text-slate-400">
               Precio orientativo. Después del diagnóstico inicial gratuito te pasamos un presupuesto cerrado.
             </p>
           </div>
+        </div>
         </div>
       </div>
       {/* Cartel para confirmar que se quita algo del presupuesto. */}

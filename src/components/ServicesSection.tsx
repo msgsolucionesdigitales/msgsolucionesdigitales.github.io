@@ -292,7 +292,7 @@ export const ServicesSection: React.FC = () => {
                   if ((e.target as Element).closest('button, a')) return;
                   verServicio(service.id);
                 }}
-                className="scroll-mt-28 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 border-t-2 hover:bg-slate-900 hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group relative"
+                className="scroll-mt-28 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 border-t-2 hover:bg-slate-900 transition-all duration-200 flex flex-col cursor-pointer group relative"
                 style={service.id === 'analisis-qa' ? { borderColor: color, boxShadow: `0 0 24px ${color}40` } : { borderTopColor: color }}
               >
                 {service.id === 'analisis-qa' && <span style={{ background: color }} className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
@@ -361,10 +361,10 @@ export const ServicesSection: React.FC = () => {
           <button
             type="button"
             onClick={() => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO)}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer shrink-0 group"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all whitespace-nowrap cursor-pointer shrink-0 group"
           >
             <span>Agendar Diagnóstico Inicial Gratuito</span>
-            <ArrowRight className="w-4 h-4 text-slate-950 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 text-slate-950 transition-transform" />
           </button>
         </div>
 

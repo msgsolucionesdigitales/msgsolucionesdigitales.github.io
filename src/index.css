@@ -574,3 +574,12 @@ button .golondrina, a .golondrina { cursor: inherit; }
 @keyframes menu-celu-entra { from { transform: translateX(-100%); } to { transform: none; } }
 .menu-celu { animation: menu-celu-entra 0.22s ease-out; }
 @media (prefers-reduced-motion: reduce) { .menu-celu { animation: none; } }
+
+/* Botones estáticos y unificados: misma forma y mismo peso de letra en todos los botones de acción,
+   sin movimientos ni brillos al pasar el mouse o al apretarlos. Las pastillas redondas (pasos, opciones
+   del chat, filtros) conservan su forma. */
+:is(button, a)[class*="px-"][class*="py-"]:not([class*="rounded-full"]) { border-radius: 0.75rem; font-weight: 700; }
+:is(button, a)[class*="px-"][class*="py-"][class*="bg-gradient-to-"] { background-image: none !important; background-color: var(--color-cyan-400); color: #020617; box-shadow: none; }
+:is(button, a)[class*="px-"][class*="py-"][class*="bg-gradient-to-"]:hover { background-color: var(--color-cyan-300); }
+:is(button, a)[class*="px-"][class*="py-"]:is(.animate-pulse, .animate-bounce) { animation: none !important; }
+:is(button, a)[class*="px-"][class*="py-"]::before, :is(button, a)[class*="px-"][class*="py-"]::after { animation: none !important; }

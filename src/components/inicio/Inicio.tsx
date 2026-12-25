@@ -39,7 +39,7 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
     className="mt-5 py-1 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200 cursor-pointer group"
   >
     {children}
-    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+    <ArrowRight className="w-4 h-4 transition-transform" />
   </button>
 );
 
@@ -66,6 +66,9 @@ const AvesHero: React.FC = () => (
         </li>
       ))}
     </ul>
+    <p className="mt-3 text-xs sm:text-sm text-slate-300 text-center leading-snug">
+      Son dibujos hechos a mano y después digitalizados. <b className="text-white">Hacé clic en cada uno para ver su animación.</b> Si querés uno para tu marca, elegís el asistente que te guste y lo animamos a tu gusto, igual que a Marcio.
+    </p>
   </div>
 );
 
@@ -87,7 +90,7 @@ export const HeroCorto: React.FC = () => (
             href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-extrabold shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-extrabold shadow-lg shadow-emerald-500/20 transition-all"
           >
             Escribinos <ArrowRight className="w-4 h-4" />
           </a>
@@ -167,7 +170,7 @@ export const SERVICIOS: { icon: React.ElementType; titulo: string; linea: string
 ];
 
 const OCULTA_HASTA_INTERACTUAR =
-  'transition-all duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-focus-visible:opacity-100 [@media(hover:hover)]:group-focus-visible:translate-y-0';
+  'transition-all duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]: [@media(hover:hover)]:group-focus-visible:opacity-100 [@media(hover:hover)]:group-focus-visible:translate-y-0';
 
 export const QueHacemos: React.FC = () => (
   <section id="que-hacemos" className="py-12 sm:py-16 border-t border-slate-800 scroll-mt-20">
@@ -199,7 +202,7 @@ export const PorQueElegirnos: React.FC = () => (
       <Titulo chip="Por qué elegirnos" titulo="Lo que nos hace distintos" />
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         {RAZONES.map(({ icon: Icon, titulo, linea }, i) => (
-          <li key={titulo} {...(i === 0 ? { role: 'link', tabIndex: 0, title: 'Pedir el diagnóstico inicial gratuito por WhatsApp', onClick: () => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO), onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); } } } : {})} className={`${i === 0 ? 'cursor-pointer ' : ''}relative flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border hover:-translate-y-1 transition-all duration-200 ${i === 0 ? 'border-amber-400 shadow-[0_0_24px_rgb(251_191_36/0.25)]' : 'border-slate-800 hover:border-slate-500'}`}>
+          <li key={titulo} {...(i === 0 ? { role: 'link', tabIndex: 0, title: 'Pedir el diagnóstico inicial gratuito por WhatsApp', onClick: () => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO), onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); } } } : {})} className={`${i === 0 ? 'cursor-pointer ' : ''}relative flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border transition-all duration-200 ${i === 0 ? 'border-amber-400 shadow-[0_0_24px_rgb(251_191_36/0.25)]' : 'border-slate-800 hover:border-slate-500'}`}>
             {i === 0 && <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
             <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length], borderColor: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length]}66`, background: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length]}1f` }}>
               <Icon className="w-5 h-5" />

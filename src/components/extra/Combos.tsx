@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
-import { Check, Sparkles, ArrowRight } from 'lucide-react';
+import { Check, Sparkles, ArrowRight, MessageCircle } from 'lucide-react';
 import { COMBOS, ahorro } from '../../data/combos';
 import { pesos } from '../../data/precios';
-import { consultarPor } from '../../consulta';
+import { whatsappLink } from '../../data/contact';
 
 // Combos de servicios con precio "desde" y cuánto ahorrás frente a contratarlos por separado.
 export const Combos: React.FC<{ id?: string }> = ({ id = 'combos' }) => (
@@ -12,13 +12,13 @@ export const Combos: React.FC<{ id?: string }> = ({ id = 'combos' }) => (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-400">Combos</span>
       <h2 className="mt-1.5 text-xl sm:text-2xl font-extrabold text-white tracking-tight">Juntos te salen menos</h2>
-      <p className="mt-2 text-base sm:text-lg text-slate-400 max-w-2xl"><span className="sm:hidden">Deslizá para ver los 4. </span>Elegí un combo. El precio final lo confirmamos en el diagnóstico inicial gratuito.</p>
+      <p className="mt-2 text-base sm:text-lg text-slate-400 max-w-2xl">Elegí un combo. El precio final lo confirmamos en el diagnóstico inicial gratuito.</p>
 
-      <ul className="mt-8 -mx-5 px-5 scroll-px-5 sm:mx-0 sm:px-0 sm:scroll-px-0 pt-3 grid grid-flow-col auto-cols-[62%] grid-rows-[repeat(5,auto)] sm:grid-flow-row sm:auto-cols-auto sm:grid-rows-none sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-0 sm:gap-y-0 max-w-5xl overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar">
+      <ul className="mt-6 pt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-3 lg:gap-y-0 max-w-5xl">
         {COMBOS.map((c) => (
           <li
             key={c.id}
-            className={`relative snap-start grid grid-rows-subgrid row-span-5 gap-y-0 p-3 sm:mb-3 lg:mb-0 rounded-xl border ${
+            className={`relative snap-start grid grid-rows-subgrid row-span-5 gap-y-0 p-3 rounded-xl border ${
               c.destacado ? 'bg-gradient-to-b from-cyan-950/50 to-slate-950 border-cyan-400/70 ring-1 ring-cyan-400/30' : 'bg-slate-900/80 border-slate-800'
             }`}
           >
@@ -62,13 +62,15 @@ export const Combos: React.FC<{ id?: string }> = ({ id = 'combos' }) => (
               </span>
               {c.mensual && <span className="block mt-1.5 text-xs text-slate-400">{c.mensual}</span>}
             </div>
-            <button
-              type="button"
-              onClick={() => consultarPor(`combo-${c.id}`)}
-              className="mt-auto inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-cyan-400/10 border border-cyan-400/40 text-cyan-300 text-xs font-bold hover:bg-cyan-400/20 cursor-pointer transition-colors"
+            {/* Directo a WhatsApp, con el mensaje ya escrito. */}
+            <a
+              href={whatsappLink(`Hola MSG Soluciones Digitales, quiero el combo «${c.nombre}» (${c.incluye.filter((i) => i !== 'Diagnóstico inicial gratuito').join(', ')}). Quisiera que me confirmen si está disponible y me pasen el precio final. Mi negocio es: `)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold hover:bg-emerald-400 cursor-pointer transition-colors"
             >
-              Quiero este combo <ArrowRight className="w-4 h-4" />
-            </button>
+              <MessageCircle className="w-4 h-4" /> Quiero este combo
+            </a>
             </div>
           </li>
         ))}

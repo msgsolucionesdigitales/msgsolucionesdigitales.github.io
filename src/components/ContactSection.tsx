@@ -59,7 +59,7 @@ export const ContactSection: React.FC = () => {
     const ts = ids.map((id) => temaPorId(id)).filter((t): t is NonNullable<typeof t> => !!t);
     if (ts.length === 0) return '';
     if (ts.length === 1) return ts[0].mensaje;
-    return `Hola, quiero consultar por varias cosas:\n${ts.map((t) => `• ${t.etiqueta}`).join('\n')}\nLes cuento qué necesito: `;
+    return `Hola, quiero consultar por varias cosas:\n${ts.map((t) => `• ${t.etiqueta}`).join('\n')}\nQuisiera que me confirmen si están disponibles y me pasen el precio final. Mi negocio es: `;
   };
 
   // Si la persona escribe sin elegir tema, lo elegimos solos según lo que escribe.
@@ -376,7 +376,7 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSendFormWhatsApp}
-                  className="px-5 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="px-5 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
                   title="Abre WhatsApp con tu nombre, e-mail y consulta pre-cargados"
                 >
                   <MessageCircle className="w-4 h-4 fill-current" />
@@ -386,7 +386,7 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSendFormEmail}
-                  className="px-5 py-3 rounded-xl border border-slate-700 hover:border-cyan-400 hover:bg-slate-800/50 text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="px-5 py-3 rounded-xl border border-slate-700 hover:border-cyan-400 hover:bg-slate-800/50 text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
                   title="Abre Gmail con tu nombre, e-mail y consulta pre-cargados"
                 >
                   <Mail className="w-4 h-4" />
