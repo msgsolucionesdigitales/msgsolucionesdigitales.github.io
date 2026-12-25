@@ -92,7 +92,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Consultas directas a Golondrina para saber quién debe o abrir caja.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-nexopos-golondrina.mp4?v=10', poster: '/proyectos/demo-nexopos-golondrina.jpg?v=8' },
+    video: { src: '/proyectos/demo-nexopos-golondrina.mp4?v=11', poster: '/proyectos/demo-nexopos-golondrina.jpg?v=8' },
   },
   {
     id: 'reservas-canchas',
