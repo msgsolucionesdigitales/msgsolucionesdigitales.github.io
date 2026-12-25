@@ -75,7 +75,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Golondrina integrada para consultar ventas o cierres sin navegar menús.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-retailpos-golondrina.mp4?v=10', poster: '/proyectos/demo-retailpos-golondrina.jpg?v=8' },
+    video: { src: '/proyectos/demo-retailpos-golondrina.mp4?v=11', poster: '/proyectos/demo-retailpos-golondrina.jpg?v=8' },
   },
   {
     id: 'gestion-comercial',
@@ -126,7 +126,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Botón de consulta directa con detalle técnico listo para cotizar.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-catalogo-golondrina.mp4?v=10', poster: '/proyectos/demo-catalogo-golondrina.jpg?v=8' },
+    video: { src: '/proyectos/demo-catalogo-golondrina.mp4?v=11', poster: '/proyectos/demo-catalogo-golondrina.jpg?v=8' },
   },
 ];
 
