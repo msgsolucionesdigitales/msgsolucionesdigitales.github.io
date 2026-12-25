@@ -1,9 +1,9 @@
 :HL["/_next/static/chunks/0npygjf66926l.css","style"]
-:HL["/_next/static/chunks/0mye2nrt63031.css","style"]
-:HL["/_next/static/chunks/4076l2kcuq0c6.css","style"]
+:HL["/_next/static/chunks/0ymheu-5w-lr5.css","style"]
+:HL["/_next/static/chunks/267-wm6a8xi57.css","style"]
 :HL["/_next/static/media/jetbrains_mono_latin_wght_normal-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/plus_jakarta_sans_latin_wght_normal-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"software-a-medida","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"servicios","h":262240,"c":"$Q2"}]]
-0:{"b":"sfR-7f7XtcjTzbQg_6YNn","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"4pnIm1iBuxdemWQJ8GZq0","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
