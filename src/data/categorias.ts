@@ -1,14 +1,15 @@
-// Áreas de servicio y su color de contraste: verde, celeste, amarillo, lila y rosa.
+// Áreas de servicio. Antes cada una tenía su color (verde, celeste, amarillo, lila y rosa); ahora todas usan
+// el azul de la marca, para que el sitio se vea más institucional.
 export type CategoriaId = 'automation' | 'software' | 'security' | 'brand' | 'design';
 
 // `hex` es el color para rellenos, bordes y puntos; `texto` es el mismo color, más oscuro, para letras e íconos sobre fondo claro.
 export const CATEGORIAS: Record<CategoriaId, { nombre: string; hex: string; texto: string }> = {
-  automation: { nombre: 'Automatización e IA', hex: '#34D399', texto: '#047857' },
-  software: { nombre: 'Software y web', hex: '#38BDF8', texto: '#0369A1' },
-  security: { nombre: 'Diagnóstico y ciberseguridad', hex: '#FBBF24', texto: '#B45309' },
-  brand: { nombre: 'Marca y anuncios', hex: '#A78BFA', texto: '#6D28D9' },
+  automation: { nombre: 'Automatización e IA', hex: '#5E93FF', texto: '#1C4CC0' },
+  software: { nombre: 'Software y web', hex: '#5E93FF', texto: '#1C4CC0' },
+  security: { nombre: 'Diagnóstico y ciberseguridad', hex: '#5E93FF', texto: '#1C4CC0' },
+  brand: { nombre: 'Marca y anuncios', hex: '#5E93FF', texto: '#1C4CC0' },
   // Los asistentes digitales personalizados no son automatización: van en su propia área.
-  design: { nombre: 'Asistentes digitales y animación web', hex: '#FB7185', texto: '#BE123C' },
+  design: { nombre: 'Asistentes digitales y animación web', hex: '#5E93FF', texto: '#1C4CC0' },
 };
 
 // Primero el diagnóstico gratuito y la ciberseguridad; después el resto. La rueda y Servicios usan este orden.

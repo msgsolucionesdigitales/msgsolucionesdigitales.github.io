@@ -62,9 +62,9 @@ css = '''/* ── TEMA CLARO de MSG Soluciones Digitales ───────�
   --color-slate-200: #1E293B;
   --color-slate-100: #0F172A;
   --color-slate-50: #020617;
-  --color-accion-700: #047857;
-  --color-accion-800: #065F46;
-  --color-accion-900: #064E3B;
+  --color-accion-700: #1C4CC0;
+  --color-accion-800: #1B419B;
+  --color-accion-900: #1B3A7A;
   color-scheme: light;
 }
 /* dentro de una zona oscura todo vuelve a la escala original */
@@ -93,8 +93,8 @@ body { background: var(--papel) !important; color: #0F172A; }
 .hover\\:bg-\\[\\#0F2644\\]:hover:not(.zona-oscura *) { background-color: #E3E9F2; }
 .to-\\[\\#081729\\] { --tw-gradient-to: #EEF2F8; } .via-\\[\\#0F2644\\] { --tw-gradient-via: #E3E9F2; }
 /* botones de la barra de arriba (Colaborá con nosotros, Contacto): verdes sobre tema claro */
-.boton-barra { background-color: #ECFDF5 !important; border-color: #34D399 !important; color: #047857 !important; }
-.boton-barra:hover { background-color: #D1FAE5 !important; border-color: #10B981 !important; color: #065F46 !important; }
+.boton-barra { background-color: transparent !important; border-color: #2460E6 !important; color: #1B419B !important; }
+.boton-barra:hover { background-color: #EFF5FF !important; border-color: #1C4CC0 !important; color: #1B3A7A !important; }
 /* los destellos blancos de Navidad no se verían sobre claro: pasan a dorado */
 .destello-navidad[style*="rgb(255, 255, 255)"], .destello-navidad[style*="#FFFFFF"] { color: #F59E0B !important; }
 /* sombras: sobre claro, las negras fuertes quedan pesadas */

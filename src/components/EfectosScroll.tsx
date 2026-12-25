@@ -7,7 +7,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
-const COLORES = ['#FBBF24', '#34D399', '#38BDF8', '#A78BFA', '#FB7185']; // el orden de las áreas en la rueda
+const COLORES = ['#5E93FF', '#5E93FF', '#5E93FF', '#5E93FF', '#5E93FF']; // el orden de las áreas en la rueda
 const RADIO = 20;
 const LARGO = 2 * Math.PI * RADIO;
 

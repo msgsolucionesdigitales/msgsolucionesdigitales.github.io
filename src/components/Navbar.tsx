@@ -350,7 +350,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-1.5 lg:hidden flex-1 min-w-0">
+          <div className="flex items-center justify-end gap-1.5 lg:hidden flex-1 min-w-0">
             {/* Tema claro u oscuro, a la vista */}
             <BotonTema className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white cursor-pointer shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5" />
             <a

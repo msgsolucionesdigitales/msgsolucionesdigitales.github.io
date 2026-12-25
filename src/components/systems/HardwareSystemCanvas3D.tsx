@@ -581,8 +581,8 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
       )}
 
       {/* Etiqueta superior del sistema en pantalla */}
-      <div className="absolute top-4 left-4 z-10 flex flex-col gap-1.5 pointer-events-none">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs font-mono text-cyan-300 backdrop-blur-md shadow-lg">
+      <div className="absolute top-4 left-4 right-4 z-10 flex flex-col items-start gap-1.5 pointer-events-none">
+        <div className="inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs font-mono text-cyan-300 backdrop-blur-md shadow-lg">
           {systemType === 'tero' ? (
             <>
               <ShieldCheck className="w-4 h-4 text-amber-400" />
@@ -602,9 +602,9 @@ export const HardwareSystemCanvas3D: React.FC<HardwareSystemCanvas3DProps> = ({
         </div>
 
         {/* Indicador de Estado Contextual de la Ruedita */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-w-full">
           <div
-            className={`px-2.5 py-1 rounded-lg border text-xs sm:text-[11px] font-mono flex items-center gap-2 transition-all backdrop-blur-md shadow-md ${
+            className={`max-w-full px-2.5 py-1 rounded-lg border text-xs sm:text-[11px] font-mono flex items-center gap-2 transition-all backdrop-blur-md shadow-md ${
               wheelMode === 'zoom' || (wheelMode === 'contextual' && is3DActive)
                 ? 'bg-cyan-950/85 border-cyan-400/60 text-cyan-300'
                 : 'bg-slate-950/85 border-slate-800/80 text-slate-400'

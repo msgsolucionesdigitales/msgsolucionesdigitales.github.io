@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
 
           <nav
             aria-label="Secciones del sitio"
-            className="grid grid-cols-2 max-sm:w-full max-sm:max-w-[19rem] max-sm:mx-auto max-sm:gap-x-14 max-sm:[&>a:last-child]:col-span-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-x-8 gap-y-1 sm:gap-x-4 xl:gap-x-5 text-[13px] text-slate-300 text-center"
+            className="grid grid-cols-2 max-sm:w-full max-sm:mx-auto max-sm:[&>a:nth-child(odd)]:justify-start max-sm:[&>a:nth-child(even)]:justify-end max-sm:[&>a:last-child]:col-span-2 max-sm:[&>a:last-child]:!justify-center sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-x-8 gap-y-1 sm:gap-x-4 xl:gap-x-5 text-[13px] text-slate-300 text-center"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -61,14 +61,14 @@ export const Footer: React.FC = () => {
             <span><span className="max-sm:hidden"> · </span>Todos los derechos reservados</span>
           </span>
           <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-2 max-sm:mt-2 max-sm:max-w-[16.5rem] max-sm:text-left max-sm:mr-16">
+          <span className="inline-flex items-center justify-center gap-2 max-sm:mt-2 max-sm:flex-col max-sm:text-center">
             {/* El Monumento Nacional a la Bandera sobre el río Paraná */}
             <svg viewBox="0 0 40 24" className="w-9 h-5 shrink-0 text-white" aria-hidden="true" fill="none">
               <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="currentColor" />
               <path d="M12 15h16v2H12zM23 12h9v3h-9z" fill="currentColor" />
               <path d="M2 21c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0" stroke="#3B7BFF" strokeWidth="2" strokeLinecap="round" />
             </svg>
-            Hecho en Rosario, Santa Fe, a orillas del río Paraná
+            <span>Hecho en Rosario, Santa Fe,<br className="sm:hidden" /> a orillas del río Paraná</span>
           </span>
         </div>
       </div>
