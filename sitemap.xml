@@ -16,6 +16,11 @@
 <priority>0.8</priority>
 </url>
 <url>
+<loc>https://msgsolucionesdigitales.com.ar/proyectos/</loc>
+<changefreq>weekly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
 <loc>https://msgsolucionesdigitales.com.ar/presupuesto/</loc>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
