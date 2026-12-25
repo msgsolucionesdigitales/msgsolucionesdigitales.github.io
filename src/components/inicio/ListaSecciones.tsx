@@ -2,6 +2,7 @@
 
 import { IconoSoporte } from '../IconosMarca';
 // Menú de secciones móvil: en pantallas chicas se abre desde el botón de la cabecera.
+import { COLABORAR_FORM } from '../../data/contact';
 import React, { useEffect, useState } from 'react';
 import { Boxes, Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
 import { abrirSoporte, irA, navegar, useRuta, type Ruta } from '../../rutas';
@@ -15,15 +16,14 @@ interface Seccion {
   ancla?: string;
 }
 
+// Seis entradas: lo que hacemos a medida (Servicios), lo que ya está hecho (Productos), cuánto sale (Precios),
+// quiénes somos y cómo escribirnos. El blog y «Sumate a colaborar» están en el pie.
 export const SECCIONES: Seccion[] = [
   { texto: 'Inicio', ruta: '/', icono: Home },
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
-  { texto: 'Productos y demos', ruta: '/productos', icono: Package },
-  { texto: 'Sistemas', ruta: '/proyectos', icono: FolderOpen },
-  { texto: 'Presupuesto', ruta: '/presupuesto', icono: Calculator },
-  { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos' },
-  { texto: 'Quiénes somos', ruta: '/nosotros', icono: Users },
-  { texto: 'Blog', ruta: '/blog', icono: Newspaper },
+  { texto: 'Productos', ruta: '/productos', icono: Package },
+  { texto: 'Precios', ruta: '/presupuesto', icono: Calculator },
+  { texto: 'Nosotros', ruta: '/nosotros', icono: Users },
   { texto: 'Contacto', ruta: '/contacto', icono: Mail },
 ];
 
@@ -129,7 +129,7 @@ export const SeccionesCelu: React.FC = () => {
         <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <TecnorosLogo className="w-8 h-8 shrink-0" />
-            <span className="text-sm font-extrabold text-white">MSG Soluciones</span>
+            <span className="text-sm font-extrabold text-white leading-tight">MSG Soluciones Digitales</span>
           </div>
           <button
             type="button"
@@ -141,6 +141,9 @@ export const SeccionesCelu: React.FC = () => {
           </button>
         </div>
         <Items alElegir={() => setAbierta(false)} />
+        <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 px-3 text-sm font-semibold text-emerald-300">
+          <Users className="w-4 h-4" /> Sumate a colaborar
+        </a>
       </nav>
     </div>
   );

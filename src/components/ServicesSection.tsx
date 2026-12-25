@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { hrefServicio } from '../data/serviciosPaginas';
 import { verServicio } from '../asistentes/eventos';
@@ -222,8 +222,21 @@ const FILTROS: { id: ServiceCategory; label: string }[] = [
   { id: 'design', label: 'Asistentes digitales y Animación web' },
 ];
 
+/** Área con la que se abre Servicios cuando se llega desde la portada. */
+export const CLAVE_AREA_SERVICIOS = 'msg-area-servicios';
+const FILTROS_VALIDOS = ['security', 'automation', 'software', 'brand', 'design'];
+
 export const ServicesSection: React.FC = () => {
   const [filtro, setFiltro] = useState<ServiceCategory>('all');
+  // Si se llega desde una de las puertas de la portada («Quiero automatizar»…), se abre ya filtrado por esa área.
+  useEffect(() => {
+    try {
+      const area = sessionStorage.getItem(CLAVE_AREA_SERVICIOS);
+      if (!area) return;
+      sessionStorage.removeItem(CLAVE_AREA_SERVICIOS);
+      if (FILTROS_VALIDOS.includes(area)) setFiltro(area as ServiceCategory);
+    } catch { /* sin almacenamiento */ }
+  }, []);
   // Mismo orden que la rueda del inicio: por área (verde, celeste, amarillo, lila).
   // El diagnóstico inicial gratuito va siempre primero.
   const porArea = ORDEN_CATEGORIAS.flatMap((c) => SERVICES.filter((s) => s.categoria === c));

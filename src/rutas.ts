@@ -15,7 +15,7 @@ export { ATAJOS, NO_ENCONTRADA, RUTAS, hrefDe, type Ruta, type RutaVista };
 const PAGINA_DE: Record<string, Ruta> = {
   inicio: '/', 'jar-2026': '/', 'que-hacemos': '/', 'productos-inicio': '/', equipo: '/', 'saber-mas': '/', 'contacto-rapido': '/',
   servicios: '/servicios', 'como-trabajamos': '/nosotros',
-  proyectos: '/proyectos',
+  proyectos: '/productos',
   contacto: '/contacto', 'consulta-directa': '/contacto',
   productos: '/productos', 'golondrina-personal-demo': '/productos', 'mostrador-demo': '/productos', 'punto-de-venta-demo': '/productos', 'gestion-comercial-demo': '/productos', 'reservas-canchas-demo': '/productos', 'catalogo-aberturas-demo': '/productos', 'hardware-studio-3d': '/productos', 'visor-equipo-3d': '/productos',
   'aplicaciones-golondrina': '/productos', 'aviso-seguridad': '/productos', 'tablero-golondrina': '/productos', 'precios-golondrina': '/productos',

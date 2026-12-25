@@ -5,5 +5,5 @@ import { metaDe } from '../meta';
 export const metadata = metaDe('/presupuesto');
 
 export default function Pagina() {
-  return <><BillingModule /><Combos /></>;
+  return <><Combos titulo="h1" /><BillingModule /></>;
 }

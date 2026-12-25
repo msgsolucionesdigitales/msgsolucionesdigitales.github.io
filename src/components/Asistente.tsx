@@ -278,7 +278,7 @@ const useArrastre = ({ alTocar, alAgarrar, alChocar, alSacarDeLaVentana, alDarVu
           : deseado.y < limitado.y - 1 ? 'arriba'
           : deseado.y > limitado.y + 1 ? 'abajo'
           : null;
-      if (lado && pegado.current !== lado) alChocar?.(lado);
+      if (lado && pegado.current !== lado && Math.hypot(e.clientX - a.x0, e.clientY - a.y0) > 60) alChocar?.(lado);
       pegado.current = lado;
 
       // ¿El puntero ya está fuera de la ventana? (sólo con mouse: con el dedo no se puede salir)
@@ -867,7 +867,7 @@ export const Asistente: React.FC = () => {
         <div
           role="dialog"
           aria-label="Asistente de MSG Soluciones Digitales"
-          className="fixed z-[70] bottom-24 sm:bottom-28 [@media(max-height:520px)]:bottom-3 right-3 left-3 sm:left-auto sm:right-6 sm:w-[380px]"
+          className="fixed z-[70] max-sm:inset-0 sm:bottom-28 sm:[@media(max-height:520px)]:bottom-3 sm:right-6 sm:w-[380px]"
           style={teclado ? { bottom: teclado.abajo } : undefined}
         >
           {/* Marcio sale del chat dando vueltas y queda afuera, al costado; cada clic hace un truco */}
@@ -878,7 +878,7 @@ export const Asistente: React.FC = () => {
             }}
             {...delChat.handlers}
             aria-label="Asistente de MSG Soluciones Digitales. Tocalo para que haga un truco o arrastralo"
-            className={`${teclado ? 'hidden' : ''} ${delChat.pos ? 'fixed' : 'absolute -top-[5.75rem] right-2 sm:right-auto sm:top-4 sm:-left-28 motion-safe:animate-[marcio-sale_0.9s_ease-out]'} z-[60] cursor-grab active:cursor-grabbing select-none touch-none`}
+            className={`max-sm:hidden ${teclado ? 'hidden' : ''} ${delChat.pos ? 'fixed' : 'absolute sm:top-4 sm:-left-28 motion-safe:animate-[marcio-sale_0.9s_ease-out]'} z-[60] cursor-grab active:cursor-grabbing select-none touch-none`}
             style={delChat.pos ? { left: delChat.pos.x, top: delChat.pos.y } : undefined}
           >
             {(oing || (delChat.agarrado && !(cansado && trasOing))) && (
@@ -912,7 +912,7 @@ export const Asistente: React.FC = () => {
           </button>
           <div
             style={teclado ? { maxHeight: teclado.alto } : undefined}
-            className="assistant-panel-enter relative max-h-[calc(100dvh-10.5rem)] sm:max-h-[calc(100dvh-8rem)] [@media(max-height:520px)]:max-h-[calc(100dvh-4rem)] flex flex-col rounded-2xl bg-[#0B1F3A] border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
+            className="assistant-panel-enter relative max-sm:h-full sm:max-h-[calc(100dvh-8rem)] sm:[@media(max-height:520px)]:max-h-[calc(100dvh-4rem)] flex flex-col max-sm:rounded-none rounded-2xl bg-[#0B1F3A] border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
           <div className="flex items-center gap-3 px-4 py-2 border-b border-slate-800 bg-slate-900/80">
             <TecnorosContactIcon className="assistant-avatar-breathe w-9 h-9 shrink-0" />
             <div className="flex-1 min-w-0">
@@ -1264,7 +1264,7 @@ export const Asistente: React.FC = () => {
         aria-expanded={abierto}
         aria-label={abierto ? 'Cerrar asistente' : 'Abrir asistente de MSG Soluciones Digitales'}
         title="Asistente de MSG Soluciones Digitales"
-        className="fixed bottom-6 right-6 z-[65] p-2.5 sm:p-3 rounded-2xl bg-[#0B1F3A]/95 hover:bg-[#0F2644] border border-cyan-500/40 shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-400/50 transition-colors duration-300 group flex items-center justify-center backdrop-blur-md cursor-pointer"
+        className={`${abierto ? 'max-sm:hidden ' : ''}fixed bottom-6 right-6 z-[65] p-2.5 sm:p-3 rounded-2xl bg-[#0B1F3A]/95 hover:bg-[#0F2644] border border-cyan-500/40 shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-400/50 transition-colors duration-300 group flex items-center justify-center backdrop-blur-md cursor-pointer`}
       >
         {!abierto && (
           <>

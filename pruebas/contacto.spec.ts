@@ -86,9 +86,14 @@ test.describe('Formulario de contacto', () => {
     expect(textoDelEnlace((await abiertos())[0])).toContain('3415551234');
   });
 
-  test('CT-08 · los canales directos apuntan a WhatsApp, e-mail, Instagram y LinkedIn de MSG', async ({ page }) => {
+  test('CT-08 · en compu se ven todos los canales; en el celular, solo el botón de WhatsApp y el formulario', async ({ page, isMobile }) => {
     const canales = page.locator('section#contacto, main').first();
-    await expect(canales.getByRole('link', { name: /WhatsApp/ }).first()).toHaveAttribute('href', /wa\.me\/5493413130336/);
+    await expect(canales.getByRole('link', { name: /WhatsApp/ }).locator('visible=true').first()).toHaveAttribute('href', /wa\.me\/5493413130336/);
+    if (isMobile) {
+      await expect(canales.getByRole('link', { name: 'Contactar por WhatsApp' })).toBeVisible();
+      await expect(canales.getByRole('link', { name: /Instagram/ }).locator('visible=true')).toHaveCount(0);
+      return;
+    }
     await expect(canales.getByRole('link', { name: 'msgsolucionesdigitales@gmail.com' }).first()).toBeVisible();
     await expect(canales.getByRole('link', { name: /Instagram/ }).first()).toHaveAttribute('href', /instagram\.com\/msgsolucionesdigitales/);
     await expect(canales.getByRole('link', { name: /LinkedIn/ }).first()).toHaveAttribute('href', /linkedin\.com/);

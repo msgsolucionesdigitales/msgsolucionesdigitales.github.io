@@ -234,23 +234,33 @@ export const RuedaServicios: React.FC = () => {
         </div>
 
         {/* El detalle */}
-        <div aria-live="polite" className="min-w-0">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-[0.14em] border" style={{ color: dosTonos(cat.texto, cat.hex), borderColor: `${cat.hex}`, background: `${cat.hex}22` }}>
-            <span className="w-2 h-2 rounded-full" style={{ background: cat.hex }} />
-            {cat.nombre}
-          </span>
-          {/* Alto fijo: al pasar de un servicio a otro, los botones de abajo no se mueven. */}
-          <div data-detalle-rueda className="min-h-[230px] sm:min-h-[175px] lg:min-h-[450px] xl:min-h-[185px]" >
-          <h3 className="mt-3 text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">{s.title}</h3>
-          <p className="mt-2 text-base sm:text-lg text-slate-200 leading-relaxed">{s.description}</p>
-          <ul className="mt-4 space-y-2">
-            {s.bullets.map((b) => (
-              <li key={b} className="flex items-start gap-2.5 text-[15px] text-slate-300 leading-snug">
-                <Check className="w-4 h-4 shrink-0 mt-1" style={{ color: dosTonos(cat.texto, cat.hex) }} />
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="min-w-0">
+          {/* Los trece textos van apilados en la misma celda y se ve solo el elegido: el bloque mide siempre
+              lo que el más largo, así los botones de abajo no se mueven al pasar de un servicio a otro,
+              con cualquier tamaño de letra o de pantalla. */}
+          <div data-detalle-rueda className="grid">
+            {ITEMS.map((it, i) => {
+              const c = CATEGORIAS[it.categoria];
+              const activo = i === elegido;
+              return (
+                <div key={it.id} aria-hidden={!activo} aria-live={activo ? 'polite' : undefined} className={`col-start-1 row-start-1 min-w-0 ${activo ? '' : 'invisible'}`}>
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-[0.14em] border" style={{ color: dosTonos(c.texto, c.hex), borderColor: `${c.hex}`, background: `${c.hex}22` }}>
+                    <span className="w-2 h-2 rounded-full" style={{ background: c.hex }} />
+                    {c.nombre}
+                  </span>
+                  <h3 className="mt-3 text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">{it.title}</h3>
+                  <p className="mt-2 text-base sm:text-lg text-slate-200 leading-relaxed">{it.description}</p>
+                  <ul className="mt-4 space-y-2">
+                    {it.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2.5 text-[15px] text-slate-300 leading-snug">
+                        <Check className="w-4 h-4 shrink-0 mt-1" style={{ color: dosTonos(c.texto, c.hex) }} />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">

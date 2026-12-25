@@ -159,16 +159,18 @@ export const PortfolioSection: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>Sistemas que ofrecemos</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Sistemas para tu negocio
-          </h1>
+          </h2>
           <p className="mt-2 text-base text-slate-300 leading-relaxed">
             Sistemas que reemplazan planillas y tareas manuales, y que adaptamos a cada negocio. Elegí un rubro para ver qué resuelve; los videos usan datos ficticios.
           </p>
         </div>
 
         {/* Selector horizontal en una sola línea por botón */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" role="tablist" aria-label="Elegí un sistema para ver el video">
+        {/* En el celular los cinco sistemas se ven todos (en dos o tres renglones), sin tener que deslizar. */}
+        <p className="sm:hidden mb-2 text-sm font-bold text-white">Elegí un sistema ({PROJECTS_DATA.length}):</p>
+        <div className="flex items-center gap-2 max-sm:flex-wrap sm:overflow-x-auto no-scrollbar pb-2 mb-5" role="tablist" aria-label="Elegí un sistema para ver el video">
           {PROJECTS_DATA.map((p) => {
             const Icon = p.icon;
             const isSelected = p.id === activeProject.id;
@@ -182,7 +184,7 @@ export const PortfolioSection: React.FC = () => {
                   setSelectedProjectId(p.id);
                   setVerPasos(false);
                 }}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border text-[13px] sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-cyan-500/15 border-cyan-400/70 text-white shadow-sm shadow-cyan-500/10'
                     : 'bg-slate-900/75 border-slate-800 text-slate-300 hover:text-white hover:border-slate-600'

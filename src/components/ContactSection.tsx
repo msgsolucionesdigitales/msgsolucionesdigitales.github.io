@@ -189,7 +189,11 @@ export const ContactSection: React.FC = () => {
               Contanos qué querés resolver. Te orientamos sin costo.
             </p>
 
-            <ul className="mt-6 rounded-2xl border border-slate-700 bg-slate-950 divide-y divide-slate-800 overflow-hidden">
+            {/* En el celular: un solo botón de WhatsApp y el formulario. La lista de redes queda para pantallas grandes. */}
+            <a href={whatsappLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener noreferrer" className="lg:hidden mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">
+              <MessageCircle className="w-5 h-5" /> Contactar por WhatsApp
+            </a>
+            <ul className="hidden lg:block mt-6 rounded-2xl border border-slate-700 bg-slate-950 divide-y divide-slate-800 overflow-hidden">
               <li>
                 <a href={whatsappLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3.5 hover:bg-slate-900">
                   <MessageCircle className="w-5 h-5 text-amber-400 shrink-0" />

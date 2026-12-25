@@ -7,7 +7,7 @@ import { PAGINAS_SERVICIOS, urlServicio } from '../data/serviciosPaginas';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paginas: MetadataRoute.Sitemap = RUTAS.map((ruta) => ({
+  const paginas: MetadataRoute.Sitemap = RUTAS.filter((r) => r !== '/proyectos').map((ruta) => ({
     url: urlDe(ruta),
     changeFrequency: 'weekly',
     priority: ruta === '/' ? 1 : 0.8,

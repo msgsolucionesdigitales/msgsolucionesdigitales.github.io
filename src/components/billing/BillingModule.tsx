@@ -63,6 +63,7 @@ export const BillingModule: React.FC = () => {
   const [softwareElegidos, setSoftwareElegidos] = useState<string[]>([]);
   const [abonosElegidos, setAbonosElegidos] = useState<string[]>([]);
   const [filamentoPersonalizado, setFilamentoPersonalizado] = useState(false);
+  const [vozAbierta, setVozAbierta] = useState(false);
   // Color elegido para la carcasa (solo si se marca «con el color de mi marca»).
   const [colorCarcasa, setColorCarcasa] = useState(COLORES_CARCASA[0]);
   const [cantidadChaja, setCantidadChaja] = useState(1);
@@ -209,14 +210,10 @@ export const BillingModule: React.FC = () => {
   return (
     <section id="facturacion" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-x-clip scroll-mt-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="mb-5">
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-2">Presupuesto</p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">Armá tu presupuesto en 3 pasos</h1>
-          <p className="mt-2 text-base text-slate-300 leading-snug">Marcá lo que necesitás y mirá el total al instante.</p>
-        </div>
-
-        {/* Pasos: se ve uno por vez. */}
-        <div id="pasos-presupuesto" role="tablist" aria-label="Pasos del presupuesto" className="scroll-mt-24 flex items-center flex-wrap gap-1.5 mb-5">
+        {/* Título y pasos en un solo renglón, para que el paso entero entre en la pantalla. */}
+        <div id="pasos-presupuesto" className="scroll-mt-20 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight">Armá tu presupuesto en 3 pasos</h2>
+        <div role="tablist" aria-label="Pasos del presupuesto" className="flex items-center flex-wrap gap-1.5">
           {PASOS.map((nombre, i) => (
             <button
               key={nombre}
@@ -232,6 +229,7 @@ export const BillingModule: React.FC = () => {
               <span className={`truncate ${paso === i ? '' : 'hidden sm:inline'}`}>{nombre}</span>
             </button>
           ))}
+        </div>
         </div>
         {/* Las flechas van a los costados del cuerpo, a media altura de la pantalla, y acompañan al bajar. */}
         <div className="relative">
@@ -264,29 +262,15 @@ export const BillingModule: React.FC = () => {
           <div className="space-y-8">
             
             {/* SECCIÓN 1: DISPOSITIVOS FÍSICOS (HARDWARE PAGO ÚNICO) */}
-            <div className={`${paso === 0 ? '' : 'hidden'} p-6 rounded-3xl bg-slate-950 border border-slate-700 relative overflow-hidden`}>
+            <div className={`${paso === 0 ? '' : 'hidden'} p-3.5 sm:p-4 rounded-3xl bg-slate-950 border border-slate-700 relative overflow-hidden`}>
               
-              <div className="flex items-start justify-between gap-4 mb-4">
-                <div>
-                  <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono uppercase tracking-wider font-bold">
-                    <Cpu className="w-4 h-4" />
-                    <span>Dispositivos Físicos · Fabricación Propia</span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-1">
-                    1. Productos a demanda: equipo y servicio
-                  </h3>
-                </div>
-                <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold">
-                  Precios de referencia
-                </span>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-2.5">
+                <h3 className="text-base sm:text-lg font-extrabold text-white">1. Equipos propios <span className="font-semibold text-slate-400">(a pedido)</span></h3>
+                <span className="text-xs text-cyan-300 font-semibold">Precios de referencia</span>
               </div>
 
-              <p className="text-base text-slate-300 mb-5">
-                <strong className="text-white">Golondrina Automatización y CHAJÁ ya están disponibles</strong>, a pedido.
-              </p>
-
               {/* Lista de precios: Golondrina Automatización y CHAJÁ (en ese orden) */}
-              <ul className="space-y-3">
+              <ul className="grid grid-cols-2 gap-1.5 sm:gap-2.5 items-start">
                 {[
                   {
                     id: 'dispositivo-golondrina',
@@ -303,43 +287,44 @@ export const BillingModule: React.FC = () => {
                     estado: 'Disponible a demanda',
                     color: 'emerald',
                     equipo: `${pesos(280_000)} por equipo`,
-                    extra: 'Voz hablada opcional: elegí un plan abajo.',
+                    extra: 'La voz hablada es opcional.',
                     servicio: 'Voz hablada desde $35.000 por mes (opcional)',
                   },
                 ].map((pr) => (
-                  <li key={pr.nombre} className="p-4 sm:p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
+                  <li key={pr.nombre} className="p-2 sm:p-3 rounded-2xl bg-slate-950/70 border border-slate-800 min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-lg font-extrabold text-white">{pr.nombre}</h4>
-                      <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${
+                      <h4 className="text-sm sm:text-base font-extrabold text-white leading-tight">{pr.nombre}</h4>
+                      <span className={`hidden sm:inline text-xs font-bold px-2.5 py-1 rounded-full border ${
                         pr.color === 'emerald' ? 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10'
                         : pr.color === 'violet' ? 'text-violet-300 border-violet-500/40 bg-violet-500/10'
                         : 'text-cyan-300 border-cyan-500/40 bg-cyan-500/10'
                       }`}>{pr.estado}</span>
                     </div>
-                    <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                        <dt className="text-xs text-slate-400">Equipo (pago único)</dt>
+                    <dl className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 text-xs sm:text-[13px] leading-snug">
+                      <div className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
+                        <dt className="text-[11px] text-slate-400">Equipo (pago único)</dt>
                         <dd className="mt-0.5 font-bold text-white">{pr.equipo}</dd>
                       </div>
-                      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                        <dt className="text-xs text-slate-400">Servicio mensual</dt>
+                      <div className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
+                        <dt className="text-[11px] text-slate-400">Servicio mensual</dt>
                         <dd className="mt-0.5 font-bold text-white">{pr.servicio}</dd>
                       </div>
                     </dl>
-                    <p className="mt-2 text-xs text-slate-400">{pr.extra}</p>
+                    <p className="mt-1.5 text-[11px] sm:text-xs leading-tight text-slate-400">{pr.extra}</p>
                     {pr.id !== 'dispositivo-tero' && (
-                      <div className="mt-3 flex flex-wrap items-center gap-3">
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
                         <button
                           type="button"
                           onClick={() => alternarHardware(pr.id)}
                           aria-pressed={hardwareElegidos.includes(pr.id)}
-                          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
+                          aria-label={hardwareElegidos.includes(pr.id) ? '✓ Sumado al presupuesto' : '+ Sumar al presupuesto'}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
                             hardwareElegidos.includes(pr.id)
                               ? 'bg-emerald-400 text-slate-950 hover:bg-emerald-300'
                               : 'border border-cyan-500/50 text-cyan-300 hover:bg-cyan-500/10'
                           }`}
                         >
-                          {hardwareElegidos.includes(pr.id) ? '✓ Sumado al presupuesto' : '+ Sumar al presupuesto'}
+                          {hardwareElegidos.includes(pr.id) ? <>✓ Sumado<span className="max-sm:hidden"> al presupuesto</span></> : <>+ Sumar<span className="max-sm:hidden"> al presupuesto</span></>}
                         </button>
                         {pr.id === 'dispositivo-chaja' && chajaSeleccionado && (
                           <label className="flex items-center gap-2 text-sm text-slate-300">
@@ -351,16 +336,21 @@ export const BillingModule: React.FC = () => {
                               max={100}
                               value={cantidadChaja}
                               onChange={(e) => setCantidadChaja(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
-                              className="w-20 bg-slate-900 border border-slate-600 rounded-lg p-1.5 text-white"
+                              className="w-16 bg-slate-900 border border-slate-600 rounded-lg px-1.5 py-1 text-white"
                             />
                           </label>
                         )}
                       </div>
                     )}
                     {pr.nombre === 'CHAJÁ' && (
-                      <div className="mt-4 pt-4 border-t border-slate-800">
-                        <h5 className="text-sm font-bold text-white">Planes de voz hablada (opcional, por equipo)</h5>
-                        <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Plan de voz de CHAJÁ">
+                      <div className="mt-2.5 pt-2.5 border-t border-slate-800">
+                        {/* En el celular los planes de voz se abren con un toque, para que el paso entre en la pantalla. */}
+                        <button type="button" onClick={() => setVozAbierta((v) => !v)} aria-expanded={vozAbierta} className="lg:hidden w-full flex items-center justify-between gap-2 text-sm font-bold text-white cursor-pointer">
+                          <span className="text-xs">Voz (opcional)</span> <span className="text-cyan-300 text-xs">{vozAbierta ? 'Ocultar' : 'Ver planes'}</span>
+                        </button>
+                        <h5 className="hidden lg:block text-sm font-bold text-white">Planes de voz hablada (opcional, por equipo)</h5>
+                        <div className={`${vozAbierta || cantidadVoz > 0 ? '' : 'max-lg:hidden'}`}>
+                        <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5" role="radiogroup" aria-label="Plan de voz de CHAJÁ">
                           {([
                             { id: 'esencial', nombre: 'Esencial' },
                             { id: 'profesional', nombre: 'Profesional' },
@@ -380,16 +370,16 @@ export const BillingModule: React.FC = () => {
                                   if (!chajaSeleccionado) setHardwareElegidos((prev) => [...prev, 'dispositivo-chaja']);
                                   avisar(`✓ Sumaste la voz hablada (${pl.nombre}) a CHAJÁ`);
                                 }}
-                                className={`text-left p-3 rounded-xl border transition-colors cursor-pointer ${elegido && cantidadVoz > 0 ? 'bg-cyan-950/60 border-cyan-400 ring-1 ring-cyan-400' : 'bg-slate-900 border-slate-700 hover:border-slate-500'}`}
+                                className={`text-left p-2 rounded-xl border transition-colors cursor-pointer ${elegido && cantidadVoz > 0 ? 'bg-cyan-950/60 border-cyan-400 ring-1 ring-cyan-400' : 'bg-slate-900 border-slate-700 hover:border-slate-500'}`}
                               >
-                                <span className="block text-sm font-bold text-white">{pl.nombre}</span>
-                                <span className="block mt-0.5 text-lg font-extrabold text-cyan-300">{pesos(planesVoz[pl.id].ars)}<span className="text-xs font-semibold text-slate-400">/mes</span></span>
-                                <span className="block text-xs text-slate-400">Hasta {planesVoz[pl.id].alertas.toLocaleString('es-AR')} alertas por mes</span>
+                                <span className="block text-xs font-bold text-white">{pl.nombre}</span>
+                                <span className="block text-sm font-extrabold text-cyan-300">{pesos(planesVoz[pl.id].ars)}<span className="text-xs font-semibold text-slate-400">/mes</span></span>
+                                <span className="block text-[10.5px] leading-tight text-slate-400">Hasta {planesVoz[pl.id].alertas.toLocaleString('es-AR')} alertas</span>
                               </button>
                             );
                           })}
                         </div>
-                        <label className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+                        <label className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-300">
                           ¿En cuántos equipos? <span className="text-slate-400">(opcional)</span>
                           <input
                             aria-label="Equipos CHAJÁ con voz"
@@ -398,20 +388,20 @@ export const BillingModule: React.FC = () => {
                             max={100}
                             value={cantidadVoz}
                             onChange={(e) => setCantidadVoz(Math.max(0, Math.min(100, Number(e.target.value) || 0)))}
-                            className="w-20 bg-slate-900 border border-slate-600 rounded-lg p-1.5 text-white"
+                            className="w-16 bg-slate-900 border border-slate-600 rounded-lg px-1.5 py-1 text-white"
                           />
                         </label>
                         {cantidadVoz > 0 && (
-                          <p className="mt-2 text-sm font-semibold text-cyan-300">Voz: {pesos(vozMensual)} por mes · {cantidadVoz} equipo{cantidadVoz > 1 ? 's' : ''}</p>
+                          <p className="mt-1.5 text-sm font-semibold text-cyan-300">Voz: {pesos(vozMensual)} por mes · {cantidadVoz} equipo{cantidadVoz > 1 ? 's' : ''}</p>
                         )}
-                        <p className="mt-1 text-xs text-slate-500">Opcional. El límite es por equipo.</p>
+                        </div>
                       </div>
                     )}
                   </li>
                 ))}
               </ul>
               {tieneHardware && (
-                <label className="mt-4 flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+                <label className="mt-2.5 flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
                   <input type="checkbox" checked={filamentoPersonalizado} onChange={(e) => setFilamentoPersonalizado(e.target.checked)} className="w-4 h-4 accent-cyan-400" />
                   Carcasa con el color de mi marca (+{pesos(OPCION_FILAMENTO_HARDWARE.min)})
                 </label>
@@ -447,25 +437,19 @@ export const BillingModule: React.FC = () => {
                   <p className="mt-2 text-xs text-slate-400">Elegiste: <b className="text-white">{colorCarcasa.nombre}</b> ({colorCarcasa.hex}). Confirmamos la disponibilidad del color en el diagnóstico.</p>
                 </div>
               )}
-              <p className="mt-4 text-xs text-slate-400">
+              <p className="mt-2 text-[11px] sm:text-xs leading-snug text-slate-400">
                 De serie se entregan en negro mate. Color de tu marca: +{pesos(OPCION_FILAMENTO_HARDWARE.min)}. El servicio mensual se da de baja cuando quieras.
               </p>
             </div>
 
             {/* SECCIÓN 2: SOFTWARE & AUTOMATIZACIONES (PAGO ÚNICO) */}
-            <div className={`${paso === 1 ? '' : 'hidden'} p-4 sm:p-5 rounded-3xl bg-slate-950 border border-slate-700`}>
-              <div className="flex items-center gap-2 text-violet-400 text-xs font-mono uppercase tracking-wider font-bold mb-1">
-                <Workflow className="w-4 h-4" />
-                <span>Servicios</span>
+            <div className={`${paso === 1 ? '' : 'hidden'} p-3.5 sm:p-4 rounded-3xl bg-slate-950 border border-slate-700`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-2.5">
+                <h3 className="text-base sm:text-lg font-extrabold text-white">2. Servicios <span className="font-semibold text-slate-400">(pago único)</span></h3>
+                <span className="text-xs text-violet-300 font-semibold">Elegí los que necesites</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
-                2. Servicios (pago único)
-              </h3>
-              <p className="text-sm text-slate-300 mb-3 leading-snug">
-                Elegí los que necesites. Empezamos siempre por el diagnóstico inicial gratuito.
-              </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-1 sm:gap-2">
                 {SERVICIOS_SOFTWARE.map((s) => {
                   const activo = softwareElegidos.includes(s.id);
                   return (
@@ -476,30 +460,30 @@ export const BillingModule: React.FC = () => {
                       data-servicio={s.id}
                       aria-pressed={activo}
                       title={s.incluye}
-                      className={`text-left px-2.5 py-2 sm:p-3 rounded-xl border transition-all cursor-pointer flex items-center sm:items-start gap-2 ${
+                      className={`text-left px-1.5 py-1 sm:px-3 sm:py-2 rounded-xl border transition-all cursor-pointer flex items-start gap-1.5 sm:gap-2 ${
                         activo
                           ? 'bg-violet-950/40 border-violet-400/80 shadow-lg shadow-violet-500/10'
                           : 'bg-slate-900/80 border-slate-800 hover:border-slate-600'
                       }`}
                     >
                       <span
-                        className={`mt-0.5 w-5 h-5 shrink-0 rounded-md border flex items-center justify-center ${
+                        className={`mt-0.5 w-4 h-4 sm:w-5 sm:h-5 shrink-0 rounded-md border flex items-center justify-center ${
                           activo ? 'bg-violet-400 border-violet-400 text-slate-950' : 'border-slate-500'
                         }`}
                       >
                         {activo && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
                       </span>
                       {/* En el celular: nombre a la izquierda y precio a la derecha, en un renglón. */}
-                      <span className="flex-1 min-w-0 flex items-center justify-between gap-2 sm:block">
+                      <span className="flex-1 min-w-0 block">
                         <div className="flex items-start justify-between gap-2 min-w-0">
-                          <span className="block font-bold text-white text-[13px] sm:text-sm leading-tight">{s.servicio}</span>
+                          <span className="block font-bold text-white text-xs sm:text-sm leading-tight">{s.servicio}</span>
                           {s.badge && (
                             <span className="hidden sm:inline shrink-0 text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30 font-semibold">
                               {s.badge}
                             </span>
                           )}
                         </div>
-                        <span className="block shrink-0 max-w-[45%] sm:max-w-none text-right sm:text-left sm:mt-1 text-[11px] sm:text-xs leading-tight font-semibold text-violet-300">
+                        <span className="block mt-0.5 text-[10px] min-[380px]:text-[10.5px] sm:text-xs leading-tight font-semibold text-violet-300">
                           {textoPrecio(s).replace(/^./, (c) => c.toUpperCase())}{s.badge === 'Por mes' && <span className="sm:hidden"> /mes</span>}
                         </span>
                       </span>
@@ -510,23 +494,13 @@ export const BillingModule: React.FC = () => {
             </div>
 
             {/* SECCIÓN 3: ABONOS MENSUALES (SERVICIO RECURRENTE OPCIONAL) */}
-            <div className={`${paso === 2 ? '' : 'hidden'} p-6 rounded-3xl bg-slate-950 border border-slate-700`}>
-              <div className="flex items-center gap-2 text-sky-400 text-xs font-mono uppercase tracking-wider font-bold mb-1">
-                <HardDrive className="w-4 h-4" />
-                <span>Servicios de Nube & Monitoreo · Opcional Recurrente</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
-                3. Abonos Mensuales de Nube & Soporte
-              </h3>
-              
-              <div className="p-3.5 mb-5 rounded-xl bg-sky-950/30 border border-sky-500/20 text-xs text-sky-200 flex items-start gap-2.5">
-                <Info className="w-4 h-4 shrink-0 text-sky-400 mt-0.5" />
-                <span>
-                  <strong className="text-white">Ojo:</strong> el abono es el servicio, no el equipo. Podés comprar el equipo sin abono.
-                </span>
+            <div className={`${paso === 2 ? '' : 'hidden'} p-3.5 sm:p-4 rounded-3xl bg-slate-950 border border-slate-700`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-2.5">
+                <h3 className="text-base sm:text-lg font-extrabold text-white">3. Abonos mensuales <span className="font-semibold text-slate-400">(opcionales)</span></h3>
+                <span className="text-xs text-sky-300 font-semibold">El abono es el servicio, no el equipo</span>
               </div>
 
-              <div className="grid grid-cols-1 gap-3">
+              <div className="grid grid-cols-1 gap-2">
                 {ABONOS.map((a) => {
                   const activo = abonosElegidos.includes(a.id);
                   const Icono = a.id === 'tero' ? ShieldCheck : a.id === 'golondrina' ? Workflow : a.id === 'carancho' ? Bot : Wrench;
@@ -537,7 +511,7 @@ export const BillingModule: React.FC = () => {
                       onClick={() => !a.proximamente && alternarAbono(a.id)}
                       disabled={a.proximamente}
                       aria-pressed={activo}
-                      className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                      className={`text-left px-3 py-2.5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-x-3 gap-y-1 ${
                         activo ? 'bg-sky-950/40 border-sky-400 shadow-md shadow-sky-500/10' : 'bg-slate-900/70 border-slate-800 hover:border-slate-600'
                       } ${a.proximamente ? 'opacity-65 cursor-default' : ''}`}
                     >
