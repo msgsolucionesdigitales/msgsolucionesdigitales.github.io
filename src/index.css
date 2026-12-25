@@ -633,3 +633,5 @@ button .golondrina, a .golondrina { cursor: inherit; }
 .texto-verde, .texto-verde svg { color: light-dark(#047857, #6EE7B7) !important; }
 .texto-rosa { color: light-dark(#BE185D, #F9A8D4) !important; }
 .globo-rosa { background-color: #F9A8D4 !important; color: #020617 !important; }
+/* Combo recomendado: en tema claro lleva el mismo fondo que los demás; lo distingue el borde. */
+html[data-tema="claro"] .combo-recomendado { background: #FFFFFF !important; }

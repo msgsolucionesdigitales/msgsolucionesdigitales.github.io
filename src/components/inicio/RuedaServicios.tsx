@@ -5,7 +5,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Hand } from 'lucide-react';
 import { SERVICES } from '../ServicesSection';
-import { dosTonos, CATEGORIAS, ORDEN_CATEGORIAS, type CategoriaId } from '../../data/categorias';
+import { dosTonos, CATEGORIAS_RUEDA as CATEGORIAS, ORDEN_CATEGORIAS, type CategoriaId } from '../../data/categorias';
 import { irA, navegar } from '../../rutas';
 import { consultarPor } from '../../consulta';
 

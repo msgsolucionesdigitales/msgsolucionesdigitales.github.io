@@ -22,7 +22,7 @@ export const Combos: React.FC<{ id?: string; titulo?: 'h1' | 'h2' }> = ({ id = '
           <li
             key={c.id}
             className={`relative flex flex-col p-4 lg:p-3 rounded-xl border ${
-              c.destacado ? 'bg-gradient-to-b from-cyan-950/50 to-slate-950 border-cyan-400/70 ring-1 ring-cyan-400/30' : 'bg-slate-900/80 border-slate-800'
+              c.destacado ? 'combo-recomendado bg-gradient-to-b from-cyan-950/50 to-slate-950 border-cyan-400/70 ring-1 ring-cyan-400/30' : 'bg-slate-900/80 border-slate-800'
             }`}
           >
             {/* La etiqueta va montada sobre el borde: no ocupa un renglón en las demás tarjetas. */}

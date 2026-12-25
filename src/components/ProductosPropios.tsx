@@ -406,7 +406,7 @@ export const ProductosPropios: React.FC = () => {
             return (
               <li key={prod.id} id={`producto-${prod.id}`} className="scroll-mt-28 flex flex-col sm:flex-row sm:items-center gap-4 p-6 sm:px-8">
                 <span className="hidden sm:block w-8 font-mono text-sm text-slate-500">{String(n + 1).padStart(2, '0')}</span>
-                <span className="w-20 h-20 rounded-2xl border border-slate-700 bg-slate-900 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-[4.5rem] h-[4.5rem]" /></span>
+                <span className="w-24 h-20 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-24 h-20" /></span>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-lg font-bold text-white leading-snug">{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
                   <p className="mt-0.5 text-[15px] text-slate-300 leading-snug">{prod.queEs} {prod.queHace}</p>
@@ -563,7 +563,7 @@ export const ProductosPropios: React.FC = () => {
         {/* =========================================================================
             ESTUDIO 3D EXCLUSIVO DE SISTEMAS Y HARDWARE A MEDIDA (CHAJÁ Y GOLONDRINA)
             ========================================================================= */}
-        <PlegableMovil titulo="Ver los equipos en 3D" resumen="CHAJÁ y Golondrina, con sus botones">
+        <PlegableMovil className="max-sm:mt-6" titulo="Ver los equipos en 3D" resumen="CHAJÁ y Golondrina, con sus botones">
         <div id="hardware-studio-3d" className="scroll-mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-slate-900/90 via-slate-950 to-[#081729] border border-cyan-500/30 shadow-2xl space-y-6">
           
           {/* Header del Laboratorio 3D de Sistemas */}
