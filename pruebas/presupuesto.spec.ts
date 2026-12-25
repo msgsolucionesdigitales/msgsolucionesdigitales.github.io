@@ -21,26 +21,27 @@ test.describe('Presupuesto', () => {
     await paso(page, 'Resumen').click();
     await expect(resumen(page)).toContainText('Marcá lo que te interesa y acá ves el total.');
     await paso(page, 'Equipos').click();
-    await expect(page.getByRole('button', { name: /Anterior/ })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Paso anterior' })).toBeDisabled();
   });
 
-  test('PR-02 · Siguiente y Anterior recorren los pasos y terminan en el resumen', async ({ page }) => {
-    await page.getByRole('button', { name: /Siguiente/ }).click();
+  test('PR-02 · las flechas de los costados recorren los pasos y terminan en el resumen', async ({ page }) => {
+    await expect(page.getByRole('button', { name: /Siguiente →|← Anterior/ })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Paso siguiente' }).click();
     await expect(paso(page, 'Servicios')).toHaveAttribute('aria-selected', 'true');
-    await page.getByRole('button', { name: /Siguiente/ }).click();
+    await page.getByRole('button', { name: 'Paso siguiente' }).click();
     await expect(paso(page, 'Abonos')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('button', { name: /Siguiente/ })).toHaveCount(0);
     await expect(resumen(page)).toBeHidden();
-    await page.getByRole('button', { name: /Ver el resumen/ }).click();
+    await page.getByRole('button', { name: 'Ver el resumen' }).click();
     await expect(paso(page, 'Resumen')).toHaveAttribute('aria-selected', 'true');
     await expect(resumen(page)).toBeVisible();
-    await page.getByRole('button', { name: /Anterior/ }).click();
+    await expect(page.getByRole('button', { name: 'Paso siguiente' })).toBeDisabled();
+    await page.getByRole('button', { name: 'Paso anterior' }).click();
     await expect(paso(page, 'Abonos')).toHaveAttribute('aria-selected', 'true');
   });
 
   test('PR-03 · al cambiar de paso la pantalla queda en el presupuesto, no en los combos', async ({ page }) => {
-    await page.getByRole('button', { name: /Siguiente/ }).click();
-    await page.getByRole('button', { name: /Siguiente/ }).click();
+    await page.getByRole('button', { name: 'Paso siguiente' }).click();
+    await page.getByRole('button', { name: 'Paso siguiente' }).click();
     await expect(page.getByRole('heading', { name: /Armá tu presupuesto/ })).toBeInViewport();
   });
 
@@ -101,6 +102,8 @@ test.describe('Presupuesto', () => {
     const whatsapp = resumen(page).getByRole('link', { name: 'Pedir por WhatsApp' });
     await expect(whatsapp).toHaveAttribute('href', /wa\.me\/5493413130336/);
     expect(textoDelEnlace((await whatsapp.getAttribute('href'))!)).toContain('Automatizaciones');
+    expect(textoDelEnlace((await whatsapp.getAttribute('href'))!)).toContain('Quedo a la espera de que me confirmen el presupuesto');
+    expect(textoDelEnlace((await whatsapp.getAttribute('href'))!)).not.toContain('Quiero solicitar el diagnóstico inicial');
     const mail = resumen(page).getByRole('link', { name: 'Pedir por e-mail' });
     const destino = textoDelEnlace((await mail.getAttribute('href'))!);
     expect(destino).toContain('msgsolucionesdigitales@gmail.com');

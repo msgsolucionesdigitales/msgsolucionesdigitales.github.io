@@ -17,7 +17,9 @@ import {
   Layers, 
   Info,
   DollarSign,
-  X
+  X,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { textoPrecio, 
   DISPOSITIVOS_HARDWARE, 
@@ -34,6 +36,8 @@ import { whatsappLink, ventasMailto } from '../../data/contact';
 
 // Presupuestador: separa con total claridad la compra de DISPOSITIVOS FÍSICOS (Hardware pago único),
 // DESARROLLO DE SOFTWARE y los ABONOS MENSUALES (servicios recurrentes opcionales de nube y soporte).
+const PASOS = ['Equipos', 'Servicios', 'Abonos', 'Resumen'];
+
 export const BillingModule: React.FC = () => {
   const [paso, setPaso] = useState(0);
   // El resumen es la cuarta solapa. Para quitar algo se toca su cruz y se confirma en un cartel.
@@ -190,7 +194,7 @@ export const BillingModule: React.FC = () => {
     '📊 RESUMEN ESTIMADO:',
     ...resumenInversion,
     '',
-    'Quiero solicitar el diagnóstico inicial y recibir un presupuesto formal.',
+    'Quedo a la espera de que me confirmen el presupuesto. ¡Gracias!',
   ].join('\n');
 
   const tieneSeleccion = seleccionHardware.length > 0 || seleccionSoftware.length > 0 || seleccionAbonos.length > 0 || cantidadVoz > 0;
@@ -204,28 +208,45 @@ export const BillingModule: React.FC = () => {
           <p className="mt-2 text-base text-slate-300 leading-snug">Marcá lo que necesitás y mirá el total al instante.</p>
         </div>
 
-        {/* Pasos: se ve uno por vez */}
-        <div role="tablist" aria-label="Pasos del presupuesto" className="grid grid-cols-2 min-[440px]:grid-cols-4 gap-2 mb-4 max-w-xl">
-          {['Equipos', 'Servicios', 'Abonos', 'Resumen'].map((nombre, i) => (
-            <button
-              key={nombre}
-              type="button"
-              role="tab"
-              aria-selected={paso === i}
-              onClick={() => setPaso(i)}
-              className={`flex items-center justify-start gap-1.5 min-w-0 pl-1.5 pr-2 py-1.5 rounded-full border text-xs max-[349px]:text-[10px] max-[349px]:gap-1 max-[349px]:pr-1 min-[400px]:text-sm font-bold cursor-pointer ${paso === i ? 'bg-accion-400 border-accion-400 text-slate-950' : 'bg-slate-950 border-slate-700 text-slate-200 hover:border-accion-400'}`}
-            >
-              <span className={`w-6 h-6 shrink-0 rounded-full grid place-items-center text-xs leading-none tabular-nums ${paso === i ? 'bg-slate-950 text-accion-400' : 'bg-slate-800 text-white'}`}>{i + 1}</span>
-              <span className="truncate">{nombre}</span>
-            </button>
-          ))}
-        </div>
-
-        <div id="pasos-presupuesto" className="scroll-mt-24 flex items-center justify-between gap-3 mb-5">
-          <button type="button" onClick={() => setPaso((x) => Math.max(0, x - 1))} disabled={paso === 0} className="px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-bold text-white disabled:opacity-30 hover:border-white cursor-pointer disabled:cursor-default">← Anterior</button>
-          {paso < 3 && (
-            <button type="button" onClick={() => setPaso((x) => x + 1)} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">{paso < 2 ? 'Siguiente →' : 'Ver el resumen →'}</button>
-          )}
+        {/* Pasos: se ve uno por vez. Flechas a los costados para ir al anterior o al siguiente. */}
+        <div id="pasos-presupuesto" className="scroll-mt-24 flex items-center gap-1.5 sm:gap-2 mb-5 max-w-xl">
+          <button
+            type="button"
+            aria-label="Paso anterior"
+            title="Paso anterior"
+            onClick={() => setPaso((x) => Math.max(0, x - 1))}
+            disabled={paso === 0}
+            className="shrink-0 w-9 h-9 grid place-items-center rounded-full border border-slate-700 text-white hover:border-accion-400 disabled:opacity-30 cursor-pointer disabled:cursor-default"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <div role="tablist" aria-label="Pasos del presupuesto" className="flex-1 min-w-0 flex items-center justify-center gap-1.5">
+            {PASOS.map((nombre, i) => (
+              <button
+                key={nombre}
+                type="button"
+                role="tab"
+                aria-selected={paso === i}
+                aria-label={nombre}
+                onClick={() => setPaso(i)}
+                className={`flex items-center gap-1 min-w-0 p-1 rounded-full border text-xs font-bold cursor-pointer ${paso === i ? 'pr-2.5 bg-accion-400 border-accion-400 text-slate-950' : 'sm:pr-2.5 bg-slate-950 border-slate-700 text-slate-200 hover:border-accion-400'}`}
+              >
+                <span className={`w-5 h-5 shrink-0 rounded-full grid place-items-center text-[11px] leading-none tabular-nums ${paso === i ? 'bg-slate-950 text-accion-400' : 'bg-slate-800 text-white'}`}>{i + 1}</span>
+                {/* En el celular solo el paso actual muestra el nombre; los demás, el número. */}
+                <span className={`truncate ${paso === i ? '' : 'hidden sm:inline'}`}>{nombre}</span>
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label={paso === 2 ? 'Ver el resumen' : 'Paso siguiente'}
+            title={paso === 2 ? 'Ver el resumen' : 'Paso siguiente'}
+            onClick={() => setPaso((x) => Math.min(PASOS.length - 1, x + 1))}
+            disabled={paso === PASOS.length - 1}
+            className="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-accion-400 hover:bg-accion-300 text-slate-950 disabled:opacity-30 cursor-pointer disabled:cursor-default"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
         </div>
         <div className="space-y-6">
           {/* Columna Izquierda: Opciones estructuradas */}
