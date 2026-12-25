@@ -25,8 +25,8 @@ export const SECCIONES: Seccion[] = [
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
   { texto: 'Productos', ruta: '/productos', icono: Package },
   { texto: 'Sistemas', ruta: '/proyectos', icono: FolderOpen },
-  { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos', soloCelu: true },
-  { texto: 'Precios', ruta: '/presupuesto', icono: Calculator },
+  { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos' },
+  { texto: 'Precios', ruta: '/presupuesto', icono: Calculator, ancla: 'facturacion' },
   { texto: 'Nosotros', ruta: '/nosotros', icono: Users },
   { texto: 'Contacto', ruta: '/contacto', icono: Mail },
 ];
@@ -34,7 +34,7 @@ export const SECCIONES: Seccion[] = [
 export const EVENTO_SECCIONES = 'abrir-secciones';
 
 const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: boolean }> = ({ alElegir, conSoporte = true, celu = false }) => {
-  const SECCIONES_VISTAS = SECCIONES.filter((x) => celu || !x.soloCelu).map((x) => (celu && x.texto === 'Precios' ? { ...x, ancla: 'facturacion' } : x));
+  const SECCIONES_VISTAS = SECCIONES;
   const ruta = useRuta();
   // Combos vive dentro de la página de presupuesto: queda marcado cuando esa parte es la que se está viendo.
   const [anclaALaVista, setAnclaALaVista] = useState<string | null>(null);
@@ -56,7 +56,7 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: bool
   return (
     <ul className="space-y-1">
       {SECCIONES_VISTAS.map((s) => {
-        const activa = ruta === s.ruta && (s.ancla ? (anclaALaVista ?? (celu && ruta === '/presupuesto' ? 'combos' : null)) === s.ancla : !anclaALaVista);
+        const activa = ruta === s.ruta && (s.ancla ? (anclaALaVista ?? (ruta === '/presupuesto' ? 'combos' : null)) === s.ancla : !anclaALaVista);
         const Icono = s.icono;
         return (
           <li key={s.texto}>

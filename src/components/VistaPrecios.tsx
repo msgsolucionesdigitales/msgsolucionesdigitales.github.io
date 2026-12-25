@@ -1,7 +1,7 @@
 'use client';
 
-// Página de Precios. En la compu se ven los combos y, más abajo, el presupuestador.
-// En el celular son dos vistas separadas (Combos y Precios): nunca se ve un pedazo de una debajo de la otra.
+// Página de Precios: Combos y el presupuestador son dos vistas separadas (en compu y en celular):
+// nunca se ve un pedazo de una debajo de la otra. Se elige desde el menú.
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { BillingModule } from './billing/BillingModule';
@@ -30,7 +30,7 @@ export const VistaPrecios: React.FC = () => {
   };
   return (
     <>
-      <div className={vista === 'combos' ? '' : 'max-lg:hidden'}>
+      <div className={vista === 'combos' ? '' : 'hidden'}>
         <Combos titulo="h1" />
         <div className="lg:hidden px-5 pb-8">
           <button type="button" onClick={() => cambiar('precios')} className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-slate-600 text-sm font-bold text-white cursor-pointer">
@@ -38,7 +38,7 @@ export const VistaPrecios: React.FC = () => {
           </button>
         </div>
       </div>
-      <div className={vista === 'precios' ? '' : 'max-lg:hidden'}>
+      <div className={vista === 'precios' ? '' : 'hidden'}>
         <div className="lg:hidden px-4 pt-3">
           <button type="button" onClick={() => cambiar('combos')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 cursor-pointer">
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Ver los combos
