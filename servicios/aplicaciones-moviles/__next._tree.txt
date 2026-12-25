@@ -1,9 +1,9 @@
 :HL["/_next/static/chunks/0npygjf66926l.css","style"]
-:HL["/_next/static/chunks/3memkqxo7bq1_.css","style"]
+:HL["/_next/static/chunks/3hg5hbpvwuop-.css","style"]
 :HL["/_next/static/chunks/3sndfm_i-4zbd.css","style"]
 :HL["/_next/static/media/jetbrains_mono_latin_wght_normal-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/plus_jakarta_sans_latin_wght_normal-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"aplicaciones-moviles","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"servicios","h":262240,"c":"$Q2"}]]
-0:{"b":"-tXUWn-_SF4dZGs9GD2mJ","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"o4NfmWFI-dVO9sk2401OX","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
