@@ -16,7 +16,8 @@ import {
   HardDrive, 
   Layers, 
   Info,
-  DollarSign
+  DollarSign,
+  X
 } from 'lucide-react';
 import { textoPrecio, 
   DISPOSITIVOS_HARDWARE, 
@@ -35,14 +36,14 @@ import { whatsappLink, ventasMailto } from '../../data/contact';
 // DESARROLLO DE SOFTWARE y los ABONOS MENSUALES (servicios recurrentes opcionales de nube y soporte).
 export const BillingModule: React.FC = () => {
   const [paso, setPaso] = useState(0);
-  // «Ver» / «Ver el resumen»: muestra solo el resumen, en una ventana sobre la página.
-  const [resumenAbierto, setResumenAbierto] = useState(false);
+  // El resumen es la cuarta solapa. Para quitar algo se toca su cruz y se confirma en un cartel.
+  const [aQuitar, setAQuitar] = useState<{ nombre: string; quitar: () => void } | null>(null);
   useEffect(() => {
-    if (!resumenAbierto) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setResumenAbierto(false); };
+    if (!aQuitar) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setAQuitar(null); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [resumenAbierto]);
+  }, [aQuitar]);
   // Al cambiar de paso, la pantalla vuelve al comienzo del paso (si no, al acortarse la página se terminaba en los combos).
   const primerPaso = React.useRef(true);
   React.useEffect(() => {
@@ -62,12 +63,10 @@ export const BillingModule: React.FC = () => {
   const precioVoz = planesVoz[planVoz];
   const vozMensual = cantidadVoz * precioVoz.ars;
 
-  // Cada vez que sumás algo, un aviso confirma qué se sumó (y el ticket pide confirmar si está bien).
+  // Cada vez que sumás algo, un aviso confirma qué se sumó.
   const [aviso, setAviso] = useState<string | null>(null);
-  const [confirmado, setConfirmado] = useState(false);
   const avisar = (texto: string) => {
     setAviso(texto);
-    setConfirmado(false);
     window.clearTimeout((avisar as unknown as { t?: number }).t);
     (avisar as unknown as { t?: number }).t = window.setTimeout(() => setAviso(null), 2600);
   };
@@ -97,6 +96,7 @@ export const BillingModule: React.FC = () => {
     setAbonosElegidos((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
+  const nombreEquipo = (t: string) => t.replace(' (Hardware Appliance)', '').replace(' (Hardware Riel DIN)', '');
   const seleccionHardware = DISPOSITIVOS_HARDWARE.filter((h) => hardwareElegidos.includes(h.id));
   const seleccionSoftware = SERVICIOS_SOFTWARE.filter((s) => softwareElegidos.includes(s.id));
   const seleccionAbonos = ABONOS.filter((a) => abonosElegidos.includes(a.id));
@@ -205,8 +205,8 @@ export const BillingModule: React.FC = () => {
         </div>
 
         {/* Pasos: se ve uno por vez */}
-        <div role="tablist" aria-label="Pasos del presupuesto" className="grid grid-cols-3 gap-2 mb-4 max-w-md">
-          {['Equipos', 'Servicios', 'Abonos'].map((nombre, i) => (
+        <div role="tablist" aria-label="Pasos del presupuesto" className="grid grid-cols-2 min-[440px]:grid-cols-4 gap-2 mb-4 max-w-xl">
+          {['Equipos', 'Servicios', 'Abonos', 'Resumen'].map((nombre, i) => (
             <button
               key={nombre}
               type="button"
@@ -223,10 +223,8 @@ export const BillingModule: React.FC = () => {
 
         <div id="pasos-presupuesto" className="scroll-mt-24 flex items-center justify-between gap-3 mb-5">
           <button type="button" onClick={() => setPaso((x) => Math.max(0, x - 1))} disabled={paso === 0} className="px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-bold text-white disabled:opacity-30 hover:border-white cursor-pointer disabled:cursor-default">← Anterior</button>
-          {paso < 2 ? (
-            <button type="button" onClick={() => setPaso((x) => x + 1)} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Siguiente →</button>
-          ) : (
-            <button type="button" onClick={() => setResumenAbierto(true)} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">Ver el resumen ↓</button>
+          {paso < 3 && (
+            <button type="button" onClick={() => setPaso((x) => x + 1)} className="px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950 cursor-pointer">{paso < 2 ? 'Siguiente →' : 'Ver el resumen →'}</button>
           )}
         </div>
         <div className="space-y-6">
@@ -515,22 +513,14 @@ export const BillingModule: React.FC = () => {
 
           </div>
 
-          {/* Columna Derecha: Ticket de Inversión Fijo */}
-          {/* data-sin-asistente: Marcio se corre si queda encima del ticket (tapaba el botón de pedir presupuesto) */}
-          {resumenAbierto && <button type="button" aria-label="Cerrar el resumen" onClick={() => setResumenAbierto(false)} className="fixed inset-0 z-[85] bg-black/75 cursor-default" />}
+          {/* Solapa 4: el resumen de lo elegido. Aparece recién al terminar de elegir, no debajo de cada paso. */}
+          {/* data-sin-asistente: Marcio se corre si queda encima del resumen (tapaba el botón de pedir presupuesto) */}
           <div
             id="ticket-presupuesto"
             data-sin-asistente
-            role={resumenAbierto ? 'dialog' : undefined}
-            aria-modal={resumenAbierto || undefined}
             aria-label="Resumen de tu presupuesto"
-            className={`p-4 rounded-2xl bg-slate-950 border border-accion-400 ${resumenAbierto ? 'fixed z-[86] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(36rem,calc(100vw-1.5rem))] max-h-[88vh] overflow-y-auto shadow-2xl' : 'scroll-mt-20 max-w-xl mx-auto w-full'}`}
+            className={`${paso === 3 ? '' : 'hidden'} p-4 sm:p-5 rounded-2xl bg-slate-950 border border-accion-400 scroll-mt-20 max-w-xl mx-auto w-full`}
           >
-            {resumenAbierto && (
-              <button type="button" onClick={() => setResumenAbierto(false)} className="mb-3 ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-600 hover:border-white text-xs font-bold text-white cursor-pointer">
-                Cerrar ✕
-              </button>
-            )}
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono">
                 <Sparkles className="w-4 h-4" />
@@ -544,24 +534,11 @@ export const BillingModule: React.FC = () => {
             {!tieneSeleccion ? (
               <div className="py-3 text-center text-slate-400 text-xs">
                 <Calculator className="w-5 h-5 text-slate-600 mx-auto mb-1" />
-                <p>Marcá lo que te interesa y acá ves el total.</p>
+                <p>Todavía no elegiste nada. Marcá lo que te interesa y acá ves el total.</p>
+                <button type="button" onClick={() => setPaso(0)} className="mt-3 px-3 py-1.5 rounded-lg border border-slate-600 hover:border-white text-xs font-bold text-white cursor-pointer">← Volver a elegir</button>
               </div>
             ) : (
               <div className="mt-4 space-y-4">
-                {/* ¿Está bien lo que sumaste? Confirmalo antes de pedir el presupuesto. */}
-                <div className={`p-3 rounded-xl border text-xs ${confirmado ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-200' : 'border-amber-500/40 bg-amber-500/10 text-amber-100'}`}>
-                  {confirmado ? (
-                    <span>✓ Confirmaste lo que necesitás. Ya podés pedir el presupuesto.</span>
-                  ) : (
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span>Revisá lo que sumaste: <b>¿está bien?</b></span>
-                      <span className="flex gap-1.5">
-                        <button type="button" onClick={() => setConfirmado(true)} className="px-2.5 py-1 rounded-md bg-emerald-400 text-slate-950 font-bold cursor-pointer">Sí, está bien</button>
-                        <button type="button" onClick={() => document.getElementById('facturacion')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="px-2.5 py-1 rounded-md border border-amber-400/50 cursor-pointer">Cambiar algo</button>
-                      </span>
-                    </div>
-                  )}
-                </div>
                 {/* Desglose Hardware */}
                 {seleccionHardware.length > 0 && (
                   <div className="space-y-1.5">
@@ -570,29 +547,36 @@ export const BillingModule: React.FC = () => {
                       <span>Equipos (pago único)</span>
                     </div>
                     {seleccionHardware.map((h) => (
-                      <div key={h.id} className="flex justify-between items-baseline gap-2 text-xs text-slate-300">
-                        <span className="truncate">{h.servicio.replace(' (Hardware Appliance)', '').replace(' (Hardware Riel DIN)', '')}{h.id === 'dispositivo-chaja' && cantidadChaja > 1 ? ` × ${cantidadChaja}` : ''}</span>
-                        <div className="text-right shrink-0">
-                          <span className="font-bold text-white font-mono">{pesos(h.min * (h.id === 'dispositivo-chaja' ? cantidadChaja : 1))}</span>
-                        </div>
+                      <div key={h.id} className="flex justify-between items-center gap-2 text-sm text-slate-300">
+                        <span className="flex-1 min-w-0 leading-snug">{nombreEquipo(h.servicio)}{h.id === 'dispositivo-chaja' && cantidadChaja > 1 ? ` × ${cantidadChaja}` : ''}</span>
+                        <span className="font-bold text-white font-mono shrink-0">{pesos(h.min * (h.id === 'dispositivo-chaja' ? cantidadChaja : 1))}</span>
+                        <button type="button" onClick={() => setAQuitar({ nombre: nombreEquipo(h.servicio), quitar: () => alternarHardware(h.id) })} aria-label={`Quitar ${nombreEquipo(h.servicio)} del presupuesto`} title="Quitar" className="shrink-0 w-6 h-6 grid place-items-center rounded-md border border-slate-700 text-slate-300 hover:border-red-400 hover:text-red-300 cursor-pointer"><X className="w-3.5 h-3.5" /></button>
                       </div>
                     ))}
                     {conGolondrina && (
-                      <div className="flex justify-between items-baseline gap-2 text-xs text-slate-300">
-                        <span className="truncate">Puesta en marcha de Golondrina</span>
+                      <div className="flex justify-between items-center gap-2 text-sm text-slate-300">
+                        <span className="flex-1 min-w-0 leading-snug">Puesta en marcha de Golondrina</span>
                         <span className="font-bold text-white font-mono shrink-0">{pesos(PUESTA_EN_MARCHA_GOLONDRINA.min)} a {pesos(PUESTA_EN_MARCHA_GOLONDRINA.max)}</span>
+                        <span className="shrink-0 w-6" aria-hidden="true" />
                       </div>
                     )}
                     {aplicarFilamento && (
-                      <div className="flex justify-between items-baseline gap-2 text-xs text-cyan-300 pl-2 border-l-2 border-cyan-400">
-                        <span>🎨 Color de Carcasa a Medida</span>
-                        <span className="font-mono text-white">+{pesos(OPCION_FILAMENTO_HARDWARE.min)}</span>
+                      <div className="flex justify-between items-center gap-2 text-sm text-cyan-300 pl-2 border-l-2 border-cyan-400">
+                        <span className="flex-1">🎨 Color de carcasa a medida</span>
+                        <span className="font-mono text-white shrink-0">+{pesos(OPCION_FILAMENTO_HARDWARE.min)}</span>
+                        <button type="button" onClick={() => setAQuitar({ nombre: 'el color de carcasa a medida', quitar: () => setFilamentoPersonalizado(false) })} aria-label={`Quitar ${'el color de carcasa a medida'} del presupuesto`} title="Quitar" className="shrink-0 w-6 h-6 grid place-items-center rounded-md border border-slate-700 text-slate-300 hover:border-red-400 hover:text-red-300 cursor-pointer"><X className="w-3.5 h-3.5" /></button>
                       </div>
                     )}
                   </div>
                 )}
 
-                {cantidadVoz > 0 && <div className="text-xs text-cyan-300 border-t border-slate-700 pt-2">CHAJÁ Voz Inteligente · {cantidadVoz} licencia/s · {pesos(vozMensual)}/mes ({planVoz})</div>}
+                {cantidadVoz > 0 && (
+                  <div className="flex justify-between items-center gap-2 text-sm text-cyan-300 border-t border-slate-700 pt-2">
+                    <span className="flex-1">CHAJÁ Voz Inteligente · {cantidadVoz} licencia/s ({planVoz})</span>
+                    <span className="font-mono text-white shrink-0">{pesos(vozMensual)}/mes</span>
+                    <button type="button" onClick={() => setAQuitar({ nombre: 'la voz hablada de CHAJÁ', quitar: () => setCantidadVoz(0) })} aria-label={`Quitar ${'la voz hablada de CHAJÁ'} del presupuesto`} title="Quitar" className="shrink-0 w-6 h-6 grid place-items-center rounded-md border border-slate-700 text-slate-300 hover:border-red-400 hover:text-red-300 cursor-pointer"><X className="w-3.5 h-3.5" /></button>
+                  </div>
+                )}
 
                 {/* Desglose Software */}
                 {seleccionSoftware.length > 0 && (
@@ -602,9 +586,10 @@ export const BillingModule: React.FC = () => {
                       <span>Software & Automatización (Pago Único)</span>
                     </div>
                     {seleccionSoftware.map((s) => (
-                      <div key={s.id} className="flex justify-between items-baseline gap-2 text-xs text-slate-300">
-                        <span className="truncate">{s.servicio}</span>
-                        <span className="text-slate-400 shrink-0 text-xs sm:text-[11px]">{s.consultar ? 'A consultar' : s.max === 0 ? 'Gratis' : `desde ${pesos(s.min)}`}</span>
+                      <div key={s.id} className="flex justify-between items-center gap-2 text-sm text-slate-300">
+                        <span className="flex-1 min-w-0 leading-snug">{s.servicio}</span>
+                        <span className="text-slate-400 shrink-0 text-xs">{s.consultar ? 'A consultar' : s.max === 0 ? 'Gratis' : `desde ${pesos(s.min)}`}</span>
+                        <button type="button" onClick={() => setAQuitar({ nombre: s.servicio, quitar: () => alternarSoftware(s.id) })} aria-label={`Quitar ${s.servicio} del presupuesto`} title="Quitar" className="shrink-0 w-6 h-6 grid place-items-center rounded-md border border-slate-700 text-slate-300 hover:border-red-400 hover:text-red-300 cursor-pointer"><X className="w-3.5 h-3.5" /></button>
                       </div>
                     ))}
                   </div>
@@ -618,11 +603,12 @@ export const BillingModule: React.FC = () => {
                       <span>Abonos Cloud & Soporte (Mensual)</span>
                     </div>
                     {seleccionAbonos.map((a) => (
-                      <div key={a.id} className="flex justify-between items-baseline gap-2 text-xs text-slate-300">
-                        <span className="truncate">{a.nombre}</span>
-                        <span className="text-sky-300 shrink-0 font-medium">
+                      <div key={a.id} className="flex justify-between items-center gap-2 text-sm text-slate-300">
+                        <span className="flex-1 min-w-0 leading-snug">{a.nombre}</span>
+                        <span className="text-sky-300 shrink-0 font-medium text-xs">
                           {a.mensual ? `${pesos(a.mensual)}/mes` : 'A consultar'}
                         </span>
+                        <button type="button" onClick={() => setAQuitar({ nombre: a.nombre, quitar: () => alternarAbono(a.id) })} aria-label={`Quitar ${a.nombre} del presupuesto`} title="Quitar" className="shrink-0 w-6 h-6 grid place-items-center rounded-md border border-slate-700 text-slate-300 hover:border-red-400 hover:text-red-300 cursor-pointer"><X className="w-3.5 h-3.5" /></button>
                       </div>
                     ))}
                   </div>
@@ -681,11 +667,25 @@ export const BillingModule: React.FC = () => {
           </div>
         </div>
       </div>
-      {/* Celu y tablet: el total te acompaña abajo mientras sumás cosas; tocalo para ver el ticket. */}
-      {tieneSeleccion && (
+      {/* Cartel para confirmar que se quita algo del presupuesto. */}
+      {aQuitar && (
+        <div className="fixed inset-0 z-[90] grid place-items-center p-4">
+          <button type="button" aria-label="Cancelar" onClick={() => setAQuitar(null)} className="absolute inset-0 bg-black/75 cursor-default" />
+          <div role="alertdialog" aria-modal="true" aria-labelledby="titulo-quitar" className="relative w-[min(26rem,100%)] p-5 rounded-2xl bg-slate-950 border border-slate-600 shadow-2xl">
+            <h3 id="titulo-quitar" className="text-lg font-bold text-white">¿Quitar del presupuesto?</h3>
+            <p className="mt-2 text-sm text-slate-300">Vas a quitar <b className="text-white">{aQuitar.nombre}</b> de tu presupuesto.</p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button type="button" autoFocus onClick={() => setAQuitar(null)} className="px-4 py-2 rounded-xl border border-slate-600 hover:border-white text-sm font-bold text-white cursor-pointer">Cancelar</button>
+              <button type="button" onClick={() => { aQuitar.quitar(); setAQuitar(null); }} className="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-400 text-sm font-bold text-white blanco-fijo cursor-pointer">Confirmar</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* El total te acompaña abajo mientras sumás cosas; tocalo para ir a la solapa Resumen. */}
+      {tieneSeleccion && paso !== 3 && (
         <button
           type="button"
-          onClick={() => setResumenAbierto(true)}
+          onClick={() => setPaso(3)}
           className="fixed z-[60] left-3 right-24 lg:left-auto lg:right-28 lg:w-64 bottom-4 flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
         >
           <span className="text-left leading-tight">

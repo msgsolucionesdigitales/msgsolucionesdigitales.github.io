@@ -15,21 +15,27 @@ test.describe('Presupuesto', () => {
     await expect(paso(page, 'Equipos')).toBeVisible();
   });
 
-  test('PR-01 · arranca en el paso 1 y con el resumen vacío', async ({ page }) => {
+  test('PR-01 · arranca en el paso 1, sin el resumen a la vista', async ({ page }) => {
     await expect(paso(page, 'Equipos')).toHaveAttribute('aria-selected', 'true');
+    await expect(resumen(page)).toBeHidden();
+    await paso(page, 'Resumen').click();
     await expect(resumen(page)).toContainText('Marcá lo que te interesa y acá ves el total.');
+    await paso(page, 'Equipos').click();
     await expect(page.getByRole('button', { name: /Anterior/ })).toBeDisabled();
   });
 
-  test('PR-02 · Siguiente y Anterior recorren los tres pasos', async ({ page }) => {
+  test('PR-02 · Siguiente y Anterior recorren los pasos y terminan en el resumen', async ({ page }) => {
     await page.getByRole('button', { name: /Siguiente/ }).click();
     await expect(paso(page, 'Servicios')).toHaveAttribute('aria-selected', 'true');
     await page.getByRole('button', { name: /Siguiente/ }).click();
     await expect(paso(page, 'Abonos')).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('button', { name: /Siguiente/ })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /Ver el resumen/ })).toBeVisible();
+    await expect(resumen(page)).toBeHidden();
+    await page.getByRole('button', { name: /Ver el resumen/ }).click();
+    await expect(paso(page, 'Resumen')).toHaveAttribute('aria-selected', 'true');
+    await expect(resumen(page)).toBeVisible();
     await page.getByRole('button', { name: /Anterior/ }).click();
-    await expect(paso(page, 'Servicios')).toHaveAttribute('aria-selected', 'true');
+    await expect(paso(page, 'Abonos')).toHaveAttribute('aria-selected', 'true');
   });
 
   test('PR-03 · al cambiar de paso la pantalla queda en el presupuesto, no en los combos', async ({ page }) => {
@@ -60,18 +66,38 @@ test.describe('Presupuesto', () => {
     await expect(resumen(page)).toContainText('Marcá lo que te interesa y acá ves el total.');
   });
 
-  test('PR-07 · «Ver» abre solo el resumen en una ventana y se puede cerrar', async ({ page }) => {
+  test('PR-07 · «Ver» lleva a la solapa Resumen, que no pregunta si está bien', async ({ page }) => {
     await sumarServicio(page, 'Automatizaciones');
+    await expect(resumen(page)).toBeHidden();
     await barra(page).click();
-    const ventana = page.getByRole('dialog', { name: 'Resumen de tu presupuesto' });
-    await expect(ventana).toBeVisible();
-    await expect(ventana).toContainText('Automatizaciones');
-    await ventana.getByRole('button', { name: /Cerrar/ }).click();
-    await expect(page.getByRole('dialog', { name: 'Resumen de tu presupuesto' })).toHaveCount(0);
+    await expect(paso(page, 'Resumen')).toHaveAttribute('aria-selected', 'true');
+    await expect(resumen(page)).toBeVisible();
+    await expect(resumen(page)).toContainText('Automatizaciones');
+    await expect(resumen(page)).not.toContainText('¿está bien?');
+    await expect(page.getByRole('button', { name: 'Cambiar algo' })).toHaveCount(0);
+  });
+
+  test('PR-11 · la cruz pide confirmar: Cancelar lo deja y Confirmar lo quita', async ({ page }) => {
+    await sumarServicio(page, 'Automatizaciones');
+    await page.locator('#facturacion').getByRole('button', { name: /^CRM/ }).first().click();
+    await paso(page, 'Resumen').click();
+    const cruz = resumen(page).getByRole('button', { name: /Quitar Automatizaciones/ });
+    await cruz.click();
+    const cartel = page.getByRole('alertdialog');
+    await expect(cartel).toContainText('Automatizaciones');
+    await cartel.getByRole('button', { name: 'Cancelar' }).click();
+    await expect(cartel).toHaveCount(0);
+    await expect(resumen(page)).toContainText('Automatizaciones');
+    await cruz.click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Confirmar' }).click();
+    await expect(page.getByRole('alertdialog')).toHaveCount(0);
+    await expect(resumen(page)).not.toContainText('Automatizaciones');
+    await expect(resumen(page)).toContainText('CRM');
   });
 
   test('PR-08 · el pedido por WhatsApp y por e-mail lleva lo elegido', async ({ page }) => {
     await sumarServicio(page, 'Automatizaciones');
+    await paso(page, 'Resumen').click();
     const whatsapp = resumen(page).getByRole('link', { name: 'Pedir por WhatsApp' });
     await expect(whatsapp).toHaveAttribute('href', /wa\.me\/5493413130336/);
     expect(textoDelEnlace((await whatsapp.getAttribute('href'))!)).toContain('Automatizaciones');

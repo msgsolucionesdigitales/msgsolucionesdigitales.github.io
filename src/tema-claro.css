@@ -116,7 +116,7 @@ html[data-tema="claro"] {
   .text-sky-400:not(.zona-oscura *) { color: var(--color-sky-600); }
   .text-accion-400:not(.zona-oscura *) { color: var(--color-accion-600); }
   .text-sky-200:not(.zona-oscura *) { color: var(--color-sky-800); }
-  .text-amber-100:not(.zona-oscura *) { color: var(--color-amber-900); }
+  .hover\:text-red-300:hover:not(.zona-oscura *) { color: var(--color-red-700); }
   .text-cyan-400\/90:not(.zona-oscura *) { color: color-mix(in oklab, var(--color-cyan-600) 90%, transparent); }
   .hover\:text-rose-400:hover:not(.zona-oscura *) { color: var(--color-rose-600); }
   .text-emerald-100:not(.zona-oscura *) { color: var(--color-emerald-900); }
