@@ -181,10 +181,20 @@ export const Navbar: React.FC<NavbarProps> = () => {
       className="fixed top-0 left-0 right-0 z-50 border-b bg-[#071426] border-slate-800"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-[74px] gap-4">
+        <div className="flex items-center justify-between h-16 sm:h-[74px] gap-2 lg:gap-4">
 
-          {/* Zone 1: botón del menú lateral + marca */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* En el celular el botón del menú va a la izquierda (el menú se abre de ese lado) y el logo a la derecha. */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(EVENTO_SECCIONES))}
+            className="lg:hidden shrink-0 p-1 mt-1.5 -ml-1 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none cursor-pointer"
+            aria-label="Abrir menú de navegación"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+
+          {/* Zone 1: marca */}
+          <div className="flex items-center gap-2 shrink-0 max-lg:order-last">
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
@@ -370,14 +380,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
             >
               Diagnóstico<br />inicial gratuito
             </a>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event(EVENTO_SECCIONES))}
-              className="p-1 mt-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none cursor-pointer"
-              aria-label="Abrir menú de navegación"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
           </div>
         </div>
       </div>
