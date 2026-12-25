@@ -162,7 +162,7 @@ export const AboutSection: React.FC = () => {
           </p>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {RAZONES.map(({ icon: Icono, titulo, linea }, i) => {
-              const color = i === 0 ? '#5E93FF' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length];
+              const color = i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length];
               return (
                 <li key={titulo} className="flex sm:flex-col items-start gap-3 p-4 rounded-2xl bg-slate-900/75 border border-slate-800">
                   <span className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0" style={{ color: tintaDe(color), borderColor: `${color}66`, background: `${color}1f` }}>

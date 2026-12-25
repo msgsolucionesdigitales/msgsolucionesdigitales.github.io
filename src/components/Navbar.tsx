@@ -2,7 +2,6 @@
 
 import { IconoSoporte } from './IconosMarca';
 import { COLABORAR_FORM, MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappWebLink } from '../data/contact';
-import { BotonTema } from './BotonTema';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
 import { TecnorosLogo } from './TecnorosLogo';
@@ -183,7 +182,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
       <div className="max-w-7xl lg:max-w-none mx-auto px-3 sm:px-6 lg:px-6">
         <div className="flex items-center justify-between h-16 sm:h-[74px] gap-2 lg:gap-4">
 
-          {/* En el celular: el botón del menú a la izquierda (el menú se abre de ese lado), y al lado el tema y el diagnóstico. Sin logo. */}
+          {/* En el celular: el botón del menú a la izquierda (el menú se abre de ese lado), y a la derecha el diagnóstico. Sin logo. */}
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event(EVENTO_SECCIONES))}
@@ -300,7 +299,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
           {/* Zone 3: Action Controls (2 actions max) */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            <BotonTema className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white hover:border-cyan-400/60 transition-colors cursor-pointer shrink-0" />
             <div className="relative" onMouseEnter={() => setContactoAbierto(true)} onMouseLeave={() => setContactoAbierto(false)}>
               <button
                 type="button"
@@ -351,16 +349,15 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
           {/* Mobile Controls */}
           <div className="flex items-center justify-end gap-1.5 lg:hidden flex-1 min-w-0">
-            {/* Tema claro u oscuro, a la vista */}
-            <BotonTema className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white cursor-pointer shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5" />
             <a
               href={whatsappWebLink(MENSAJE_DIAGNOSTICO)}
               onClick={(e) => { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); }}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-8 px-3 text-xs max-[349px]:text-[11px] font-bold border rounded-lg shrink-0 whitespace-nowrap text-slate-950 bg-amber-400 hover:bg-amber-300 border-amber-400"
+              className="inline-flex items-center justify-center h-8 px-3 text-xs max-[349px]:text-[11px] font-bold border rounded-lg shrink-0 whitespace-nowrap text-slate-950 bg-amber-400 hover:bg-amber-300 border-amber-400 gap-1"
             >
-              Diagnóstico inicial gratuito
+              <span>Diagnóstico inicial gratuito</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>

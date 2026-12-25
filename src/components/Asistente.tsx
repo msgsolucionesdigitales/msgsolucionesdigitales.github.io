@@ -1113,7 +1113,7 @@ export const Asistente: React.FC = () => {
             </button>
             <button type="button" onClick={abrirChat} className="text-left cursor-pointer">
               {frase}
-              <span className="block mt-1 text-xs font-bold text-cyan-700">Abrir chat →</span>
+              <span className="block mt-1 text-xs font-bold text-amber-700">Abrir chat →</span>
             </button>
             {/* Sólo en compu: con el dedo no hay otra pantalla adonde llevarlo. */}
             <button

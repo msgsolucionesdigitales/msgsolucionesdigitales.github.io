@@ -265,7 +265,7 @@ export const ServicesSection: React.FC = () => {
         <PreguntasClave />
 
         {/* Filtros de categoría */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" role="tablist" aria-label="Filtrar servicios por área">
+        <div className="flex items-center gap-1.5 sm:gap-2 max-sm:flex-wrap sm:overflow-x-auto pb-3 mb-6 no-scrollbar" role="tablist" aria-label="Filtrar servicios por área">
           {FILTROS.map((f) => {
             const activo = filtro === f.id;
             const cantidad = f.id === 'all' ? SERVICES.length : SERVICES.filter((s) => s.categoria === f.id).length;
@@ -276,7 +276,7 @@ export const ServicesSection: React.FC = () => {
                 role="tab"
                 aria-selected={activo}
                 onClick={() => setFiltro(f.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   activo
                     ? 'bg-cyan-400 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
                     : 'bg-slate-900/70 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'

@@ -65,10 +65,8 @@ const DATOS_EMPRESA = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" data-tema="claro" suppressHydrationWarning className={`scroll-smooth ${jakarta.variable} ${jetbrains.variable}`}>
+    <html lang="es" data-tema="oscuro" suppressHydrationWarning className={`scroll-smooth ${jakarta.variable} ${jetbrains.variable}`}>
       <head>
-        {/* El tema elegido (claro u oscuro) se aplica antes de dibujar, para que no parpadee. Por defecto: claro. */}
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('msg-tema')==='oscuro')document.documentElement.dataset.tema='oscuro'}catch(e){}" }} />
       </head>
       <body className="bg-[#0B1F3A] text-slate-100 font-sans selection:bg-cyan-500/20 selection:text-cyan-300 antialiased overflow-x-clip">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(DATOS_EMPRESA) }} />

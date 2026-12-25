@@ -14,6 +14,8 @@ interface Seccion {
   icono: React.ElementType;
   /** Si es una parte de otra página (por ejemplo, los combos dentro de Presupuesto). */
   ancla?: string;
+  /** Sólo en el menú del celular. */
+  soloCelu?: boolean;
 }
 
 // Siete entradas: lo que hacemos a medida (Servicios), lo propio (Productos), los sistemas para adaptar, cuánto sale (Precios),
@@ -23,6 +25,7 @@ export const SECCIONES: Seccion[] = [
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
   { texto: 'Productos', ruta: '/productos', icono: Package },
   { texto: 'Sistemas', ruta: '/proyectos', icono: FolderOpen },
+  { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos', soloCelu: true },
   { texto: 'Precios', ruta: '/presupuesto', icono: Calculator },
   { texto: 'Nosotros', ruta: '/nosotros', icono: Users },
   { texto: 'Contacto', ruta: '/contacto', icono: Mail },
@@ -30,12 +33,13 @@ export const SECCIONES: Seccion[] = [
 
 export const EVENTO_SECCIONES = 'abrir-secciones';
 
-const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean }> = ({ alElegir, conSoporte = true }) => {
+const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: boolean }> = ({ alElegir, conSoporte = true, celu = false }) => {
+  const SECCIONES_VISTAS = SECCIONES.filter((x) => celu || !x.soloCelu).map((x) => (celu && x.texto === 'Precios' ? { ...x, ancla: 'facturacion' } : x));
   const ruta = useRuta();
   // Combos vive dentro de la página de presupuesto: queda marcado cuando esa parte es la que se está viendo.
   const [anclaALaVista, setAnclaALaVista] = useState<string | null>(null);
   useEffect(() => {
-    const anclas = SECCIONES.filter((x) => x.ancla && x.ruta === ruta).map((x) => x.ancla as string);
+    const anclas = SECCIONES_VISTAS.filter((x) => x.ancla && x.ruta === ruta).map((x) => x.ancla as string);
     if (!anclas.length) { setAnclaALaVista(null); return; }
     const mirar = () => {
       const vista = anclas.find((id) => {
@@ -48,11 +52,11 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean }> = ({ alEl
     const cada = window.setInterval(mirar, 400); // la página puede terminar de armarse después
     window.addEventListener('scroll', mirar, { passive: true });
     return () => { window.clearInterval(cada); window.removeEventListener('scroll', mirar); };
-  }, [ruta]);
+  }, [ruta, celu]);
   return (
     <ul className="space-y-1">
-      {SECCIONES.map((s) => {
-        const activa = ruta === s.ruta && (s.ancla ? anclaALaVista === s.ancla : !anclaALaVista);
+      {SECCIONES_VISTAS.map((s) => {
+        const activa = ruta === s.ruta && (s.ancla ? (anclaALaVista ?? (celu && ruta === '/presupuesto' ? 'combos' : null)) === s.ancla : !anclaALaVista);
         const Icono = s.icono;
         return (
           <li key={s.texto}>
@@ -83,9 +87,9 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean }> = ({ alEl
             alElegir?.();
             abrirSoporte();
           }}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-emerald-300 hover:bg-emerald-500/10 transition-colors cursor-pointer"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-amber-300 hover:bg-amber-500/10 transition-colors cursor-pointer"
         >
-          <IconoSoporte className="w-5 h-5 text-emerald-400" />
+          <IconoSoporte className="w-5 h-5 text-amber-400" />
           <span>Soporte técnico</span>
         </button>
       </li>)}
@@ -141,7 +145,7 @@ export const SeccionesCelu: React.FC = () => {
             <X className="w-5 h-5" />
           </button>
         </div>
-        <Items alElegir={() => setAbierta(false)} />
+        <Items celu alElegir={() => setAbierta(false)} />
         <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 px-3 text-sm font-semibold text-emerald-300">
           <Users className="w-4 h-4" /> Sumate a colaborar
         </a>

@@ -46,20 +46,20 @@ const VerMas: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ 
 /* ── 1. Hero ───────────────────────────────────────────────────────────── */
 // La frase de marca, dos formas de seguir (escribirnos o ver servicios) y los dos productos propios a la vista.
 // Golondrina y CHAJÁ dentro de la portada: se ven apenas se entra, como parte de la marca.
-const AVES_HERO: { Logo: React.ElementType; nombre: string; linea: string; ir: string }[] = [
-  { Logo: GolondrinaLogo, nombre: 'Golondrina', linea: 'Te avisa a tiempo', ir: 'producto-golondrina-automatizacion' },
-  { Logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Cuida tus sistemas', ir: 'producto-colibri-micro-hub' },
+const AVES_HERO: { Logo: React.ElementType; nombre: string; linea: string; ir: string; color: string }[] = [
+  { Logo: GolondrinaLogo, nombre: 'Golondrina', linea: 'Te avisa a tiempo', ir: 'producto-golondrina-automatizacion', color: '#5EEAD4' },
+  { Logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Cuida tus sistemas', ir: 'producto-colibri-micro-hub', color: '#FBBF24' },
 ];
 const AvesHero: React.FC = () => (
   <div id="aves-inicio" className="max-lg:col-span-2 mt-3 max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/80 px-3 py-2.5 sm:px-4 sm:py-3">
     <p className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.14em] text-cyan-400 font-semibold text-center">Productos propios de MSG Soluciones Digitales</p>
     <ul className="mt-1 grid grid-cols-2 gap-3">
-      {AVES_HERO.map(({ Logo, nombre, linea, ir }) => (
+      {AVES_HERO.map(({ Logo, nombre, linea, ir, color }) => (
         <li key={nombre} className="flex flex-col items-center text-center">
           <div className="h-[4.5rem] sm:h-24 flex items-center justify-center">
             <Logo className="w-[4.5rem] h-[4.5rem] sm:w-24 sm:h-24" />
           </div>
-          <button type="button" onClick={() => irA(ir, true)} className="nombre-ave inline-flex items-center gap-1 text-sm sm:text-base font-extrabold text-white hover:text-cyan-300 cursor-pointer">
+          <button type="button" onClick={() => irA(ir, true)} style={{ color }} className="nombre-ave inline-flex items-center gap-1 text-sm sm:text-base font-extrabold hover:brightness-125 cursor-pointer">
             {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <span className="text-[11px] sm:text-xs text-slate-400 leading-tight">{linea}</span>
@@ -204,7 +204,7 @@ export const PorQueElegirnos: React.FC = () => (
         {RAZONES.map(({ icon: Icon, titulo, linea }, i) => (
           <li key={titulo} {...(i === 0 ? { role: 'link', tabIndex: 0, title: 'Pedir el diagnóstico inicial gratuito por WhatsApp', onClick: () => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO), onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); } } } : {})} className={`${i === 0 ? 'cursor-pointer ' : ''}relative flex sm:flex-col items-start gap-4 p-5 rounded-2xl bg-slate-900/75 border transition-all duration-200 ${i === 0 ? 'border-amber-400 shadow-[0_0_24px_rgb(251_191_36/0.25)]' : 'border-slate-800 hover:border-slate-500'}`}>
             {i === 0 && <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
-            <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: i === 0 ? '#5E93FF' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length], borderColor: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length]}66`, background: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length]}1f` }}>
+            <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length], borderColor: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length]}66`, background: `${i === 0 ? '#FBBF24' : COLORES_CONTRASTE[i % COLORES_CONTRASTE.length]}1f` }}>
               <Icon className="w-5 h-5" />
             </span>
             <span>

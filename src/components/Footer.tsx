@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
                 {link.label}
               </a>
             ))}
-            <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="text-emerald-300 hover:text-emerald-200 transition-colors py-2 whitespace-nowrap font-semibold">
+            <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200 transition-colors py-2 whitespace-nowrap font-semibold">
               Sumate a colaborar
             </a>
           </nav>
@@ -61,7 +61,7 @@ export const Footer: React.FC = () => {
             <span><span className="max-sm:hidden"> · </span>Todos los derechos reservados</span>
           </span>
           <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
-          <span className="inline-flex items-center justify-center gap-2 max-sm:mt-2 max-sm:flex-col max-sm:text-center">
+          <span className="inline-flex items-center justify-center gap-2.5 max-sm:mt-2 max-sm:text-left">
             {/* El Monumento Nacional a la Bandera sobre el río Paraná */}
             <svg viewBox="0 0 40 24" className="w-9 h-5 shrink-0 text-white" aria-hidden="true" fill="none">
               <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="currentColor" />

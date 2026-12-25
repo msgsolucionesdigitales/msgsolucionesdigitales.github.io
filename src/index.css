@@ -58,7 +58,6 @@
   --color-accion-400: #34D399;
   --color-accion-500: #10B981;
   --color-accion-600: #059669;
-  --color-amber-50: #FFFBEB;
   --color-amber-100: #FEF3C7;
   --color-amber-200: #FDE68A;
   --color-amber-300: #FCD34D;
@@ -586,7 +585,7 @@ button .golondrina, a .golondrina { cursor: inherit; }
 
 /* ── Paleta institucional: un solo color de marca ───────────────────────────
    Todo lo que antes era verde, amarillo, violeta, celeste o rosa usa ahora la misma escala de azul del logo.
-   Se conserva el rojo para errores y para quitar algo. Para volver a los colores, borrar este bloque. */
+   Se conserva el rojo para errores y para quitar algo, y el ámbar para lo que tiene que destacarse (el diagnóstico inicial gratuito). Para volver a los colores, borrar este bloque. */
 :root {
   --color-cyan-50: #EFF5FF; --color-cyan-100: #DBE8FF; --color-cyan-200: #BCD4FF; --color-cyan-300: #8EB6FF; --color-cyan-400: #5E93FF; --color-cyan-500: #3B7BFF; --color-cyan-600: #2460E6; --color-cyan-700: #1C4CC0; --color-cyan-800: #1B419B; --color-cyan-900: #1B3A7A; --color-cyan-950: #0F2350;
   --color-sky-50: #EFF5FF; --color-sky-100: #DBE8FF; --color-sky-200: #BCD4FF; --color-sky-300: #8EB6FF; --color-sky-400: #5E93FF; --color-sky-500: #3B7BFF; --color-sky-600: #2460E6; --color-sky-700: #1C4CC0; --color-sky-800: #1B419B; --color-sky-900: #1B3A7A; --color-sky-950: #0F2350;
@@ -597,7 +596,6 @@ button .golondrina, a .golondrina { cursor: inherit; }
   --color-teal-50: #EFF5FF; --color-teal-100: #DBE8FF; --color-teal-200: #BCD4FF; --color-teal-300: #8EB6FF; --color-teal-400: #5E93FF; --color-teal-500: #3B7BFF; --color-teal-600: #2460E6; --color-teal-700: #1C4CC0; --color-teal-800: #1B419B; --color-teal-900: #1B3A7A; --color-teal-950: #0F2350;
   --color-lime-50: #EFF5FF; --color-lime-100: #DBE8FF; --color-lime-200: #BCD4FF; --color-lime-300: #8EB6FF; --color-lime-400: #5E93FF; --color-lime-500: #3B7BFF; --color-lime-600: #2460E6; --color-lime-700: #1C4CC0; --color-lime-800: #1B419B; --color-lime-900: #1B3A7A; --color-lime-950: #0F2350;
   --color-accion-50: #EFF5FF; --color-accion-100: #DBE8FF; --color-accion-200: #BCD4FF; --color-accion-300: #8EB6FF; --color-accion-400: #5E93FF; --color-accion-500: #3B7BFF; --color-accion-600: #2460E6; --color-accion-700: #1C4CC0; --color-accion-800: #1B419B; --color-accion-900: #1B3A7A; --color-accion-950: #0F2350;
-  --color-amber-50: #EFF5FF; --color-amber-100: #DBE8FF; --color-amber-200: #BCD4FF; --color-amber-300: #8EB6FF; --color-amber-400: #5E93FF; --color-amber-500: #3B7BFF; --color-amber-600: #2460E6; --color-amber-700: #1C4CC0; --color-amber-800: #1B419B; --color-amber-900: #1B3A7A; --color-amber-950: #0F2350;
   --color-yellow-50: #EFF5FF; --color-yellow-100: #DBE8FF; --color-yellow-200: #BCD4FF; --color-yellow-300: #8EB6FF; --color-yellow-400: #5E93FF; --color-yellow-500: #3B7BFF; --color-yellow-600: #2460E6; --color-yellow-700: #1C4CC0; --color-yellow-800: #1B419B; --color-yellow-900: #1B3A7A; --color-yellow-950: #0F2350;
   --color-orange-50: #EFF5FF; --color-orange-100: #DBE8FF; --color-orange-200: #BCD4FF; --color-orange-300: #8EB6FF; --color-orange-400: #5E93FF; --color-orange-500: #3B7BFF; --color-orange-600: #2460E6; --color-orange-700: #1C4CC0; --color-orange-800: #1B419B; --color-orange-900: #1B3A7A; --color-orange-950: #0F2350;
   --color-violet-50: #EFF5FF; --color-violet-100: #DBE8FF; --color-violet-200: #BCD4FF; --color-violet-300: #8EB6FF; --color-violet-400: #5E93FF; --color-violet-500: #3B7BFF; --color-violet-600: #2460E6; --color-violet-700: #1C4CC0; --color-violet-800: #1B419B; --color-violet-900: #1B3A7A; --color-violet-950: #0F2350;
@@ -609,12 +607,12 @@ button .golondrina, a .golondrina { cursor: inherit; }
 
 /* Botones formales: sin relleno, con borde. Las pastillas redondas (pasos, filtros, opciones del chat) conservan
    su relleno, que es lo que marca cuál está elegida. */
-:is(button, a)[class*="px-"]:not([class*="rounded-full"]):not([role="tab"]):not([role="radio"]):not([aria-pressed]):is([class*=" bg-accion-4"], [class*=" bg-accion-5"], [class*=" bg-cyan-4"], [class*=" bg-cyan-5"], [class*=" bg-emerald-4"], [class*=" bg-emerald-5"], [class*=" bg-amber-4"], [class*=" bg-violet-4"], [class*=" bg-sky-4"], [class*=" bg-sky-5"], [class*=" bg-red-5"], [class*="bg-gradient-to-"], [style*="background"]) {
+:is(button, a)[class*="px-"]:not([class*="rounded-full"]):not([role="tab"]):not([role="radio"]):not([aria-pressed]):is([class*=" bg-accion-4"], [class*=" bg-accion-5"], [class*=" bg-cyan-4"], [class*=" bg-cyan-5"], [class*=" bg-emerald-4"], [class*=" bg-emerald-5"], [class*=" bg-violet-4"], [class*=" bg-sky-4"], [class*=" bg-sky-5"], [class*=" bg-red-5"], [class*="bg-gradient-to-"], [style*="background"]) {
   background-color: transparent !important; background-image: none !important; box-shadow: none !important;
   border: 1.5px solid light-dark(#2460E6, #8EB6FF) !important; color: light-dark(#1B419B, #FFFFFF) !important;
 }
-:is(button, a)[class*="px-"]:not([class*="rounded-full"]):not([role="tab"]):not([role="radio"]):not([aria-pressed]):is([class*=" bg-accion-4"], [class*=" bg-accion-5"], [class*=" bg-cyan-4"], [class*=" bg-cyan-5"], [class*=" bg-emerald-4"], [class*=" bg-emerald-5"], [class*=" bg-amber-4"], [class*=" bg-violet-4"], [class*=" bg-sky-4"], [class*=" bg-sky-5"], [class*=" bg-red-5"], [class*="bg-gradient-to-"], [style*="background"]) :is(svg, span) { color: inherit !important; }
-:is(button, a)[class*="px-"]:not([class*="rounded-full"]):not([role="tab"]):not([role="radio"]):not([aria-pressed]):is([class*=" bg-accion-4"], [class*=" bg-accion-5"], [class*=" bg-cyan-4"], [class*=" bg-cyan-5"], [class*=" bg-emerald-4"], [class*=" bg-emerald-5"], [class*=" bg-amber-4"], [class*=" bg-violet-4"], [class*=" bg-sky-4"], [class*=" bg-sky-5"], [class*=" bg-red-5"], [class*="bg-gradient-to-"], [style*="background"]):hover {
+:is(button, a)[class*="px-"]:not([class*="rounded-full"]):not([role="tab"]):not([role="radio"]):not([aria-pressed]):is([class*=" bg-accion-4"], [class*=" bg-accion-5"], [class*=" bg-cyan-4"], [class*=" bg-cyan-5"], [class*=" bg-emerald-4"], [class*=" bg-emerald-5"], [class*=" bg-violet-4"], [class*=" bg-sky-4"], [class*=" bg-sky-5"], [class*=" bg-red-5"], [class*="bg-gradient-to-"], [style*="background"]) :is(svg, span) { color: inherit !important; }
+:is(button, a)[class*="px-"]:not([class*="rounded-full"]):not([role="tab"]):not([role="radio"]):not([aria-pressed]):is([class*=" bg-accion-4"], [class*=" bg-accion-5"], [class*=" bg-cyan-4"], [class*=" bg-cyan-5"], [class*=" bg-emerald-4"], [class*=" bg-emerald-5"], [class*=" bg-violet-4"], [class*=" bg-sky-4"], [class*=" bg-sky-5"], [class*=" bg-red-5"], [class*="bg-gradient-to-"], [style*="background"]):hover {
   background-color: light-dark(rgba(36, 96, 230, 0.09), rgba(142, 182, 255, 0.16)) !important;
 }
 /* El botón de quitar sigue distinguiéndose en rojo. */
