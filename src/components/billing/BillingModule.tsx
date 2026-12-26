@@ -266,7 +266,7 @@ export const BillingModule: React.FC = () => {
               
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-1.5 sm:mb-2.5">
                 <h3 className="text-base sm:text-lg font-extrabold text-white">1. Equipos propios <span className="font-semibold text-slate-400">(a pedido)</span></h3>
-                <span className="max-sm:hidden text-xs text-cyan-300 font-semibold">Precios de referencia</span>
+                <span className="text-[10px] sm:text-xs text-cyan-300 font-semibold">Precios de referencia</span>
               </div>
 
               {/* Lista de precios: Golondrina Automatización y CHAJÁ (en ese orden) */}
@@ -310,7 +310,7 @@ export const BillingModule: React.FC = () => {
                         <dd className="sm:mt-0.5 font-bold text-white max-sm:text-right">{pr.servicio}</dd>
                       </div>
                     </dl>
-                    <p className="max-sm:hidden mt-1.5 lg:mt-1 text-[11px] sm:text-xs leading-tight text-slate-400">{pr.extra}</p>
+                    <p className="mt-1 sm:mt-1.5 lg:mt-1 text-[10px] sm:text-xs leading-tight text-slate-400">{pr.extra}</p>
                     {pr.id !== 'dispositivo-tero' && (
                       <div className="mt-2 flex flex-wrap items-center gap-2">
                         <button
@@ -437,7 +437,7 @@ export const BillingModule: React.FC = () => {
                   <p className="mt-2 text-xs text-slate-400">Elegiste: <b className="text-white">{colorCarcasa.nombre}</b> ({colorCarcasa.hex}). Confirmamos la disponibilidad del color en el diagnóstico.</p>
                 </div>
               )}
-              <p className="max-sm:hidden mt-2 lg:mt-1 text-[11px] sm:text-xs lg:text-[11px] leading-snug text-slate-400">
+              <p className="mt-1 sm:mt-2 lg:mt-1 text-[10px] sm:text-xs lg:text-[11px] leading-snug text-slate-400">
                 De serie se entregan en negro mate. Color de tu marca: +{pesos(OPCION_FILAMENTO_HARDWARE.min)}. El servicio mensual se da de baja cuando quieras.
               </p>
             </div>
@@ -446,7 +446,7 @@ export const BillingModule: React.FC = () => {
             <div className={`${paso === 1 ? '' : 'hidden'} p-2.5 sm:p-4 rounded-3xl bg-slate-950 border border-slate-700`}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-1.5 sm:mb-2.5">
                 <h3 className="text-base sm:text-lg font-extrabold text-white">2. Servicios <span className="font-semibold text-slate-400">(pago único)</span></h3>
-                <span className="max-sm:hidden text-xs text-violet-300 font-semibold">Elegí los que necesites</span>
+                <span className="text-[10px] sm:text-xs text-violet-300 font-semibold">Elegí los que necesites</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[3px] sm:gap-2">

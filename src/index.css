@@ -639,3 +639,10 @@ html[data-tema="claro"] .combo-recomendado { background: #FFFFFF !important; }
 .boton-borde-ambar { background: transparent !important; border: 1.5px solid #F59E0B !important; color: light-dark(#0F172A, #FFFFFF) !important; }
 .boton-borde-ambar :is(svg, span) { color: inherit !important; }
 .boton-borde-ambar:hover { background: rgba(245, 158, 11, 0.14) !important; }
+
+/* ── Letra más chica en toda la web ──────────────────────────────────────────
+   Todo lo que está medido en rem (letra y espacios) se achica un 12,5 %: entra más contenido por pantalla
+   sin sacar nada. Los campos para escribir quedan en 16 px en pantallas táctiles, porque con menos
+   el iPhone hace zoom solo al tocarlos. */
+html { font-size: 87.5% !important; }
+@media (pointer: coarse) { input, textarea, select { font-size: 16px !important; } }

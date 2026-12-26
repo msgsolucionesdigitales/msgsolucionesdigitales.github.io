@@ -14,7 +14,7 @@ export const Combos: React.FC<{ id?: string; titulo?: 'h1' | 'h2' }> = ({ id = '
       <div className="lg:flex lg:items-baseline lg:gap-x-4 lg:flex-wrap">
         <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-400 hidden">Combos</span>
         <Titulo className="mt-1.5 lg:mt-0 text-xl sm:text-2xl lg:text-xl font-extrabold text-white tracking-tight"><span>Combos: </span>Juntos te salen menos</Titulo>
-        <p className="mt-1 sm:mt-2 lg:mt-0 text-sm sm:text-lg lg:text-sm text-slate-400 max-w-2xl lg:max-w-none">Elegí un combo. <span className="sm:hidden">Deslizá de costado para ver los cuatro. </span><span className="max-sm:hidden">El precio final lo confirmamos en el diagnóstico inicial gratuito.</span></p>
+        <p className="mt-1 sm:mt-2 lg:mt-0 text-xs sm:text-lg lg:text-sm text-slate-400 max-w-2xl lg:max-w-none">Elegí un combo. El precio final lo confirmamos en el diagnóstico inicial gratuito. <span className="sm:hidden">Deslizá de costado para ver los cuatro.</span></p>
       </div>
 
       <ul className="mt-3 sm:mt-6 lg:mt-1 pt-3 max-sm:flex max-sm:overflow-x-auto max-sm:snap-x max-sm:snap-mandatory max-sm:-mx-5 max-sm:px-5 max-sm:pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-5 max-w-5xl lg:max-w-none">
@@ -32,7 +32,7 @@ export const Combos: React.FC<{ id?: string; titulo?: 'h1' | 'h2' }> = ({ id = '
               </span>
             )}
             <h3 className="text-base font-extrabold text-white">{c.nombre}</h3>
-            <p className="max-sm:hidden mt-1 lg:mt-0.5 text-xs lg:text-[11px] text-slate-400 leading-snug">{c.para}</p>
+            <p className="mt-0.5 sm:mt-1 lg:mt-0.5 text-[11px] sm:text-xs lg:text-[11px] text-slate-400 leading-snug">{c.para}</p>
             <ul className="mt-2 sm:mt-3 lg:mt-2 space-y-1 sm:space-y-1.5 lg:space-y-1">
               {c.incluye.map((i) =>
                 i === 'Diagnóstico inicial gratuito' ? (
@@ -70,7 +70,7 @@ export const Combos: React.FC<{ id?: string; titulo?: 'h1' | 'h2' }> = ({ id = '
           </li>
         ))}
       </ul>
-      <p className="max-sm:hidden mt-2 sm:mt-4 lg:mt-1.5 text-[11px] sm:text-xs lg:text-[11px] text-slate-500">Precios en pesos argentinos, de referencia. El abono mensual de soporte es opcional.</p>
+      <p className="mt-1.5 sm:mt-4 lg:mt-1.5 text-[10px] sm:text-xs lg:text-[11px] text-slate-500">Precios en pesos argentinos, de referencia. El abono mensual de soporte es opcional.</p>
     </div>
   </section>
 );

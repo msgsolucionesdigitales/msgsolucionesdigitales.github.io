@@ -22,7 +22,7 @@ export const Blog: React.FC = () => (
               <span>
                 <span className="text-xs font-mono text-cyan-400">{n.tema} · {fechaLinda(n.fecha)}</span>
                 <span className="block mt-1 text-base sm:text-lg font-bold text-white leading-snug">{n.titulo}</span>
-                <span className="max-sm:hidden block mt-1 text-sm text-slate-400 leading-snug">{n.resumen}</span>
+                <span className="block mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-400 leading-snug">{n.resumen}</span>
               </span>
               <ChevronDown className="w-5 h-5 text-cyan-300 shrink-0 mt-6 transition-transform group-open:rotate-180" />
             </summary>

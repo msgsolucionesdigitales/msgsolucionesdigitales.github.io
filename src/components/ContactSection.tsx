@@ -183,7 +183,7 @@ export const ContactSection: React.FC = () => {
 
           {/* Izquierda: el mensaje y los canales directos */}
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-2 max-sm:hidden">Contacto</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-1 sm:mb-2 max-sm:text-[10px]">Contacto</p>
             <h1 className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">Hablemos</h1>
             <p className="mt-1 sm:mt-2 text-sm sm:text-base text-slate-300 leading-snug">
               Contanos qué querés resolver. Te orientamos sin costo.
@@ -223,8 +223,8 @@ export const ContactSection: React.FC = () => {
 
           {/* Derecha: el formulario */}
           <div id="consulta-directa" className="p-4 sm:p-7 lg:p-5 rounded-3xl bg-slate-950 border border-slate-700 scroll-mt-24 sm:scroll-mt-28">
-            <h2 className="text-lg font-bold text-white max-sm:hidden">O dejanos tu consulta</h2>
-            <p className="text-sm text-slate-400 mb-4 lg:mb-3 max-sm:hidden">Escribí tu mensaje o, si preferís, elegí un tema y el mensaje se escribe solo.</p>
+            <h2 className="text-sm sm:text-lg font-bold text-white">O dejanos tu consulta</h2>
+            <p className="text-[11px] sm:text-sm text-slate-400 mb-2 sm:mb-4 lg:mb-3 leading-snug">Escribí tu mensaje o, si preferís, elegí un tema y el mensaje se escribe solo.</p>
 
           {/* method="post" + noValidate: el envío es sólo por JS (validar() en cada botón). Con GET,
               si el JS fallara, nombre, e-mail y mensaje quedarían en la URL, el historial y los logs. */}

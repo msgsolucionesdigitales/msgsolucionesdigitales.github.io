@@ -154,21 +154,21 @@ export const PortfolioSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Cabecera */}
-        <div className="max-w-3xl lg:max-w-none mb-3 lg:flex lg:items-baseline lg:gap-4 lg:flex-wrap">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-2 lg:hidden max-sm:hidden">
+        <div className="max-w-3xl lg:max-w-none mb-2 sm:mb-3 lg:flex lg:items-baseline lg:gap-4 lg:flex-wrap">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-1 lg:mb-0 max-sm:text-[10px]">
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>Sistemas que ofrecemos</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-2xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-xl sm:text-4xl lg:text-2xl font-extrabold text-white tracking-tight leading-tight">
             Sistemas para tu negocio
           </h1>
-          <p className="max-sm:hidden mt-2 lg:mt-0 text-base lg:text-sm text-slate-300 leading-relaxed">
+          <p className="mt-0.5 sm:mt-2 lg:mt-0 text-[10.5px] sm:text-base lg:text-sm text-slate-300 leading-tight sm:leading-relaxed lg:basis-full">
             Sistemas que reemplazan planillas y tareas manuales, y que adaptamos a cada negocio. Elegí un rubro para ver qué resuelve; los videos usan datos ficticios.
           </p>
         </div>
 
         {/* Selector horizontal en una sola línea por botón */}
-        <div className="flex items-center gap-2 max-sm:flex-wrap sm:overflow-x-auto no-scrollbar max-sm:gap-1.5 pb-2 mb-3 lg:mb-2" role="tablist" aria-label="Elegí un sistema para ver el video">
+        <div className="max-sm:grid max-sm:grid-cols-3 sm:flex items-center gap-2 sm:overflow-x-auto no-scrollbar max-sm:gap-1 pb-1.5 sm:pb-2 mb-2 sm:mb-3 lg:mb-2" role="tablist" aria-label="Elegí un sistema para ver el video">
           {PROJECTS_DATA.map((p) => {
             const Icon = p.icon;
             const isSelected = p.id === activeProject.id;
@@ -182,7 +182,7 @@ export const PortfolioSection: React.FC = () => {
                   setSelectedProjectId(p.id);
                   setVerPasos(false);
                 }}
-                className={`inline-flex items-center gap-1 sm:gap-2 px-2 py-1 sm:px-4 sm:py-2.5 lg:py-1.5 rounded-xl border text-[11px] sm:text-sm max-sm:[&>svg]:w-3.5 max-sm:[&>svg]:h-3.5 font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center max-sm:justify-center gap-1 sm:gap-2 px-1 py-1 sm:px-4 sm:py-2.5 lg:py-1.5 rounded-lg sm:rounded-xl border text-[10px] sm:text-sm max-sm:[&>svg]:hidden max-sm:whitespace-normal max-sm:text-center max-sm:leading-tight font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-cyan-500/15 border-cyan-400/70 text-white shadow-sm shadow-cyan-500/10'
                     : 'bg-slate-900/75 border-slate-800 text-slate-300 hover:text-white hover:border-slate-600'
@@ -196,14 +196,14 @@ export const PortfolioSection: React.FC = () => {
         </div>
 
         {/* Tarjeta destacada con video inline */}
-        <div className="p-3.5 sm:p-7 lg:p-4 rounded-2xl bg-gradient-to-br from-slate-900/95 via-slate-900/75 to-slate-950 border border-slate-800 shadow-2xl backdrop-blur-md">
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-3 lg:pb-2.5 border-b border-slate-800/80">
+        <div className="p-2.5 sm:p-7 lg:p-4 rounded-2xl bg-gradient-to-br from-slate-900/95 via-slate-900/75 to-slate-950 border border-slate-800 shadow-2xl backdrop-blur-md">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-1.5 sm:gap-4 pb-2 sm:pb-3 lg:pb-2.5 border-b border-slate-800/80">
             <div className="flex items-start gap-4">
               <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 items-center justify-center text-cyan-400 shrink-0">
                 <ActiveIcon className="w-6 h-6" />
               </div>
               <div>
-                <div className="max-sm:hidden flex flex-wrap items-center gap-3 mb-1.5">
+                <div className="flex flex-wrap items-center gap-3 mb-0.5 sm:mb-1.5">
                   <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-cyan-400 font-semibold">
                     {activeProject.category}
                   </span>
@@ -219,13 +219,13 @@ export const PortfolioSection: React.FC = () => {
                     </a>
                   )}
                 </div>
-                <h2 className="text-base sm:text-2xl lg:text-lg font-extrabold text-white leading-snug">
+                <h2 className="text-sm sm:text-2xl lg:text-lg font-extrabold text-white leading-tight sm:leading-snug">
                   {activeProject.title}
                 </h2>
               </div>
             </div>
 
-            <p className="max-sm:hidden flex items-start gap-2 text-sm lg:text-xs text-slate-300 lg:max-w-sm">
+            <p className="flex items-start gap-1.5 sm:gap-2 text-[10.5px] sm:text-sm lg:text-xs text-slate-300 leading-tight sm:leading-snug lg:max-w-sm">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
               <span>
                 <strong className="text-white">{activeProject.highlightNumber}:</strong> {activeProject.highlightText}
@@ -233,7 +233,7 @@ export const PortfolioSection: React.FC = () => {
             </p>
           </div>
 
-          <div className={`mt-3 grid grid-cols-1 gap-3 lg:gap-5 items-start ${activeProject.video ? 'lg:grid-cols-[1.45fr_1fr]' : ''}`}>
+          <div className={`mt-2 sm:mt-3 grid grid-cols-1 gap-2 sm:gap-3 lg:gap-5 items-start ${activeProject.video ? 'lg:grid-cols-[1.45fr_1fr]' : ''}`}>
             {activeProject.video && (
               <figure>
                 <video
@@ -241,22 +241,22 @@ export const PortfolioSection: React.FC = () => {
                   src={activeProject.video.src}
                   poster={activeProject.video.poster}
                   {...propsVideo}
-                  className="w-full aspect-[16/10] max-sm:aspect-[2/1] lg:w-auto lg:h-[calc(100dvh-420px)] lg:min-h-[180px] lg:max-h-[420px] lg:mx-auto rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-cyan-500/10"
+                  className="w-full aspect-[16/10] max-sm:aspect-[5/2] lg:w-auto lg:h-[calc(100dvh-420px)] lg:min-h-[180px] lg:max-h-[420px] lg:mx-auto rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-cyan-500/10"
                 >
                   Tu navegador no puede reproducir el video.
                 </video>
-                <figcaption className="mt-1 text-center text-[11px] sm:text-xs text-slate-400">
+                <figcaption className="mt-0.5 sm:mt-1 text-center text-[10px] sm:text-xs text-slate-400 leading-tight">
                   Recorrido grabado del sistema funcionando con datos ficticios.
                 </figcaption>
               </figure>
             )}
 
-            <div className="flex flex-col justify-between h-full space-y-3">
-              <div className="p-3 sm:p-5 lg:p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-2">
-                <div className="max-sm:hidden text-xs font-mono uppercase tracking-[0.14em] text-cyan-400 font-semibold">
+            <div className="flex flex-col justify-between h-full space-y-2 sm:space-y-3">
+              <div className="p-2 sm:p-5 lg:p-3.5 rounded-xl sm:rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-1 sm:space-y-2">
+                <div className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.14em] text-cyan-400 font-semibold">
                   Qué resuelve en el día a día
                 </div>
-                <ul className="space-y-1 sm:space-y-1.5 text-xs sm:text-sm lg:text-[13px] text-slate-200 leading-snug max-sm:[&>li:nth-child(n+3)]:hidden">
+                <ul className="space-y-0.5 sm:space-y-1.5 text-[10.5px] sm:text-sm lg:text-[13px] text-slate-200 leading-tight sm:leading-snug">
                   {activeProject.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
@@ -310,7 +310,7 @@ export const PortfolioSection: React.FC = () => {
             </>
           )}
 
-          <div className="hidden 2xl:flex mt-3 pt-2 border-t border-slate-800/80 flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+          <div className="flex mt-1.5 sm:mt-2 pt-1 sm:pt-1.5 border-t border-slate-800/80 max-sm:text-[10px] flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
             <div className="flex items-center gap-2 font-mono">
               <Clock className="w-4 h-4 text-cyan-400 shrink-0" />
               <span>Desarrollados y probados con control de calidad desde Rosario</span>
