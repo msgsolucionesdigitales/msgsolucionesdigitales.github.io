@@ -19,11 +19,11 @@ const NAV_LINKS = [
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-14 pb-44 sm:pt-16 sm:pb-16">
+    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-8 pb-32 sm:pt-10 sm:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Fila superior: marca + navegación */}
-        <div className="lg:hidden flex flex-col items-center justify-between gap-6 pb-8 sm:pb-10 border-b border-slate-800">
+        <div className="hidden">
           <div className="flex items-center gap-3.5 min-w-0 max-w-full">
             <LogoMSG className="h-16 sm:h-20 w-auto shrink-0" />
           </div>
@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Redes de MSG Soluciones Digitales */}
-        <div className="mt-8 pt-8 lg:mt-0 lg:pt-0 border-t lg:border-t-0 border-slate-800 flex flex-col items-center gap-4">
+        <div className="flex flex-col items-center gap-4">
           <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">Seguinos</span>
           <BotonesRedes />
         </div>
