@@ -6,7 +6,7 @@ import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { FondoColor } from './FondoColor';
 import { Navbar } from './Navbar';
-import { ListaSecciones, SeccionesCelu } from './inicio/ListaSecciones';
+import { SeccionesCelu } from './inicio/ListaSecciones';
 import { Footer } from './Footer';
 import { Asistente } from './Asistente';
 import { VentanaServicio } from '../asistentes/VentanaServicio';
@@ -37,16 +37,15 @@ export const Marco: React.FC<{ children: React.ReactNode }> = ({ children }) => 
       <EfectosScroll ruta={ruta} />
       <AdornosNavidad />
       <Navbar />
-      <ListaSecciones />
       <SeccionesCelu />
 
-      <main className="flex-1 w-full lg:pl-56">
+      <main className="flex-1 w-full xl:pb-16">
         {/* El inicio arranca con el hero pegado arriba; las demás páginas dejan lugar al header fijo. */}
         {ruta === '/' ? children : <div key={ruta} className="pt-20 sm:pt-[84px] pb-6">{children}</div>}
       </main>
 
       {/* En la compu, el pie completo en todas las páginas. En el celular, sólo las redes y los derechos (ver Footer). */}
-      <div className="lg:pl-56"><Footer /></div>
+      <Footer />
 
       {/* Marcio: el chat de ayuda */}
       <Asistente />

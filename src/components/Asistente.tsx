@@ -868,7 +868,7 @@ export const Asistente: React.FC = () => {
         <div
           role="dialog"
           aria-label="Asistente de MSG Soluciones Digitales"
-          className="fixed z-[70] max-sm:inset-0 sm:bottom-28 sm:[@media(max-height:520px)]:bottom-3 sm:right-6 sm:w-[380px]"
+          className="fixed z-[70] max-sm:inset-0 sm:bottom-28 xl:bottom-[10.5rem] sm:[@media(max-height:520px)]:bottom-3 sm:right-6 sm:w-[380px]"
           style={teclado ? { bottom: teclado.abajo } : undefined}
         >
           {/* Marcio sale del chat dando vueltas y queda afuera, al costado; cada clic hace un truco */}
@@ -1098,7 +1098,7 @@ export const Asistente: React.FC = () => {
           className={`fixed z-[70] flex items-end gap-2 pointer-events-none ${globoALaDerecha ? 'flex-row-reverse' : ''} ${
             lateral.retornando ? 'transition-all duration-700 ease-out' : ''
           } ${
-            pos ? '' : `right-1 sm:right-3 bottom-28 sm:bottom-32 transition-transform duration-700 ease-out motion-reduce:transition-none ${marcioVisible && !escondido ? 'translate-x-0' : 'translate-x-[110%]'}`
+            pos ? '' : `right-1 sm:right-3 bottom-28 sm:bottom-32 xl:bottom-[10.5rem] transition-transform duration-700 ease-out motion-reduce:transition-none ${marcioVisible && !escondido ? 'translate-x-0' : 'translate-x-[110%]'}`
           } ${escondido && pos ? 'invisible' : ''}`}
           style={pos ? { left: pos.x, top: pos.y } : undefined}
           aria-hidden={!marcioVisible}
@@ -1204,7 +1204,7 @@ export const Asistente: React.FC = () => {
 
       {/* Si El asistente está en otra pantalla, acá queda un aviso con una cruz para traerlo de vuelta. */}
       {ventana && (
-        <div className="fixed z-[64] right-4 sm:right-6 bottom-24 sm:bottom-28 flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-full bg-[#0B1F3A]/95 border border-cyan-500/40 shadow-xl text-xs text-slate-200">
+        <div className="fixed z-[64] right-4 sm:right-6 bottom-24 sm:bottom-28 xl:bottom-[10.5rem] flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-full bg-[#0B1F3A]/95 border border-cyan-500/40 shadow-xl text-xs text-slate-200">
           <MonitorUp className="w-3.5 h-3.5 text-cyan-300" /> El asistente está en otra pantalla
           <button type="button" onClick={() => { volverDeLaVentana(); setMarcioOculto(false); }} aria-label="Traer al asistente de vuelta" title="Traer a Marcio de vuelta" className="p-1 rounded-full bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">
             <X className="w-3.5 h-3.5" />
@@ -1265,7 +1265,7 @@ export const Asistente: React.FC = () => {
         aria-expanded={abierto}
         aria-label={abierto ? 'Cerrar asistente' : 'Abrir asistente de MSG Soluciones Digitales'}
         title="Asistente de MSG Soluciones Digitales"
-        className={`${abierto ? 'max-sm:hidden ' : ''}fixed bottom-6 right-6 z-[65] p-2.5 sm:p-3 rounded-2xl bg-[#0B1F3A]/95 hover:bg-[#0F2644] border border-cyan-500/40 shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-400/50 transition-colors duration-300 group flex items-center justify-center backdrop-blur-md cursor-pointer`}
+        className={`${abierto ? 'max-sm:hidden ' : ''}fixed bottom-6 xl:bottom-[4.75rem] right-6 z-[65] p-2.5 sm:p-3 rounded-2xl bg-[#0B1F3A]/95 hover:bg-[#0F2644] border border-cyan-500/40 shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-400/50 transition-colors duration-300 group flex items-center justify-center backdrop-blur-md cursor-pointer`}
       >
         {!abierto && (
           <>

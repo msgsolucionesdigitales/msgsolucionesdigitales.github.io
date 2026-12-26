@@ -34,7 +34,7 @@ export const SECCIONES: Seccion[] = [
 
 export const EVENTO_SECCIONES = 'abrir-secciones';
 
-const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: boolean }> = ({ alElegir, conSoporte = true, celu = false }) => {
+export const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: boolean; horizontal?: boolean }> = ({ alElegir, conSoporte = true, celu = false, horizontal = false }) => {
   const SECCIONES_VISTAS = SECCIONES;
   const ruta = useRuta();
   // Combos vive dentro de la página de presupuesto: queda marcado cuando esa parte es la que se está viendo.
@@ -55,7 +55,7 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: bool
     return () => { window.clearInterval(cada); window.removeEventListener('scroll', mirar); };
   }, [ruta, celu]);
   return (
-    <ul className="space-y-1">
+    <ul className={horizontal ? 'flex items-center gap-0.5 2xl:gap-1.5' : 'space-y-1'}>
       {SECCIONES_VISTAS.map((s) => {
         const activa = ruta === s.ruta && (s.ancla ? (anclaALaVista ?? SECCIONES_VISTAS.find((x) => x.ruta === ruta && x.ancla)?.ancla ?? null) === s.ancla : !anclaALaVista);
         const Icono = s.icono;
@@ -69,13 +69,13 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: bool
                 alElegir?.();
               }}
               aria-current={activa ? 'page' : undefined}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-semibold transition-colors cursor-pointer ${
+              className={`${horizontal ? 'px-2 2xl:px-2.5 py-1.5 rounded-lg text-[12.5px] 2xl:text-sm whitespace-nowrap' : 'w-full gap-3 px-3 py-2.5 rounded-xl text-left text-sm'} flex items-center font-semibold transition-colors cursor-pointer ${
                 activa
                   ? 'bg-cyan-500/15 text-white border border-cyan-500/50'
                   : 'text-slate-300 border border-transparent hover:bg-slate-800/70 hover:text-white'
               }`}
             >
-              <Icono className={`w-5 h-5 shrink-0 ${activa ? 'text-cyan-400' : 'text-slate-400'}`} aria-hidden="true" />
+              {!horizontal && <Icono className={`w-5 h-5 shrink-0 ${activa ? 'text-cyan-400' : 'text-slate-400'}`} aria-hidden="true" />}
               <span>{s.texto}</span>
             </button>
           </li>
@@ -97,14 +97,6 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: bool
     </ul>
   );
 };
-
-/** En compu: siempre a la vista, a la izquierda, debajo de la barra de arriba. */
-export const ListaSecciones: React.FC = () => (
-  <nav aria-label="Secciones" className="hidden lg:block fixed z-40 left-0 top-[74px] bottom-0 w-56 border-r border-slate-800 bg-[#071426] px-3 py-5 overflow-y-auto">
-    <p className="px-3 mb-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500">Secciones</p>
-    <Items conSoporte={false} />
-  </nav>
-);
 
 /** En el celu y tablet: se abre desde el botón de la cabecera. */
 export const SeccionesCelu: React.FC = () => {
@@ -128,7 +120,7 @@ export const SeccionesCelu: React.FC = () => {
   if (!abierta) return null;
 
   return (
-    <div className="lg:hidden fixed inset-0 z-[80]" role="dialog" aria-label="Menú de navegación">
+    <div className="xl:hidden fixed inset-0 z-[80]" role="dialog" aria-label="Menú de navegación">
       <button type="button" aria-label="Cerrar menú" onClick={() => setAbierta(false)} className="absolute inset-0 bg-black/65 backdrop-blur-xs" />
       {/* Se abre desde la izquierda. */}
       <nav className="menu-celu absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#081729] border-r border-slate-800 p-4 overflow-y-auto shadow-2xl">
