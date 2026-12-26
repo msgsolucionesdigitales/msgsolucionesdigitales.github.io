@@ -443,7 +443,7 @@ export const ProductosPropios: React.FC = () => {
                   href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por Mostrador, el chatbot con IA para mi negocio. Les cuento: ')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-400/10 border border-cyan-400/40 text-sm font-bold text-cyan-300 hover:bg-cyan-400/20"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl boton-verde text-sm font-bold"
                 >
                   Consultar
                 </a>
@@ -495,7 +495,7 @@ export const ProductosPropios: React.FC = () => {
                     href={whatsappLink(`Hola MSG Soluciones Digitales, quiero consultar por ${x.consulta}. Les cuento: `)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-400/10 border border-cyan-400/40 text-sm font-bold text-cyan-300 hover:bg-cyan-400/20"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl boton-verde text-sm font-bold"
                   >
                     Consultar por este sistema
                   </a>

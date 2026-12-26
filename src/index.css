@@ -635,3 +635,7 @@ button .golondrina, a .golondrina { cursor: inherit; }
 .globo-rosa { background-color: #F9A8D4 !important; color: #020617 !important; }
 /* Combo recomendado: en tema claro lleva el mismo fondo que los demás; lo distingue el borde. */
 html[data-tema="claro"] .combo-recomendado { background: #FFFFFF !important; }
+/* Botón institucional (sin relleno) con borde naranja: agendar el diagnóstico. */
+.boton-borde-ambar { background: transparent !important; border: 1.5px solid #F59E0B !important; color: light-dark(#0F172A, #FFFFFF) !important; }
+.boton-borde-ambar :is(svg, span) { color: inherit !important; }
+.boton-borde-ambar:hover { background: rgba(245, 158, 11, 0.14) !important; }

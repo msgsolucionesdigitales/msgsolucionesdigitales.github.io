@@ -306,9 +306,9 @@ export const ServicesSection: React.FC = () => {
                   verServicio(service.id);
                 }}
                 className="scroll-mt-28 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 border-t-2 hover:bg-slate-900 transition-all duration-200 flex flex-col cursor-pointer group relative"
-                style={service.id === 'analisis-qa' ? { borderColor: color, boxShadow: `0 0 24px ${color}40` } : { borderTopColor: color }}
+                style={service.id === 'analisis-qa' ? { borderColor: '#FBBF24', boxShadow: '0 0 24px #FBBF2440' } : { borderTopColor: color }}
               >
-                {service.id === 'analisis-qa' && <span style={{ background: color }} className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
+                {service.id === 'analisis-qa' && <span style={{ background: '#FBBF24' }} className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: tintaDe(color), borderColor: `${color}66`, background: `${color}1f` }}>
@@ -374,7 +374,7 @@ export const ServicesSection: React.FC = () => {
           <button
             type="button"
             onClick={() => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO)}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl boton-ambar font-bold text-sm transition-all cursor-pointer sm:shrink-0 group max-sm:w-full text-center"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl boton-borde-ambar font-bold text-sm transition-all cursor-pointer sm:shrink-0 group max-sm:w-full text-center"
           >
             <span>Agendar diagnóstico inicial gratuito</span>
             <ArrowRight className="w-4 h-4 text-slate-950 transition-transform" />

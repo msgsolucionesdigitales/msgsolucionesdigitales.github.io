@@ -183,7 +183,7 @@ export const GolondrinaPersonalDemo: React.FC = () => {
                     type="button"
                     onClick={() => alternar(id)}
                     aria-pressed={ok}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition-colors shrink-0 ${ok ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-800 text-slate-200 border-slate-700 hover:border-emerald-500/50'}`}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition-colors shrink-0 boton-verde`}
                   >
                     {ok ? <span className="inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" />Conectada</span> : 'Conectar'}
                   </button>

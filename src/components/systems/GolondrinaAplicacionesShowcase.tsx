@@ -442,10 +442,9 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
   return (
     <div 
       id="aplicaciones-golondrina" 
-      className="scroll-mt-28 p-5 sm:p-7 lg:p-9 rounded-3xl bg-gradient-to-br from-emerald-950/20 via-slate-900 to-slate-950 border border-emerald-500/30 space-y-8 relative overflow-hidden shadow-2xl"
+      className="scroll-mt-28 p-5 sm:p-7 lg:p-9 rounded-3xl bg-slate-950 border border-slate-700 space-y-8 relative overflow-hidden shadow-2xl"
     >
       {/* Luz ambiental */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Cabecera simple + "cómo funciona" que se reproduce solo */}
       <div className="relative z-10 flex flex-col gap-5 pb-5 border-b border-slate-800">
@@ -1410,7 +1409,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
                     href={whatsappLink(`${item.whatsappConsulta} Quiero evaluar una prueba piloto de 7 días.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="flex-1 py-2.5 px-3 rounded-xl boton-verde text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
                     <span>Consultar</span>
                     <Send className="w-3 h-3 text-cyan-400" />

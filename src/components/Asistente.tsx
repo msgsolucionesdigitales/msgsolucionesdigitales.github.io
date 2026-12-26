@@ -917,7 +917,7 @@ export const Asistente: React.FC = () => {
           <div className="flex items-center gap-3 px-4 py-2 border-b border-slate-800 bg-slate-900/80">
             <TecnorosContactIcon className="assistant-avatar-breathe w-9 h-9 shrink-0" />
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-bold text-white truncate"><span className="texto-rosa">Marcio</span> · Asistente MSG</div>
+              <div className="text-sm font-bold text-white truncate">Marcio · Asistente MSG</div>
               <div className="flex items-center gap-1.5 text-xs text-emerald-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                 <span>Respuestas al instante</span>
