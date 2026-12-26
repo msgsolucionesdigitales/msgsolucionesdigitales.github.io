@@ -542,7 +542,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
           onChange={(e) => { setCompanyName(e.target.value.replace(/[^\p{L}\p{N} .,&#'-]/gu, '').slice(0, 60)); setFaltaEmpresa(false); }}
           placeholder="Escribí el nombre de tu empresa o equipo"
           aria-invalid={faltaEmpresa}
-          className={`flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-950 border ${faltaEmpresa ? 'border-rose-500' : 'border-slate-700'} text-white font-mono text-xs focus:outline-none focus:border-emerald-400`}
+          className={`flex-1 min-w-[200px] max-sm:basis-full max-sm:w-full max-sm:px-2 px-3 py-1.5 rounded-lg bg-slate-950 border ${faltaEmpresa ? 'border-rose-500' : 'border-slate-700'} text-white font-mono text-xs max-sm:placeholder:text-[10.5px] max-sm:placeholder:font-sans focus:outline-none focus:border-emerald-400`}
         />
         {faltaEmpresa ? (
           <span role="alert" className="w-full text-xs text-rose-300">Escribí el nombre de tu empresa o equipo para mandar el WhatsApp.</span>
