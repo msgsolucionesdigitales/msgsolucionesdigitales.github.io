@@ -4,7 +4,6 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { hrefServicio } from '../data/serviciosPaginas';
 import { verServicio } from '../asistentes/eventos';
-import { EVENTO_DESTINO, ultimoDestino } from '../rutas';
 import { irA } from '../rutas';
 import { MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappLink } from '../data/contact';
 import {
@@ -238,20 +237,6 @@ export const ServicesSection: React.FC = () => {
       if (FILTROS_VALIDOS.includes(area)) setFiltro(area as ServiceCategory);
     } catch { /* sin almacenamiento */ }
   }, []);
-  // En la compu la sección entra en una pantalla: se ve un área por vez (sin «Todos»).
-  useEffect(() => {
-    const ancha = () => window.matchMedia('(min-width: 1280px)').matches;
-    if (ancha()) setFiltro((f) => (f === 'all' ? ORDEN_CATEGORIAS[0] : f));
-    // Si se llega pidiendo un servicio (desde la rueda o el asistente), se abre su área.
-    const abrirAreaDe = (id: string) => {
-      const s = SERVICES.find((x) => `servicio-${x.id}` === id);
-      if (s && ancha()) setFiltro(s.categoria as ServiceCategory);
-    };
-    abrirAreaDe(window.location.hash.slice(1) || ultimoDestino());
-    const alIr = (e: Event) => abrirAreaDe((e as CustomEvent<string>).detail);
-    window.addEventListener(EVENTO_DESTINO, alIr);
-    return () => window.removeEventListener(EVENTO_DESTINO, alIr);
-  }, []);
   // Mismo orden que la rueda del inicio: por área (verde, celeste, amarillo, lila).
   // El diagnóstico inicial gratuito va siempre primero.
   const porArea = ORDEN_CATEGORIAS.flatMap((c) => SERVICES.filter((s) => s.categoria === c));
@@ -259,20 +244,20 @@ export const ServicesSection: React.FC = () => {
   const visibles = filtro === 'all' ? enOrden : enOrden.filter((s) => s.categoria === filtro);
 
   return (
-    <section id="servicios" className="py-6 sm:py-10 xl:py-2 bg-transparent relative overflow-hidden">
+    <section id="servicios" className="py-6 sm:py-10 bg-transparent relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
 
         {/* Cabecera */}
-        <div className="max-w-3xl xl:max-w-none mb-6 xl:mb-2 xl:flex xl:items-baseline xl:gap-4">
-          <div className="xl:hidden flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-2">
+        <div className="max-w-3xl mb-6">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-2">
             <Layers className="w-3.5 h-3.5" />
             <span>Servicios</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl xl:text-xl xl:shrink-0 font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Qué podemos hacer{' '}
             por tu negocio
           </h1>
-          <p className="mt-2 xl:mt-0 text-base xl:text-xs text-slate-300 leading-relaxed xl:leading-snug max-w-2xl xl:max-w-none">
+          <p className="mt-2 text-base text-slate-300 leading-relaxed max-w-2xl">
             Entendemos cómo trabajás y armamos lo justo para vos. Tocá cualquier servicio para ver tiempos, alcance y cómo lo implementamos.
           </p>
         </div>
@@ -280,7 +265,7 @@ export const ServicesSection: React.FC = () => {
         <PreguntasClave />
 
         {/* Filtros de categoría */}
-        <div className="flex items-center gap-1.5 sm:gap-2 max-sm:flex-wrap sm:overflow-x-auto pb-3 mb-6 xl:pb-1 xl:mb-2 no-scrollbar" role="tablist" aria-label="Filtrar servicios por área">
+        <div className="flex items-center gap-1.5 sm:gap-2 max-sm:flex-wrap sm:overflow-x-auto pb-3 mb-6 no-scrollbar" role="tablist" aria-label="Filtrar servicios por área">
           {FILTROS.map((f) => {
             const activo = filtro === f.id;
             const cantidad = f.id === 'all' ? SERVICES.length : SERVICES.filter((s) => s.categoria === f.id).length;
@@ -291,7 +276,7 @@ export const ServicesSection: React.FC = () => {
                 role="tab"
                 aria-selected={activo}
                 onClick={() => setFiltro(f.id)}
-                className={`${f.id === 'all' ? 'xl:hidden ' : ''}inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 xl:py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   activo
                     ? 'bg-cyan-400 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
                     : 'bg-slate-900/70 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
@@ -308,7 +293,7 @@ export const ServicesSection: React.FC = () => {
         </div>
 
         {/* Grilla de servicios */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 xl:gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {visibles.map((service) => {
             const Icon = service.icon;
             const color = CATEGORIAS[service.categoria].hex;
@@ -320,33 +305,33 @@ export const ServicesSection: React.FC = () => {
                   if ((e.target as Element).closest('button, a')) return;
                   verServicio(service.id);
                 }}
-                className="scroll-mt-28 p-6 xl:p-3 rounded-2xl bg-slate-900/80 border border-slate-800 border-t-2 hover:bg-slate-900 transition-all duration-200 flex flex-col cursor-pointer group relative"
+                className="scroll-mt-28 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 border-t-2 hover:bg-slate-900 transition-all duration-200 flex flex-col cursor-pointer group relative"
                 style={service.id === 'analisis-qa' ? { borderColor: '#FBBF24', boxShadow: '0 0 24px #FBBF2440' } : { borderTopColor: color }}
               >
                 {service.id === 'analisis-qa' && <span style={{ background: '#FBBF24' }} className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gratis</span>}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-11 h-11 xl:w-8 xl:h-8 rounded-xl border flex items-center justify-center shrink-0" style={{ color: tintaDe(color), borderColor: `${color}66`, background: `${color}1f` }}>
+                    <span className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0" style={{ color: tintaDe(color), borderColor: `${color}66`, background: `${color}1f` }}>
                       <Icon className="w-5 h-5" />
                     </span>
                     <div className="min-w-0">
-                      <h3 className="text-lg xl:text-sm font-bold text-white leading-snug">{service.title}</h3>
+                      <h3 className="text-lg font-bold text-white leading-snug">{service.title}</h3>
                     </div>
                   </div>
                 </div>
 
-                <p className="mt-3 xl:mt-1.5 text-sm sm:text-base xl:text-xs text-slate-300 leading-relaxed xl:leading-snug">{service.description}</p>
+                <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">{service.description}</p>
 
-                <ul className="mt-4 xl:mt-2 space-y-2 xl:space-y-1 flex-1">
+                <ul className="mt-4 space-y-2 flex-1">
                   {service.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2 xl:gap-1.5 text-sm xl:text-[11px] text-slate-400 leading-snug">
+                    <li key={b} className="flex items-start gap-2 text-sm text-slate-400 leading-snug">
                       <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color }} />
                       <span>{b}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-5 pt-4 xl:mt-2 xl:pt-2 border-t border-slate-800 flex flex-wrap gap-2 xl:gap-1.5 xl:[&>*]:!px-2 xl:[&>*]:!py-1.5 xl:[&>*]:!text-[11px]">
+                <div className="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-2">
                   {service.id === 'robotica-a-medida' && (
                     <button
                       type="button"
@@ -377,9 +362,9 @@ export const ServicesSection: React.FC = () => {
         </div>
 
         {/* Banner Inferior */}
-        <div className="mt-12 xl:mt-2.5 p-6 sm:p-8 xl:px-4 xl:py-2 rounded-2xl bg-gradient-to-r from-slate-900/90 via-slate-900/75 to-cyan-950/35 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900/90 via-slate-900/75 to-cyan-950/35 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1">
-            <h4 className="text-lg sm:text-xl xl:text-sm font-bold text-white">
+            <h4 className="text-lg sm:text-xl font-bold text-white">
               ¿Tenés un cuello de botella o proyecto en mente?
             </h4>
             <p className="text-sm text-slate-300">
@@ -389,7 +374,7 @@ export const ServicesSection: React.FC = () => {
           <button
             type="button"
             onClick={() => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO)}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl boton-ambar font-bold text-sm xl:text-xs xl:!py-2 transition-all cursor-pointer sm:shrink-0 group max-sm:w-full text-center"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl boton-ambar font-bold text-sm transition-all cursor-pointer sm:shrink-0 group max-sm:w-full text-center"
           >
             <span>Agendar diagnóstico inicial gratuito</span>
             <ArrowRight className="w-4 h-4 text-slate-950 transition-transform" />

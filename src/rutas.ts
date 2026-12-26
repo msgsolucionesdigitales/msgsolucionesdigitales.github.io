@@ -17,7 +17,7 @@ const PAGINA_DE: Record<string, Ruta> = {
   servicios: '/servicios', 'como-trabajamos': '/nosotros',
   proyectos: '/proyectos',
   contacto: '/contacto', 'consulta-directa': '/contacto',
-  productos: '/productos', 'golondrina-personal-demo': '/productos', 'mostrador-demo': '/proyectos', 'punto-de-venta-demo': '/proyectos', 'gestion-comercial-demo': '/proyectos', 'reservas-canchas-demo': '/proyectos', 'catalogo-aberturas-demo': '/proyectos', 'hardware-studio-3d': '/productos', 'visor-equipo-3d': '/productos',
+  productos: '/productos', 'golondrina-personal-demo': '/productos', 'mostrador-demo': '/productos', 'punto-de-venta-demo': '/productos', 'gestion-comercial-demo': '/productos', 'reservas-canchas-demo': '/productos', 'catalogo-aberturas-demo': '/productos', 'hardware-studio-3d': '/productos', 'visor-equipo-3d': '/productos',
   'aplicaciones-golondrina': '/productos', 'aviso-seguridad': '/productos', 'tablero-golondrina': '/productos', 'precios-golondrina': '/productos',
   facturacion: '/presupuesto', combos: '/presupuesto',
   'por-que-elegirnos': '/', 'combos-inicio': '/', 'videos-productos': '/', asistentes: '/', 'mapa-equipo': '/', blog: '/blog',
@@ -165,18 +165,6 @@ export const ultimoDestino = () => (Date.now() - destinoReciente.cuando < 4000 ?
 const avisarDestino = (id: string) => {
   destinoReciente = { id, cuando: Date.now() };
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(EVENTO_DESTINO, { detail: id }));
-};
-
-/** Para el menú: ir a una sección que es una vista dentro de una página (Combos, Precios, Cómo trabajamos). */
-export const irAVista = (ruta: Ruta, id: string) => {
-  avisarDestino(id);
-  // Sin ancla en la dirección: la vista la elige la página al abrirse (ultimoDestino) y se entra desde arriba.
-  // Con ancla, si la página actual tiene una sección con el mismo nombre, se scrolleaba a esa antes de cambiar.
-  if (rutaActual() !== ruta) navegar(ruta);
-  else {
-    window.history.replaceState(null, '', hrefDe(ruta, id));
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }
 };
 
 export const irA = (id: string, resaltar = false, bloque: ScrollLogicalPosition = 'start') => {

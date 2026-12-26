@@ -30,8 +30,7 @@ test.describe('Páginas de servicios', () => {
   });
 
   test('SV-02 · desde la tarjeta del servicio se llega a su página', async ({ page }) => {
-    // En la compu se ve un área por vez: con el ancla se abre la del servicio pedido.
-    await page.goto('/servicios/#servicio-crm');
+    await page.goto('/servicios/');
     await page.locator('#servicio-crm').getByRole('link', { name: 'Ver página' }).click();
     await expect(page).toHaveURL(/\/servicios\/crm\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/CRM/);

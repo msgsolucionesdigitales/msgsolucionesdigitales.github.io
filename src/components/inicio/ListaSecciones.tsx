@@ -4,8 +4,8 @@ import { IconoSoporte } from '../IconosMarca';
 // Menú de secciones móvil: en pantallas chicas se abre desde el botón de la cabecera.
 import { COLABORAR_FORM } from '../../data/contact';
 import React, { useEffect, useState } from 'react';
-import { Boxes, Calculator, Code2, ListChecks, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
-import { abrirSoporte, irAVista, navegar, useRuta, type Ruta } from '../../rutas';
+import { Boxes, Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
+import { abrirSoporte, irA, navegar, useRuta, type Ruta } from '../../rutas';
 import { TecnorosLogo } from '../TecnorosLogo';
 
 interface Seccion {
@@ -27,16 +27,14 @@ export const SECCIONES: Seccion[] = [
   { texto: 'Sistemas', ruta: '/proyectos', icono: FolderOpen },
   { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos' },
   { texto: 'Precios', ruta: '/presupuesto', icono: Calculator, ancla: 'facturacion' },
-  { texto: 'Nosotros', ruta: '/nosotros', icono: Users, ancla: 'sobre-nosotros' },
-  { texto: 'Cómo trabajamos', ruta: '/nosotros', icono: ListChecks, ancla: 'como-trabajamos' },
+  { texto: 'Nosotros', ruta: '/nosotros', icono: Users },
   { texto: 'Contacto', ruta: '/contacto', icono: Mail },
 ];
 
 export const EVENTO_SECCIONES = 'abrir-secciones';
 
-export const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: boolean; horizontal?: boolean }> = ({ alElegir, conSoporte = true, celu = false, horizontal = false }) => {
-  // Arriba (compu) no van Inicio ni Contacto: al inicio se vuelve con el logo y Contacto tiene su botón.
-  const SECCIONES_VISTAS = horizontal ? SECCIONES.filter((x) => x.ruta !== '/' && x.ruta !== '/contacto') : SECCIONES;
+const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: boolean }> = ({ alElegir, conSoporte = true, celu = false }) => {
+  const SECCIONES_VISTAS = SECCIONES;
   const ruta = useRuta();
   // Combos vive dentro de la página de presupuesto: queda marcado cuando esa parte es la que se está viendo.
   const [anclaALaVista, setAnclaALaVista] = useState<string | null>(null);
@@ -45,8 +43,8 @@ export const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu
     if (!anclas.length) { setAnclaALaVista(null); return; }
     const mirar = () => {
       const vista = anclas.find((id) => {
-        // Cada vista se muestra sola: la que está dibujada es la activa.
-        return (document.getElementById(id)?.getClientRects().length ?? 0) > 0;
+        const r = document.getElementById(id)?.getBoundingClientRect();
+        return !!r && r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.25;
       });
       setAnclaALaVista(vista ?? null);
     };
@@ -56,27 +54,27 @@ export const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu
     return () => { window.clearInterval(cada); window.removeEventListener('scroll', mirar); };
   }, [ruta, celu]);
   return (
-    <ul className={horizontal ? 'flex items-center gap-0.5 2xl:gap-1.5' : 'space-y-1'}>
+    <ul className="space-y-1">
       {SECCIONES_VISTAS.map((s) => {
-        const activa = ruta === s.ruta && (s.ancla ? (anclaALaVista ?? SECCIONES_VISTAS.find((x) => x.ruta === ruta && x.ancla)?.ancla ?? null) === s.ancla : !anclaALaVista);
+        const activa = ruta === s.ruta && (s.ancla ? (anclaALaVista ?? (ruta === '/presupuesto' ? 'combos' : null)) === s.ancla : !anclaALaVista);
         const Icono = s.icono;
         return (
           <li key={s.texto}>
             <button
               type="button"
               onClick={() => {
-                if (s.ancla) irAVista(s.ruta, s.ancla);
+                if (s.ancla) irA(s.ancla, true);
                 else navegar(s.ruta);
                 alElegir?.();
               }}
               aria-current={activa ? 'page' : undefined}
-              className={`${horizontal ? 'px-2 2xl:px-2.5 py-1.5 rounded-lg text-[12.5px] 2xl:text-sm whitespace-nowrap' : 'w-full gap-3 px-3 py-2.5 rounded-xl text-left text-sm'} flex items-center font-semibold transition-colors cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-semibold transition-colors cursor-pointer ${
                 activa
                   ? 'bg-cyan-500/15 text-white border border-cyan-500/50'
                   : 'text-slate-300 border border-transparent hover:bg-slate-800/70 hover:text-white'
               }`}
             >
-              {!horizontal && <Icono className={`w-5 h-5 shrink-0 ${activa ? 'text-cyan-400' : 'text-slate-400'}`} aria-hidden="true" />}
+              <Icono className={`w-5 h-5 shrink-0 ${activa ? 'text-cyan-400' : 'text-slate-400'}`} aria-hidden="true" />
               <span>{s.texto}</span>
             </button>
           </li>
@@ -98,6 +96,14 @@ export const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu
     </ul>
   );
 };
+
+/** En compu: siempre a la vista, a la izquierda, debajo de la barra de arriba. */
+export const ListaSecciones: React.FC = () => (
+  <nav aria-label="Secciones" className="hidden lg:block fixed z-40 left-0 top-[74px] bottom-0 w-56 border-r border-slate-800 bg-[#071426] px-3 py-5 overflow-y-auto">
+    <p className="px-3 mb-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500">Secciones</p>
+    <Items conSoporte={false} />
+  </nav>
+);
 
 /** En el celu y tablet: se abre desde el botón de la cabecera. */
 export const SeccionesCelu: React.FC = () => {
@@ -121,7 +127,7 @@ export const SeccionesCelu: React.FC = () => {
   if (!abierta) return null;
 
   return (
-    <div className="xl:hidden fixed inset-0 z-[80]" role="dialog" aria-label="Menú de navegación">
+    <div className="lg:hidden fixed inset-0 z-[80]" role="dialog" aria-label="Menú de navegación">
       <button type="button" aria-label="Cerrar menú" onClick={() => setAbierta(false)} className="absolute inset-0 bg-black/65 backdrop-blur-xs" />
       {/* Se abre desde la izquierda. */}
       <nav className="menu-celu absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[#081729] border-r border-slate-800 p-4 overflow-y-auto shadow-2xl">

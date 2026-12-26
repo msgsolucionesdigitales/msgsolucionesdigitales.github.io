@@ -1,40 +1,75 @@
 'use client';
 
+import { COLABORAR_FORM } from '../data/contact';
 import React from 'react';
+import { LogoMSG } from './TecnorosLogo';
 import { BotonesRedes } from './Redes';
 
-// En la compu (pantallas anchas) el pie queda fijo abajo, siempre a la vista, con los derechos, «Hecho en Rosario» y las redes.
-// En el celular va debajo de cada página y muestra sólo las redes, los derechos y «Hecho en Rosario».
+// Links reales (no botones): se pueden abrir en otra pestaña y los buscadores los siguen.
+// El clic lo intercepta rutas.ts, así que la navegación sigue siendo sin recargar.
+const NAV_LINKS = [
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/productos', label: 'Productos' },
+  { href: '/proyectos', label: 'Sistemas' },
+  { href: '/presupuesto', label: 'Precios' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#071426]/90 xl:bg-[#071426] backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-6 pb-28 sm:pt-8 sm:pb-10 xl:fixed xl:bottom-0 xl:inset-x-0 xl:z-40 xl:pt-3 xl:pb-2.5">
-      <div className="max-w-7xl xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 xl:px-6">
+    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-14 pb-44 sm:pt-16 sm:pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="xl:flex xl:flex-col-reverse xl:items-center xl:gap-2.5">
-          {/* Redes de MSG Soluciones Digitales */}
-          <div className="flex flex-col items-center gap-3 sm:gap-4 xl:flex-row xl:gap-2">
-            <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400 xl:hidden">Seguinos</span>
-            <BotonesRedes className="xl:[&>a]:w-9 xl:[&>a]:h-9 xl:[&_svg]:w-4 xl:[&_svg]:h-4 xl:gap-4" />
+        {/* Fila superior: marca + navegación */}
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 pb-8 sm:pb-10 border-b border-slate-800">
+          <div className="flex items-center gap-3.5 min-w-0 max-w-full">
+            <LogoMSG className="h-16 sm:h-20 w-auto shrink-0" />
           </div>
 
-          {/* Créditos */}
-          <div className="mt-5 pt-4 sm:mt-8 sm:pt-6 xl:mt-0 xl:pt-0 border-t xl:border-t-0 border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center font-mono text-xs text-slate-500">
-            {/* En el celular: el nombre centrado y, abajo, «Todos los derechos reservados». */}
-            <span className="max-sm:flex max-sm:flex-col max-sm:items-center">
-              <span>© {new Date().getFullYear()} MSG<span className="text-cyan-400"> Soluciones Digitales</span></span>
-              <span><span className="max-sm:hidden"> · </span>Todos los derechos reservados</span>
-            </span>
-            <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
-            <span className="inline-flex items-center justify-center gap-2.5 max-sm:mt-2 max-sm:text-left">
-              {/* El Monumento Nacional a la Bandera sobre el río Paraná */}
-              <svg viewBox="0 0 40 24" className="w-9 h-5 xl:w-7 xl:h-4 shrink-0 text-white" aria-hidden="true" fill="none">
-                <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="currentColor" />
-                <path d="M12 15h16v2H12zM23 12h9v3h-9z" fill="currentColor" />
-                <path d="M2 21c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0" stroke="#3B7BFF" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-              <span>Hecho en Rosario, Santa Fe,<br className="sm:hidden" /> a orillas del río Paraná</span>
-            </span>
-          </div>
+          <nav
+            aria-label="Secciones del sitio"
+            className="grid grid-cols-2 max-sm:w-full max-sm:mx-auto max-sm:max-w-[17rem] max-sm:[&>a]:justify-center max-sm:[&>a:last-child]:col-span-2 max-sm:[&>a:last-child]:mt-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-x-8 gap-y-1 sm:gap-x-4 xl:gap-x-5 text-[13px] text-slate-300 text-center"
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-cyan-400 transition-colors cursor-pointer py-2 whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200 transition-colors py-2 whitespace-nowrap font-semibold">
+              Sumate a colaborar
+            </a>
+          </nav>
+        </div>
+
+        {/* Redes de MSG Soluciones Digitales */}
+        <div className="mt-8 pt-8 border-t border-slate-800 flex flex-col items-center gap-4">
+          <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">Seguinos</span>
+          <BotonesRedes />
+        </div>
+
+        {/* Créditos */}
+        <div className="mt-8 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center font-mono text-xs sm:text-xs text-slate-500">
+          {/* En el celular: el nombre centrado y, abajo, «Todos los derechos reservados». */}
+          <span className="max-sm:flex max-sm:flex-col max-sm:items-center">
+            <span>© {new Date().getFullYear()} MSG<span className="text-cyan-400"> Soluciones Digitales</span></span>
+            <span><span className="max-sm:hidden"> · </span>Todos los derechos reservados</span>
+          </span>
+          <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
+          <span className="inline-flex items-center justify-center gap-2.5 max-sm:mt-2 max-sm:text-left">
+            {/* El Monumento Nacional a la Bandera sobre el río Paraná */}
+            <svg viewBox="0 0 40 24" className="w-9 h-5 shrink-0 text-white" aria-hidden="true" fill="none">
+              <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="currentColor" />
+              <path d="M12 15h16v2H12zM23 12h9v3h-9z" fill="currentColor" />
+              <path d="M2 21c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0" stroke="#3B7BFF" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <span>Hecho en Rosario, Santa Fe,<br className="sm:hidden" /> a orillas del río Paraná</span>
+          </span>
         </div>
       </div>
     </footer>

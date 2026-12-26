@@ -177,15 +177,15 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contacto" className="scroll-mt-12 sm:scroll-mt-16 py-3 sm:py-6 lg:py-4 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
+    <section id="contacto" className="scroll-mt-12 sm:scroll-mt-16 py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-3 sm:gap-6 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-10 items-start">
 
           {/* Izquierda: el mensaje y los canales directos */}
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-1 sm:mb-2 max-sm:text-[10px]">Contacto</p>
-            <h1 className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">Hablemos</h1>
-            <p className="mt-1 sm:mt-2 text-sm sm:text-base text-slate-300 leading-snug">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-2">Contacto</p>
+            <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">Hablemos</h1>
+            <p className="mt-2 text-base text-slate-300 leading-snug">
               Contanos qué querés resolver. Te orientamos sin costo.
             </p>
             {/* En el celular: sólo el formulario. La lista de redes queda para pantallas grandes. */}
@@ -222,14 +222,14 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Derecha: el formulario */}
-          <div id="consulta-directa" className="p-4 sm:p-7 lg:p-5 rounded-3xl bg-slate-950 border border-slate-700 scroll-mt-24 sm:scroll-mt-28">
-            <h2 className="text-sm sm:text-lg font-bold text-white">O dejanos tu consulta</h2>
-            <p className="text-[11px] sm:text-sm text-slate-400 mb-2 sm:mb-4 lg:mb-3 leading-snug">Escribí tu mensaje o, si preferís, elegí un tema y el mensaje se escribe solo.</p>
+          <div id="consulta-directa" className="p-5 sm:p-7 rounded-3xl bg-slate-950 border border-slate-700 scroll-mt-24 sm:scroll-mt-28">
+            <h2 className="text-lg font-bold text-white">O dejanos tu consulta</h2>
+            <p className="text-sm text-slate-400 mb-4">Escribí tu mensaje o, si preferís, elegí un tema y el mensaje se escribe solo.</p>
 
           {/* method="post" + noValidate: el envío es sólo por JS (validar() en cada botón). Con GET,
               si el JS fallara, nombre, e-mail y mensaje quedarían en la URL, el historial y los logs. */}
-          <form method="post" noValidate onSubmit={handleSendFormEmail} className="space-y-3 sm:space-y-5 lg:space-y-3" data-sin-asistente>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
+          <form method="post" noValidate onSubmit={handleSendFormEmail} className="space-y-5" data-sin-asistente>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label htmlFor="contacto-nombre" className="block text-xs font-mono text-slate-300 mb-2">
                   Tu Nombre o Negocio <span className="text-rose-300">*</span>
@@ -355,7 +355,7 @@ export const ContactSection: React.FC = () => {
               <textarea
                 id="contacto-mensaje"
                 name="mensaje"
-                rows={3}
+                rows={4}
                 value={formData.mensaje}
                 onChange={(e) => {
                   escribirMensaje(e.target.value);
@@ -371,8 +371,8 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* : deja lugar al botón flotante del asistente (abajo a la derecha), que tapaba «Enviar por e-mail». */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 sm:pt-2 ">
-              <div className="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 w-full sm:w-auto max-sm:[&>button]:px-1.5 max-sm:[&>button]:py-2.5 max-sm:[&>button]:gap-1 max-sm:[&>button]:text-[11px]">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2 ">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={handleSendFormWhatsApp}

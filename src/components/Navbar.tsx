@@ -6,7 +6,7 @@ import { BotonTema } from './BotonTema';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
 import { TecnorosLogo } from './TecnorosLogo';
-import { EVENTO_SECCIONES, Items } from './inicio/ListaSecciones';
+import { EVENTO_SECCIONES } from './inicio/ListaSecciones';
 import { SERVICES } from './ServicesSection';
 import { PRODUCTOS } from './ProductosPropios';
 import { abrirSoporte, irA, navegar, useRuta } from '../rutas';
@@ -187,14 +187,14 @@ export const Navbar: React.FC<NavbarProps> = () => {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event(EVENTO_SECCIONES))}
-            className="xl:hidden shrink-0 p-1 -ml-1 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none cursor-pointer"
+            className="lg:hidden shrink-0 p-1 -ml-1 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none cursor-pointer"
             aria-label="Abrir menú de navegación"
           >
             <Menu className="w-5 h-5" />
           </button>
 
           {/* Zone 1: marca */}
-          <div className="hidden xl:flex items-center gap-2 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
@@ -212,13 +212,94 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </a>
           </div>
 
-          {/* Zone 2: las opciones del menú, arriba (compu) */}
-          <nav ref={navRef} aria-label="Secciones" className="hidden xl:block min-w-0">
-            <Items horizontal conSoporte={false} />
+          {/* Zone 2: Primary Desktop Navigation */}
+          <nav ref={navRef} aria-label="Navegación principal" className="hidden items-center gap-5 xl:gap-7 text-sm font-medium text-slate-300">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              const underline = isActive && (
+                <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full" />
+              );
+
+              if (!link.items) {
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                    className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 hover:text-white ${
+                      isActive ? 'text-white font-semibold' : 'text-slate-300'
+                    }`}
+                  >
+                    {link.label}
+                    {underline}
+                  </a>
+                );
+              }
+
+              const isOpen = openMenu === link.id;
+              const panelId = `menu-${link.id}`;
+              return (
+                <div key={link.id} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setOpenMenu(isOpen ? null : link.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className={`relative py-1.5 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 hover:text-white cursor-pointer ${
+                      isActive || isOpen ? 'text-white font-semibold' : 'text-slate-300'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180 text-cyan-400' : 'text-slate-400'}`} />
+                    {underline}
+                  </button>
+
+                  {isOpen && (
+                    <div
+                      id={panelId}
+                      className={`absolute top-full mt-3 rounded-2xl bg-[#091A32]/98 border border-slate-700/80 shadow-2xl shadow-black/60 p-2.5 max-h-[calc(100vh-6rem)] overflow-y-auto overscroll-contain backdrop-blur-xl ${
+                        link.items.length > 6 ? 'left-1/2 -translate-x-1/2 w-[620px]' : 'left-1/2 -translate-x-1/2 w-[340px]'
+                      }`}
+                    >
+                      <ul className={link.items.length > 6 ? 'grid grid-cols-2 gap-1' : 'flex flex-col gap-0.5'}>
+                        {link.items.map((item) => {
+                          const Icon = item.icon;
+                          return (
+                            <li key={item.key}>
+                              <button
+                                type="button"
+                                onClick={() => pick(item)}
+                                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-slate-800/70 transition-colors cursor-pointer group"
+                              >
+                                <span className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-cyan-400 shrink-0 group-hover:border-cyan-400/50">
+                                  <Icon className="w-4 h-4" />
+                                </span>
+                                <span className="flex flex-col min-w-0">
+                                  <span className="text-sm font-semibold text-slate-100 group-hover:text-white leading-snug truncate">{item.label}</span>
+                                  {item.hint && <span className="text-xs text-slate-400 leading-snug truncate">{item.hint}</span>}
+                                </span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <a
+                        href={link.href}
+                        onClick={(e) => handleLinkClick(e, link.href)}
+                        className="mt-2 flex items-center justify-between px-3 py-2.5 rounded-xl border-t border-slate-800 text-xs font-semibold text-cyan-300 hover:text-cyan-200 hover:bg-slate-800/50 transition-colors"
+                      >
+                        <span>Explorar {link.label}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>
 
           {/* Zone 3: Action Controls (2 actions max) */}
-          <div className="hidden xl:flex items-center gap-2 shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <BotonTema className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white hover:border-cyan-400/60 transition-colors cursor-pointer shrink-0" />
             <div className="relative" onMouseEnter={() => setContactoAbierto(true)} onMouseLeave={() => setContactoAbierto(false)}>
               <button
@@ -269,7 +350,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center justify-end gap-1.5 xl:hidden flex-1 min-w-0">
+          <div className="flex items-center justify-end gap-1.5 lg:hidden flex-1 min-w-0">
             <BotonTema className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white cursor-pointer shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5" />
             <a
               href={whatsappWebLink(MENSAJE_DIAGNOSTICO)}
