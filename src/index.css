@@ -627,7 +627,7 @@ button .golondrina, a .golondrina { cursor: inherit; }
 .boton-verde:hover { background-color: #34D399 !important; border-color: #34D399 !important; }
 /* Diagnóstico inicial gratuito: ámbar con letras oscuras. */
 .boton-ambar, .boton-ambar :is(svg, span) { color: #020617 !important; }
-.boton-ambar { background-color: #FBBF24 !important; border: 1.5px solid #FBBF24 !important; }
+.boton-ambar { background-color: var(--color-amber-400) !important; border: 1.5px solid var(--color-amber-400) !important; }
 .boton-ambar:hover { background-color: #FCD34D !important; border-color: #FCD34D !important; }
 /* Toques de color: soporte técnico en verde, Marcio en rosa. */
 .texto-verde, .texto-verde svg { color: light-dark(#047857, #6EE7B7) !important; }
@@ -636,6 +636,6 @@ button .golondrina, a .golondrina { cursor: inherit; }
 /* Combo recomendado: en tema claro lleva el mismo fondo que los demás; lo distingue el borde. */
 html[data-tema="claro"] .combo-recomendado { background: #FFFFFF !important; }
 /* Botón institucional (sin relleno) con borde naranja: agendar el diagnóstico. */
-.boton-borde-ambar { background: transparent !important; border: 1.5px solid #F59E0B !important; color: light-dark(#0F172A, #FFFFFF) !important; }
+.boton-borde-ambar { background: transparent !important; border: 1.5px solid var(--color-amber-400) !important; color: light-dark(#0F172A, #FFFFFF) !important; }
 .boton-borde-ambar :is(svg, span) { color: inherit !important; }
-.boton-borde-ambar:hover { background: rgba(245, 158, 11, 0.14) !important; }
+.boton-borde-ambar:hover { background: color-mix(in srgb, var(--color-amber-400) 16%, transparent) !important; }
