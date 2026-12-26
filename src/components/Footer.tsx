@@ -5,6 +5,7 @@ import React from 'react';
 import { LogoMSG } from './TecnorosLogo';
 import { BotonesRedes } from './Redes';
 
+// En el celular el pie muestra sólo las redes y los derechos; la navegación está en el menú desplegable.
 // Links reales (no botones): se pueden abrir en otra pestaña y los buscadores los siguen.
 // El clic lo intercepta rutas.ts, así que la navegación sigue siendo sin recargar.
 const NAV_LINKS = [
@@ -19,11 +20,11 @@ const NAV_LINKS = [
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-14 pb-44 sm:pt-16 sm:pb-16">
+    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-6 pb-28 sm:pt-16 sm:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Fila superior: marca + navegación */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 pb-8 sm:pb-10 border-b border-slate-800">
+        <div className="max-sm:hidden flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 pb-8 sm:pb-10 border-b border-slate-800">
           <div className="flex items-center gap-3.5 min-w-0 max-w-full">
             <LogoMSG className="h-16 sm:h-20 w-auto shrink-0" />
           </div>
@@ -48,20 +49,20 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Redes de MSG Soluciones Digitales */}
-        <div className="mt-8 pt-8 border-t border-slate-800 flex flex-col items-center gap-4">
+        <div className="sm:mt-8 sm:pt-8 sm:border-t border-slate-800 flex flex-col items-center gap-3 sm:gap-4">
           <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">Seguinos</span>
           <BotonesRedes />
         </div>
 
         {/* Créditos */}
-        <div className="mt-8 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center font-mono text-xs sm:text-xs text-slate-500">
+        <div className="mt-5 pt-4 sm:mt-8 sm:pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center font-mono text-xs sm:text-xs text-slate-500">
           {/* En el celular: el nombre centrado y, abajo, «Todos los derechos reservados». */}
           <span className="max-sm:flex max-sm:flex-col max-sm:items-center">
             <span>© {new Date().getFullYear()} MSG<span className="text-cyan-400"> Soluciones Digitales</span></span>
             <span><span className="max-sm:hidden"> · </span>Todos los derechos reservados</span>
           </span>
           <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
-          <span className="inline-flex items-center justify-center gap-2.5 max-sm:mt-2 max-sm:text-left">
+          <span className="max-sm:hidden inline-flex items-center justify-center gap-2.5">
             {/* El Monumento Nacional a la Bandera sobre el río Paraná */}
             <svg viewBox="0 0 40 24" className="w-9 h-5 shrink-0 text-white" aria-hidden="true" fill="none">
               <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="currentColor" />

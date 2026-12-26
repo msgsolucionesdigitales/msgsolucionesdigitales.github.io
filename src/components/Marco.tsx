@@ -45,8 +45,8 @@ export const Marco: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         {ruta === '/' ? children : <div key={ruta} className="pt-20 sm:pt-[84px] pb-6">{children}</div>}
       </main>
 
-      {/* El pie va sólo en el inicio: cada sección del menú muestra su contenido y nada más. */}
-      {ruta === '/' && <div className="lg:pl-56"><Footer /></div>}
+      {/* En la compu, el pie completo en todas las páginas. En el celular, sólo las redes y los derechos (ver Footer). */}
+      <div className="lg:pl-56"><Footer /></div>
 
       {/* Marcio: el chat de ayuda */}
       <Asistente />
