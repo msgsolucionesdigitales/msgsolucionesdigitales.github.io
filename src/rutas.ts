@@ -167,6 +167,18 @@ const avisarDestino = (id: string) => {
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(EVENTO_DESTINO, { detail: id }));
 };
 
+/** Para el menú: ir a una sección que es una vista dentro de una página (Combos, Precios, Cómo trabajamos). */
+export const irAVista = (ruta: Ruta, id: string) => {
+  avisarDestino(id);
+  // Sin ancla en la dirección: la vista la elige la página al abrirse (ultimoDestino) y se entra desde arriba.
+  // Con ancla, si la página actual tiene una sección con el mismo nombre, se scrolleaba a esa antes de cambiar.
+  if (rutaActual() !== ruta) navegar(ruta);
+  else {
+    window.history.replaceState(null, '', hrefDe(ruta, id));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+};
+
 export const irA = (id: string, resaltar = false, bloque: ScrollLogicalPosition = 'start') => {
   avisarDestino(id);
   if (id === 'soporte') {

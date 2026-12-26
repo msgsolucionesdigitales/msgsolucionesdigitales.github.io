@@ -42,10 +42,11 @@ export const Marco: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 
       <main className="flex-1 w-full lg:pl-56">
         {/* El inicio arranca con el hero pegado arriba; las demás páginas dejan lugar al header fijo. */}
-        {ruta === '/' ? children : <div key={ruta} className="pt-20 sm:pt-[84px]">{children}</div>}
+        {ruta === '/' ? children : <div key={ruta} className="pt-20 sm:pt-[84px] pb-6">{children}</div>}
       </main>
 
-      <div className="lg:pl-56"><Footer /></div>
+      {/* El pie va sólo en el inicio: cada sección del menú muestra su contenido y nada más. */}
+      {ruta === '/' && <div className="lg:pl-56"><Footer /></div>}
 
       {/* Marcio: el chat de ayuda */}
       <Asistente />

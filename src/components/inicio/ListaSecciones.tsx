@@ -4,8 +4,8 @@ import { IconoSoporte } from '../IconosMarca';
 // Menú de secciones móvil: en pantallas chicas se abre desde el botón de la cabecera.
 import { COLABORAR_FORM } from '../../data/contact';
 import React, { useEffect, useState } from 'react';
-import { Boxes, Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
-import { abrirSoporte, irA, navegar, useRuta, type Ruta } from '../../rutas';
+import { Boxes, Calculator, Code2, ListChecks, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
+import { abrirSoporte, irAVista, navegar, useRuta, type Ruta } from '../../rutas';
 import { TecnorosLogo } from '../TecnorosLogo';
 
 interface Seccion {
@@ -27,7 +27,8 @@ export const SECCIONES: Seccion[] = [
   { texto: 'Sistemas', ruta: '/proyectos', icono: FolderOpen },
   { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos' },
   { texto: 'Precios', ruta: '/presupuesto', icono: Calculator, ancla: 'facturacion' },
-  { texto: 'Nosotros', ruta: '/nosotros', icono: Users },
+  { texto: 'Nosotros', ruta: '/nosotros', icono: Users, ancla: 'sobre-nosotros' },
+  { texto: 'Cómo trabajamos', ruta: '/nosotros', icono: ListChecks, ancla: 'como-trabajamos' },
   { texto: 'Contacto', ruta: '/contacto', icono: Mail },
 ];
 
@@ -43,8 +44,8 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: bool
     if (!anclas.length) { setAnclaALaVista(null); return; }
     const mirar = () => {
       const vista = anclas.find((id) => {
-        const r = document.getElementById(id)?.getBoundingClientRect();
-        return !!r && r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.25;
+        // Cada vista se muestra sola: la que está dibujada es la activa.
+        return (document.getElementById(id)?.getClientRects().length ?? 0) > 0;
       });
       setAnclaALaVista(vista ?? null);
     };
@@ -56,14 +57,14 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: bool
   return (
     <ul className="space-y-1">
       {SECCIONES_VISTAS.map((s) => {
-        const activa = ruta === s.ruta && (s.ancla ? (anclaALaVista ?? (ruta === '/presupuesto' ? 'combos' : null)) === s.ancla : !anclaALaVista);
+        const activa = ruta === s.ruta && (s.ancla ? (anclaALaVista ?? SECCIONES_VISTAS.find((x) => x.ruta === ruta && x.ancla)?.ancla ?? null) === s.ancla : !anclaALaVista);
         const Icono = s.icono;
         return (
           <li key={s.texto}>
             <button
               type="button"
               onClick={() => {
-                if (s.ancla) irA(s.ancla, true);
+                if (s.ancla) irAVista(s.ruta, s.ancla);
                 else navegar(s.ruta);
                 alElegir?.();
               }}
