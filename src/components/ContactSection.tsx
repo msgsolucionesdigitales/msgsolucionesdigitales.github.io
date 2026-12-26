@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Mail, MessageCircle, Copy, Check, Sparkles, CornerRightDown, Linkedin, Instagram, Plus, X } from 'lucide-react';
-import { CONTACT_EMAIL, VENTAS_EMAIL, REDES, whatsappLink, gmailPara, mailtoLink } from '../data/contact';
+import { CONTACT_EMAIL, VENTAS_EMAIL, REDES, whatsappLink, gmailPara, mailtoLink, COLABORAR_FORM } from '../data/contact';
 import { temas, temaPorId, tomarTemaPendiente, EVENTO_TEMA } from '../consulta';
 import { enfocarPrimero, limpiarNombre, nombreValido, MENSAJE_NOMBRE_INVALIDO, contactoValido, MENSAJE_CONTACTO_INVALIDO } from '../validacion';
 
@@ -219,6 +219,11 @@ export const ContactSection: React.FC = () => {
                 </a>
               </li>
             </ul>
+            {/* Para quien quiere sumarse al equipo (compu: debajo de los canales) */}
+            <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="hidden lg:flex mt-4 items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-slate-700 bg-slate-950 hover:border-amber-400/60">
+              <span><span className="block text-sm font-bold text-amber-300">Sumate a colaborar</span><span className="block text-xs text-slate-400">¿Querés ser parte del equipo? Completá el formulario.</span></span>
+              <span className="text-xs text-slate-400" aria-hidden="true">Abrir →</span>
+            </a>
           </div>
 
           {/* Derecha: el formulario */}
@@ -407,6 +412,11 @@ export const ContactSection: React.FC = () => {
 
           </form>
           </div>
+          {/* En el celular va debajo del formulario */}
+          <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="lg:hidden flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-slate-700 bg-slate-950">
+            <span><span className="block text-sm font-bold text-amber-300">Sumate a colaborar</span><span className="block text-xs text-slate-400">¿Querés ser parte del equipo? Completá el formulario.</span></span>
+            <span className="text-xs text-slate-400" aria-hidden="true">Abrir →</span>
+          </a>
         </div>
       </div>
     </section>

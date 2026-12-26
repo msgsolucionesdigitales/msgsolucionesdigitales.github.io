@@ -102,9 +102,6 @@ export const ListaSecciones: React.FC = () => (
   <nav aria-label="Secciones" className="hidden lg:block fixed z-40 left-0 top-[74px] bottom-0 w-56 border-r border-slate-800 bg-[#071426] px-3 py-5 overflow-y-auto">
     <p className="px-3 mb-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500">Secciones</p>
     <Items conSoporte={false} />
-    <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="mt-3 pt-3 border-t border-slate-800 flex items-center gap-3 px-3 py-2.5 text-sm font-semibold text-amber-300 hover:text-amber-200">
-      <Users className="w-5 h-5 shrink-0" aria-hidden="true" /> Sumate a colaborar
-    </a>
   </nav>
 );
 
@@ -149,9 +146,6 @@ export const SeccionesCelu: React.FC = () => {
           </button>
         </div>
         <Items celu alElegir={() => setAbierta(false)} />
-        <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 px-3 text-sm font-semibold text-amber-300">
-          <Users className="w-4 h-4" /> Sumate a colaborar
-        </a>
       </nav>
     </div>
   );

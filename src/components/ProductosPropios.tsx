@@ -3,7 +3,7 @@
 import { elegirContacto } from '../panelContacto';
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { propsVideo } from '../videos';
-import { irA } from '../rutas';
+import { irA, navegar } from '../rutas';
 import { tomarEquipo3D, EVENTO_EQUIPO_3D, type Equipo3D } from '../equipo3d';
 import { 
   ShieldCheck, 
@@ -296,7 +296,7 @@ export const ProductosPropios: React.FC = () => {
       return;
     }
     if (id === 'mostrador-chatbot') {
-      irA('mostrador-demo');
+      navegar('/proyectos'); // los sistemas en video están en la sección Sistemas
       return;
     }
     if (id === 'colibri-micro-hub') {
@@ -418,113 +418,6 @@ export const ProductosPropios: React.FC = () => {
             );
           })}
         </ul>
-
-        {/* Otros proyectos: Mostrador */}
-        <div className="flex items-center gap-2 mb-4 text-xs font-mono font-bold tracking-widest text-cyan-300">
-          <span className="w-2 h-2 rounded-full bg-cyan-400" />
-          DEMOS
-        </div>
-
-        {/* Mostrador: chatbot con IA (antes estaba en Proyectos; ahora es un producto propio) */}
-        <PlegableMovil titulo="Mostrador: chatbot con IA" resumen="Miralo funcionando y qué resuelve">
-          <div id="mostrador-demo" className="scroll-mt-28 mb-12 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950 border border-violet-500/30">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/40 flex items-center justify-center text-violet-300 shrink-0">
-                  <MessageSquare className="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">Mostrador: chatbot con IA para tu negocio</h2>
-                  <p className="mt-1 text-sm text-slate-300 max-w-2xl">Cargás la información de tu negocio en un panel, elegís el tono y pegás el chat en tu web con una sola línea. Responde las 24 horas sólo con datos verificados y deriva a una persona cuando hace falta.</p>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2 shrink-0">
-                <a
-                  href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por Mostrador, el chatbot con IA para mi negocio. Les cuento: ')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl boton-verde text-sm font-bold"
-                >
-                  Consultar
-                </a>
-              </div>
-            </div>
-            <figure className="mb-5">
-              <video
-                src="/proyectos/demo-mostrador.mp4"
-                poster="/proyectos/demo-mostrador.jpg"
-                {...propsVideo}
-                className="w-full max-w-5xl mx-auto block aspect-[16/10] rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-violet-500/10"
-              >
-                Tu navegador no puede reproducir el video.
-              </video>
-              <figcaption className="mt-2 text-center text-xs sm:text-[11px] text-slate-500">Recorrido de Mostrador con datos ficticios.</figcaption>
-            </figure>
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/75 border border-slate-800/90">
-              <div className="text-xs font-mono uppercase tracking-[0.14em] text-violet-300 font-semibold mb-3">Qué resuelve en el día a día</div>
-              <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
-                {[
-                  'Panel editable para cargar catálogo, precios y tono de respuesta.',
-                  'Widget instalable en cualquier web con una sola línea de código.',
-                  'Solo responde con información cargada, evitando respuestas inventadas.',
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-violet-300 mt-0.5 shrink-0" aria-hidden="true" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </PlegableMovil>
-
-        {/* Sistemas a medida en video, con el mismo formato que Mostrador */}
-        {SISTEMAS_EN_VIDEO.map((x) => (
-          <PlegableMovil key={x.id} titulo={x.plegable} resumen={x.resumen}>
-            <div id={x.id} className="scroll-mt-28 mb-12 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950 border border-cyan-500/30">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">{x.icono}</div>
-                  <div>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">{x.titulo}</h2>
-                    <p className="mt-1 text-sm text-slate-300 max-w-2xl">{x.texto}</p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2 shrink-0">
-                  <a
-                    href={whatsappLink(`Hola MSG Soluciones Digitales, quiero consultar por ${x.consulta}. Les cuento: `)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl boton-verde text-sm font-bold"
-                  >
-                    Consultar por este sistema
-                  </a>
-                </div>
-              </div>
-              <figure>
-                <video src={x.video} poster={x.poster} {...propsVideo} className="w-full max-w-5xl mx-auto block aspect-[16/10] rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-cyan-500/10">
-                  Tu navegador no puede reproducir el video.
-                </video>
-                <figcaption className="mt-2 text-center text-xs sm:text-[11px] text-slate-500">{x.pie}</figcaption>
-              </figure>
-            </div>
-          </PlegableMovil>
-        ))}
-
-        {/* Golondrina Automatización se suma a cualquiera de estos sistemas: el pedido va una sola vez */}
-        <div className="mb-12 flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl bg-slate-950 border border-emerald-500/40">
-          <GolondrinaLogo className="w-16 h-12 shrink-0" />
-          <p className="flex-1 text-base text-slate-200 leading-snug">Todos estos sistemas pueden llevar <strong className="text-white">Golondrina Automatización</strong>, que aprende cómo trabajás y te sugiere el próximo paso.</p>
-          <a
-            href={whatsappLink('Hola MSG Soluciones Digitales, quiero sumar Golondrina Automatización a mi sistema. Les cuento: ')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950"
-          >
-            Quiero Golondrina Automatización
-          </a>
-        </div>
-
 
         {/* Probá Golondrina */}
         <div className="flex items-center gap-2 mb-4 text-xs font-mono font-bold tracking-widest text-emerald-300">

@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
 
           <nav
             aria-label="Secciones del sitio"
-            className="grid grid-cols-2 max-sm:w-full max-sm:mx-auto max-sm:max-w-[17rem] max-sm:[&>a]:justify-center max-sm:[&>a:last-child]:col-span-2 max-sm:[&>a:last-child]:mt-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-x-8 gap-y-1 sm:gap-x-4 xl:gap-x-5 text-[13px] text-slate-300 text-center"
+            className="grid grid-cols-2 max-sm:w-full max-sm:mx-auto max-sm:max-w-[17rem] max-sm:[&>a]:justify-center sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-x-8 gap-y-1 sm:gap-x-4 xl:gap-x-5 text-[13px] text-slate-300 text-center"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -41,9 +41,6 @@ export const Footer: React.FC = () => {
                 {link.label}
               </a>
             ))}
-            <a href={COLABORAR_FORM} target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200 transition-colors py-2 whitespace-nowrap font-semibold">
-              Sumate a colaborar
-            </a>
           </nav>
         </div>
 
