@@ -374,7 +374,7 @@ export const ServicesSection: React.FC = () => {
           <button
             type="button"
             onClick={() => abrirWhatsappWeb(MENSAJE_DIAGNOSTICO)}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl boton-borde-ambar font-bold text-sm transition-all cursor-pointer sm:shrink-0 group max-sm:w-full text-center"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl boton-ambar font-bold text-sm transition-all cursor-pointer sm:shrink-0 group max-sm:w-full text-center"
           >
             <span>Agendar diagnóstico inicial gratuito</span>
             <ArrowRight className="w-4 h-4 text-slate-950 transition-transform" />
