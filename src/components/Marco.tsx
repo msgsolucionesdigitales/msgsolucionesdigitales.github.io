@@ -39,7 +39,7 @@ export const Marco: React.FC<{ children: React.ReactNode }> = ({ children }) => 
       <Navbar />
       <SeccionesCelu />
 
-      <main className="flex-1 w-full xl:pb-16">
+      <main className="flex-1 w-full xl:pb-[6.5rem]">
         {/* El inicio arranca con el hero pegado arriba; las demás páginas dejan lugar al header fijo. */}
         {ruta === '/' ? children : <div key={ruta} className="pt-20 sm:pt-[84px] pb-6">{children}</div>}
       </main>

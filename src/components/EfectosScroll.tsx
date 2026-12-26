@@ -96,7 +96,7 @@ export const EfectosScroll: React.FC<{ ruta: string }> = ({ ruta }) => {
         type="button"
         onClick={arriba}
         aria-label={`Volver arriba (recorriste el ${Math.round(avance * 100)}% de la página)`}
-        className={`fixed z-40 left-3 bottom-20 xl:bottom-[4.75rem] w-12 h-12 rounded-full bg-[#071426] border border-slate-700 text-white flex items-center justify-center cursor-pointer transition-all duration-300 hover:border-white ${avance > 0.08 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'}`}
+        className={`fixed z-40 left-3 bottom-20 xl:bottom-[6.75rem] w-12 h-12 rounded-full bg-[#071426] border border-slate-700 text-white flex items-center justify-center cursor-pointer transition-all duration-300 hover:border-white ${avance > 0.08 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'}`}
         tabIndex={avance > 0.08 ? 0 : -1}
       >
         <svg viewBox="0 0 48 48" className="absolute inset-0 w-full h-full -rotate-90" aria-hidden="true">

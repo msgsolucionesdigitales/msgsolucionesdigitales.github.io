@@ -3,7 +3,7 @@
 import { elegirContacto } from '../panelContacto';
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { propsVideo } from '../videos';
-import { irA } from '../rutas';
+import { EVENTO_DESTINO, irA, navegar, ultimoDestino } from '../rutas';
 import { tomarEquipo3D, EVENTO_EQUIPO_3D, type Equipo3D } from '../equipo3d';
 import { 
   ShieldCheck, 
@@ -254,6 +254,15 @@ const SISTEMAS_EN_VIDEO: { id: string; plegable: string; resumen: string; titulo
   { id: 'catalogo-aberturas-demo', plegable: 'Catálogo de aberturas', resumen: 'Miralo funcionando', titulo: 'Catálogo de aberturas, con Golondrina Automatización', texto: 'Puertas y ventanas online con fotos, medidas, stock y consultas por WhatsApp. Golondrina Automatización ayuda a cada cliente a encontrar lo que busca.', video: '/proyectos/demo-catalogo-golondrina.mp4?v=11', poster: '/proyectos/demo-catalogo-golondrina.jpg?v=8', pie: 'Recorrido del catálogo con Golondrina Automatización integrada. Datos ficticios.', icono: <IconoCatalogo className="w-6 h-6" />, consulta: 'el catálogo digital para mi negocio' },
 ];
 
+type PestanaId = 'productos' | 'probar' | 'personal' | '3d' | 'precios';
+const PESTANAS: { id: PestanaId; texto: string }[] = [
+  { id: 'productos', texto: 'Productos' },
+  { id: 'probar', texto: 'Probá Golondrina' },
+  { id: 'personal', texto: 'Golondrina Personal' },
+  { id: '3d', texto: 'Equipos en 3D' },
+  { id: 'precios', texto: 'Precios de Golondrina' },
+];
+
 export const ProductosPropios: React.FC = () => {
   // Dispositivo de hardware seleccionado en el laboratorio 3D (Chajá o Golondrina)
   const [selectedSystem, setSelectedSystem] = useState<'tero' | 'golondrina' | 'colibri'>('golondrina');
@@ -290,13 +299,29 @@ export const ProductosPropios: React.FC = () => {
     return () => window.removeEventListener(EVENTO_EQUIPO_3D, onEquipo);
   }, []);
 
+  // Pestañas de la compu. En el celular no se usan: ahí cada parte es un desplegable.
+  const [pestana, setPestana] = useState<PestanaId>('productos');
+  const ver = (t: PestanaId) => (pestana === t ? '' : 'xl:hidden');
+  useEffect(() => {
+    // Si se llega pidiendo una parte (el visor 3D, la demo, los precios), se abre la pestaña que la contiene.
+    const abrirLaDe = (id: string) => {
+      const t = document.getElementById(id)?.closest<HTMLElement>('[data-pestana]')?.dataset.pestana as PestanaId | undefined;
+      if (t) setPestana(t);
+    };
+    const pedido = window.location.hash.slice(1) || ultimoDestino();
+    if (pedido) abrirLaDe(pedido);
+    const alIr = (e: Event) => abrirLaDe((e as CustomEvent<string>).detail);
+    window.addEventListener(EVENTO_DESTINO, alIr);
+    return () => window.removeEventListener(EVENTO_DESTINO, alIr);
+  }, []);
+
   const handleSelectCard = (id: string) => {
     if (id === 'golondrina-personal') {
       irA('golondrina-personal-demo');
       return;
     }
     if (id === 'mostrador-chatbot') {
-      irA('mostrador-demo');
+      navegar('/proyectos'); // los sistemas en video están en la sección Sistemas
       return;
     }
     if (id === 'colibri-micro-hub') {
@@ -347,19 +372,26 @@ export const ProductosPropios: React.FC = () => {
   };
 
   return (
-    <section id="productos" className="py-5 sm:py-6 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
+    <section id="productos" className="py-5 sm:py-6 xl:py-2 bg-transparent border-t border-slate-800/50 relative overflow-hidden">
       <div className="absolute -top-10 left-1/3 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-[500px] h-[400px] bg-cyan-600/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Encabezado */}
-        <div className="max-w-3xl mb-8">
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-2">Productos</p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">Nuestros sistemas propios</h1>
-          <p className="mt-2 text-base text-slate-300 leading-snug">Software listo para usar y equipos que fabricamos a pedido.</p>
+        <div className="max-w-3xl xl:max-w-none mb-8 xl:mb-2 xl:flex xl:items-baseline xl:gap-4">
+          <p className="xl:hidden text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-2">Productos</p>
+          <h1 className="text-3xl sm:text-4xl xl:text-xl font-bold text-white tracking-tight leading-tight">Nuestros sistemas propios</h1>
+          <p className="mt-2 xl:mt-0 text-base xl:text-xs text-slate-300 leading-snug">Software listo para usar y equipos que fabricamos a pedido.</p>
         </div>
 
+        {/* En la compu, Productos se ve de a una parte por vez (pestañas): cada una entra en la pantalla. */}
+        <div role="tablist" aria-label="Partes de Productos" className="hidden xl:flex items-center gap-2 mb-2">
+          {PESTANAS.map((t) => (
+            <button key={t.id} type="button" role="tab" aria-selected={pestana === t.id} onClick={() => setPestana(t.id)} className={`px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${pestana === t.id ? 'border-cyan-400 bg-cyan-500/15 text-white' : 'border-slate-700 text-slate-300 hover:text-white'}`}>{t.texto}</button>
+          ))}
+        </div>
+        <div data-pestana="productos" className={ver('productos')}>
         {/* Golondrina: un solo producto en dos versiones, lado a lado */}
         {(() => {
           const auto = PRODUCTOS.find((x) => x.id === 'golondrina-automatizacion');
@@ -370,24 +402,24 @@ export const ProductosPropios: React.FC = () => {
             { p: personal, para: 'Para vos', nombre: 'Personal', boton: 'Probar cómo se configura' },
           ];
           return (
-            <div id="producto-golondrina-automatizacion" className="scroll-mt-28 mb-8 rounded-3xl border border-slate-700 bg-slate-950 overflow-hidden">
-              <div className="flex items-center gap-4 px-6 sm:px-8 py-6 border-b border-slate-800">
-                <GolondrinaLogo className="w-24 h-20 sm:w-32 sm:h-24 shrink-0" title="Golondrina" />
+            <div id="producto-golondrina-automatizacion" className="scroll-mt-28 mb-8 xl:mb-2 rounded-3xl xl:rounded-2xl border border-slate-700 bg-slate-950 overflow-hidden">
+              <div className="flex items-center gap-4 px-6 sm:px-8 py-6 xl:px-5 xl:py-1.5 border-b border-slate-800">
+                <GolondrinaLogo className="w-24 h-20 sm:w-32 sm:h-24 xl:w-16 xl:h-12 shrink-0" title="Golondrina" />
                 <div className="min-w-0">
-                  <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">Golondrina</h2>
-                  <p className="text-sm sm:text-base text-slate-300">Te avisa a tiempo y hace por vos lo que se repite. Elegí la versión que te sirve.</p>
+                  <h2 className="text-2xl sm:text-3xl xl:text-lg font-bold text-white leading-tight">Golondrina</h2>
+                  <p className="text-sm sm:text-base xl:text-xs text-slate-300">Te avisa a tiempo y hace por vos lo que se repite. Elegí la versión que te sirve.</p>
                 </div>
               </div>
               <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-800">
                 {versiones.map(({ p, para, nombre, boton }) => (
-                  <div key={p.id} id={p.id === 'golondrina-personal' ? 'producto-golondrina-personal' : undefined} className="scroll-mt-28 p-6 sm:p-8 flex flex-col">
-                    <p className="text-xs font-mono uppercase tracking-[0.18em] text-amber-400">{para}</p>
-                    <h3 className="mt-1 text-xl font-bold text-white">Golondrina {nombre}</h3>
-                    <ul className="mt-3 mb-5 space-y-2 text-[15px] text-slate-200 leading-snug">
+                  <div key={p.id} id={p.id === 'golondrina-personal' ? 'producto-golondrina-personal' : undefined} className="scroll-mt-28 p-6 sm:p-8 xl:px-5 xl:py-2.5 flex flex-col">
+                    <p className="text-xs xl:text-[10px] font-mono uppercase tracking-[0.18em] text-amber-400">{para}</p>
+                    <h3 className="mt-1 xl:mt-0 text-xl xl:text-base font-bold text-white">Golondrina {nombre}</h3>
+                    <ul className="mt-3 mb-5 xl:mt-1.5 xl:mb-2.5 space-y-2 xl:space-y-1 text-[15px] xl:text-xs text-slate-200 leading-snug">
                       <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queEs}</li>
                       <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queHace}</li>
                     </ul>
-                    <button type="button" onClick={() => handleSelectCard(p.id)} className="mt-auto self-start w-64 max-w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold cursor-pointer">
+                    <button type="button" onClick={() => handleSelectCard(p.id)} className="mt-auto self-start w-64 max-w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 xl:py-1.5 xl:text-xs rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold cursor-pointer">
                       {boton} <span aria-hidden="true">→</span>
                     </button>
                   </div>
@@ -398,18 +430,18 @@ export const ProductosPropios: React.FC = () => {
         })()}
 
         {/* El resto: una fila por producto */}
-        <ul className="mb-12 rounded-3xl border border-slate-700 bg-slate-950 divide-y divide-slate-800 overflow-hidden">
+        <ul className="mb-12 xl:mb-0 rounded-3xl xl:rounded-2xl border border-slate-700 bg-slate-950 divide-y divide-slate-800 overflow-hidden">
           {PRODUCTOS.filter((x) => !['golondrina-automatizacion', 'golondrina-personal', 'software-ciberseguridad', 'mostrador-chatbot'].includes(x.id)).map((prod, n) => {
             const Icon = prod.icon;
             const nombre = prod.title.split('•')[0].trim();
             const detalle = prod.title.split('•')[1]?.trim();
             return (
-              <li key={prod.id} id={`producto-${prod.id}`} className="scroll-mt-28 flex flex-col sm:flex-row sm:items-center gap-4 p-6 sm:px-8">
+              <li key={prod.id} id={`producto-${prod.id}`} className="scroll-mt-28 flex flex-col sm:flex-row sm:items-center gap-4 p-6 sm:px-8 xl:px-5 xl:py-1.5">
                 <span className="hidden sm:block w-8 font-mono text-sm text-slate-500">{String(n + 1).padStart(2, '0')}</span>
-                <span className="w-24 h-20 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-24 h-20" /></span>
+                <span className="w-24 h-20 xl:w-16 xl:h-12 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-24 h-20 xl:w-16 xl:h-12" /></span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-bold text-white leading-snug">{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
-                  <p className="mt-0.5 text-[15px] text-slate-300 leading-snug">{prod.queEs} {prod.queHace}</p>
+                  <h3 className="text-lg xl:text-sm font-bold text-white leading-snug">{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
+                  <p className="mt-0.5 text-[15px] xl:text-xs text-slate-300 leading-snug">{prod.queEs} {prod.queHace}</p>
                 </div>
                 <button type="button" onClick={() => handleSelectCard(prod.id)} className="mt-2 sm:mt-3 self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-accion-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
                   {prod.id === 'mostrador-chatbot' ? 'Verlo funcionando' : 'Verlo en 3D'} <span aria-hidden="true">→</span>
@@ -419,124 +451,23 @@ export const ProductosPropios: React.FC = () => {
           })}
         </ul>
 
-        {/* Otros proyectos: Mostrador */}
-        <div className="flex items-center gap-2 mb-4 text-xs font-mono font-bold tracking-widest text-cyan-300">
-          <span className="w-2 h-2 rounded-full bg-cyan-400" />
-          DEMOS
         </div>
 
-        {/* Mostrador: chatbot con IA (antes estaba en Proyectos; ahora es un producto propio) */}
-        <PlegableMovil titulo="Mostrador: chatbot con IA" resumen="Miralo funcionando y qué resuelve">
-          <div id="mostrador-demo" className="scroll-mt-28 mb-12 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950 border border-violet-500/30">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/40 flex items-center justify-center text-violet-300 shrink-0">
-                  <MessageSquare className="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">Mostrador: chatbot con IA para tu negocio</h2>
-                  <p className="mt-1 text-sm text-slate-300 max-w-2xl">Cargás la información de tu negocio en un panel, elegís el tono y pegás el chat en tu web con una sola línea. Responde las 24 horas sólo con datos verificados y deriva a una persona cuando hace falta.</p>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2 shrink-0">
-                <a
-                  href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por Mostrador, el chatbot con IA para mi negocio. Les cuento: ')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl boton-verde text-sm font-bold"
-                >
-                  Consultar
-                </a>
-              </div>
-            </div>
-            <figure className="mb-5">
-              <video
-                src="/proyectos/demo-mostrador.mp4"
-                poster="/proyectos/demo-mostrador.jpg"
-                {...propsVideo}
-                className="w-full max-w-5xl mx-auto block aspect-[16/10] rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-violet-500/10"
-              >
-                Tu navegador no puede reproducir el video.
-              </video>
-              <figcaption className="mt-2 text-center text-xs sm:text-[11px] text-slate-500">Recorrido de Mostrador con datos ficticios.</figcaption>
-            </figure>
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/75 border border-slate-800/90">
-              <div className="text-xs font-mono uppercase tracking-[0.14em] text-violet-300 font-semibold mb-3">Qué resuelve en el día a día</div>
-              <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
-                {[
-                  'Panel editable para cargar catálogo, precios y tono de respuesta.',
-                  'Widget instalable en cualquier web con una sola línea de código.',
-                  'Solo responde con información cargada, evitando respuestas inventadas.',
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-violet-300 mt-0.5 shrink-0" aria-hidden="true" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </PlegableMovil>
-
-        {/* Sistemas a medida en video, con el mismo formato que Mostrador */}
-        {SISTEMAS_EN_VIDEO.map((x) => (
-          <PlegableMovil key={x.id} titulo={x.plegable} resumen={x.resumen}>
-            <div id={x.id} className="scroll-mt-28 mb-12 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950 border border-cyan-500/30">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">{x.icono}</div>
-                  <div>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">{x.titulo}</h2>
-                    <p className="mt-1 text-sm text-slate-300 max-w-2xl">{x.texto}</p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2 shrink-0">
-                  <a
-                    href={whatsappLink(`Hola MSG Soluciones Digitales, quiero consultar por ${x.consulta}. Les cuento: `)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl boton-verde text-sm font-bold"
-                  >
-                    Consultar por este sistema
-                  </a>
-                </div>
-              </div>
-              <figure>
-                <video src={x.video} poster={x.poster} {...propsVideo} className="w-full max-w-5xl mx-auto block aspect-[16/10] rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-cyan-500/10">
-                  Tu navegador no puede reproducir el video.
-                </video>
-                <figcaption className="mt-2 text-center text-xs sm:text-[11px] text-slate-500">{x.pie}</figcaption>
-              </figure>
-            </div>
-          </PlegableMovil>
-        ))}
-
-        {/* Golondrina Automatización se suma a cualquiera de estos sistemas: el pedido va una sola vez */}
-        <div className="mb-12 flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl bg-slate-950 border border-emerald-500/40">
-          <GolondrinaLogo className="w-16 h-12 shrink-0" />
-          <p className="flex-1 text-base text-slate-200 leading-snug">Todos estos sistemas pueden llevar <strong className="text-white">Golondrina Automatización</strong>, que aprende cómo trabajás y te sugiere el próximo paso.</p>
-          <a
-            href={whatsappLink('Hola MSG Soluciones Digitales, quiero sumar Golondrina Automatización a mi sistema. Les cuento: ')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-sm font-bold text-slate-950"
-          >
-            Quiero Golondrina Automatización
-          </a>
-        </div>
-
-
+        <div className="xl:hidden">
         {/* Probá Golondrina */}
         <div className="flex items-center gap-2 mb-4 text-xs font-mono font-bold tracking-widest text-emerald-300">
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
           PROBÁ GOLONDRINA
         </div>
 
+        </div>
+        <div data-pestana="personal" className={ver('personal')}>
         <PlegableMovil titulo="Probá Golondrina Personal" resumen="Conectá apps y pedile avisos por texto">
           <GolondrinaPersonalDemo />
         </PlegableMovil>
+        </div>
 
-
+        <div data-pestana="probar" className={ver('probar')}>
         {/* Aviso de seguridad industrial: una línea a la vista y el texto completo al tocar */}
         <details id="aviso-seguridad" className="scroll-mt-24 mb-8 rounded-2xl border border-amber-500/40 bg-slate-900/90 px-5 py-4 group/aviso" aria-label="Compromiso con la seguridad industrial">
           <summary className="cursor-pointer list-none flex items-start justify-between gap-3">
@@ -560,6 +491,9 @@ export const ProductosPropios: React.FC = () => {
         <GolondrinaAplicacionesShowcase />
 
 
+        </div>
+
+        <div data-pestana="3d" className={ver('3d')}>
         {/* =========================================================================
             ESTUDIO 3D EXCLUSIVO DE SISTEMAS Y HARDWARE A MEDIDA (CHAJÁ Y GOLONDRINA)
             ========================================================================= */}
@@ -772,6 +706,9 @@ export const ProductosPropios: React.FC = () => {
         </div>
         </PlegableMovil>
 
+        </div>
+
+        <div data-pestana="precios" className={ver('precios')}>
         {/* Por último: tarifas y abonos mensuales */}
         {/* =========================================================================
             TABLA TRANSPARENTE DE PRECIOS & ABONOS: GOLONDRINA AUTOMATIZACIÓN
@@ -898,6 +835,8 @@ export const ProductosPropios: React.FC = () => {
         </div>
 
         </PlegableMovil>
+
+        </div>
 
       </div>
     </section>

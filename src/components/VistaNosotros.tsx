@@ -26,7 +26,7 @@ export const VistaNosotros: React.FC = () => {
   return (
     <>
       <div className={vista === 'nosotros' ? '' : 'hidden'}><AboutSection /></div>
-      <div className={vista === 'trabajo' ? '' : 'hidden'}><HowWeWorkSection /></div>
+      <div className={vista === 'trabajo' ? '' : 'hidden'}><HowWeWorkSection compacta /></div>
     </>
   );
 };

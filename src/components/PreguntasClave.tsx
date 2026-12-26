@@ -17,17 +17,17 @@ export const PreguntasClave: React.FC = () => {
       return nueva;
     });
   return (
-    <div className="mb-10 sm:mb-12">
+    <div className="mb-10 sm:mb-12 xl:mb-2">
       {/* Las dos preguntas como desplegables: se abre una a la vez. */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:gap-3 items-start">
         <div id="pregunta-ofrecemos" className={`scroll-mt-24 rounded-2xl bg-slate-900/60 border transition-colors ${abierta === 'ofrecemos' ? 'border-cyan-500/40' : 'border-slate-800/90'}`}>
-          <button type="button" onClick={() => toggle('ofrecemos')} aria-expanded={abierta === 'ofrecemos'} className="w-full text-left cursor-pointer p-5 sm:p-6 flex items-center gap-3">
-            <span className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400 shrink-0">
+          <button type="button" onClick={() => toggle('ofrecemos')} aria-expanded={abierta === 'ofrecemos'} className="w-full text-left cursor-pointer p-5 sm:p-6 xl:px-3 xl:py-1.5 flex items-center gap-3">
+            <span className="w-10 h-10 xl:w-7 xl:h-7 xl:[&>svg]:w-4 xl:[&>svg]:h-4 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400 shrink-0">
               <Layers className="w-5 h-5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-lg sm:text-xl font-bold text-white">¿Qué ofrecemos?</span>
-              <span className="block text-sm text-slate-400">Servicios a medida y productos propios</span>
+              <span className="block text-lg sm:text-xl xl:text-sm font-bold text-white">¿Qué ofrecemos?</span>
+              <span className="block text-sm xl:text-[11px] text-slate-400">Servicios a medida y productos propios</span>
             </span>
             <ChevronDown className={`w-5 h-5 text-cyan-300 shrink-0 transition-transform ${abierta === 'ofrecemos' ? 'rotate-180' : ''}`} />
           </button>
@@ -51,13 +51,13 @@ export const PreguntasClave: React.FC = () => {
         </div>
 
         <div id="pregunta-diferencia" className={`scroll-mt-24 rounded-2xl bg-slate-900/60 border transition-colors ${abierta === 'diferencia' ? 'border-violet-500/40' : 'border-slate-800/90'}`}>
-          <button type="button" onClick={() => toggle('diferencia')} aria-expanded={abierta === 'diferencia'} className="w-full text-left cursor-pointer p-5 sm:p-6 flex items-center gap-3">
-            <span className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/25 flex items-center justify-center text-violet-400 shrink-0">
+          <button type="button" onClick={() => toggle('diferencia')} aria-expanded={abierta === 'diferencia'} className="w-full text-left cursor-pointer p-5 sm:p-6 xl:px-3 xl:py-1.5 flex items-center gap-3">
+            <span className="w-10 h-10 xl:w-7 xl:h-7 xl:[&>svg]:w-4 xl:[&>svg]:h-4 rounded-xl bg-violet-500/10 border border-violet-500/25 flex items-center justify-center text-violet-400 shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-lg sm:text-xl font-bold text-white">¿Qué nos diferencia?</span>
-              <span className="block text-sm text-slate-400">Por qué contratar nuestros servicios</span>
+              <span className="block text-lg sm:text-xl xl:text-sm font-bold text-white">¿Qué nos diferencia?</span>
+              <span className="block text-sm xl:text-[11px] text-slate-400">Por qué contratar nuestros servicios</span>
             </span>
             <ChevronDown className={`w-5 h-5 text-violet-300 shrink-0 transition-transform ${abierta === 'diferencia' ? 'rotate-180' : ''}`} />
           </button>

@@ -241,7 +241,7 @@ export const PortfolioSection: React.FC = () => {
                   src={activeProject.video.src}
                   poster={activeProject.video.poster}
                   {...propsVideo}
-                  className="w-full aspect-[16/10] max-sm:aspect-[5/2] lg:w-auto lg:h-[calc(100dvh-420px)] lg:min-h-[180px] lg:max-h-[420px] lg:mx-auto rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-cyan-500/10"
+                  className="w-full aspect-[16/10] max-sm:aspect-[5/2] lg:w-auto lg:h-[calc(100dvh-420px)] xl:h-[calc(100dvh-470px)] lg:min-h-[180px] lg:max-h-[420px] lg:mx-auto rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl shadow-cyan-500/10"
                 >
                   Tu navegador no puede reproducir el video.
                 </video>

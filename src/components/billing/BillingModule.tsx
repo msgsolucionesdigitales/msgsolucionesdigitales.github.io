@@ -208,7 +208,7 @@ export const BillingModule: React.FC = () => {
   const tieneSeleccion = seleccionHardware.length > 0 || seleccionSoftware.length > 0 || seleccionAbonos.length > 0 || cantidadVoz > 0;
 
   return (
-    <section id="facturacion" className="py-2 sm:py-6 lg:py-3 bg-transparent border-t border-slate-800/50 relative overflow-x-clip scroll-mt-20">
+    <section id="facturacion" className="py-2 sm:py-6 lg:py-3 xl:py-1 bg-transparent border-t border-slate-800/50 relative overflow-x-clip scroll-mt-20">
       <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
         {/* Título y pasos en un solo renglón, para que el paso entero entre en la pantalla. */}
         <div id="pasos-presupuesto" className="scroll-mt-20 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
@@ -716,7 +716,7 @@ export const BillingModule: React.FC = () => {
         <button
           type="button"
           onClick={() => setPaso(3)}
-          className="fixed z-[60] left-3 right-24 lg:left-auto lg:right-28 lg:w-64 bottom-4 xl:bottom-[4.75rem] flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
+          className="fixed z-[60] left-3 right-24 lg:left-auto lg:right-28 lg:w-64 bottom-4 xl:bottom-[6.75rem] flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
         >
           <span className="text-left leading-tight">
             <span className="block text-[11px] font-mono text-cyan-300">Tu presupuesto</span>

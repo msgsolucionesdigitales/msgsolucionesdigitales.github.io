@@ -35,7 +35,8 @@ export const SECCIONES: Seccion[] = [
 export const EVENTO_SECCIONES = 'abrir-secciones';
 
 export const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: boolean; horizontal?: boolean }> = ({ alElegir, conSoporte = true, celu = false, horizontal = false }) => {
-  const SECCIONES_VISTAS = SECCIONES;
+  // Arriba (compu) no van Inicio ni Contacto: al inicio se vuelve con el logo y Contacto tiene su botón.
+  const SECCIONES_VISTAS = horizontal ? SECCIONES.filter((x) => x.ruta !== '/' && x.ruta !== '/contacto') : SECCIONES;
   const ruta = useRuta();
   // Combos vive dentro de la página de presupuesto: queda marcado cuando esa parte es la que se está viendo.
   const [anclaALaVista, setAnclaALaVista] = useState<string | null>(null);
