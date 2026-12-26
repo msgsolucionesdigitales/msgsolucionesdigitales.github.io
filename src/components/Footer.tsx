@@ -20,11 +20,11 @@ const NAV_LINKS = [
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-6 pb-28 sm:pt-16 sm:pb-16">
+    <footer className="bg-[#071426]/90 backdrop-blur-sm border-t border-slate-800 text-slate-400 text-xs pt-6 pb-28 sm:pt-8 sm:pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Fila superior: marca + navegación */}
-        <div className="max-sm:hidden flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 pb-8 sm:pb-10 border-b border-slate-800">
+        {/* Fila superior (marca + navegación): oculta a pedido; la navegación está en el menú. */}
+        <div className="hidden">
           <div className="flex items-center gap-3.5 min-w-0 max-w-full">
             <LogoMSG className="h-16 sm:h-20 w-auto shrink-0" />
           </div>
@@ -49,7 +49,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Redes de MSG Soluciones Digitales */}
-        <div className="sm:mt-8 sm:pt-8 sm:border-t border-slate-800 flex flex-col items-center gap-3 sm:gap-4">
+        <div className="flex flex-col items-center gap-3 sm:gap-4">
           <span className="text-xs sm:text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">Seguinos</span>
           <BotonesRedes />
         </div>
@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
             <span><span className="max-sm:hidden"> · </span>Todos los derechos reservados</span>
           </span>
           <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
-          <span className="max-sm:hidden inline-flex items-center justify-center gap-2.5">
+          <span className="inline-flex items-center justify-center gap-2.5 max-sm:mt-2 max-sm:text-left">
             {/* El Monumento Nacional a la Bandera sobre el río Paraná */}
             <svg viewBox="0 0 40 24" className="w-9 h-5 shrink-0 text-white" aria-hidden="true" fill="none">
               <path d="M19 2h2l1.2 13H17.8L19 2Z" fill="currentColor" />
