@@ -236,7 +236,7 @@ export const TEMAS: Tema[] = [
       ex('trabajo', 1), ex('trabajos', 2), fr('puedo ver', 3),
     ],
     respuesta:
-      'Mirá ejemplos de sistemas funcionando: Mostrador (chatbot con IA), punto de venta, gestión comercial, reservas de canchas y catálogo digital de aberturas. Son demostraciones de soluciones posibles, no productos principales del catálogo.',
+      'En nuestro catálogo vas a encontrar Golondrina Automatización, Golondrina Personal y CHAJÁ. También desarrollamos sistemas a medida y ofrecemos Análisis Funcional para relevar tu necesidad, definir requisitos y diseñar la solución antes de desarrollarla.',
     seccion: 'proyectos',
     whatsapp: 'Hola MSG Soluciones Digitales, vi sus sistemas y quiero hacer una consulta.',
     relacionados: ['diagnostico', 'persona'],
