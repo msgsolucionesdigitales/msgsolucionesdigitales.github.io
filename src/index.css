@@ -640,7 +640,11 @@ html[data-tema="claro"] .combo-recomendado { background: #FFFFFF !important; }
 .boton-borde-ambar :is(svg, span) { color: inherit !important; }
 .boton-borde-ambar:hover { background: color-mix(in srgb, var(--color-amber-400) 16%, transparent) !important; }
 
+/* CHAJÁ en naranja y Golondrina en verde. */
+.ave-naranja, [data-ave="colibri-micro-hub"] { --ave: light-dark(#C2410C, #FB923C); }
+.ave-verde { --ave: light-dark(#15803D, #4ADE80); }
+.ave-naranja, .ave-verde, [data-ave="colibri-micro-hub"], button.ave-naranja:not(:is([role="tab"],[role="radio"],[aria-pressed])), button.ave-verde:not(:is([role="tab"],[role="radio"],[aria-pressed])), button[data-ave="colibri-micro-hub"]:not(:is([role="tab"],[role="radio"],[aria-pressed])), button.ave-naranja:not(:is([role="tab"],[role="radio"],[aria-pressed])) :is(svg, span), button.ave-verde:not(:is([role="tab"],[role="radio"],[aria-pressed])) :is(svg, span), button[data-ave="colibri-micro-hub"]:not(:is([role="tab"],[role="radio"],[aria-pressed])) :is(svg, span) { color: var(--ave) !important; }
+button.ave-naranja:not(:is([role="tab"],[role="radio"],[aria-pressed])), button.ave-verde:not(:is([role="tab"],[role="radio"],[aria-pressed])), button[data-ave="colibri-micro-hub"]:not(:is([role="tab"],[role="radio"],[aria-pressed])) { border-color: var(--ave) !important; background: color-mix(in srgb, var(--ave) 14%, transparent) !important; }
 
-/* Nombre de Golondrina en la portada: prevalece sobre la regla global de botones. */
-button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed])) { color: #4ADE80 !important; }
-button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed])) svg { color: #4ADE80 !important; }
+/* La bola roja no se recorta al balancearse. */
+.bolas-navidad { overflow: visible; }
