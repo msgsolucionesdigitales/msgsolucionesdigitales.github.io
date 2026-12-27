@@ -350,7 +350,7 @@ export const BillingModule: React.FC = () => {
                         </button>
                         <h5 className="hidden lg:block text-sm font-bold text-white">Planes de voz hablada (opcional, por equipo)</h5>
                         <div className={`${vozAbierta || cantidadVoz > 0 ? '' : 'max-lg:hidden'}`}>
-                        <div className="mt-2 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Plan de voz de CHAJÁ">
+                        <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-1.5" role="radiogroup" aria-label="Plan de voz de CHAJÁ">
                           {([
                             { id: 'esencial', nombre: 'Esencial' },
                             { id: 'profesional', nombre: 'Profesional' },
@@ -373,7 +373,7 @@ export const BillingModule: React.FC = () => {
                                 className={`text-left p-2 rounded-xl border transition-colors cursor-pointer ${elegido && cantidadVoz > 0 ? 'bg-cyan-950/60 border-cyan-400 ring-1 ring-cyan-400' : 'bg-slate-900 border-slate-700 hover:border-slate-500'}`}
                               >
                                 <span className="block text-xs font-bold text-white">{pl.nombre}</span>
-                                <span className="block text-sm font-extrabold text-cyan-300">{pesos(planesVoz[pl.id].ars)}<span className="text-xs font-semibold text-slate-400">/mes</span></span>
+                                <span className="inline-flex items-baseline gap-1 text-sm font-extrabold text-cyan-300">{pesos(planesVoz[pl.id].ars)}<span className="shrink-0 whitespace-nowrap text-xs font-semibold text-slate-400">/mes</span></span>
                                 <span className="block text-[10.5px] leading-tight text-slate-400">Hasta {planesVoz[pl.id].alertas.toLocaleString('es-AR')} alertas</span>
                               </button>
                             );
