@@ -963,7 +963,7 @@ export const Asistente: React.FC = () => {
                       {m.tema.id === 'soporte-tecnico' ? <Headphones className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}
                       {m.tema.id === 'soporte-tecnico' ? 'Escribir a soporte' : 'e-mail'}
                     </a>
-                    {m.tema.seccion && (
+                    {m.tema.seccion && m.tema.id !== 'persona' && (
                       <button
                         type="button"
                         onClick={() => irA(m.tema!.seccion!)}
