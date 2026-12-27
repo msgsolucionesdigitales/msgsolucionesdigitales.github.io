@@ -252,9 +252,12 @@ export const AsistentesPorFuncion: React.FC = () => {
         setChats((c) => {
           const lista = [...(c[id] ?? [])];
           const ultimo = lista[lista.length - 1];
-          // La respuesta nueva se agrega al historial: nunca se borran los mensajes anteriores.
-          if (ultimo) lista[lista.length - 1] = { ...ultimo, enlaces: propios };
-          if (respuesta) lista.push({ de: 'asistente', texto: respuesta, enlaces: propios });
+          // Los combos agregan un mensaje nuevo sin borrar el historial anterior.
+          if (accionId === 'recomendar-combo' && respuesta) {
+            lista.push({ de: 'asistente', texto: respuesta, enlaces: propios });
+          } else if (ultimo) {
+            lista[lista.length - 1] = { ...ultimo, enlaces: propios };
+          }
           return { ...c, [id]: lista };
         });
       });
