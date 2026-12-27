@@ -963,7 +963,7 @@ export const Asistente: React.FC = () => {
                       <MessageCircle className="w-3.5 h-3.5" />
                       WhatsApp
                     </a>}
-                    <a
+                    {m.tema.id !== 'soporte-tecnico' && <a
                       href={m.enlaces.mail}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -971,7 +971,7 @@ export const Asistente: React.FC = () => {
                     >
                       <Mail className="w-3.5 h-3.5" />
                       e-mail
-                    </a>
+                    </a>}
                     {m.tema.seccion && !['persona', 'soporte-tecnico'].includes(m.tema.id) && (
                       <button
                         type="button"
