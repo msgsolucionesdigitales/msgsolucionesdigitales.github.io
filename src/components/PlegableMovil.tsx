@@ -39,6 +39,11 @@ export const PlegableMovil: React.FC<Props> = ({ titulo, resumen, children, clas
     const el = ref.current;
     if (!el) return;
     const abrir = () => setAbierto(true);
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      const destino = document.getElementById(decodeURIComponent(hash));
+      if (destino && el.contains(destino)) setAbierto(true);
+    }
     el.addEventListener('abrir-plegable', abrir);
     return () => el.removeEventListener('abrir-plegable', abrir);
   }, []);
