@@ -1437,7 +1437,7 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
           href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proceso específico en mi empresa y quiero saber si lo puedo monitorear con Golondrina.')}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-emerald-500/20"
+          className="shrink-0 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black border border-[#128C7E] font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer"
         >
           <span>Consultar por mi Máquina</span>
           <ArrowRight className="w-4 h-4" />
