@@ -3,7 +3,7 @@
 import { COLABORAR_FORM, MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappWebLink } from '../data/contact';
 import { BotonTema } from './BotonTema';
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2 } from 'lucide-react';
+import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Cpu, Layers, FolderOpen, MessageSquare, Users, BookOpen, Code2, Headphones } from 'lucide-react';
 import { TecnorosLogo } from './TecnorosLogo';
 import { EVENTO_SECCIONES } from './inicio/ListaSecciones';
 import { SERVICES } from './ServicesSection';
@@ -303,6 +303,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               onClick={abrirSoporte}
               className="inline-flex items-center justify-center h-9 px-4 text-xs font-bold rounded-xl border border-[#25D366] bg-[#25D366] !text-black hover:bg-[#20bd5a] hover:border-[#20bd5a] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
+              <Headphones className="w-4 h-4 mr-2" aria-hidden="true" />
               Soporte técnico
             </button>
             <a
