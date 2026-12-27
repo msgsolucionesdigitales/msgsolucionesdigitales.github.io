@@ -44,7 +44,7 @@ let siguienteId = 1;
 const enlacesDe = (tema: Tema) =>
   tema.canal === 'soporte'
     ? {
-        wa: '',
+        wa: soporteWhatsappLink(tema.whatsapp),
         mail: enlaceSoporte(),
         gmail: enlaceSoporte(),
       }
@@ -715,20 +715,11 @@ export const Asistente: React.FC = () => {
   useEffect(() => {
     const lista = listaRef.current;
     if (!lista) return;
-    // Recién abierto (todavía sin preguntas): arriba, para que se lea "Hola, soy Marcio" desde el principio.
+    // La conversación es acumulativa: al llegar cada respuesta mostramos también
+    // sus botones de contacto y las opciones siguientes, sin dejar nada fuera de vista.
     if (!mensajes.some((m) => m.de === 'persona')) {
       lista.scrollTo({ top: 0 });
       return;
-    }
-    const ultimo = mensajes[mensajes.length - 1];
-    const pregunta = mensajes[mensajes.length - 2];
-    if (!pensando && ultimo?.de === 'bot' && pregunta?.de === 'persona') {
-      const el = lista.querySelector<HTMLElement>(`[data-mensaje="${pregunta.id}"]`);
-      if (el) {
-        const top = el.getBoundingClientRect().top - lista.getBoundingClientRect().top + lista.scrollTop - 12;
-        lista.scrollTo({ top, behavior: 'smooth' });
-        return;
-      }
     }
     lista.scrollTo({ top: lista.scrollHeight, behavior: 'smooth' });
   }, [mensajes, abierto, pensando]);
@@ -748,13 +739,10 @@ export const Asistente: React.FC = () => {
   // Una pausa corta antes de contestar: instantáneo se siente a máquina y se lee peor.
   const PAUSA_MS = 450;
 
-  // El último tema elegido con un botón: no se vuelve a ofrecer en «otras opciones».
-  const [ultimoElegido, setUltimoElegido] = useState<string | null>(null);
   const preguntar = async (pregunta: string, tema?: Tema) => {
     if (pensando) return;
     // El id se pide en orden de aparición: primero el mensaje de la persona, después la respuesta.
     const mio: Mensaje = { id: siguienteId++, de: 'persona', texto: pregunta, deBoton: !!tema };
-    if (tema) setUltimoElegido(tema.id);
     const historial: Turno[] = [...mensajes, mio].map((m) => ({ de: m.de, texto: m.texto }));
     setMensajes((m) => [...m, mio]);
     setPensando(true);
@@ -795,7 +783,6 @@ export const Asistente: React.FC = () => {
   const reiniciarChat = () => {
     if (pensando) return;
     temaPrevio.current = undefined;
-    setUltimoElegido(null);
     setTexto('');
     setMensajes([{ id: siguienteId++, de: 'bot', texto: SALUDO, opciones: true }]);
   };
@@ -962,7 +949,7 @@ export const Asistente: React.FC = () => {
                       href={m.enlaces.wa}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs font-bold transition-colors"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       WhatsApp
@@ -976,13 +963,13 @@ export const Asistente: React.FC = () => {
                       {m.tema.id === 'soporte-tecnico' ? <Headphones className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}
                       {m.tema.id === 'soporte-tecnico' ? 'Escribir a soporte' : 'e-mail'}
                     </a>
-                    {m.tema.seccion && m.tema.id !== 'persona' && m.tema.id !== 'soporte-tecnico' && (
+                    {m.tema.seccion && (
                       <button
                         type="button"
                         onClick={() => irA(m.tema!.seccion!)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-600 hover:border-cyan-400 text-slate-200 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
-                        {m.tema.id === 'soporte-tecnico' ? <><IconoSoporte className="w-4 h-4" /> Ver soporte técnico</> : 'Ver en la web'}
+                        {m.tema.id === 'soporte-tecnico' ? <><IconoSoporte className="w-4 h-4" /> Ver soporte técnico</> : m.tema.id === 'persona' ? 'Ver otras formas de contacto' : 'Ver en la web'}
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     )}
@@ -998,7 +985,7 @@ export const Asistente: React.FC = () => {
                         type="button"
                         disabled={pensando}
                         onClick={() => void preguntar(t.boton, t)}
-                        className="px-2.5 py-1 rounded-full border border-slate-600 bg-slate-800/60 hover:border-cyan-400 hover:text-white text-slate-300 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"
+                        className={`px-2.5 py-1 rounded-full border hover:text-white text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default ${t.id === 'diagnostico' ? 'border-amber-500/50 bg-amber-500/10 text-amber-200 hover:border-amber-300' : t.id === 'soporte-tecnico' ? 'border-blue-500/50 bg-blue-500/10 text-blue-200 hover:border-blue-300' : 'border-slate-600 bg-slate-800/60 hover:border-cyan-400 text-slate-300'}`}
                       >
                         {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}
                         {t.boton.trim()}
@@ -1019,13 +1006,13 @@ export const Asistente: React.FC = () => {
 
                 {m.opciones && (
                   <div className="flex flex-wrap gap-1.5">
-                    {temasDeGrilla().filter((t) => t.id !== ultimoElegido).map((t) => (
+                    {temasDeGrilla().map((t) => (
                       <button
                         key={t.id}
                         type="button"
                         disabled={pensando}
                         onClick={() => void preguntar(t.boton, t)}
-                        className="px-2.5 py-[3px] rounded-full border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"
+                        className={`px-2.5 py-[3px] rounded-full border text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default ${t.id === 'diagnostico' ? 'border-amber-500/50 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20' : t.id === 'soporte-tecnico' ? 'border-blue-500/50 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20' : 'border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200'}`}
                       >
                         {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}
                         {t.boton.trim()}
