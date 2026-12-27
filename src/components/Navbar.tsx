@@ -321,7 +321,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               onClick={(e) => { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); }}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-slate-950 bg-amber-400 border-amber-400 hover:bg-amber-300 hover:border-amber-300"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border link-diagnostico transition-colors whitespace-nowrap shrink-0 text-slate-950 bg-amber-400 border-amber-400 hover:bg-amber-300 hover:border-amber-300"
             >
               <span>Diagnóstico inicial gratuito</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -336,7 +336,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               onClick={(e) => { e.preventDefault(); abrirWhatsappWeb(MENSAJE_DIAGNOSTICO); }}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-8 px-3 text-xs max-[349px]:text-[11px] font-bold border rounded-lg shrink-0 whitespace-nowrap text-slate-950 bg-amber-400 hover:bg-amber-300 border-amber-400 gap-1"
+              className="inline-flex items-center justify-center h-8 px-3 text-xs max-[349px]:text-[11px] font-bold border rounded-lg link-diagnostico shrink-0 whitespace-nowrap text-slate-950 bg-amber-400 hover:bg-amber-300 border-amber-400 gap-1"
             >
               <span>Diagnóstico inicial gratuito</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

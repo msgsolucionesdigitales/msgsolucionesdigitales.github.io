@@ -673,3 +673,24 @@ html body button.chip-diagnostico:hover {
   background-color: #FBBF24 !important;
   color: #111827 !important;
 }
+
+
+/* Diagnóstico inicial gratuito del encabezado: prevalece sobre las clases de tema y hover. */
+html body header a.link-diagnostico,
+html body header a.link-diagnostico:visited,
+html body header a.link-diagnostico:hover,
+html body header a.link-diagnostico:focus-visible {
+  background: #F59E0B !important;
+  background-color: #F59E0B !important;
+  border-color: #F59E0B !important;
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+html body header a.link-diagnostico * {
+  color: #111827 !important;
+}
+html body header a.link-diagnostico:hover {
+  background: #FBBF24 !important;
+  background-color: #FBBF24 !important;
+  border-color: #FBBF24 !important;
+}
