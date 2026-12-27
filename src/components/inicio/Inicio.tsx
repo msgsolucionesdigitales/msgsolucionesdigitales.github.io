@@ -59,7 +59,7 @@ const AvesHero: React.FC = () => (
           <div className="h-[4.5rem] sm:h-24 flex items-center justify-center">
             <Logo className="w-[4.5rem] h-[4.5rem] sm:w-24 sm:h-24" />
           </div>
-          <button type="button" onClick={() => irA(ir, true)} className="nombre-ave inline-flex items-center justify-center gap-1 rounded-md border border-cyan-300/80 bg-cyan-300/10 px-3 py-1.5 text-sm sm:text-base font-extrabold text-cyan-300 hover:bg-cyan-300/20 hover:border-cyan-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+          <button type="button" onClick={() => { if (nombre === 'CHAJÁ') elegirEquipo3D('colibri'); else elegirEquipo3D('golondrina'); irA('visor-equipo-3d', true); }} className={`nombre-ave inline-flex items-center justify-center gap-1 rounded-md border px-3 py-1.5 text-sm sm:text-base font-extrabold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${nombre === 'CHAJÁ' ? 'border-amber-400/80 bg-amber-400/10 text-amber-300 hover:bg-amber-400/20 hover:border-amber-300 focus-visible:ring-amber-300' : 'border-teal-300/80 bg-teal-300/10 text-teal-300 hover:bg-teal-300/20 hover:border-teal-200 focus-visible:ring-teal-300'}`}>
             {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <span className="text-[11px] sm:text-xs text-slate-400 leading-tight">{linea}</span>
@@ -385,7 +385,7 @@ export const ContactoRapido: React.FC = () => (
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-colors !bg-[#25D366] !text-black hover:!bg-[#20bd5a]" style={{ backgroundColor: "#25D366", color: "#000000", border: "1px solid #128C7E" }}
+          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-colors bg-[#25D366] text-black border border-[#128C7E] hover:bg-[#20bd5a]"
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
