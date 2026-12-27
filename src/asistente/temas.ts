@@ -354,7 +354,7 @@ export const TEMAS: Tema[] = [
       fr('soy cliente', 5),
     ],
     respuesta:
-      'Te ofrecemos soporte continuo para acompañarte después de la implementación: monitoreo del sistema, copias de seguridad, mantenimiento, asistencia ante inconvenientes y mejoras evolutivas. También podemos ayudarte a revisar el funcionamiento y mantener la solución actualizada. Para recibir asistencia, escribinos por WhatsApp y contanos qué servicio o sistema tenés y qué necesitás resolver.',
+      'Te ofrecemos soporte continuo para acompañarte después de la implementación: monitoreo del sistema, copias de seguridad, mantenimiento, asistencia ante inconvenientes y mejoras evolutivas. También podemos ayudarte a revisar el funcionamiento y mantener la solución actualizada. Para recibir asistencia, seleccioná «Escribir a Soporte técnico» y contanos qué servicio o sistema tenés y qué necesitás resolver.',
     whatsapp: 'Hola MSG Soluciones Digitales, soy cliente y necesito soporte técnico. Sistema: ___ · Qué pasa: ___',
     relacionados: [],
   },
