@@ -1003,7 +1003,7 @@ export const Asistente: React.FC = () => {
                   </div>
                 )}
                 {/* «Otras opciones» va siempre abajo de todo, en su propio renglón. */}
-                {m.de === 'bot' && !m.opciones && m.id === ultimoDelBot?.id && !pensando && m.tema?.id !== 'soporte-tecnico' && (
+                {m.de === 'bot' && !m.opciones && m.id === ultimoDelBot?.id && !pensando && !['soporte-tecnico', 'persona', 'diagnostico'].includes(m.tema?.id ?? '') && (
                   <button
                     type="button"
                     onClick={verOpciones}
