@@ -183,7 +183,7 @@ export const TEMAS: Tema[] = [
       ex('temperatura', 3), pre('alerta', 2), ex('camara', 2), fr('edge ai', 5),
     ],
     respuesta:
-      'Estos son los sistemas que ofrecemos actualmente junto con Golondrina. Por ahora contamos con este catálogo de soluciones, pero también podemos crear un sistema a medida según lo que necesites. Además, contamos con Análisis Funcional para relevar tu necesidad, definir requisitos y diseñar la solución antes de desarrollarla. En el catálogo vas a encontrar Golondrina Automatización, Golondrina Personal y CHAJÁ.',
+      'Nuestros productos propios son Golondrina Automatización, Golondrina Personal y CHAJÁ. Son las tres soluciones que forman parte de nuestro catálogo de productos.',
     seccion: 'productos',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por Golondrina Automatización, Golondrina Personal o CHAJÁ.',
     relacionados: ['ciberseguridad', 'automatizacion', 'persona'],
@@ -236,10 +236,10 @@ export const TEMAS: Tema[] = [
       ex('trabajo', 1), ex('trabajos', 2), fr('puedo ver', 3),
     ],
     respuesta:
-      'En nuestro catálogo vas a encontrar Golondrina Automatización, Golondrina Personal y CHAJÁ. También desarrollamos sistemas a medida y ofrecemos Análisis Funcional para relevar tu necesidad, definir requisitos y diseñar la solución antes de desarrollarla.',
+      'Podés ver algunos sistemas funcionando como demostraciones de soluciones que podemos desarrollar a medida: Mostrador, punto de venta, gestión comercial, reservas de canchas y catálogo digital de aberturas. Son ejemplos de aplicaciones posibles, no productos propios del catálogo.',
     seccion: 'proyectos',
     whatsapp: 'Hola MSG Soluciones Digitales, vi sus sistemas y quiero hacer una consulta.',
-    relacionados: ['diagnostico', 'persona'],
+    relacionados: ['ver-precios', 'ver-combos', 'diagnostico', 'persona'],
   },
   {
     id: 'nosotros',
@@ -291,6 +291,24 @@ export const TEMAS: Tema[] = [
     seccion: 'facturacion',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.',
     relacionados: ['diagnostico', 'persona'],
+  },
+  {
+    id: 'ver-precios',
+    boton: 'Ver precios',
+    enGrilla: false,
+    patrones: [],
+    respuesta: 'Podés consultar los precios y armar tu presupuesto seleccionando los servicios que necesitás.',
+    seccion: 'facturacion',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar los precios de los servicios.',
+  },
+  {
+    id: 'ver-combos',
+    boton: 'Ver combos',
+    enGrilla: false,
+    patrones: [],
+    respuesta: 'Estos son los combos disponibles de MSG Soluciones Digitales.',
+    seccion: 'combos',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por los combos.',
   },
   {
     id: 'plazos',
