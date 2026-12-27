@@ -19,7 +19,7 @@ interface Seccion {
 }
 
 // Siete entradas: lo que hacemos a medida (Servicios), lo propio (Productos), los sistemas para adaptar, cuánto sale (Precios),
-// quiénes somos y cómo escribirnos. El blog y «Sumate a colaborar» están en el pie.
+// quiénes somos y cómo escribirnos. La colaboración también está disponible debajo de Soporte técnico.
 export const SECCIONES: Seccion[] = [
   { texto: 'Inicio', ruta: '/', icono: Home },
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
@@ -93,6 +93,20 @@ const Items: React.FC<{ alElegir?: () => void; conSoporte?: boolean; celu?: bool
           <span>Soporte técnico</span>
         </button>
       </li>)}
+      {conSoporte && (
+        <li>
+          <a
+            href={COLABORAR_FORM}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => alElegir?.()}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-emerald-300 border border-transparent hover:bg-emerald-500/10 hover:text-emerald-200 transition-colors"
+          >
+            <Users className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span>Sumate a colaborar con nosotros</span>
+          </a>
+        </li>
+      )}
     </ul>
   );
 };

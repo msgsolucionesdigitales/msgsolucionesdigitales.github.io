@@ -61,7 +61,7 @@ const AvesHero: React.FC = () => (
           </div>
           <button
             type="button"
-            onClick={() => navegar('/productos', ir)}
+            onClick={() => irA(ir, true)}
             className={`nombre-ave inline-flex items-center justify-center gap-1 rounded-md border px-3 py-1.5 text-sm sm:text-base font-extrabold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${nombre === 'CHAJÁ' ? 'ave-naranja' : 'ave-verde'}`}
           >
             {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
