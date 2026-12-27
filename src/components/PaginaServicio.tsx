@@ -38,7 +38,9 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
   const color = CATEGORIAS[s.categoria].hex;
   const precio = SERVICIOS_SOFTWARE.find((x) => x.id === (ID_PRECIO[s.id] ?? s.id));
   const esDiagnostico = s.id === 'analisis-qa';
-  const nombre = s.title.split(':')[0];
+  // En la página de CRM, la sigla debe conservarse siempre en mayúsculas.
+  const mostrarTexto = (texto: string) => p.id === 'crm' ? texto.replace(/\\bcrm\\b/gi, 'CRM') : texto;
+  const nombre = mostrarTexto(s.title.split(':')[0]);
   const mensaje = esDiagnostico ? MENSAJE_DIAGNOSTICO : `Hola MSG Soluciones Digitales, quiero consultar por el servicio «${nombre}». Quisiera que me confirmen si está disponible. Mi negocio es: `;
   // Primero los de la misma área; si son pocos, se completa con el diagnóstico y con otros servicios.
   // Sin repetir ninguno ni mostrar el de esta misma página.
@@ -65,13 +67,13 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
             <span className="inline-block text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border" style={{ color: tintaDe(color), borderColor: `${color}80`, background: `${color}1a` }}>
               {CATEGORIAS[s.categoria].nombre}
             </span>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">{p.h1}</h1>
-            <p className="mt-2 text-lg text-slate-300">{s.description}</p>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">{mostrarTexto(p.h1)}</h1>
+            <p className="mt-2 text-lg text-slate-300">{mostrarTexto(s.description)}</p>
           </div>
         </header>
 
         <div className="mt-6 space-y-4 text-base text-slate-300 leading-relaxed">
-          {p.parrafos.map((t) => <p key={t}>{t}</p>)}
+          {p.parrafos.map((t) => <p key={t}>{mostrarTexto(t)}</p>)}
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -86,7 +88,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
             <ul className="mt-3 space-y-2">
               {p.paraQuien.map((t) => (
                 <li key={t} className="flex items-start gap-2 text-sm sm:text-base text-slate-300 leading-snug">
-                  <Check className="w-4 h-4 shrink-0 mt-1" style={{ color }} /> <span>{t}</span>
+                  <Check className="w-4 h-4 shrink-0 mt-1" style={{ color }} /> <span>{mostrarTexto(t)}</span>
                 </li>
               ))}
             </ul>
@@ -140,8 +142,8 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
           <div className="mt-4 space-y-3">
             {p.preguntas.map(({ p: pregunta, r }) => (
               <div key={pregunta} className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-                <h3 className="text-base font-bold text-white">{pregunta}</h3>
-                <p className="mt-1 text-sm sm:text-base text-slate-300 leading-relaxed">{r}</p>
+                <h3 className="text-base font-bold text-white">{mostrarTexto(pregunta)}</h3>
+                <p className="mt-1 text-sm sm:text-base text-slate-300 leading-relaxed">{mostrarTexto(r)}</p>
                 {/^¿Cómo lo pido/.test(pregunta) && (
                   <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl boton-verde font-bold text-sm">
                     <MessageCircle className="w-4 h-4" /> Escribir por WhatsApp
