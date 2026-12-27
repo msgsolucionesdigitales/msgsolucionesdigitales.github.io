@@ -118,3 +118,10 @@ html[data-tema="claro"] {
   .hover\:text-rose-400:hover:not(.zona-oscura *) { color: var(--color-rose-600); }
   .text-emerald-100:not(.zona-oscura *) { color: var(--color-emerald-900); }
 }
+
+
+/* Golondrina en la portada: mantener el verde también en tema claro. */
+button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed"])),
+button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed"])) svg {
+  color: #4ADE80 !important;
+}
