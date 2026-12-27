@@ -690,7 +690,7 @@ export const ProductosPropios: React.FC = () => {
               href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por la instalación en planta ($300.000-$500.000 ARS) y el abono mensual ($80.000-$120.000 ARS/mes) de Golondrina Automatización.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="self-start inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black border border-[#128C7E] font-bold text-xs sm:text-sm transition-colors shrink-0"
+              className="self-start inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl boton-verde font-bold text-xs sm:text-sm transition-colors shrink-0"
             >
               <Send className="w-4 h-4" />
               <span>Consultar ambos por WhatsApp</span>
