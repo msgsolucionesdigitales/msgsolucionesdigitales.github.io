@@ -301,10 +301,10 @@ export const ProductosPropios: React.FC = () => {
     }
     if (id === 'colibri-micro-hub') {
       setSelectedSystem('colibri');
-      window.setTimeout(() => irA('visor-equipo-3d'), 0); // abre el bloque móvil y enfoca el visor
+      window.setTimeout(() => irA('hardware-studio-3d', true), 0); // abre el bloque móvil y enfoca el visor
     } else if (id === 'golondrina-automatizacion') {
       setSelectedSystem('golondrina');
-      window.setTimeout(() => irA('visor-equipo-3d'), 0);
+      window.setTimeout(() => irA('hardware-studio-3d', true), 0);
     } else {
       // Carancho Robótica Autónoma -> Dirige al laboratorio de robótica
       irA('robotica-3d');
@@ -426,7 +426,9 @@ export const ProductosPropios: React.FC = () => {
         </div>
 
         <PlegableMovil titulo="Probá Golondrina Personal" resumen="Conectá apps y pedile avisos por texto">
-          <GolondrinaPersonalDemo />
+          <div id="golondrina-personal-demo" className="scroll-mt-24">
+            <GolondrinaPersonalDemo />
+          </div>
         </PlegableMovil>
 
 
@@ -671,7 +673,7 @@ export const ProductosPropios: React.FC = () => {
             ========================================================================= */}
         <PlegableMovil titulo="Precios de Golondrina" resumen="Puesta en marcha y abono mensual">
         <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-cyan-950/40 border border-emerald-500/40 shadow-2xl relative overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-800">
+          <div className="flex flex-col items-start gap-4 mb-6 pb-5 border-b border-slate-800">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-300 mb-2">
                 <Workflow className="w-3.5 h-3.5" />
@@ -688,7 +690,7 @@ export const ProductosPropios: React.FC = () => {
               href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por la instalación en planta ($300.000-$500.000 ARS) y el abono mensual ($80.000-$120.000 ARS/mes) de Golondrina Automatización.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 shrink-0"
+              className="self-start inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black border border-[#128C7E] font-bold text-xs sm:text-sm transition-colors shrink-0"
             >
               <Send className="w-4 h-4" />
               <span>Consultar ambos por WhatsApp</span>
