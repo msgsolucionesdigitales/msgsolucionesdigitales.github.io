@@ -654,13 +654,18 @@ button.ave-naranja:not(:is([role="tab"],[role="radio"],[aria-pressed])), button.
 .bolas-navidad { overflow: visible; }
 
 
-/* Diagnóstico inicial gratuito: recuperar su acento anaranjado, aun con la paleta global azul. */
-.chip-diagnostico {
+/* Diagnóstico inicial gratuito: mismo anaranjado del servicio, por encima de la paleta global. */
+html body button.chip-diagnostico,
+html body button.chip-diagnostico:hover,
+html body button.chip-diagnostico:focus-visible {
   border-color: #F59E0B !important;
-  background-color: rgba(245, 158, 11, 0.12) !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+  background-color: rgba(245, 158, 11, 0.16) !important;
   color: #FDE68A !important;
 }
-.chip-diagnostico:hover {
-  border-color: #FCD34D !important;
-  background-color: rgba(245, 158, 11, 0.22) !important;
+html body button.chip-diagnostico * { color: #FDE68A !important; }
+html body button.chip-diagnostico:hover {
+  border-color: #FBBF24 !important;
+  background: rgba(245, 158, 11, 0.25) !important;
+  background-color: rgba(245, 158, 11, 0.25) !important;
 }
