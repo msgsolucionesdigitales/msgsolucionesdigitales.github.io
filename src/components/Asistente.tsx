@@ -857,9 +857,6 @@ export const Asistente: React.FC = () => {
   // Lo último que dijo Marcio, para que el lector de pantalla anuncie sólo eso
   // y no relea toda la conversación cada vez que llega un mensaje.
   const ultimoDelBot = [...mensajes].reverse().find((m) => m.de === 'bot');
-  // Lo que la persona escribió o eligió se muestra solo si es lo último que se contestó.
-  const penultimo = mensajes[mensajes.length - 2];
-  const ultimaEscrita = penultimo?.de === 'persona' && mensajes[mensajes.length - 1]?.de === 'bot' ? penultimo : undefined;
 
   return (
     <>
@@ -948,7 +945,7 @@ export const Asistente: React.FC = () => {
 
           <div ref={listaRef} className="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5">
             {mensajes.map((m) => (
-              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? (m.id === ultimaEscrita?.id ? 'flex justify-end' : 'hidden') : `${m.id === ultimoDelBot?.id ? 'flex' : 'hidden'} flex-col items-start gap-2`}`}>
+              <div key={m.id} data-mensaje={m.id} className={`assistant-message-enter ${m.de === 'persona' ? 'flex justify-end' : 'flex flex-col items-start gap-2'}`}>
                 <div
                   className={`max-w-[92%] px-3 py-2 rounded-2xl text-[13px] leading-snug ${
                     m.de === 'persona'
