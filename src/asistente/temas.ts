@@ -183,10 +183,10 @@ export const TEMAS: Tema[] = [
       ex('temperatura', 3), pre('alerta', 2), ex('camara', 2), fr('edge ai', 5),
     ],
     respuesta:
-      'Nuestros tres productos principales son Golondrina Automatización (una solución de monitoreo y automatización contextual que integra sensores y software para supervisar equipos, instalaciones y procesos; detecta cambios y anomalías, genera alertas y permite definir respuestas automáticas según cada operación. Se adapta a distintos entornos, como tambos, silos, cámaras de frío, motores, bombas y otros equipos), Golondrina Personal (un asistente que se conecta con las aplicaciones que elegís y te avisa cuando hace falta) y CHAJÁ (un equipo eficiente que protege tus sistemas y te ayuda a automatizar procesos).',
+      'Estos son los sistemas que ofrecemos actualmente junto con Golondrina. Por ahora contamos con este catálogo de soluciones, pero también podemos crear un sistema a medida según lo que necesites. Además, contamos con Análisis Funcional para relevar tu necesidad, definir requisitos y diseñar la solución antes de desarrollarla. En el catálogo vas a encontrar Golondrina Automatización, Golondrina Personal y CHAJÁ.',
     seccion: 'productos',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por Golondrina Automatización, Golondrina Personal o CHAJÁ.',
-    relacionados: ['ciberseguridad', 'automatizacion', 'precio'],
+    relacionados: ['ciberseguridad', 'automatizacion', 'persona'],
   },
   {
     id: 'marketing',
@@ -239,7 +239,7 @@ export const TEMAS: Tema[] = [
       'Mirá ejemplos de sistemas funcionando: Mostrador (chatbot con IA), punto de venta, gestión comercial, reservas de canchas y catálogo digital de aberturas. Son demostraciones de soluciones posibles, no productos principales del catálogo.',
     seccion: 'proyectos',
     whatsapp: 'Hola MSG Soluciones Digitales, vi sus sistemas y quiero hacer una consulta.',
-    relacionados: ['diagnostico', 'precio', 'persona'],
+    relacionados: ['diagnostico', 'persona'],
   },
   {
     id: 'nosotros',
@@ -273,11 +273,11 @@ export const TEMAS: Tema[] = [
       'El diagnóstico es 100% gratuito y sin compromiso: nos contás qué te está costando, miramos cómo trabajás hoy y te decimos cómo lo resolveríamos y qué saldría. Si no te cierra, no pasa nada.',
     seccion: 'servicio-analisis-qa',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero agendar el diagnóstico inicial gratuito.',
-    relacionados: ['precio', 'proyectos', 'persona'],
+    relacionados: ['proyectos', 'persona'],
   },
   {
     id: 'precio',
-    boton: '¿Cuánto cuesta?',
+    boton: '¿Cuáles son los precios de los servicios?',
     enGrilla: true,
     patrones: [
       pre('precio', 4), pre('cuest', 4), pre('cobran', 4), pre('presupuest', 4),
@@ -318,7 +318,7 @@ export const TEMAS: Tema[] = [
       fr('quiero dar de baja', 5), ex('baja', 2),
     ],
     respuesta:
-      'Después de entregar te acompañamos: hay un abono opcional de soporte y mantenimiento con copias de seguridad, monitoreo y horas para mejoras. No es obligatorio, y si no lo querés el sistema igual queda funcionando y es tuyo.',
+      'Con el soporte continuo te acompañamos después de la puesta en marcha: seguimiento del funcionamiento, monitoreo, copias de seguridad, mantenimiento, atención ante inconvenientes y horas destinadas a mejoras y ajustes. Es un servicio opcional para mantener tu sistema cuidado y actualizado. Si querés, te contamos cómo contratarlo.',
     seccion: 'facturacion',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por el soporte y mantenimiento.',
     relacionados: ['precio', 'persona'],
@@ -336,10 +336,10 @@ export const TEMAS: Tema[] = [
       fr('soy cliente', 5),
     ],
     respuesta:
-      'Soporte técnico para clientes\nContame qué sistema es (web, bot, CRM, Golondrina, CHAJÁ…) y qué pasa. Escribile directo a soporte por WhatsApp.',
+      'Te ofrecemos soporte continuo para acompañarte después de la implementación: monitoreo del sistema, copias de seguridad, mantenimiento, asistencia ante inconvenientes y mejoras evolutivas. También podemos ayudarte a revisar el funcionamiento y mantener la solución actualizada. Contame qué servicio o sistema tenés y qué necesitás resolver; podés comunicarte con el equipo por WhatsApp o e-mail.',
     seccion: 'soporte',
     whatsapp: 'Hola MSG Soluciones Digitales, soy cliente y necesito soporte técnico. Sistema: ___ · Qué pasa: ___',
-    relacionados: ['soporte', 'persona'],
+    relacionados: ['persona'],
   },
   {
     id: 'persona',
@@ -353,7 +353,7 @@ export const TEMAS: Tema[] = [
       fr('donde los encuentro', 5),
     ],
     respuesta:
-      '¡Claro! Escribinos por WhatsApp o por e-mail y te responde una persona del equipo. Tu consulta no molesta',
+      '¡Claro! Podés comunicarte con una persona del equipo por WhatsApp, e-mail o desde las otras vías de contacto disponibles en el sitio. Contanos brevemente qué necesitás y te orientamos.',
     seccion: 'contacto',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero hacerles una consulta.',
     relacionados: ['diagnostico'],
