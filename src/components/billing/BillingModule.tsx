@@ -551,6 +551,19 @@ export const BillingModule: React.FC = () => {
 
           </div>
 
+          {paso < 3 && (
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setPaso((actual) => Math.min(3, actual + 1))}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-extrabold shadow-lg transition-colors cursor-pointer"
+              >
+                {paso === 0 ? 'Continuar a servicios' : paso === 1 ? 'Continuar a abonos' : 'Ver resumen'}
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
           {/* Solapa 4: el resumen de lo elegido. Aparece recién al terminar de elegir, no debajo de cada paso. */}
           {/* data-sin-asistente: Marcio se corre si queda encima del resumen (tapaba el botón de pedir presupuesto) */}
           <div
@@ -713,21 +726,35 @@ export const BillingModule: React.FC = () => {
       )}
       {/* El total te acompaña abajo mientras sumás cosas; tocalo para ir a la solapa Resumen. */}
       {tieneSeleccion && paso !== 3 && (
-        <button
-          type="button"
-          onClick={() => setPaso(3)}
-          className="fixed z-[60] left-3 right-24 lg:left-auto lg:right-28 lg:w-64 bottom-4 flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur cursor-pointer"
-        >
-          <span className="text-left leading-tight">
-            <span className="block text-[11px] font-mono text-cyan-300">Tu presupuesto</span>
-            <span className="block text-xs font-bold text-white">
-              ${totalPagoUnicoArs.min.toLocaleString('es-AR')}
-              {totalPagoUnicoArs.max > totalPagoUnicoArs.min ? ` a $${totalPagoUnicoArs.max.toLocaleString('es-AR')}` : ''}
-              {mensualTotal > 0 ? ` + $${mensualTotal.toLocaleString('es-AR')}/mes` : ''}
+        <div className="fixed z-[60] left-3 right-24 lg:left-auto lg:right-28 lg:w-[27rem] bottom-4 flex items-center gap-2 p-2 rounded-xl bg-[#0B1F3A]/95 border border-cyan-400/60 shadow-2xl shadow-black/60 backdrop-blur">
+          <button
+            type="button"
+            onClick={() => setPaso(3)}
+            className="flex-1 min-w-0 flex items-center justify-between gap-2 text-left cursor-pointer"
+            aria-label="Ver resumen del presupuesto"
+          >
+            <span className="min-w-0 leading-tight">
+              <span className="block text-[11px] font-mono text-cyan-300">Tu presupuesto</span>
+              <span className="block text-xs font-bold text-white truncate">
+                ${totalPagoUnicoArs.min.toLocaleString('es-AR')}
+                {totalPagoUnicoArs.max > totalPagoUnicoArs.min ? ` a ${totalPagoUnicoArs.max.toLocaleString('es-AR')}` : ''}
+                {mensualTotal > 0 ? ` + ${mensualTotal.toLocaleString('es-AR')}/mes` : ''}
+              </span>
             </span>
-          </span>
-          <span className="text-xs font-bold text-slate-950 bg-accion-400 px-2.5 py-1.5 rounded-lg shrink-0">Ver</span>
-        </button>
+            <span className="text-xs font-bold text-slate-950 bg-accion-400 px-2.5 py-1.5 rounded-lg shrink-0">Ver</span>
+          </button>
+          <a
+            href={whatsappLink(mensaje)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Pedir presupuesto por WhatsApp"
+            title="Pedir presupuesto por WhatsApp"
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs font-extrabold transition-colors"
+          >
+            <MessageCircle className="w-4 h-4 fill-current" />
+            <span className="hidden min-[390px]:inline">Pedir</span>
+          </a>
+        </div>
       )}
     </section>
   );
