@@ -90,7 +90,7 @@ export const HeroCorto: React.FC = () => (
             href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-extrabold transition-colors hover:!bg-[#20bd5a]" style={{ backgroundColor: "#25D366", color: "#000000" }}
           >
             Escribinos <ArrowRight className="w-4 h-4" />
           </a>
@@ -385,7 +385,7 @@ export const ContactoRapido: React.FC = () => (
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-colors hover:!bg-[#20bd5a]" style={{ backgroundColor: "#25D366", color: "#000000" }}
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
@@ -416,7 +416,7 @@ export const CierrePagina: React.FC = () => (
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-cyan-500 text-white text-sm font-bold"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold hover:!bg-[#20bd5a]" style={{ backgroundColor: "#25D366", color: "#000000" }}
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
