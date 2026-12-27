@@ -12,8 +12,6 @@ const OPCIONES = [
   { id: 'movil', titulo: 'Robot móvil', detalle: 'Con ruedas u orugas: que se desplace solo o a control remoto.' },
   { id: 'brazo', titulo: 'Brazo robótico', detalle: 'Para mover, sostener o acomodar piezas.' },
   { id: 'educativo', titulo: 'Robot educativo', detalle: 'Para escuelas, talleres o para aprender a programar.' },
-  { id: 'automatizacion', titulo: 'Automatización de una máquina', detalle: 'Sensores, motores y el software que los maneja.' },
-  { id: 'software', titulo: 'Solo el software', detalle: 'Ya tengo el robot o el equipo y necesito programarlo.' },
   { id: 'otro', titulo: 'Otra idea', detalle: 'Contanos abajo qué te gustaría fabricar.' },
 ];
 
@@ -95,7 +93,7 @@ export const FormularioRobotica: React.FC = () => {
         {aviso && <p role="alert" className="mt-3 text-sm font-semibold text-rose-300">{aviso}</p>}
 
         <div className="mt-5 flex flex-wrap gap-2.5">
-          <button type="submit" className="px-5 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors">
+          <button type="submit" className="px-5 py-3 rounded-xl boton-verde font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors">
             <MessageCircle className="w-4 h-4 fill-current" /> Enviar por WhatsApp
           </button>
           <button type="button" onClick={() => enviar('mail')} className="px-5 py-3 rounded-xl border border-slate-700 hover:border-cyan-400 hover:bg-slate-800/50 text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors">
