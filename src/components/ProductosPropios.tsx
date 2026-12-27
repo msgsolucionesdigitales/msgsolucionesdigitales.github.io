@@ -374,7 +374,7 @@ export const ProductosPropios: React.FC = () => {
               <div className="flex items-center gap-4 px-6 sm:px-8 py-6 border-b border-slate-800">
                 <GolondrinaLogo className="w-24 h-20 sm:w-32 sm:h-24 shrink-0" title="Golondrina" />
                 <div className="min-w-0">
-                  <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">Golondrina</h2>
+                  <h2 className="text-2xl sm:text-3xl font-bold ave-verde leading-tight">Golondrina</h2>
                   <p className="text-sm sm:text-base text-slate-300">Te avisa a tiempo y hace por vos lo que se repite. Elegí la versión que te sirve.</p>
                 </div>
               </div>
@@ -382,12 +382,12 @@ export const ProductosPropios: React.FC = () => {
                 {versiones.map(({ p, para, nombre, boton }) => (
                   <div key={p.id} id={p.id === 'golondrina-personal' ? 'producto-golondrina-personal' : undefined} className="scroll-mt-28 p-6 sm:p-8 flex flex-col">
                     <p className="text-xs font-mono uppercase tracking-[0.18em] text-amber-400">{para}</p>
-                    <h3 className="mt-1 text-xl font-bold text-white">Golondrina {nombre}</h3>
+                    <h3 className="mt-1 text-xl font-bold ave-verde">Golondrina {nombre}</h3>
                     <ul className="mt-3 mb-5 space-y-2 text-[15px] text-slate-200 leading-snug">
-                      <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queEs}</li>
-                      <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />{p.queHace}</li>
+                      <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />{p.queEs}</li>
+                      <li className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />{p.queHace}</li>
                     </ul>
-                    <button type="button" onClick={() => handleSelectCard(p.id)} className="mt-auto self-start w-64 max-w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 text-sm font-bold cursor-pointer">
+                    <button type="button" onClick={() => handleSelectCard(p.id)} className="mt-auto self-start w-64 max-w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl boton-verde text-sm font-bold cursor-pointer">
                       {boton} <span aria-hidden="true">→</span>
                     </button>
                   </div>
@@ -408,10 +408,10 @@ export const ProductosPropios: React.FC = () => {
                 <span className="hidden sm:block w-8 font-mono text-sm text-slate-500">{String(n + 1).padStart(2, '0')}</span>
                 <span className="w-28 h-24 sm:w-24 sm:h-20 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-full h-full" /></span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-bold text-white leading-snug">{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
+                  <h3 className={`text-lg font-bold leading-snug ${prod.id === 'colibri-micro-hub' ? 'ave-naranja' : 'text-white'}`}>{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
                   <p className="mt-0.5 text-[15px] text-slate-300 leading-snug">{prod.queEs} {prod.queHace}</p>
                 </div>
-                <button type="button" onClick={() => handleSelectCard(prod.id)} className="mt-2 sm:mt-3 w-full sm:w-auto self-stretch sm:self-center shrink-0 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/40 hover:border-accion-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
+                <button type="button" onClick={() => handleSelectCard(prod.id)} data-ave={prod.id} className="mt-2 sm:mt-3 w-full sm:w-auto self-stretch sm:self-center shrink-0 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/40 hover:border-accion-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
                   {prod.id === 'mostrador-chatbot' ? 'Verlo funcionando' : 'Verlo en 3D'} <span aria-hidden="true">→</span>
                 </button>
               </li>
@@ -490,7 +490,7 @@ export const ProductosPropios: React.FC = () => {
                 onClick={() => setSelectedSystem('colibri')}
                 className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                   selectedSystem === 'colibri'
-                    ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-md shadow-cyan-500/20 font-bold'
+                    ? 'bg-orange-400 text-slate-950 shadow-md font-bold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -626,9 +626,9 @@ export const ProductosPropios: React.FC = () => {
                     onClick={handleWhatsAppQuote}
                     className={`w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer ${
                       selectedSystem === 'colibri'
-                        ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-cyan-500/20'
+                        ? 'boton-verde'
                         : selectedSystem === 'golondrina'
-                        ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-emerald-500/20'
+                        ? 'boton-verde'
                         : 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40'
                     }`}
                   >
