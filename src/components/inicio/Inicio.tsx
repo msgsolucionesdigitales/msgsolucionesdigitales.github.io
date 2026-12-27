@@ -59,7 +59,7 @@ const AvesHero: React.FC = () => (
           <div className="h-[4.5rem] sm:h-24 flex items-center justify-center">
             <Logo className="w-[4.5rem] h-[4.5rem] sm:w-24 sm:h-24" />
           </div>
-          <button type="button" onClick={() => irA(ir, true)} className="nombre-ave inline-flex items-center justify-center gap-1 rounded-md border border-slate-300/80 bg-slate-300/10 px-3 py-1.5 text-sm sm:text-base font-extrabold text-slate-300 hover:bg-slate-300/20 hover:border-slate-200 transition-colors cursor-pointer">
+          <button type="button" onClick={() => irA(ir, true)} className="nombre-ave inline-flex items-center justify-center gap-1 rounded-md border border-cyan-300/80 bg-cyan-300/10 px-3 py-1.5 text-sm sm:text-base font-extrabold text-cyan-300 hover:bg-cyan-300/20 hover:border-cyan-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
             {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <span className="text-[11px] sm:text-xs text-slate-400 leading-tight">{linea}</span>
@@ -90,7 +90,7 @@ export const HeroCorto: React.FC = () => (
             href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold transition-colors"
           >
             Escribinos <ArrowRight className="w-4 h-4" />
           </a>
@@ -385,7 +385,7 @@ export const ContactoRapido: React.FC = () => (
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold transition-colors"
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
