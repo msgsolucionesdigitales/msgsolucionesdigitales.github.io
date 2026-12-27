@@ -227,7 +227,7 @@ export const PorQueElegirnos: React.FC = () => (
 const PRODUCTOS_CORTOS: { logo: React.ElementType; nombre: string; linea: string; boton: string; ir: string; equipo?: Equipo3D; estado: string; acento: string }[] = [
   { logo: GolondrinaLogo, nombre: 'Golondrina Automatización', linea: 'Monitorea equipos e instalaciones, detecta anomalías y permite automatizar respuestas. Integra sensores según las necesidades de cada operación.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'golondrina', estado: 'Disponible', acento: 'text-emerald-300' },
   { logo: GolondrinaLogo, nombre: 'Golondrina Personal', linea: 'Le escribís qué avisarte. Conectás tus apps sin aprender nada.', boton: 'Probar la demo', ir: 'golondrina-personal-demo', estado: 'Disponible', acento: 'text-emerald-300' },
-  { logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Protegé tus sistemas y automatizá tus procesos con un equipo eficiente que te alerta cuando detecta cambios.', boton: 'Verlo en 3D', ir: 'visor-equipo-3d', equipo: 'colibri', estado: 'A demanda', acento: 'text-cyan-300' },
+  { logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Protegé tus sistemas y automatizá tus procesos con un equipo eficiente que te alerta cuando detecta cambios.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'colibri', estado: 'A demanda', acento: 'text-cyan-300' },
 ];
 
 export const ProductosInicio: React.FC = () => (
