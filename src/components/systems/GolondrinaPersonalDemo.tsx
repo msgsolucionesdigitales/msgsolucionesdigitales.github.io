@@ -303,12 +303,12 @@ export const GolondrinaPersonalDemo: React.FC = () => {
       <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs text-slate-400">Es una demo: no se conecta a tus cuentas ni guarda nada.</p>
         <a
-          href={whatsappLink('Hola MSG Soluciones Digitales, quiero averiguar por Golondrina Personal. Mi negocio es: ')}
+          href={whatsappLink('¡Hola MSG Soluciones Digitales! Quiero cotizar Golondrina Personal y conocer cómo adaptar el módulo a mi negocio. Mi negocio es: ')}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl boton-verde font-bold text-sm transition-colors"
         >
-          Quiero mi Golondrina Personal
+          Cotizar Golondrina en WhatsApp
         </a>
       </div>
     </div>
