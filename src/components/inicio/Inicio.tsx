@@ -62,8 +62,7 @@ const AvesHero: React.FC = () => (
           <button
             type="button"
             onClick={() => irA(ir, true)}
-            className={`nombre-ave inline-flex items-center justify-center gap-1 rounded-md border px-3 py-1.5 text-sm sm:text-base font-extrabold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${nombre === 'CHAJÁ' ? 'border-amber-400/80 bg-amber-400/10 !text-amber-300 hover:bg-amber-400/20 hover:border-amber-300 focus-visible:ring-amber-300' : 'border-green-500 bg-green-500/15 !text-green-400 hover:bg-green-500/25 hover:border-green-400 focus-visible:ring-green-400'}`}
-            style={nombre === 'Golondrina' ? { color: '#4ADE80' } : undefined}
+            className={`nombre-ave inline-flex items-center justify-center gap-1 rounded-md border px-3 py-1.5 text-sm sm:text-base font-extrabold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${nombre === 'CHAJÁ' ? 'ave-naranja' : 'ave-verde'}`}
           >
             {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -245,14 +244,14 @@ export const ProductosInicio: React.FC = () => (
                 <span className="w-11 h-11 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-cyan-300">
                   <Logo className="w-9 h-8" />
                 </span>
-                <span className={`text-xs font-mono font-semibold ${acento}`}>{estado}</span>
+                <span className={`text-xs font-mono font-semibold ${/CHAJ/.test(nombre) ? 'ave-naranja' : 'ave-verde'}`}>{estado}</span>
               </div>
-              <h3 style={{ color: /CHAJ/.test(nombre) ? 'light-dark(#B45309, #FBBF24)' : 'light-dark(#0F766E, #5EEAD4)' }} className="mt-4 text-lg font-extrabold text-white leading-snug">{nombre}</h3>
+              <h3 className={`${/CHAJ/.test(nombre) ? 'ave-naranja' : 'ave-verde'} mt-4 text-lg font-extrabold leading-snug`}>{nombre}</h3>
               <p className="mt-1.5 text-sm text-slate-400 leading-relaxed flex-1">{linea}</p>
               <button
                 type="button"
                 onClick={() => { if (equipo) elegirEquipo3D(equipo); irA(ir, true); }}
-                className="mt-5 w-full h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-sm font-bold whitespace-nowrap hover:bg-cyan-400/20 cursor-pointer transition-colors"
+                className={`${/CHAJ/.test(nombre) ? 'ave-naranja' : 'ave-verde'} mt-5 w-full h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl border text-sm font-bold whitespace-nowrap cursor-pointer transition-colors`}
               >
                 {boton} <ArrowRight className="w-4 h-4 shrink-0" />
               </button>

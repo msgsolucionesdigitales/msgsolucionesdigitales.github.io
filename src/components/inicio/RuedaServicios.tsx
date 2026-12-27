@@ -267,7 +267,7 @@ export const RuedaServicios: React.FC = () => {
             <button type="button" onClick={() => irA(`servicio-${s.id}`, true)} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-slate-950 cursor-pointer transition-transform" style={{ background: cat.hex }}>
               Ver este servicio <ArrowRight className="w-4 h-4" />
             </button>
-            <button type="button" onClick={() => consultarPor(`servicio-${s.id}`)} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-600 hover:border-white text-white font-semibold cursor-pointer">
+            <button type="button" onClick={() => consultarPor(`servicio-${s.id}`)} className="boton-verde inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold cursor-pointer">
               Consultar
             </button>
             <button type="button" onClick={() => navegar('/presupuesto')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-accion-400 text-accion-300 hover:bg-accion-400 hover:text-slate-950 font-semibold cursor-pointer">
