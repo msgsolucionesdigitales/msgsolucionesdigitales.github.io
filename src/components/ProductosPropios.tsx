@@ -366,7 +366,7 @@ export const ProductosPropios: React.FC = () => {
           const personal = PRODUCTOS.find((x) => x.id === 'golondrina-personal');
           if (!auto || !personal) return null;
           const versiones = [
-            { p: auto, para: 'Para tu empresa', nombre: 'Automatización', boton: 'Ver cómo funciona' },
+            { p: auto, para: 'Para tu empresa', nombre: 'Automatización', boton: 'Verlo en 3D' },
             { p: personal, para: 'Para vos', nombre: 'Personal', boton: 'Probar cómo se configura' },
           ];
           return (
@@ -477,7 +477,7 @@ export const ProductosPropios: React.FC = () => {
                 onClick={() => setSelectedSystem('golondrina')}
                 className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                   selectedSystem === 'golondrina'
-                    ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 font-bold'
+                    ? 'bg-[#86EFAC] text-slate-950 shadow-md font-bold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
