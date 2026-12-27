@@ -639,3 +639,8 @@ html[data-tema="claro"] .combo-recomendado { background: #FFFFFF !important; }
 .boton-borde-ambar { background: transparent !important; border: 1.5px solid var(--color-amber-400) !important; color: light-dark(#0F172A, #FFFFFF) !important; }
 .boton-borde-ambar :is(svg, span) { color: inherit !important; }
 .boton-borde-ambar:hover { background: color-mix(in srgb, var(--color-amber-400) 16%, transparent) !important; }
+
+
+/* Nombre de Golondrina en la portada: prevalece sobre la regla global de botones. */
+button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed])) { color: #4ADE80 !important; }
+button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed])) svg { color: #4ADE80 !important; }
