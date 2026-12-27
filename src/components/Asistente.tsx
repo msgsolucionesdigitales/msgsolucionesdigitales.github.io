@@ -960,7 +960,7 @@ export const Asistente: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs font-bold transition-colors"
                     >
-                      <MessageCircle className="w-3.5 h-3.5" />
+                      {m.tema.id === 'soporte-tecnico' ? <Headphones className="w-3.5 h-3.5" /> : <MessageCircle className="w-3.5 h-3.5" />}
                       {m.tema.id === 'soporte-tecnico' ? 'Escribir a Soporte técnico' : 'WhatsApp'}
                     </a>}
                     {m.tema.id !== 'soporte-tecnico' && <a
