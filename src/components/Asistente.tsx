@@ -969,10 +969,10 @@ export const Asistente: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold transition-colors"
                     >
-                      {m.tema.id === 'soporte-tecnico' ? <Headphones className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}
-                      {m.tema.id === 'soporte-tecnico' ? 'Escribir a soporte' : 'e-mail'}
+                      <Mail className="w-3.5 h-3.5" />
+                      e-mail
                     </a>
-                    {m.tema.seccion && m.tema.id !== 'persona' && (
+                    {m.tema.seccion && !['persona', 'soporte-tecnico'].includes(m.tema.id) && (
                       <button
                         type="button"
                         onClick={() => irA(m.tema!.seccion!)}
@@ -993,7 +993,7 @@ export const Asistente: React.FC = () => {
                         key={t.id}
                         type="button"
                         disabled={pensando}
-                        onClick={() => (t.id === 'ver-precios' || t.id === 'ver-combos') && t.seccion ? irASeccion(t.seccion, true) : void preguntar(t.boton, t)}
+                        onClick={() => (t.id === 'ver-precios' || t.id === 'ver-combos') && t.seccion ? (cerrarChat(), irASeccion(t.seccion, true)) : void preguntar(t.boton, t)}
                         className={`px-2.5 py-1 rounded-full border hover:text-white text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default ${t.id === 'diagnostico' ? 'chip-diagnostico' : t.id === 'soporte-tecnico' ? 'border-blue-500/50 bg-blue-500/10 text-blue-200 hover:border-blue-300' : 'border-slate-600 bg-slate-800/60 hover:border-cyan-400 text-slate-300'}`}
                       >
                         {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}
@@ -1003,7 +1003,7 @@ export const Asistente: React.FC = () => {
                   </div>
                 )}
                 {/* «Otras opciones» va siempre abajo de todo, en su propio renglón. */}
-                {m.de === 'bot' && !m.opciones && m.id === ultimoDelBot?.id && !pensando && (
+                {m.de === 'bot' && !m.opciones && m.id === ultimoDelBot?.id && !pensando && m.tema?.id !== 'soporte-tecnico' && (
                   <button
                     type="button"
                     onClick={verOpciones}
