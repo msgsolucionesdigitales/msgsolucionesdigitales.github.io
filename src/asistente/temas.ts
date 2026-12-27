@@ -255,7 +255,7 @@ export const TEMAS: Tema[] = [
       'MSG Soluciones Digitales la fundó María Sofía Genta y trabaja en remoto desde Rosario, Santa Fe, con un equipo formado por profesionales. Diseñamos el software de tu sistema y, si vemos que es viable, también desarrollamos el hardware. En Quiénes somos hay más detalle.',
     seccion: 'sobre-nosotros',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero saber más sobre ustedes y su equipo.',
-    relacionados: ['proyectos', 'diagnostico', 'persona'],
+    relacionados: ['diagnostico', 'persona'],
   },
   {
     id: 'diagnostico',
