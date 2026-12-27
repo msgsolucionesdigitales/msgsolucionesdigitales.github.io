@@ -121,7 +121,7 @@ html[data-tema="claro"] {
 
 
 /* Golondrina en la portada: mantener el verde también en tema claro. */
-button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed"])),
-button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed"])) svg {
+button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed])),
+button.nombre-ave:not(:is([role="tab"],[role="radio"],[aria-pressed])) svg {
   color: #4ADE80 !important;
 }
