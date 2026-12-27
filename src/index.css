@@ -654,18 +654,22 @@ button.ave-naranja:not(:is([role="tab"],[role="radio"],[aria-pressed])), button.
 .bolas-navidad { overflow: visible; }
 
 
-/* Diagnóstico inicial gratuito: mismo anaranjado del servicio, por encima de la paleta global. */
+/* Diagnóstico inicial gratuito: naranja sólido y visible, independiente de la paleta global. */
 html body button.chip-diagnostico,
-html body button.chip-diagnostico:hover,
+html body button.chip-diagnostico:visited,
 html body button.chip-diagnostico:focus-visible {
-  border-color: #F59E0B !important;
-  background: rgba(245, 158, 11, 0.16) !important;
-  background-color: rgba(245, 158, 11, 0.16) !important;
-  color: #FDE68A !important;
+  border: 1.5px solid #F59E0B !important;
+  background: #F59E0B !important;
+  background-color: #F59E0B !important;
+  color: #111827 !important;
+  opacity: 1 !important;
 }
-html body button.chip-diagnostico * { color: #FDE68A !important; }
+html body button.chip-diagnostico * {
+  color: #111827 !important;
+}
 html body button.chip-diagnostico:hover {
   border-color: #FBBF24 !important;
-  background: rgba(245, 158, 11, 0.25) !important;
-  background-color: rgba(245, 158, 11, 0.25) !important;
+  background: #FBBF24 !important;
+  background-color: #FBBF24 !important;
+  color: #111827 !important;
 }
