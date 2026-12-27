@@ -59,7 +59,7 @@ const AvesHero: React.FC = () => (
           <div className="h-[4.5rem] sm:h-24 flex items-center justify-center">
             <Logo className="w-[4.5rem] h-[4.5rem] sm:w-24 sm:h-24" />
           </div>
-          <button type="button" onClick={() => irA(ir, true)} style={{ color }} className="nombre-ave inline-flex items-center gap-1 text-sm sm:text-base font-extrabold hover:brightness-125 cursor-pointer">
+          <button type="button" onClick={() => irA(ir, true)} className="nombre-ave inline-flex items-center justify-center gap-1 rounded-md border border-slate-300/80 bg-slate-300/10 px-3 py-1.5 text-sm sm:text-base font-extrabold text-slate-300 hover:bg-slate-300/20 hover:border-slate-200 transition-colors cursor-pointer">
             {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <span className="text-[11px] sm:text-xs text-slate-400 leading-tight">{linea}</span>
@@ -90,7 +90,7 @@ export const HeroCorto: React.FC = () => (
             href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accion-400 hover:bg-accion-300 text-slate-950 font-extrabold transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold transition-colors"
           >
             Escribinos <ArrowRight className="w-4 h-4" />
           </a>
