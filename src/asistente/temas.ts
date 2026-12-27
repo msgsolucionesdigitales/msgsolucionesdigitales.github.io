@@ -229,6 +229,8 @@ export const TEMAS: Tema[] = [
     enGrilla: true,
     patrones: [
       pre('proyecto', 4), pre('ejemplo', 4), pre('portfolio', 5), ex('demo', 4), pre('demos', 4),
+      ex('mostrador', 5), fr('catalogo digital', 5), fr('catalogo de aberturas', 5),
+      fr('punto de venta', 5), fr('gestion comercial', 5), fr('reservas de canchas', 5),
       fr('ya hicieron', 5), fr('trabajos anteriores', 5), fr('casos de exito', 5),
       pre('referencia', 3), pre('hicieron', 3), ex('caso', 2), ex('casos', 2),
       ex('trabajo', 1), ex('trabajos', 2), fr('puedo ver', 3),
