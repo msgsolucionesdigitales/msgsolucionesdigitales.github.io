@@ -183,7 +183,7 @@ export const TEMAS: Tema[] = [
       ex('temperatura', 3), pre('alerta', 2), ex('camara', 2), fr('edge ai', 5),
     ],
     respuesta:
-      'Nuestros tres productos principales son Golondrina Automatización (monitoreo y automatización de máquinas, silos y cadena de frío), Golondrina Personal (un asistente que se conecta con las aplicaciones que elegís y te avisa cuando hace falta) y CHAJÁ (un equipo compacto para proteger tus sistemas y automatizar procesos).',
+      'Nuestros tres productos principales son Golondrina Automatización (monitorea máquinas y equipos mediante sensores, como cámaras de frío, silos, tanques, motores y bombas; detecta anomalías y envía alertas por WhatsApp para que puedas actuar a tiempo), Golondrina Personal (un asistente que se conecta con las aplicaciones que elegís y te avisa cuando hace falta) y CHAJÁ (un equipo eficiente para proteger tus sistemas y automatizar procesos).',
     seccion: 'productos',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por Golondrina Automatización, Golondrina Personal o CHAJÁ.',
     relacionados: ['ciberseguridad', 'automatizacion', 'precio'],
