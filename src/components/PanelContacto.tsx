@@ -43,7 +43,7 @@ export const PanelContacto: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setPedido(null)}
-            className={`${opcion} bg-accion-400 hover:bg-accion-300 border-accion-400 text-slate-950`}
+            className={`${opcion} boton-verde`}
           >
             <MessageCircle className="w-5 h-5 shrink-0" />
             <span><span className="block text-sm font-extrabold">WhatsApp</span><span className="block text-xs">Se abre el chat con el mensaje ya escrito.</span></span>
