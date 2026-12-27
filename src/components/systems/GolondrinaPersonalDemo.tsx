@@ -306,7 +306,7 @@ export const GolondrinaPersonalDemo: React.FC = () => {
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero averiguar por Golondrina Personal. Mi negocio es: ')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950 font-bold text-sm"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black border border-[#128C7E] font-bold text-sm transition-colors"
         >
           Quiero mi Golondrina Personal
         </a>
