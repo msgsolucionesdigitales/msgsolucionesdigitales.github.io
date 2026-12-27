@@ -683,7 +683,7 @@ export const BillingModule: React.FC = () => {
                 href={whatsappLink(tieneSeleccion ? mensaje : 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-accion-400 hover:bg-accion-300 text-slate-950 font-bold text-xs transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg boton-verde text-slate-950 font-bold text-xs transition-all cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
                 Pedir por WhatsApp
