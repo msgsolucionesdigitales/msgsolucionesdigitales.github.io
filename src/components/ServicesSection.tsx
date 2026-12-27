@@ -265,7 +265,7 @@ export const ServicesSection: React.FC = () => {
         <PreguntasClave />
 
         {/* Filtros de categoría */}
-        <div className="flex items-center gap-1.5 sm:gap-2 max-sm:flex-wrap sm:overflow-x-auto pb-3 mb-6 no-scrollbar" role="tablist" aria-label="Filtrar servicios por área">
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap pb-3 mb-6" role="tablist" aria-label="Filtrar servicios por área">
           {FILTROS.map((f) => {
             const activo = filtro === f.id;
             const cantidad = f.id === 'all' ? SERVICES.length : SERVICES.filter((s) => s.categoria === f.id).length;
