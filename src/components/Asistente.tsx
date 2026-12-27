@@ -739,13 +739,10 @@ export const Asistente: React.FC = () => {
   // Una pausa corta antes de contestar: instantáneo se siente a máquina y se lee peor.
   const PAUSA_MS = 450;
 
-  // El último tema elegido con un botón: no se vuelve a ofrecer en «otras opciones».
-  const [ultimoElegido, setUltimoElegido] = useState<string | null>(null);
   const preguntar = async (pregunta: string, tema?: Tema) => {
     if (pensando) return;
     // El id se pide en orden de aparición: primero el mensaje de la persona, después la respuesta.
     const mio: Mensaje = { id: siguienteId++, de: 'persona', texto: pregunta, deBoton: !!tema };
-    if (tema) setUltimoElegido(tema.id);
     const historial: Turno[] = [...mensajes, mio].map((m) => ({ de: m.de, texto: m.texto }));
     setMensajes((m) => [...m, mio]);
     setPensando(true);
@@ -786,7 +783,6 @@ export const Asistente: React.FC = () => {
   const reiniciarChat = () => {
     if (pensando) return;
     temaPrevio.current = undefined;
-    setUltimoElegido(null);
     setTexto('');
     setMensajes([{ id: siguienteId++, de: 'bot', texto: SALUDO, opciones: true }]);
   };
