@@ -181,12 +181,11 @@ export const TEMAS: Tema[] = [
       pre('silo', 4), fr('cadena de frio', 5), ex('oee', 4), pre('planta', 2),
       pre('maquina', 2), pre('industrial', 2), pre('telemetr', 4), pre('monitore', 3),
       ex('temperatura', 3), pre('alerta', 2), ex('camara', 2), fr('edge ai', 5),
-      ex('mostrador', 6),
     ],
     respuesta:
-      'Nuestros productos propios: Golondrina (controlador de riel DIN + nube, para monitorear y automatizar máquinas, silos o cadena de frío; también instalamos los sensores), Mostrador (chatbot con IA para tu web, que responde 24/7 con la información real de tu negocio) y CHAJÁ (micro-hub industrial con Edge AI y ciberseguridad).',
+      'Nuestros tres productos principales son Golondrina Automatización (monitoreo y automatización de máquinas, silos y cadena de frío), Golondrina Personal (un asistente que se conecta con las aplicaciones que elegís y te avisa cuando hace falta) y CHAJÁ (un equipo compacto para proteger tus sistemas y automatizar procesos).',
     seccion: 'productos',
-    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por sus productos propios (Golondrina, Mostrador o CHAJÁ).',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por Golondrina Automatización, Golondrina Personal o CHAJÁ.',
     relacionados: ['ciberseguridad', 'automatizacion', 'precio'],
   },
   {
@@ -235,7 +234,7 @@ export const TEMAS: Tema[] = [
       ex('trabajo', 1), ex('trabajos', 2), fr('puedo ver', 3),
     ],
     respuesta:
-      'Mirá nuestros sistemas funcionando en la sección Productos: punto de venta, gestión comercial, reservas de canchas y catálogo de aberturas, cada uno con su video. También está Mostrador (chatbot con IA), con lo que resuelve en el día a día.',
+      'Mirá ejemplos de sistemas funcionando: Mostrador (chatbot con IA), punto de venta, gestión comercial, reservas de canchas y catálogo digital de aberturas. Son demostraciones de soluciones posibles, no productos principales del catálogo.',
     seccion: 'proyectos',
     whatsapp: 'Hola MSG Soluciones Digitales, vi sus sistemas y quiero hacer una consulta.',
     relacionados: ['diagnostico', 'precio', 'persona'],
