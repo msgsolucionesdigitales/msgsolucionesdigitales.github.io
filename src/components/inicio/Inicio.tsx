@@ -221,9 +221,9 @@ export const PorQueElegirnos: React.FC = () => (
 
 /* ── 3. Productos (carrusel en celular, 4 columnas parejas en compu) ───── */
 const PRODUCTOS_CORTOS: { logo: React.ElementType; nombre: string; linea: string; boton: string; ir: string; equipo?: Equipo3D; estado: string; acento: string }[] = [
-  { logo: GolondrinaLogo, nombre: 'Golondrina Automatización', linea: 'Vigila tus máquinas y te avisa por WhatsApp si algo falla. Lo resolvés con 1 clic. También instalamos los sensores.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'golondrina', estado: 'Disponible', acento: 'text-emerald-300' },
+  { logo: GolondrinaLogo, nombre: 'Golondrina Automatización', linea: 'Monitorea equipos e instalaciones, detecta anomalías y permite automatizar respuestas. Integra sensores según las necesidades de cada operación.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'golondrina', estado: 'Disponible', acento: 'text-emerald-300' },
   { logo: GolondrinaLogo, nombre: 'Golondrina Personal', linea: 'Le escribís qué avisarte. Conectás tus apps sin aprender nada.', boton: 'Probar la demo', ir: 'golondrina-personal-demo', estado: 'Disponible', acento: 'text-emerald-300' },
-  { logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Protege tus sistemas y automatiza tus procesos. Un equipo eficiente que te avisa si algo cambia.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'colibri', estado: 'A demanda', acento: 'text-cyan-300' },
+  { logo: ChajaLogo, nombre: 'CHAJÁ', linea: 'Protegé tus sistemas y automatizá tus procesos con un equipo eficiente que te alerta cuando detecta cambios.', boton: 'Verlo en 3D', ir: 'hardware-studio-3d', equipo: 'colibri', estado: 'A demanda', acento: 'text-cyan-300' },
 ];
 
 export const ProductosInicio: React.FC = () => (
@@ -385,7 +385,7 @@ export const ContactoRapido: React.FC = () => (
           href={whatsappLink('Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg boton-verde text-xs font-bold"
+          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors"
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
@@ -393,9 +393,9 @@ export const ContactoRapido: React.FC = () => (
           href={ventasMailto('Consulta desde MSG Soluciones Digitales', 'Hola MSG Soluciones Digitales, quiero consultar por una solución para mi negocio. Mi negocio es: "" y lo que necesito es: ""')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-[11px] font-semibold"
+          className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-[10px] font-semibold min-w-0"
         >
-          <Mail className="w-4 h-4 text-cyan-300" /> {VENTAS_EMAIL}
+          <Mail className="w-3.5 h-3.5 text-cyan-300 shrink-0" /> <span className="min-w-0 break-all">{VENTAS_EMAIL}</span>
         </a>
       </div>
       <a href="/contacto" className="mt-2 py-1 inline-block text-xs text-cyan-300 underline underline-offset-4">Prefiero personalizar mi mensaje en el formulario</a>
