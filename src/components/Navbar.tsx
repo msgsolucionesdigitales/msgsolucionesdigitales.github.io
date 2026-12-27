@@ -1,6 +1,5 @@
 'use client';
 
-import { IconoSoporte } from './IconosMarca';
 import { COLABORAR_FORM, MENSAJE_DIAGNOSTICO, abrirWhatsappWeb, whatsappWebLink } from '../data/contact';
 import { BotonTema } from './BotonTema';
 import React, { useState, useEffect, useRef } from 'react';
@@ -40,7 +39,6 @@ const DEMO_PROJECTS: SubItem[] = [
 
 export const Navbar: React.FC<NavbarProps> = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [contactoAbierto, setContactoAbierto] = useState(false);
   const [seccionInicio, setActiveSection] = useState('inicio');
   const ruta = useRuta();
   const SECCION_DE_PAGINA: Record<string, string> = {
@@ -103,12 +101,10 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   useEffect(() => {
     setOpenMenu(null);
-    setContactoAbierto(false);
   }, [ruta]);
 
   const closeAll = () => {
     setOpenMenu(null);
-    setContactoAbierto(false);
   };
 
   const navLinks: NavLink[] = [
@@ -301,41 +297,22 @@ export const Navbar: React.FC<NavbarProps> = () => {
           {/* Zone 3: Action Controls (2 actions max) */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <BotonTema className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white hover:border-cyan-400/60 transition-colors cursor-pointer shrink-0" />
-            <div className="relative" onMouseEnter={() => setContactoAbierto(true)} onMouseLeave={() => setContactoAbierto(false)}>
-              <button
-                type="button"
-                id="boton-soporte"
-                onClick={() => setContactoAbierto((v) => !v)}
-                aria-expanded={contactoAbierto}
-                aria-haspopup="true"
-                className="boton-barra inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 text-white bg-slate-900/90 border-slate-600 hover:border-white cursor-pointer"
-              >
-                <span>Contacto</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${contactoAbierto ? 'rotate-180' : ''}`} />
-              </button>
-              {contactoAbierto && (
-                <div className="absolute right-0 top-full pt-2 w-64 z-50">
-                  <div className="rounded-xl bg-[#091A32] border border-slate-700/90 shadow-2xl shadow-black/60 p-1.5 flex flex-col">
-                    <a
-                      href="/contacto"
-                      onClick={(e) => handleLinkClick(e, '/contacto')}
-                      className="px-3 py-2.5 rounded-lg hover:bg-slate-800/80 transition-colors"
-                    >
-                      <span className="block text-sm font-semibold text-white">Contactar a ventas</span>
-                      <span className="block text-xs text-slate-400">Consultas, diagnósticos y proyectos nuevos</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => { setContactoAbierto(false); abrirSoporte(); }}
-                      className="text-left px-3 py-2.5 rounded-lg hover:bg-slate-800/80 transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-2 text-sm font-semibold texto-verde"><IconoSoporte className="w-4 h-4" /> Soporte técnico</span>
-                      <span className="block text-xs text-slate-400">¿Ya sos cliente y algo no anda? Escribinos acá</span>
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+            <button
+              type="button"
+              id="boton-soporte"
+              onClick={abrirSoporte}
+              className="inline-flex items-center justify-center h-9 px-4 text-xs font-bold rounded-xl border border-emerald-500/70 bg-emerald-500/10 texto-verde hover:bg-emerald-500/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Soporte técnico desde notebook
+            </button>
+            <a
+              href={COLABORAR_FORM}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center h-9 px-4 text-xs font-bold rounded-xl border border-emerald-500/70 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors whitespace-nowrap shrink-0"
+            >
+              Sumate a colaborar con nosotros
+            </a>
             {/* La acción principal: pedir el diagnóstico inicial gratuito por WhatsApp (amarillo, el color del diagnóstico) */}
             <a
               href={whatsappWebLink(MENSAJE_DIAGNOSTICO)}
