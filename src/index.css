@@ -625,6 +625,10 @@ button .golondrina, a .golondrina { cursor: inherit; }
 .boton-verde, .boton-verde :is(svg, span) { color: #020617 !important; }
 .boton-verde { background-color: #10B981 !important; border: 1.5px solid #10B981 !important; }
 .boton-verde:hover { background-color: #34D399 !important; border-color: #34D399 !important; }
+/* Todos los enlaces que abren una conversación de WhatsApp usan el mismo verde institucional. */
+a[href*="wa.me"], a[href*="wa.me"] :is(svg, span) { color: #020617 !important; }
+a[href*="wa.me"] { background-color: #10B981 !important; border-color: #10B981 !important; }
+a[href*="wa.me"]:hover { background-color: #34D399 !important; border-color: #34D399 !important; }
 /* Diagnóstico inicial gratuito: ámbar con letras oscuras. */
 .boton-ambar, .boton-ambar :is(svg, span) { color: #020617 !important; }
 .boton-ambar { background-color: var(--color-amber-400) !important; border: 1.5px solid var(--color-amber-400) !important; }
