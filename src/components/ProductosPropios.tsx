@@ -109,10 +109,10 @@ export const PRODUCTOS: ProductoPropio[] = [
     id: 'colibri-micro-hub',
     icon: ChajaLogo,
     title: 'CHAJÁ • Protege tus sistemas y automatiza tus procesos',
-    queEs: 'Un equipo chiquito que se instala en tu planta, galpón o comercio.',
+    queEs: 'Un equipo eficiente que se instala en tu planta, galpón o comercio.',
     queHace: 'Cuida tu red y tus equipos, y te notifica cuando algo cambia por correo o por WhatsApp.',
-    tagline: 'Un equipo chiquito que cuida tu empresa y te avisa con 1 clic.',
-    description: 'Un equipo chico que se instala en tu planta, galpón o comercio. Aprende cómo funciona tu operación, protege tus datos y te notifica por correo o por WhatsApp cuando algo cambia. Lo resolvés con un clic.',
+    tagline: 'Un equipo eficiente que cuida tu empresa y te avisa con 1 clic.',
+    description: 'Un equipo eficiente que se instala en tu planta, galpón o comercio. Aprende cómo funciona tu operación, protege tus datos y te notifica por correo o por WhatsApp cuando algo cambia. Lo resolvés con un clic.',
     priceUsd: 180,
     priceArs: 216000,
     category: 'Edge Computing & Micro-Dispositivo 3D',
@@ -292,7 +292,7 @@ export const ProductosPropios: React.FC = () => {
 
   const handleSelectCard = (id: string) => {
     if (id === 'golondrina-personal') {
-      irA('golondrina-personal-demo');
+      window.setTimeout(() => irA('golondrina-personal-demo'), 0);
       return;
     }
     if (id === 'mostrador-chatbot') {
@@ -301,10 +301,10 @@ export const ProductosPropios: React.FC = () => {
     }
     if (id === 'colibri-micro-hub') {
       setSelectedSystem('colibri');
-      irA('visor-equipo-3d'); // directo al equipo en 3D, no al título de la sección
+      window.setTimeout(() => irA('visor-equipo-3d'), 0); // abre el bloque móvil y enfoca el visor
     } else if (id === 'golondrina-automatizacion') {
       setSelectedSystem('golondrina');
-      irA('visor-equipo-3d');
+      window.setTimeout(() => irA('visor-equipo-3d'), 0);
     } else {
       // Carancho Robótica Autónoma -> Dirige al laboratorio de robótica
       irA('robotica-3d');
@@ -398,20 +398,20 @@ export const ProductosPropios: React.FC = () => {
         })()}
 
         {/* El resto: una fila por producto */}
-        <ul className="mb-12 rounded-3xl border border-slate-700 bg-slate-950 divide-y divide-slate-800 overflow-hidden">
+        <ul className="mb-12 grid grid-cols-1 gap-3">
           {PRODUCTOS.filter((x) => !['golondrina-automatizacion', 'golondrina-personal', 'software-ciberseguridad', 'mostrador-chatbot'].includes(x.id)).map((prod, n) => {
             const Icon = prod.icon;
             const nombre = prod.title.split('•')[0].trim();
             const detalle = prod.title.split('•')[1]?.trim();
             return (
-              <li key={prod.id} id={`producto-${prod.id}`} className="scroll-mt-28 flex flex-col sm:flex-row sm:items-center gap-4 p-6 sm:px-8">
+              <li key={prod.id} id={`producto-${prod.id}`} className="scroll-mt-28 flex flex-col sm:flex-row sm:items-center gap-4 rounded-3xl border border-slate-700 bg-slate-950 p-6 sm:px-8 sm:py-7">
                 <span className="hidden sm:block w-8 font-mono text-sm text-slate-500">{String(n + 1).padStart(2, '0')}</span>
-                <span className="w-24 h-20 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-24 h-20" /></span>
+                <span className="w-28 h-24 sm:w-24 sm:h-20 flex items-center justify-center text-cyan-400 shrink-0"><Icon className="w-full h-full" /></span>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-lg font-bold text-white leading-snug">{nombre}{detalle && <span className="font-normal text-slate-400"> · {detalle}</span>}</h3>
                   <p className="mt-0.5 text-[15px] text-slate-300 leading-snug">{prod.queEs} {prod.queHace}</p>
                 </div>
-                <button type="button" onClick={() => handleSelectCard(prod.id)} className="mt-2 sm:mt-3 self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 hover:border-accion-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
+                <button type="button" onClick={() => handleSelectCard(prod.id)} className="mt-2 sm:mt-3 w-full sm:w-auto self-stretch sm:self-center shrink-0 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/40 hover:border-accion-400 hover:text-amber-300 text-white text-sm font-bold cursor-pointer">
                   {prod.id === 'mostrador-chatbot' ? 'Verlo funcionando' : 'Verlo en 3D'} <span aria-hidden="true">→</span>
                 </button>
               </li>
