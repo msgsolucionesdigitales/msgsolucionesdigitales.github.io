@@ -961,7 +961,7 @@ export const Asistente: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs font-bold transition-colors"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
-                      WhatsApp
+                      {m.tema.id === 'soporte-tecnico' ? 'Escribir a Soporte técnico' : 'WhatsApp'}
                     </a>}
                     {m.tema.id !== 'soporte-tecnico' && <a
                       href={m.enlaces.mail}
@@ -1003,7 +1003,7 @@ export const Asistente: React.FC = () => {
                   </div>
                 )}
                 {/* «Otras opciones» va siempre abajo de todo, en su propio renglón. */}
-                {m.de === 'bot' && !m.opciones && m.id === ultimoDelBot?.id && !pensando && !['soporte-tecnico', 'persona', 'diagnostico'].includes(m.tema?.id ?? '') && (
+                {m.de === 'bot' && !m.opciones && m.id === ultimoDelBot?.id && !pensando && !['persona', 'diagnostico'].includes(m.tema?.id ?? '') && (
                   <button
                     type="button"
                     onClick={verOpciones}
