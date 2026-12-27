@@ -985,7 +985,7 @@ export const Asistente: React.FC = () => {
                         type="button"
                         disabled={pensando}
                         onClick={() => void preguntar(t.boton, t)}
-                        className={`px-2.5 py-1 rounded-full border hover:text-white text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default ${t.id === 'diagnostico' ? 'border-amber-500/50 bg-amber-500/10 text-amber-200 hover:border-amber-300' : t.id === 'soporte-tecnico' ? 'border-blue-500/50 bg-blue-500/10 text-blue-200 hover:border-blue-300' : 'border-slate-600 bg-slate-800/60 hover:border-cyan-400 text-slate-300'}`}
+                        className={`px-2.5 py-1 rounded-full border hover:text-white text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default ${t.id === 'diagnostico' ? 'chip-diagnostico' : t.id === 'soporte-tecnico' ? 'border-blue-500/50 bg-blue-500/10 text-blue-200 hover:border-blue-300' : 'border-slate-600 bg-slate-800/60 hover:border-cyan-400 text-slate-300'}`}
                       >
                         {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}
                         {t.boton.trim()}
@@ -1012,7 +1012,7 @@ export const Asistente: React.FC = () => {
                         type="button"
                         disabled={pensando}
                         onClick={() => void preguntar(t.boton, t)}
-                        className={`px-2.5 py-[3px] rounded-full border text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default ${t.id === 'diagnostico' ? 'border-amber-500/50 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20' : t.id === 'soporte-tecnico' ? 'border-blue-500/50 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20' : 'border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200'}`}
+                        className={`px-2.5 py-[3px] rounded-full border text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default ${t.id === 'diagnostico' ? 'chip-diagnostico' : t.id === 'soporte-tecnico' ? 'border-blue-500/50 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20' : 'border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200'}`}
                       >
                         {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}
                         {t.boton.trim()}
