@@ -652,3 +652,15 @@ button.ave-naranja:not(:is([role="tab"],[role="radio"],[aria-pressed])), button.
 
 /* La bola roja no se recorta al balancearse. */
 .bolas-navidad { overflow: visible; }
+
+
+/* Diagnóstico inicial gratuito: recuperar su acento anaranjado, aun con la paleta global azul. */
+.chip-diagnostico {
+  border-color: #F59E0B !important;
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  color: #FDE68A !important;
+}
+.chip-diagnostico:hover {
+  border-color: #FCD34D !important;
+  background-color: rgba(245, 158, 11, 0.22) !important;
+}
