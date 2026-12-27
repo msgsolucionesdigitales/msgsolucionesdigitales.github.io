@@ -94,7 +94,7 @@ export const HeroCorto: React.FC = () => (
             href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-extrabold transition-colors hover:!bg-[#20bd5a]" style={{ backgroundColor: "#25D366", color: "#000000" }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900/70 border border-slate-700 hover:border-cyan-400/60 text-white font-semibold transition-colors"
           >
             Escribinos <ArrowRight className="w-4 h-4" />
           </a>

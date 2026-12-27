@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Check, Hand } from 'lucide-react';
 import { SERVICES } from '../ServicesSection';
 import { dosTonos, CATEGORIAS_RUEDA as CATEGORIAS, ORDEN_CATEGORIAS, type CategoriaId } from '../../data/categorias';
 import { irA, navegar } from '../../rutas';
-import { consultarPor } from '../../consulta';
+import { whatsappLink } from '../../data/contact';
 
 // Agrupados por área: cada color ocupa un tramo de la rueda.
 // (Se arma al primer uso: al cargar el módulo, SERVICES todavía puede no estar listo.)
@@ -267,9 +267,9 @@ export const RuedaServicios: React.FC = () => {
             <button type="button" onClick={() => irA(`servicio-${s.id}`, true)} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-slate-950 cursor-pointer transition-transform" style={{ background: cat.hex }}>
               Ver este servicio <ArrowRight className="w-4 h-4" />
             </button>
-            <button type="button" onClick={() => consultarPor(`servicio-${s.id}`)} className="boton-verde inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold cursor-pointer">
+            <a href={whatsappLink(`Hola MSG Soluciones Digitales, quiero consultar por el servicio «${s.title}». Mi negocio es: `)} target="_blank" rel="noopener noreferrer" className="boton-verde inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold">
               Consultar
-            </button>
+            </a>
             <button type="button" onClick={() => navegar('/presupuesto')} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-accion-400 text-accion-300 hover:bg-accion-400 hover:text-slate-950 font-semibold cursor-pointer">
               Calcular precio
             </button>
