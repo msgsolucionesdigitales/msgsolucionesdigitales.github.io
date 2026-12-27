@@ -252,10 +252,9 @@ export const AsistentesPorFuncion: React.FC = () => {
         setChats((c) => {
           const lista = [...(c[id] ?? [])];
           const ultimo = lista[lista.length - 1];
-          // En combos el chat queda solo con los combos (desde «Combos (todos con diagnóstico gratis)»);
-          // lo anterior se borra y abajo quedan las opciones del asistente.
-          if (accionId === 'recomendar-combo' && respuesta) return { ...c, [id]: [{ de: 'asistente', texto: respuesta, enlaces: propios }] };
+          // La respuesta nueva se agrega al historial: nunca se borran los mensajes anteriores.
           if (ultimo) lista[lista.length - 1] = { ...ultimo, enlaces: propios };
+          if (respuesta) lista.push({ de: 'asistente', texto: respuesta, enlaces: propios });
           return { ...c, [id]: lista };
         });
       });
@@ -396,7 +395,7 @@ export const AsistentesPorFuncion: React.FC = () => {
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {m.enlaces.map((e, j) =>
                             e.href ? (
-                              <a key={j} href={e.href} target="_blank" rel="noopener noreferrer" onClick={() => e.unaVez && usado(i)} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-xs font-bold hover:bg-cyan-300">
+                              <a key={j} href={e.href} target="_blank" rel="noopener noreferrer" onClick={() => e.unaVez && usado(i)} className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold ${/wa\.me|whatsapp\.com/i.test(e.href) ? 'bg-[#10B981] text-[#020617] hover:bg-[#34D399]' : 'bg-cyan-400 text-slate-950 hover:bg-cyan-300'}`}>
                                 {e.texto} <ExternalLink className="w-3 h-3" />
                               </a>
                             ) : (
