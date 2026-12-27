@@ -59,7 +59,7 @@ const AvesHero: React.FC = () => (
           <div className="h-[4.5rem] sm:h-24 flex items-center justify-center">
             <Logo className="w-[4.5rem] h-[4.5rem] sm:w-24 sm:h-24" />
           </div>
-          <button type="button" onClick={() => { if (nombre === 'CHAJÁ') elegirEquipo3D('colibri'); else elegirEquipo3D('golondrina'); irA('visor-equipo-3d', true); }} className={`nombre-ave inline-flex items-center justify-center gap-1 rounded-md border px-3 py-1.5 text-sm sm:text-base font-extrabold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${nombre === 'CHAJÁ' ? 'border-amber-400/80 bg-amber-400/10 text-amber-300 hover:bg-amber-400/20 hover:border-amber-300 focus-visible:ring-amber-300' : 'border-teal-300/80 bg-teal-300/10 text-teal-300 hover:bg-teal-300/20 hover:border-teal-200 focus-visible:ring-teal-300'}`}>
+          <button type="button" onClick={() => { if (nombre === 'CHAJÁ') { elegirEquipo3D('colibri'); irA('visor-equipo-3d', true); } else { irA('producto-colibri-micro-hub', true); } }} className={`nombre-ave inline-flex items-center justify-center gap-1 rounded-md border px-3 py-1.5 text-sm sm:text-base font-extrabold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${nombre === 'CHAJÁ' ? 'border-amber-400/80 bg-amber-400/10 text-amber-300 hover:bg-amber-400/20 hover:border-amber-300 focus-visible:ring-amber-300' : 'border-emerald-400/80 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20 hover:border-emerald-300 focus-visible:ring-emerald-300'}`}>
             {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <span className="text-[11px] sm:text-xs text-slate-400 leading-tight">{linea}</span>
