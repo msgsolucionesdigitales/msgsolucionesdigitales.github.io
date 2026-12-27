@@ -88,16 +88,7 @@ export const HeroCorto: React.FC = () => (
         <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl lg:text-[1.9rem] xl:text-[2.4rem] font-bold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
           Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-[#3B7BFF] align-baseline" aria-hidden="true" /></span>
         </h1>
-        <p className="max-lg:col-span-2 mt-8 sm:mt-3 font-mono text-[12.5px] min-[380px]:text-sm sm:text-xl text-white underline underline-offset-[6px] decoration-white/60 whitespace-nowrap">&gt; escribinos y lo convertimos en software</p>
         <div className="max-lg:col-span-2 mt-5 flex flex-wrap gap-3">
-          <a
-            href={whatsappLink('Hola MSG Soluciones Digitales, tengo un proyecto y quiero contarles: ')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900/70 border border-slate-700 hover:border-cyan-400/60 text-white font-semibold transition-colors"
-          >
-            Escribinos <ArrowRight className="w-4 h-4" />
-          </a>
           <button
             type="button"
             onClick={() => navegar('/servicios')}
