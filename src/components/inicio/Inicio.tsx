@@ -62,7 +62,8 @@ const AvesHero: React.FC = () => (
           <button
             type="button"
             onClick={() => irA(ir, true)}
-            className={`nombre-ave inline-flex items-center justify-center gap-1 rounded-md border px-3 py-1.5 text-sm sm:text-base font-extrabold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${nombre === 'CHAJÁ' ? 'border-amber-400/80 bg-amber-400/10 !text-amber-300 hover:bg-amber-400/20 hover:border-amber-300 focus-visible:ring-amber-300' : 'border-emerald-400/80 bg-emerald-400/10 !text-emerald-300 hover:bg-emerald-400/20 hover:border-emerald-300 focus-visible:ring-emerald-300'}`}
+            className={`nombre-ave inline-flex items-center justify-center gap-1 rounded-md border px-3 py-1.5 text-sm sm:text-base font-extrabold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${nombre === 'CHAJÁ' ? 'border-amber-400/80 bg-amber-400/10 !text-amber-300 hover:bg-amber-400/20 hover:border-amber-300 focus-visible:ring-amber-300' : 'border-green-500 bg-green-500/15 !text-green-400 hover:bg-green-500/25 hover:border-green-400 focus-visible:ring-green-400'}`}
+            style={nombre === 'Golondrina' ? { color: '#4ADE80' } : undefined}
           >
             {nombre} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
