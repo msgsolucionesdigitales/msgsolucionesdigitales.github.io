@@ -301,16 +301,17 @@ export const Navbar: React.FC<NavbarProps> = () => {
               type="button"
               id="boton-soporte"
               onClick={abrirSoporte}
-              className="inline-flex items-center justify-center h-9 px-4 text-xs font-bold rounded-xl border border-emerald-500/70 bg-emerald-500/10 texto-verde hover:bg-emerald-500/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center h-9 px-4 text-xs font-bold rounded-xl border border-[#25D366] bg-[#25D366] !text-black hover:bg-[#20bd5a] hover:border-[#20bd5a] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Soporte técnico desde notebook
+              Soporte técnico
             </button>
             <a
               href={COLABORAR_FORM}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-9 px-4 text-xs font-bold rounded-xl border border-emerald-500/70 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 h-9 px-4 text-xs font-bold rounded-xl border border-emerald-500/70 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors whitespace-nowrap shrink-0"
             >
+              <Users className="w-4 h-4" aria-hidden="true" />
               Sumate a colaborar con nosotros
             </a>
             {/* La acción principal: pedir el diagnóstico inicial gratuito por WhatsApp (amarillo, el color del diagnóstico) */}
