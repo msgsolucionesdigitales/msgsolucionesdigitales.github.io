@@ -351,6 +351,7 @@ export const ServicesSection: React.FC = () => {
                   {/* Enlace real a la página propia del servicio: es el que siguen los buscadores. */}
                   <Link
                     href={hrefServicio(service.id)}
+                    prefetch={true}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-700 text-white text-xs sm:text-sm font-semibold hover:border-cyan-500/50 whitespace-nowrap"
                   >
                     Ver página
