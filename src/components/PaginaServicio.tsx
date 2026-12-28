@@ -39,9 +39,9 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
   const precio = SERVICIOS_SOFTWARE.find((x) => x.id === (ID_PRECIO[s.id] ?? s.id));
   const esDiagnostico = s.id === 'analisis-qa';
   // En la página de CRM, la sigla debe conservarse siempre en mayúsculas.
-  const mostrarTexto = (texto: string) => p.id === 'crm' ? texto.replace(/\\bcrm\\b/gi, 'CRM') : texto;
+  const mostrarTexto = (texto: string) => p.id === 'crm' ? texto.replace(/\bcrm\b/gi, 'CRM') : texto;
   const nombre = mostrarTexto(s.title.split(':')[0]);
-  const mensaje = esDiagnostico ? MENSAJE_DIAGNOSTICO : `Hola MSG Soluciones Digitales, quiero consultar por el servicio «${nombre}». Quisiera que me confirmen si está disponible. Mi negocio es: `;
+  const mensaje = p.id === 'crm' ? 'Hola MSG Soluciones Digitales, quiero solicitar una prueba piloto de 7 días del CRM para mi empresa. Mi empresa es: ' : esDiagnostico ? MENSAJE_DIAGNOSTICO : `Hola MSG Soluciones Digitales, quiero consultar por el servicio «${nombre}». Quisiera que me confirmen si está disponible. Mi negocio es: `;
   // Primero los de la misma área; si son pocos, se completa con el diagnóstico y con otros servicios.
   // Sin repetir ninguno ni mostrar el de esta misma página.
   const candidatos = [...SERVICES.filter((x) => x.categoria === s.categoria), ...SERVICES.filter((x) => x.id === 'analisis-qa'), ...SERVICES];
@@ -78,7 +78,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl boton-verde font-bold text-sm">
-            <MessageCircle className="w-4 h-4" /> {esDiagnostico ? 'Pedir el diagnóstico por WhatsApp' : 'Consultar por WhatsApp'}
+            <MessageCircle className="w-4 h-4" /> {p.id === 'crm' ? 'Pedir prueba piloto de 7 días con mi empresa' : esDiagnostico ? 'Pedir el diagnóstico por WhatsApp' : 'Consultar por WhatsApp'}
           </a>
         </div>
 
@@ -98,7 +98,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
             <ul className="mt-3 space-y-2">
               {p.incluye.map((t) => (
                 <li key={t} className="flex items-start gap-2 text-sm sm:text-base text-slate-300 leading-snug">
-                  <Check className="w-4 h-4 shrink-0 mt-1" style={{ color }} /> <span>{t}</span>
+                  <Check className="w-4 h-4 shrink-0 mt-1" style={{ color }} /> <span>{mostrarTexto(t)}</span>
                 </li>
               ))}
             </ul>
