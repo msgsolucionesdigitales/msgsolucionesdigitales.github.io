@@ -77,7 +77,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl boton-verde font-bold text-sm">
+          <a href={whatsappLink(mensaje)} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl boton-verde font-bold text-sm ${p.id === 'crm' ? 'boton-piloto-crm' : ''}`} style={p.id === 'crm' ? { backgroundColor: '#25D366', color: '#000000', borderColor: '#25D366' } : undefined}>
             <MessageCircle className="w-4 h-4" /> {p.id === 'crm' ? 'Pedir prueba piloto de 7 días con mi empresa' : esDiagnostico ? 'Pedir el diagnóstico por WhatsApp' : 'Consultar por WhatsApp'}
           </a>
         </div>

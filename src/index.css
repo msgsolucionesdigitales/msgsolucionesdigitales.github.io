@@ -621,6 +621,24 @@ button .golondrina, a .golondrina { cursor: inherit; }
 /* ── Excepciones a la paleta institucional ────────────────────────────────── */
 /* Combos: con sus colores de siempre (celeste y verde). */
 .colores-originales { --color-cyan-50: oklch(98.4% 0.019 200.873); --color-cyan-100: oklch(95.6% 0.045 203.388); --color-cyan-200: oklch(91.7% 0.08 205.041); --color-cyan-300: oklch(86.5% 0.127 207.078); --color-cyan-400: oklch(78.9% 0.154 211.53); --color-cyan-500: oklch(71.5% 0.143 215.221); --color-cyan-600: oklch(60.9% 0.126 221.723); --color-cyan-700: oklch(52% 0.105 223.128); --color-cyan-800: oklch(45% 0.085 224.283); --color-cyan-900: oklch(39.8% 0.07 227.392); --color-cyan-950: oklch(30.2% 0.056 229.695); --color-emerald-50: oklch(97.9% 0.021 166.113); --color-emerald-100: oklch(95% 0.052 163.051); --color-emerald-200: oklch(90.5% 0.093 164.15); --color-emerald-300: oklch(84.5% 0.143 164.978); --color-emerald-400: oklch(76.5% 0.177 163.223); --color-emerald-500: oklch(69.6% 0.17 162.48); --color-emerald-600: oklch(59.6% 0.145 163.225); --color-emerald-700: oklch(50.8% 0.118 165.612); --color-emerald-800: oklch(43.2% 0.095 166.913); --color-emerald-900: oklch(37.8% 0.077 168.94); --color-emerald-950: oklch(26.2% 0.051 172.552); }
+/* CTA exclusivo de prueba piloto CRM: verde WhatsApp incluso frente a estilos globales. */
+html body a.boton-piloto-crm,
+html body a.boton-piloto-crm:visited,
+html body a.boton-piloto-crm:hover,
+html body a.boton-piloto-crm:focus-visible {
+  background: #25D366 !important;
+  background-color: #25D366 !important;
+  border: 1.5px solid #25D366 !important;
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+html body a.boton-piloto-crm * { color: #000000 !important; }
+html body a.boton-piloto-crm:hover {
+  background: #20BD5A !important;
+  background-color: #20BD5A !important;
+  border-color: #20BD5A !important;
+}
+
 /* Botones de WhatsApp: verde con letras negras. */
 .boton-verde, .boton-verde :is(svg, span) { color: #020617 !important; }
 .boton-verde { background-color: #10B981 !important; border: 1.5px solid #10B981 !important; }
