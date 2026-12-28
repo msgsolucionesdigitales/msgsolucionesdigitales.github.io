@@ -1305,7 +1305,8 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
               }}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-slate-950 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-black border-2 border-[#25D366] shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
+              style={{ backgroundColor: '#25D366', color: '#000000', borderColor: '#25D366' }}
             >
               <Send className="w-4 h-4" />
               <span>Pedir Prueba Piloto de 7 Días en mi Empresa</span>
