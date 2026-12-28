@@ -645,9 +645,9 @@ html body a.boton-piloto-crm:hover {
 .boton-verde:hover { background-color: #34D399 !important; border-color: #34D399 !important; }
 /* Todos los enlaces que abren una conversación de WhatsApp usan el mismo verde institucional. */
 /* .fila-canal: la fila de WhatsApp de la lista de Contacto no es un botón; conserva su ícono naranja. */
-a[href*="wa.me"]:not(.fila-canal), a[href*="wa.me"]:not(.fila-canal) :is(svg, span) { color: #020617 !important; }
-a[href*="wa.me"]:not(.fila-canal) { background-color: #10B981 !important; border-color: #10B981 !important; }
-a[href*="wa.me"]:not(.fila-canal):hover { background-color: #34D399 !important; border-color: #34D399 !important; }
+a[href*="wa.me"]:where(:not(.fila-canal)), a[href*="wa.me"]:where(:not(.fila-canal)) :is(svg, span) { color: #020617 !important; }
+a[href*="wa.me"]:where(:not(.fila-canal)) { background-color: #10B981 !important; border-color: #10B981 !important; }
+a[href*="wa.me"]:where(:not(.fila-canal)):hover { background-color: #34D399 !important; border-color: #34D399 !important; }
 /* Diagnóstico inicial gratuito: ámbar con letras oscuras. */
 .boton-ambar, .boton-ambar :is(svg, span) { color: #020617 !important; }
 .boton-ambar { background-color: var(--color-amber-400) !important; border: 1.5px solid var(--color-amber-400) !important; }

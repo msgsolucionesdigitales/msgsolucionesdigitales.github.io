@@ -1439,8 +1439,9 @@ export const GolondrinaAplicacionesShowcase: React.FC = () => {
           rel="noopener noreferrer"
           className="shrink-0 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black border border-[#128C7E] font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer"
         >
-          <span>Consultar por mi Máquina</span>
-          <ArrowRight className="w-4 h-4" />
+          <span className="leading-none">Consultar por mi Máquina</span>
+          {/* La flecha va un pelín arriba: centrada con la altura de las letras, no con la caja. */}
+          <ArrowRight className="w-4 h-4 shrink-0 -translate-y-px" />
         </a>
       </div>
 
