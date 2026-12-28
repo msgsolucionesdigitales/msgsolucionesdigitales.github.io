@@ -712,3 +712,21 @@ html body header a.link-diagnostico:hover {
   background-color: #FBBF24 !important;
   border-color: #FBBF24 !important;
 }
+
+
+/* Refuerzo final del botón de prueba piloto CRM */
+html body a.boton-piloto-crm,
+html body a.boton-piloto-crm:link,
+html body a.boton-piloto-crm:visited,
+html body a.boton-piloto-crm:focus,
+html body a.boton-piloto-crm:active {
+  background: #25D366 !important;
+  background-color: #25D366 !important;
+  color: #000000 !important;
+  border: 2px solid #25D366 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+html body a.boton-piloto-crm svg,
+html body a.boton-piloto-crm span { color: #000000 !important; }
+html body a.boton-piloto-crm:hover { background: #20BD5A !important; background-color: #20BD5A !important; border-color: #20BD5A !important; }
