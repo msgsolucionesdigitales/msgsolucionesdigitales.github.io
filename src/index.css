@@ -730,3 +730,30 @@ html body a.boton-piloto-crm:active {
 html body a.boton-piloto-crm svg,
 html body a.boton-piloto-crm span { color: #000000 !important; }
 html body a.boton-piloto-crm:hover { background: #20BD5A !important; background-color: #20BD5A !important; border-color: #20BD5A !important; }
+
+
+/* Botón de prueba piloto de Golondrina: forzar texto negro incluso ante estilos globales */
+html body a.golondrina-piloto-whatsapp,
+html body a.golondrina-piloto-whatsapp:link,
+html body a.golondrina-piloto-whatsapp:visited,
+html body a.golondrina-piloto-whatsapp:hover,
+html body a.golondrina-piloto-whatsapp:focus,
+html body a.golondrina-piloto-whatsapp:active,
+html body a.golondrina-piloto-whatsapp span,
+html body a.golondrina-piloto-whatsapp svg {
+  color: #000000 !important;
+}
+html body a.golondrina-piloto-whatsapp,
+html body a.golondrina-piloto-whatsapp:link,
+html body a.golondrina-piloto-whatsapp:visited,
+html body a.golondrina-piloto-whatsapp:focus,
+html body a.golondrina-piloto-whatsapp:active {
+  background: #25D366 !important;
+  background-color: #25D366 !important;
+  border-color: #25D366 !important;
+}
+html body a.golondrina-piloto-whatsapp:hover {
+  background: #20BD5A !important;
+  background-color: #20BD5A !important;
+  border-color: #20BD5A !important;
+}
