@@ -22,6 +22,14 @@ export interface Respuesta {
   temaContexto?: string;
 }
 
+// Para meter el nombre de un servicio en medio de una frase: va en minúscula, pero las siglas y las marcas
+// conservan su forma («CRM», no «crm»).
+const PROPIOS: [RegExp, string][] = [
+  [/\bcrm\b/g, 'CRM'], [/\bia\b/g, 'IA'], [/\bqa\b/g, 'QA'], [/\bseo\b/g, 'SEO'], [/\bmsg\b/g, 'MSG'],
+  [/\bwhatsapp\b/g, 'WhatsApp'], [/\bgolondrina\b/g, 'Golondrina'], [/\bchajá/g, 'CHAJÁ'], [/\bmarcio\b/g, 'Marcio'],
+];
+export const enFrase = (t: string): string => PROPIOS.reduce((x, [re, bien]) => x.replace(re, bien), t.toLowerCase());
+
 // Los acentos se sacan con el rango escapado, no con los caracteres combinantes literales:
 // escritos literales se rompen si el archivo se re-guarda con otra codificación.
 export const normalizar = (t: string): string =>
@@ -111,13 +119,13 @@ const frasePrecio = (tema: Tema): string | null => {
   const p = SERVICIOS_SOFTWARE.find((s) => s.id === tema.precioId);
   if (!p) return null;
   if (p.consultar || (p.min === 0 && p.max === 0)) {
-    return `El precio de ${p.servicio.toLowerCase()} lo pasamos después del diagnóstico: cambia mucho según el caso y preferimos no publicar un rango que te confunda. El diagnóstico es gratis.`;
+    return `El precio de ${enFrase(p.servicio)} lo pasamos después del diagnóstico: cambia mucho según el caso y preferimos no publicar un rango que te confunda. El diagnóstico es gratis.`;
   }
   if (p.desde || p.min === p.max) {
-    return `Como referencia, ${p.servicio.toLowerCase()} arranca desde ${pesos(p.min)}. El precio final se confirma con el presupuesto definido luego del diagnóstico inicial gratuito. En Presupuesto podés marcar servicios y ver el total.`;
+    return `Como referencia, ${enFrase(p.servicio)} arranca desde ${pesos(p.min)}. El precio final se confirma con el presupuesto definido luego del diagnóstico inicial gratuito. En Presupuesto podés marcar servicios y ver el total.`;
   }
   const rango = `entre ${pesos(p.min)} y ${pesos(p.max)}`;
-  return `Como referencia, ${p.servicio.toLowerCase()} está ${rango}. Es un rango estimado: el número final sale del diagnóstico, que es gratuito. En Presupuesto podés marcar servicios y ver el total.`;
+  return `Como referencia, ${enFrase(p.servicio)} está ${rango}. Es un rango estimado: el número final sale del diagnóstico, que es gratuito. En Presupuesto podés marcar servicios y ver el total.`;
 };
 
 /** Respuesta de un tema elegido con un botón: no hay nada que clasificar, ya sabemos cuál es. */
@@ -188,7 +196,7 @@ export const responderLocal = (pregunta: string, ctx: Contexto = {}): Respuesta 
       const precio = frasePrecio(previo);
       if (precio) {
         return {
-          texto: `Hablando de ${previo.boton.toLowerCase()}: ${precio}`,
+          texto: `Hablando de ${enFrase(previo.boton)}: ${precio}`,
           tema: previo,
           sugerencias: [temaPorId('diagnostico')!, temaPorId('persona')!],
           opciones: false,
@@ -232,7 +240,7 @@ export const responderLocal = (pregunta: string, ctx: Contexto = {}): Respuesta 
     const i = INTENCIONES.find((x) => x.id === intencion)!;
     if (intencion === 'afirmacion' && previo) {
       return {
-        texto: `Genial. Para ${previo.boton.toLowerCase()} lo más práctico es el diagnóstico inicial gratuito: nos contás tu caso y te decimos cómo lo resolveríamos y qué saldría. También podés escribirnos directo por acá:`,
+        texto: `Genial. Para ${enFrase(previo.boton)} lo más práctico es el diagnóstico inicial gratuito: nos contás tu caso y te decimos cómo lo resolveríamos y qué saldría. También podés escribirnos directo por acá:`,
         tema: previo,
         sugerencias: [temaPorId('diagnostico')!, temaPorId('persona')!],
         opciones: false,

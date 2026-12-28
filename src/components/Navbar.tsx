@@ -301,7 +301,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               type="button"
               id="boton-soporte"
               onClick={abrirSoporte}
-              className="inline-flex items-center justify-center h-9 px-4 text-xs font-bold rounded-xl border border-[#25D366] bg-[#25D366] !text-black hover:bg-[#20bd5a] hover:border-[#20bd5a] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="boton-verde inline-flex items-center justify-center h-9 px-4 text-xs font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Headphones className="w-4 h-4 mr-2" aria-hidden="true" />
               Soporte técnico

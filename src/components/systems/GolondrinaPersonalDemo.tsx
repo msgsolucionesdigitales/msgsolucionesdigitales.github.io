@@ -308,6 +308,7 @@ export const GolondrinaPersonalDemo: React.FC = () => {
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl boton-verde font-bold text-sm transition-colors"
         >
+          <Send className="w-4 h-4" aria-hidden="true" />
           Cotizar Golondrina en WhatsApp
         </a>
       </div>

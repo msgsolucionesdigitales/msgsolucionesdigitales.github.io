@@ -194,7 +194,7 @@ export const ContactSection: React.FC = () => {
             </a>
             <ul className="hidden lg:block mt-6 rounded-2xl border border-slate-700 bg-slate-950 divide-y divide-slate-800 overflow-hidden">
               <li>
-                <a href={whatsappLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3.5 hover:bg-slate-900">
+                <a href={whatsappLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener noreferrer" className="fila-canal flex items-center gap-3 px-4 py-3.5 hover:bg-slate-900">
                   <MessageCircle className="w-5 h-5 text-amber-400 shrink-0" />
                   <span className="flex-1 text-sm font-bold text-white">WhatsApp</span>
                   <span className="text-xs text-slate-400">Abrir chat →</span>
