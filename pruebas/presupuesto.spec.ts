@@ -3,7 +3,8 @@ import { textoDelEnlace } from './ayudas';
 
 const paso = (page: Page, nombre: string) => page.getByRole('tab', { name: new RegExp(nombre) });
 const resumen = (page: Page) => page.locator('#ticket-presupuesto');
-const barra = (page: Page) => page.getByRole('button', { name: /Tu presupuesto/ });
+// La barra flotante con el total. Su botón se anuncia como «Ver resumen del presupuesto».
+const barra = (page: Page) => page.getByRole('button', { name: /Ver resumen del presupuesto/ });
 const sumarServicio = async (page: Page, nombre: string) => {
   await paso(page, 'Servicios').click();
   await page.locator('#facturacion').getByRole('button', { name: new RegExp(`^${nombre}`) }).first().click();
