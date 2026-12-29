@@ -144,7 +144,7 @@ export const PROJECTS_DATA: ProjectCase[] = [
       'Golondrina recuerda repasar, arma el plan de estudio y avisa cuando responde el docente.',
     ],
     pasos: [],
-    video: { src: '/proyectos/demo-campus-golondrina.mp4?v=2', poster: '/proyectos/demo-campus-golondrina.jpg?v=1' },
+    video: { src: '/proyectos/demo-campus-golondrina.mp4?v=3', poster: '/proyectos/demo-campus-golondrina.jpg?v=2' },
   },
 ];
 
