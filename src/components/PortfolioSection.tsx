@@ -16,6 +16,7 @@ import {
   Store,
   CalendarCheck,
   DoorOpen,
+  GraduationCap,
 } from 'lucide-react';
 
 export interface ProjectStep {
@@ -127,6 +128,23 @@ export const PROJECTS_DATA: ProjectCase[] = [
     ],
     pasos: [],
     video: { src: '/proyectos/demo-catalogo-golondrina.mp4?v=11', poster: '/proyectos/demo-catalogo-golondrina.jpg?v=8' },
+  },
+  {
+    id: 'campus-cursos',
+    category: 'Cursos Online',
+    title: 'Plataforma de cursos con tutor y avisos de Golondrina',
+    highlightNumber: 'Alumnos que terminan',
+    highlightText: 'Catálogo, lecciones y tutor con IA, con avisos para que cada alumno retome a tiempo.',
+    icon: GraduationCap,
+    badgeColor: 'text-violet-300 border-violet-500/30 bg-violet-500/10',
+    productoAnchor: 'campus-cursos-demo',
+    features: [
+      'Catálogo de cursos con inscripción en un clic y avance por módulos y lecciones.',
+      'Tutor con IA en cada lección para resolver dudas en el momento.',
+      'Golondrina recuerda repasar, arma el plan de estudio y avisa cuando responde el docente.',
+    ],
+    pasos: [],
+    video: { src: '/proyectos/demo-campus-golondrina.mp4?v=1', poster: '/proyectos/demo-campus-golondrina.jpg?v=1' },
   },
 ];
 
