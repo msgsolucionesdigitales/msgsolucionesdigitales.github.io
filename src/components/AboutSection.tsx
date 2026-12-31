@@ -135,7 +135,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           <p id="nacimos-en-rosario" className="scroll-mt-28 text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
-            Somos una <strong className="text-white">startup colaborativa de modalidad remota nacida en Rosario</strong>, con un equipo que coopera en conjunto: ingenieros y distintos profesionales de desarrollo, testing, UX/UI y ciberseguridad, entre otros. Relevamos cómo trabaja cada negocio, definimos qué tiene que hacer el sistema y lo probamos antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
+            Somos una <strong className="text-white">startup colaborativa de modalidad remota nacida en Rosario</strong>, con un equipo que coopera en conjunto: ingenieros y distintos profesionales de desarrollo, testing, UX/UI, ciberseguridad, entre otros. Relevamos cómo trabaja cada negocio, definimos qué tiene que hacer el sistema y lo probamos antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
           </p>
 
         </div>

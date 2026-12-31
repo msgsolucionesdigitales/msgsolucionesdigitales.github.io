@@ -3,7 +3,7 @@
 import { IconoSoporte } from './IconosMarca';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { irA as irASeccion, abrirSoporte as abrirSoporteMail, enlaceSoporte } from '../rutas';
+import { irA as irASeccion, irAPagina, abrirSoporte as abrirSoporteMail, enlaceSoporte } from '../rutas';
 import { X, Send, MessageCircle, ArrowRight, Mail, Headphones, MonitorUp, RotateCcw } from 'lucide-react';
 import { TecnorosContactIcon } from './TecnorosContactIcon';
 import { Marcianito } from './Marcianito';
@@ -15,6 +15,8 @@ const MARCIO_VISIBLE: boolean = true;
 import { usePathname } from 'next/navigation';
 import { EV_CHAT_MARCIO, EV_ESTADO } from '../asistentes/eventos';
 import { whatsappLink, gmailLink, ventasMailto, soporteWhatsappLink, mailtoLink, gmailPara, SOPORTE_EMAIL } from '../data/contact';
+import { hrefServicio } from '../data/serviciosPaginas';
+import { PRECIO_SERVICIO } from '../asistente/motor';
 import { responder, respuestaDeTema, esModificador, temasDeGrilla, temaPorId, hayProveedorIA, type Respuesta, type Tema, type Turno } from '../asistente';
 
 // Asistente guiado de MSG Soluciones Digitales. La inteligencia vive en src/asistente:
@@ -784,6 +786,16 @@ export const Asistente: React.FC = () => {
     irASeccion(id, true);
   };
 
+  const elegirSugerencia = (t: Tema) => {
+    if (t.id === PRECIO_SERVICIO && t.seccion) {
+      // El precio de ese servicio, en su propia página.
+      const id = t.seccion.replace(/^servicio-/, '');
+      cerrarChat();
+      irAPagina(hrefServicio(id), `precio-${id}`);
+    } else if ((t.id === 'armar-presupuesto' || t.id === 'ver-combos') && t.seccion) irA(t.seccion);
+    else void preguntar(t.boton, t);
+  };
+
   const verOpciones = () => {
     temaPrevio.current = undefined;
     setMensajes((m) => [...m, { id: siguienteId++, de: 'bot', texto: '¿Sobre qué más te puedo contar?', opciones: true }]);
@@ -978,7 +990,7 @@ export const Asistente: React.FC = () => {
                         onClick={() => irA(m.tema!.seccion!)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-600 hover:border-cyan-400 text-slate-200 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
-                        {m.tema.id === 'soporte-tecnico' ? <><IconoSoporte className="w-4 h-4" /> Ver soporte técnico</> : m.tema.id === 'persona' ? 'Ver otras formas de contacto' : m.tema.id === 'precio' ? 'Ver precios' : m.tema.id === 'productos' ? 'Ver productos' : 'Ver en la web'}
+                        {m.tema.id === 'soporte-tecnico' ? <><IconoSoporte className="w-4 h-4" /> Ver soporte técnico</> : m.tema.id === 'persona' ? 'Ver otras formas de contacto' : m.tema.id === 'precio' ? 'Armar presupuesto' : m.tema.id === 'productos' ? 'Ver productos' : m.tema.id === 'proyectos' ? 'Ver sistemas' : 'Ver en la web'}
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     )}
@@ -993,7 +1005,7 @@ export const Asistente: React.FC = () => {
                         key={t.id}
                         type="button"
                         disabled={pensando}
-                        onClick={() => (t.id === 'ver-precios' || t.id === 'ver-combos') && t.seccion ? (cerrarChat(), irASeccion(t.seccion, true)) : void preguntar(t.boton, t)}
+                        onClick={() => elegirSugerencia(t)}
                         className={`px-2.5 py-1 rounded-full border hover:text-white text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default ${t.id === 'diagnostico' ? 'chip-diagnostico' : t.id === 'soporte-tecnico' ? 'border-blue-500/50 bg-blue-500/10 text-blue-200 hover:border-blue-300' : 'border-slate-600 bg-slate-800/60 hover:border-cyan-400 text-slate-300'}`}
                       >
                         {t.id === 'soporte-tecnico' && <Headphones className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" aria-hidden="true" />}

@@ -15,8 +15,9 @@ export { ATAJOS, NO_ENCONTRADA, RUTAS, hrefDe, type Ruta, type RutaVista };
 const PAGINA_DE: Record<string, Ruta> = {
   inicio: '/', 'jar-2026': '/', 'que-hacemos': '/', 'productos-inicio': '/', equipo: '/', 'saber-mas': '/', 'contacto-rapido': '/',
   servicios: '/servicios', 'como-trabajamos': '/nosotros',
+  proyectos: '/proyectos',
   contacto: '/contacto', 'consulta-directa': '/contacto',
-  productos: '/productos', 'golondrina-personal-demo': '/productos', 'hardware-studio-3d': '/productos', 'visor-equipo-3d': '/productos',
+  productos: '/productos', 'golondrina-personal-demo': '/productos', 'mostrador-demo': '/proyectos', 'punto-de-venta-demo': '/proyectos', 'gestion-comercial-demo': '/proyectos', 'reservas-canchas-demo': '/proyectos', 'catalogo-aberturas-demo': '/proyectos', 'hardware-studio-3d': '/productos', 'visor-equipo-3d': '/productos',
   'aplicaciones-golondrina': '/productos', 'aviso-seguridad': '/productos', 'tablero-golondrina': '/productos', 'precios-golondrina': '/productos',
   facturacion: '/presupuesto', combos: '/presupuesto',
   'por-que-elegirnos': '/', 'combos-inicio': '/', 'videos-productos': '/', asistentes: '/', 'mapa-equipo': '/', blog: '/blog',
@@ -141,6 +142,19 @@ const esperarYScrollear = (id: string, resaltar: boolean, bloque: ScrollLogicalP
     if (++intentos < 100) window.setTimeout(probar, 50);
   };
   probar();
+};
+
+// Lleva a una parte de una página que no está en RUTAS (la página propia de un servicio).
+let anclaEnCamino = false;
+export const hayAnclaEnCamino = () => anclaEnCamino;
+export const irAPagina = (href: string, ancla: string) => {
+  anclaEnCamino = true;
+  window.setTimeout(() => { anclaEnCamino = false; }, 2500);
+  if (window.location.pathname !== href) {
+    if (router) router.push(href, { scroll: false });
+    else { window.location.assign(`${href}#${ancla}`); return; }
+  }
+  window.setTimeout(() => esperarYScrollear(ancla, true, 'start', false), 0);
 };
 
 // Lleva a una sección esté en la página que esté.

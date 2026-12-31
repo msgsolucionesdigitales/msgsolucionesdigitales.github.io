@@ -30,7 +30,7 @@ export const PAGINAS_SERVICIOS: PaginaServicio[] = [
     id: 'analisis-qa',
     slug: 'diagnostico-inicial-gratuito',
     titulo: 'Diagnóstico inicial gratuito para tu negocio: software, web y automatización',
-    descripcion: 'Contanos qué necesita tu negocio y te decimos qué conviene hacer, sin costo y sin compromiso. Diagnóstico inicial gratuito para PyMEs e industrias de Rosario, Argentina y LATAM.',
+    descripcion: 'Contanos qué necesita tu negocio y te decimos qué conviene hacer, sin costo y sin compromiso. Diagnóstico inicial gratuito para PyMEs e industrias, estén donde estén.',
     h1: 'Diagnóstico inicial gratuito',
     parrafos: [
       'Antes de proponerte un sistema, una página web o una automatización, necesitamos entender cómo trabajás hoy. El diagnóstico inicial es una charla en la que nos contás qué problema querés resolver y nosotros te decimos qué conviene hacer.',

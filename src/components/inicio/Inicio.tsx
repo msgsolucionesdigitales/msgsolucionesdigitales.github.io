@@ -8,7 +8,7 @@ import { COLORES_CONTRASTE } from '../../data/categorias';
 import React from 'react';
 import { Carrusel } from './Carrusel';
 import {
-  ArrowRight, BookOpen, Target, Globe, Globe2, Palette, ShoppingCart, Megaphone, Compass, Search, Eye, MapPin, Package, KeyRound, CreditCard, Smile, Headset, Unlock, Smartphone, Contact, ExternalLink, Flag, Instagram, Linkedin, Workflow, Bot, ShieldCheck, Code2, Cpu, MessageCircle, Mail, Layers, Lock, Boxes, Calculator, ChevronRight, Camera,
+  ArrowRight, BookOpen, FolderKanban, Target, Globe, Globe2, Palette, ShoppingCart, Megaphone, Compass, Search, Eye, MapPin, Package, KeyRound, CreditCard, Smile, Headset, Unlock, Smartphone, Contact, ExternalLink, Flag, Instagram, Linkedin, Workflow, Bot, ShieldCheck, Code2, Cpu, MessageCircle, Mail, Layers, Lock, Boxes, Calculator, ChevronRight, Camera,
   MessageSquare, Users, Play,
 } from 'lucide-react';
 import { ChajaLogo, GolondrinaLogo } from '../LogosProductos';
@@ -289,6 +289,7 @@ export const EquipoCorto: React.FC = () => (
 const SECCIONES: { icon: React.ElementType; titulo: string; linea: string; ruta: string }[] = [
   { icon: Layers, titulo: 'Servicios', linea: 'Lo que hacemos a medida', ruta: '/servicios' },
   { icon: Boxes, titulo: 'Productos', linea: 'Golondrina y CHAJÁ', ruta: '/productos' },
+  { icon: FolderKanban, titulo: 'Sistemas', linea: 'Listos para adaptar a tu negocio', ruta: '/proyectos' },
   { icon: Calculator, titulo: 'Precios', linea: 'Combos y presupuesto a tu medida', ruta: '/presupuesto' },
   { icon: Users, titulo: 'Nosotros', linea: 'Quiénes somos y cómo trabajamos', ruta: '/nosotros' },
   { icon: BookOpen, titulo: 'Blog', linea: 'Ideas cortas para tu negocio', ruta: '/blog' },

@@ -29,6 +29,14 @@ interface NavLink {
   items?: SubItem[];
 }
 
+const DEMO_PROJECTS: SubItem[] = [
+  { key: 'mostrador-demo', label: 'Mostrador IA', hint: 'Chatbot comercial 24/7', icon: MessageSquare, go: () => irA('proyectos', true) },
+  { key: 'punto-de-venta-demo', label: 'Punto de venta', hint: 'Caja, stock y sucursales', icon: FolderOpen, go: () => irA('proyectos', true) },
+  { key: 'gestion-comercial-demo', label: 'Gestión comercial', hint: 'Cuentas corrientes y ventas', icon: Layers, go: () => irA('proyectos', true) },
+  { key: 'reservas-canchas-demo', label: 'Reservas de canchas', hint: 'Turnos online autónomos', icon: FolderOpen, go: () => irA('proyectos', true) },
+  { key: 'catalogo-aberturas-demo', label: 'Catálogo de aberturas', hint: 'Fotos, medidas y WhatsApp', icon: FolderOpen, go: () => irA('proyectos', true) },
+];
+
 export const Navbar: React.FC<NavbarProps> = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [seccionInicio, setActiveSection] = useState('inicio');
@@ -36,6 +44,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const SECCION_DE_PAGINA: Record<string, string> = {
     '/servicios': 'servicios',
     '/productos': 'productos',
+    '/proyectos': 'proyectos',
     '/contacto': 'contacto',
     '/presupuesto': 'facturacion',
     '/tecnologias': 'sobre-nosotros',
@@ -122,6 +131,12 @@ export const Navbar: React.FC<NavbarProps> = () => {
         icon: p.icon,
         go: () => irA(`producto-${p.id}`, true),
       })),
+    },
+    {
+      label: 'Sistemas',
+      href: '/proyectos',
+      id: 'proyectos',
+      items: DEMO_PROJECTS,
     },
     { label: 'Presupuesto', href: '/presupuesto', id: 'facturacion' },
     {

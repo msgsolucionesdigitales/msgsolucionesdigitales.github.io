@@ -229,6 +229,20 @@ export const TEMAS: Tema[] = [
     enGrilla: true,
     patrones: [
       fr('a medida', 5), pre('software', 4), pre('sistema', 3),
+    ],
+    respuesta:
+      'Hacemos sistemas a medida para cómo trabaja tu negocio: punto de venta, gestión comercial, turnos y reservas, catálogos, stock o lo que necesites. En el diagnóstico inicial gratuito vemos qué te conviene.',
+    seccion: 'servicio-software-a-medida',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por un software a medida.',
+    precioId: 'software-a-medida',
+    relacionados: ['proyectos', 'ver-combos', 'diagnostico', 'persona'],
+  },
+  {
+    id: 'proyectos',
+    boton: 'Ver sistemas',
+    enGrilla: true,
+    patrones: [
+      fr('ver sistemas', 5), fr('sus sistemas', 5), pre('sistema', 3),
       pre('proyecto', 4), pre('ejemplo', 4), pre('portfolio', 5), ex('demo', 4), pre('demos', 4),
       ex('mostrador', 5), fr('catalogo digital', 5), fr('catalogo de aberturas', 5),
       fr('punto de venta', 5), fr('gestion comercial', 5), fr('reservas de canchas', 5),
@@ -237,11 +251,10 @@ export const TEMAS: Tema[] = [
       ex('trabajo', 1), ex('trabajos', 2), fr('puedo ver', 3),
     ],
     respuesta:
-      'Hacemos sistemas a medida para cómo trabaja tu negocio: punto de venta, gestión comercial, turnos y reservas, catálogos, stock o lo que necesites. En el diagnóstico inicial gratuito vemos qué te conviene.',
-    seccion: 'servicio-software-a-medida',
-    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por un software a medida.',
-    precioId: 'software-a-medida',
-    relacionados: ['ver-precios', 'ver-combos', 'diagnostico', 'persona'],
+      'Podés ver algunos sistemas desarrollados que ofrecemos junto a Golondrina, como Mostrador, punto de venta, gestión comercial, reservas de canchas, catálogo digital de aberturas y cursos online. Hacé clic en «Ver sistemas» para conocer cada uno mediante un video.',
+    seccion: 'proyectos',
+    whatsapp: 'Hola MSG Soluciones Digitales, vi sus sistemas y quiero hacer una consulta.',
+    relacionados: ['software', 'armar-presupuesto', 'ver-combos', 'diagnostico'],
   },
   {
     id: 'nosotros',
@@ -275,7 +288,7 @@ export const TEMAS: Tema[] = [
       'El diagnóstico es 100% gratuito y sin compromiso: nos contás qué te está costando, miramos cómo trabajás hoy y te decimos cómo lo resolveríamos y qué saldría. Si no te cierra, no pasa nada.',
     seccion: 'servicio-analisis-qa',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero agendar el diagnóstico inicial gratuito.',
-    relacionados: ['precio', 'persona'],
+    relacionados: ['proyectos', 'persona'],
   },
   {
     id: 'precio',
@@ -295,8 +308,8 @@ export const TEMAS: Tema[] = [
     relacionados: ['diagnostico'],
   },
   {
-    id: 'ver-precios',
-    boton: 'Ver precios',
+    id: 'armar-presupuesto',
+    boton: 'Armar presupuesto',
     enGrilla: false,
     patrones: [],
     respuesta: 'Podés consultar los precios y armar tu presupuesto seleccionando los servicios que necesitás.',

@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronRight, MessageCircle } from 'lucid
 import { SERVICES } from './ServicesSection';
 import { CATEGORIAS, tintaDe } from '../data/categorias';
 import { SERVICIOS_SOFTWARE, textoPrecio } from '../data/precios';
+import { hayAnclaEnCamino } from '../rutas';
 import { ID_PRECIO } from '../asistentes/funciones';
 import { MENSAJE_DIAGNOSTICO, whatsappLink } from '../data/contact';
 import { hrefServicio, paginaDeServicio } from '../data/serviciosPaginas';
@@ -27,7 +28,9 @@ const TARJETA = 'p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800'
 export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
   const p = paginaDeServicio(slug);
   // Al llegar, la página arranca desde arriba de todo: así se ve el camino «Inicio > Servicios > …».
+  // Salvo que se venga a ver una parte puntual (Marcio, «Ver precio»).
   useEffect(() => {
+    if (hayAnclaEnCamino() || window.location.hash) return;
     window.scrollTo(0, 0);
     const t = window.setTimeout(() => window.scrollTo(0, 0), 120);
     return () => window.clearTimeout(t);
@@ -106,7 +109,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
         </div>
 
         {precio && (
-          <section className={`mt-5 ${TARJETA}`}>
+          <section id={`precio-${s.id}`} className={`mt-5 scroll-mt-28 ${TARJETA}`}>
             <h2 className="text-xl font-bold text-white">Precio de referencia</h2>
             <p className="mt-2 text-base text-slate-300">
               <b className="text-white">{textoPrecio(precio).replace(/^./, (c) => c.toUpperCase())}</b>
@@ -133,7 +136,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
             ))}
           </ol>
           <p className="mt-4 text-sm text-slate-400">
-            Somos una startup colaborativa de modalidad remota nacida en Rosario. Trabajamos con PyMEs e industrias de Rosario, de toda Argentina y de Latinoamérica.
+            Somos una startup colaborativa de modalidad remota nacida en Rosario. Trabajamos con PyMEs e industrias de cualquier lugar.
           </p>
         </section>
 

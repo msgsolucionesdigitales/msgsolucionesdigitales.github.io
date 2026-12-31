@@ -144,6 +144,7 @@ export const PieSimple: React.FC = () => (
 );
 
 const VIDEOS: { src: string; poster: string; titulo: string; linea: string; destacado?: boolean }[] = [
+  { src: '/proyectos/demo-mostrador.mp4', poster: '/proyectos/demo-mostrador.jpg', titulo: 'Mostrador', linea: 'Chatbot con IA que atiende a tus clientes 24/7.' },
 ];
 
 const Titulo: React.FC<{ etiqueta: string; titulo: string; texto?: string }> = ({ etiqueta, titulo, texto }) => (

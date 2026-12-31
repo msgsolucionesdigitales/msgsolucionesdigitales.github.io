@@ -48,7 +48,7 @@ const DATOS_EMPRESA = {
   email: 'msgsolucionesdigitales@gmail.com',
   telephone: ['+54 9 341 313-0336'],
   address: { '@type': 'PostalAddress', addressLocality: 'Rosario', addressRegion: 'Santa Fe', addressCountry: 'AR' },
-  areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'Place', name: 'Latinoamérica' }],
+  areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'Place', name: 'Worldwide' }],
   knowsLanguage: 'es',
   priceRange: '$$',
   sameAs: ['https://www.instagram.com/msgsolucionesdigitales/', 'https://www.linkedin.com/company/msg-soluciones-digitales/'],

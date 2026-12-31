@@ -33,7 +33,7 @@ export default async function Pagina({ params }: { params: Promise<{ slug: strin
       description: p.descripcion,
       url: urlServicio(p.slug),
       provider: { '@type': 'ProfessionalService', name: 'MSG Soluciones Digitales', url: `${SITIO}/` },
-      areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'Place', name: 'Latinoamérica' }],
+      areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'Place', name: 'Worldwide' }],
     },
     {
       '@context': 'https://schema.org',

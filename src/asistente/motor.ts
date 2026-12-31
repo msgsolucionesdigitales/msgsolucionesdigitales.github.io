@@ -111,8 +111,20 @@ export const esModificador = (temaId: string): boolean => MODIFICADORES.has(tema
 
 const esCandidato = (p: Puntaje) => p.mejorPeso >= PESO_MINIMO_SENAL && p.total >= TOTAL_MINIMO;
 
-const chips = (tema: Tema): Tema[] =>
-  (tema.relacionados ?? []).map(temaPorId).filter((t): t is Tema => Boolean(t));
+/** Id del chip que lleva al precio de un servicio puntual (en la página de ese servicio). */
+export const PRECIO_SERVICIO = 'precio-servicio';
+
+// Si se habla de un servicio, «Ver precio» lleva al precio de ESE servicio y «Armar presupuesto» al presupuestador.
+const chipsDePrecio = (tema: Tema): Tema[] =>
+  tema.precioId && tema.seccion?.startsWith('servicio-')
+    ? [{ id: PRECIO_SERVICIO, boton: 'Ver precio', enGrilla: false, patrones: [], respuesta: '', seccion: tema.seccion, whatsapp: tema.whatsapp }, temaPorId('armar-presupuesto')!]
+    : [];
+
+const chips = (tema: Tema): Tema[] => {
+  const dePrecio = chipsDePrecio(tema);
+  const resto = (tema.relacionados ?? []).filter((id) => !(dePrecio.length && id === 'precio')).map(temaPorId).filter((t): t is Tema => Boolean(t));
+  return [...dePrecio, ...resto];
+};
 
 // Arma la frase de precio de un servicio a partir del presupuestador, para no repetir números a mano.
 const frasePrecio = (tema: Tema): string | null => {
@@ -183,7 +195,7 @@ export const responderLocal = (pregunta: string, ctx: Contexto = {}): Respuesta 
     return {
       texto: precio ? `${tema.respuesta}\n\n${precio}` : `${tema.respuesta}\n\n${temaPorId('precio')!.respuesta}`,
       tema,
-      sugerencias: [temaPorId('diagnostico')!, temaPorId('precio')!],
+      sugerencias: precio ? [...chipsDePrecio(tema), temaPorId('diagnostico')!] : [temaPorId('diagnostico')!, temaPorId('precio')!],
       opciones: false,
       confianza: 'alta',
       temaContexto: tema.id,
@@ -198,7 +210,7 @@ export const responderLocal = (pregunta: string, ctx: Contexto = {}): Respuesta 
         return {
           texto: `Hablando de ${enFrase(previo.boton)}: ${precio}`,
           tema: previo,
-          sugerencias: [temaPorId('diagnostico')!, temaPorId('persona')!],
+          sugerencias: [...chipsDePrecio(previo), temaPorId('diagnostico')!, temaPorId('persona')!],
           opciones: false,
           confianza: 'alta',
           temaContexto: previo.id,
