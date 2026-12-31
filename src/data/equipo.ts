@@ -10,7 +10,7 @@ export const AREAS_EQUIPO = [
   { id: 'devops', nombre: 'DevOps' },
   { id: 'frontend', nombre: 'Frontend' },
   { id: 'electronica', nombre: 'Electrónica y robótica' },
-  { id: 'diseno', nombre: 'Diseño ux/ui' },
+  { id: 'diseno', nombre: 'Diseño UX/UI' },
   { id: 'disenografico', nombre: 'Diseño gráfico' },
   { id: 'disenodigital', nombre: 'Diseño digital' },
   { id: 'animacion', nombre: 'Animación web' },

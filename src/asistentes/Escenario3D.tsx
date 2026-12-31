@@ -12,7 +12,7 @@ import { AUTOMATIZABLE, abrirConfigGolondrina, useConfigGolondrina } from './con
 
 // Nombre lindo de una parte de la web, para decir adónde te llevó cada tarea.
 const LUGARES: Record<string, string> = {
-  '/': 'Inicio', '/servicios': 'Servicios', '/productos': 'Productos', '/robotica': 'Diseñá tu robot', '/proyectos': 'Sistemas',
+  '/': 'Inicio', '/servicios': 'Servicios', '/productos': 'Productos', '/robotica': 'Diseñá tu robot',
   '/presupuesto': 'Presupuesto', '/nosotros': 'Quiénes somos', '/contacto': 'Contacto', '/tecnologias': 'Tecnologías', '/blog': 'Blog',
 };
 const nombreDeLugar = (d: string) => {

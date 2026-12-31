@@ -224,10 +224,11 @@ export const TEMAS: Tema[] = [
     relacionados: ['marketing', 'web', 'precio', 'diagnostico'],
   },
   {
-    id: 'proyectos',
-    boton: 'Ver sistemas',
+    id: 'software',
+    boton: 'Software a medida',
     enGrilla: true,
     patrones: [
+      fr('a medida', 5), pre('software', 4), pre('sistema', 3),
       pre('proyecto', 4), pre('ejemplo', 4), pre('portfolio', 5), ex('demo', 4), pre('demos', 4),
       ex('mostrador', 5), fr('catalogo digital', 5), fr('catalogo de aberturas', 5),
       fr('punto de venta', 5), fr('gestion comercial', 5), fr('reservas de canchas', 5),
@@ -236,9 +237,10 @@ export const TEMAS: Tema[] = [
       ex('trabajo', 1), ex('trabajos', 2), fr('puedo ver', 3),
     ],
     respuesta:
-      'Podés ver algunos sistemas desarrollados que ofrecemos junto a Golondrina, como Mostrador, punto de venta, gestión comercial, reservas de canchas y catálogo digital de aberturas. Hacé clic en «Ver sistemas» para conocer cada uno mediante un video.',
-    seccion: 'proyectos',
-    whatsapp: 'Hola MSG Soluciones Digitales, vi sus sistemas y quiero hacer una consulta.',
+      'Hacemos sistemas a medida para cómo trabaja tu negocio: punto de venta, gestión comercial, turnos y reservas, catálogos, stock o lo que necesites. En el diagnóstico inicial gratuito vemos qué te conviene.',
+    seccion: 'servicio-software-a-medida',
+    whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por un software a medida.',
+    precioId: 'software-a-medida',
     relacionados: ['ver-precios', 'ver-combos', 'diagnostico', 'persona'],
   },
   {
@@ -273,7 +275,7 @@ export const TEMAS: Tema[] = [
       'El diagnóstico es 100% gratuito y sin compromiso: nos contás qué te está costando, miramos cómo trabajás hoy y te decimos cómo lo resolveríamos y qué saldría. Si no te cierra, no pasa nada.',
     seccion: 'servicio-analisis-qa',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero agendar el diagnóstico inicial gratuito.',
-    relacionados: ['proyectos', 'persona'],
+    relacionados: ['precio', 'persona'],
   },
   {
     id: 'precio',

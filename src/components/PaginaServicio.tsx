@@ -133,7 +133,7 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
             ))}
           </ol>
           <p className="mt-4 text-sm text-slate-400">
-            Somos una startup colaborativa nacida en Rosario, con equipo remoto en toda LATAM. Trabajamos con PyMEs e industrias de Rosario, de toda Argentina y de Latinoamérica.
+            Somos una startup colaborativa de modalidad remota nacida en Rosario. Trabajamos con PyMEs e industrias de Rosario, de toda Argentina y de Latinoamérica.
           </p>
         </section>
 

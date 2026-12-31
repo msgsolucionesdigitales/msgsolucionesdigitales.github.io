@@ -8,7 +8,7 @@ import { COLORES_CONTRASTE } from '../../data/categorias';
 import React from 'react';
 import { Carrusel } from './Carrusel';
 import {
-  ArrowRight, BookOpen, Target, Globe, Globe2, Palette, ShoppingCart, Megaphone, Compass, Search, Eye, MapPin, Package, KeyRound, CreditCard, Smile, Headset, Unlock, Smartphone, Contact, ExternalLink, Flag, Instagram, Linkedin, Workflow, Bot, ShieldCheck, Code2, Cpu, MessageCircle, Mail, Layers, Lock, Boxes, FolderKanban, Calculator, ChevronRight, Camera,
+  ArrowRight, BookOpen, Target, Globe, Globe2, Palette, ShoppingCart, Megaphone, Compass, Search, Eye, MapPin, Package, KeyRound, CreditCard, Smile, Headset, Unlock, Smartphone, Contact, ExternalLink, Flag, Instagram, Linkedin, Workflow, Bot, ShieldCheck, Code2, Cpu, MessageCircle, Mail, Layers, Lock, Boxes, Calculator, ChevronRight, Camera,
   MessageSquare, Users, Play,
 } from 'lucide-react';
 import { ChajaLogo, GolondrinaLogo } from '../LogosProductos';
@@ -83,7 +83,7 @@ export const HeroCorto: React.FC = () => (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-[minmax(0,1fr)_36%] sm:grid-cols-[minmax(0,1fr)_40%] gap-x-2 lg:gap-8 lg:grid-cols-[1.12fr_1fr] items-center">
       <div className="min-w-0 max-lg:contents">
         <p className="max-lg:col-span-2 max-lg:justify-self-start inline-flex items-center gap-1.5 mb-3 px-3 py-1 rounded-full border border-accion-400/50 bg-accion-400/10 text-accion-300 text-[11px] min-[380px]:text-xs sm:text-sm font-bold whitespace-nowrap">
-          <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Para PyMEs e industrias · desde toda LATAM
+          <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Para PyMEs e industrias · modalidad remota
         </p>
         <h1 className="text-[1.75rem] min-[400px]:text-[2rem] sm:text-4xl lg:text-[1.9rem] xl:text-[2.4rem] font-bold tracking-tight text-white leading-[1.1] lg:whitespace-nowrap">
           Todo gran proyecto<br />empieza con un <span className="whitespace-nowrap">mensaje<span className="inline-block w-[0.6em] h-[0.16em] ml-[0.12em] rounded-sm bg-[#3B7BFF] align-baseline" aria-hidden="true" /></span>
@@ -264,7 +264,7 @@ export const EquipoCorto: React.FC = () => (
       <Titulo
         chip="Quiénes somos"
         titulo="Quién está detrás"
-        bajada="Somos una startup colaborativa nacida en Rosario: María Sofía Genta, con un equipo formado por ingenieros y distintos profesionales que cubren todo el ciclo de desarrollo del software."
+        bajada="Somos una startup colaborativa de modalidad remota nacida en Rosario: María Sofía Genta, con un equipo formado por ingenieros y distintos profesionales que cubren todo el ciclo de desarrollo del software."
       />
       <EquipoAreas />
 
@@ -288,8 +288,7 @@ export const EquipoCorto: React.FC = () => (
 /* ── 5. ¿Querés saber más? ─────────────────────────────────────────────── */
 const SECCIONES: { icon: React.ElementType; titulo: string; linea: string; ruta: string }[] = [
   { icon: Layers, titulo: 'Servicios', linea: 'Lo que hacemos a medida', ruta: '/servicios' },
-  { icon: Boxes, titulo: 'Productos', linea: 'Golondrina, CHAJÁ y Mostrador', ruta: '/productos' },
-  { icon: FolderKanban, titulo: 'Sistemas', linea: 'Listos para adaptar a tu negocio', ruta: '/proyectos' },
+  { icon: Boxes, titulo: 'Productos', linea: 'Golondrina y CHAJÁ', ruta: '/productos' },
   { icon: Calculator, titulo: 'Precios', linea: 'Combos y presupuesto a tu medida', ruta: '/presupuesto' },
   { icon: Users, titulo: 'Nosotros', linea: 'Quiénes somos y cómo trabajamos', ruta: '/nosotros' },
   { icon: BookOpen, titulo: 'Blog', linea: 'Ideas cortas para tu negocio', ruta: '/blog' },

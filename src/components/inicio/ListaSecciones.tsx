@@ -4,7 +4,7 @@ import { IconoSoporte } from '../IconosMarca';
 // Menú de secciones móvil: en pantallas chicas se abre desde el botón de la cabecera.
 import { COLABORAR_FORM } from '../../data/contact';
 import React, { useEffect, useState } from 'react';
-import { Boxes, Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
+import { Boxes, Calculator, Code2, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
 import { abrirSoporte, irA, navegar, useRuta, type Ruta } from '../../rutas';
 import { TecnorosLogo } from '../TecnorosLogo';
 
@@ -18,13 +18,12 @@ interface Seccion {
   soloCelu?: boolean;
 }
 
-// Siete entradas: lo que hacemos a medida (Servicios), lo propio (Productos), los sistemas para adaptar, cuánto sale (Precios),
+// Entradas: lo que hacemos a medida (Servicios), lo propio (Productos), cuánto sale (Precios),
 // quiénes somos y cómo escribirnos. La colaboración también está disponible debajo de Soporte técnico.
 export const SECCIONES: Seccion[] = [
   { texto: 'Inicio', ruta: '/', icono: Home },
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
   { texto: 'Productos', ruta: '/productos', icono: Package },
-  { texto: 'Sistemas', ruta: '/proyectos', icono: FolderOpen },
   { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos' },
   { texto: 'Precios', ruta: '/presupuesto', icono: Calculator, ancla: 'facturacion' },
   { texto: 'Nosotros', ruta: '/nosotros', icono: Users },

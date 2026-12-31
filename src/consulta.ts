@@ -1,6 +1,5 @@
 import { irA } from './rutas';
 import { SERVICES } from './components/ServicesSection';
-import { PROJECTS_DATA } from './components/PortfolioSection';
 import { COMBOS } from './data/combos';
 
 // Temas del formulario de contacto: cubre todas las secciones de la web.
@@ -25,12 +24,6 @@ export const temas = (): Tema[] => [
   { id: 'producto-golondrina', grupo: 'Productos', etiqueta: 'Golondrina Automatización', mensaje: 'Hola, quiero consultar por Golondrina Automatización para mi negocio. Les cuento qué máquinas/procesos tengo: ' },
   { id: 'producto-golondrina-personal', grupo: 'Productos', etiqueta: 'Golondrina Personal', mensaje: 'Hola, quiero consultar por Golondrina Personal. Me gustaría que me avise de: ' },
   { id: 'producto-chaja', grupo: 'Productos', etiqueta: 'CHAJÁ', mensaje: 'Hola, quiero consultar por CHAJÁ para mi planta/comercio. Les cuento cómo trabajamos: ' },
-  ...PROJECTS_DATA.map((p) => ({
-    id: `proyecto-${p.id}`,
-    grupo: 'Sistemas',
-    etiqueta: p.title,
-    mensaje: `Hola, quiero consultar por el sistema "${p.title}" para mi negocio. Les cuento: `,
-  })),
   ...COMBOS.map((c) => ({
     id: `combo-${c.id}`,
     grupo: 'Combos',

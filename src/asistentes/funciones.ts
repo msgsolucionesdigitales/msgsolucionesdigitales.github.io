@@ -7,7 +7,6 @@
 import { Golondrina, normalizar, type Accion, type Parametros } from '../golondrina';
 import { SERVICES } from '../components/ServicesSection';
 import { PRODUCTOS } from '../components/ProductosPropios';
-import { PROJECTS_DATA } from '../components/PortfolioSection';
 import { COMBOS, ahorro } from '../data/combos';
 import { SERVICIOS_SOFTWARE } from '../data/precios';
 import { FOUNDERS } from '../data/equipo';
@@ -77,7 +76,7 @@ export const ASISTENTES: Asistente[] = [
     color: 'violet',
     degrade: 'from-violet-400 to-fuchsia-500',
     rol: 'Te muestro y te hago probar nuestros productos',
-    saludo: 'Te muestro Golondrina, Golondrina Personal, Mostrador y CHAJÁ. Preguntame qué hace cada uno o pedime «probar Golondrina».',
+    saludo: 'Te muestro Golondrina, Golondrina Personal y CHAJÁ. Preguntame qué hace cada uno o pedime «probar Golondrina».',
     paginas: ['/productos'],
   },
   {
@@ -89,16 +88,6 @@ export const ASISTENTES: Asistente[] = [
     rol: 'Te guío para armar tu robot en 3D',
     saludo: 'Te ayudo a diseñar tu robot: contame para qué lo querés («que lleve cajas», «que limpie») y te llevo al diseñador con eso en mente.',
     paginas: ['/robotica'],
-  },
-  {
-    id: 'proyectos',
-    nombre: 'Sistemas',
-    emoji: '📁',
-    color: 'sky',
-    degrade: 'from-sky-400 to-blue-500',
-    rol: 'Te muestro sistemas que ya hicimos',
-    saludo: 'Te muestro sistemas que ya están funcionando. Decime tu rubro («comercio», «canchas») y te enseño el más parecido.',
-    paginas: ['/proyectos'],
   },
   {
     id: 'equipo',
@@ -174,7 +163,6 @@ export const golondrina = new Golondrina({
       presupuesto: [/combo/.test(t) ? 'recomendar-combo' : /mand|envi|contrat/.test(t) ? 'enviar-presupuesto' : 'calcular-presupuesto', 'pedido'],
       productos: [/prob|demo|3d|mostra/.test(t) ? 'probar-producto' : 'explicar-producto', 'producto'],
       robot: ['disenar-robot', 'uso'],
-      proyectos: ['ver-proyectos', 'rubro'],
       equipo: ['quienes-somos', 'pregunta'],
       contacto: ['escribir-ventas', 'mensaje'],
       soporte: ['pedir-soporte', 'problema'],
@@ -245,7 +233,7 @@ const SERVICIOS_DE_COMBO: Record<string, string[]> = {
 const DEMO_DE: Record<string, { id: string; demo: string; nombre: string }> = {
   golondrina: { id: 'golondrina-automatizacion', demo: 'aplicaciones-golondrina', nombre: 'Golondrina Automatización' },
   personal: { id: 'golondrina-personal', demo: 'golondrina-personal-demo', nombre: 'Golondrina Personal' },
-  mostrador: { id: 'mostrador-chatbot', demo: 'mostrador-demo', nombre: 'Mostrador' },
+  mostrador: { id: 'mostrador-chatbot', demo: 'servicio-bots-whatsapp', nombre: 'Mostrador' },
   chaja: { id: 'colibri-micro-hub', demo: 'hardware-studio-3d', nombre: 'CHAJÁ' },
 };
 const productoDe = (frase: string) => {
@@ -502,47 +490,6 @@ export function accionesDeAsistentes(ofrecer: (e: Enlace) => void): Accion[] {
           }
         })();
         return 'Te llevé a la cotización del diseñador de robots: armalo como lo querés y tocá «Cotizar mi robot».';
-      },
-    }),
-
-    // ───────── Proyectos ─────────
-    de('proyectos', {
-      id: 'ver-proyectos',
-      grupo: 'Sistemas',
-      menu: 'Ver sistemas',
-      titulo: 'Ver sistemas de {rubro}',
-      ejemplo: 'tienen algo para comercios',
-      frases: ['sistemas de {rubro}', 'sistemas para {rubro}', 'ver sistemas', 'proyectos de {rubro}', 'tienen algo para {rubro}', 'ver proyectos', 'qué hicieron', 'ejemplos'],
-      parametros: [{ nombre: 'rubro', libre: true, completo: true, memorizable: false }],
-      ejecutar: (p: Parametros) => {
-        const verProyecto = (id: string) => {
-          irA('proyectos');
-          window.setTimeout(() => window.dispatchEvent(new CustomEvent('seleccionar-proyecto', { detail: id })), 300);
-          mostrar('proyectos', 'proyectos', 'Este es');
-        };
-        // Mostrador (chatbot) y los sistemas que se muestran en Productos.
-        const verMostrador = () => {
-          irA('mostrador-demo', true, 'center');
-          mostrar('proyectos', 'mostrador-demo', 'Mostrador');
-        };
-        const t = normalizar(p['rubro'] ?? '');
-        if (contiene(t, 'mostrador', 'chat', 'atencion', 'comercio', 'local', 'tienda')) {
-          ofrecer({ texto: 'Ver Mostrador', alHacer: verMostrador });
-          return 'Para eso mirá **Mostrador**: un chatbot con IA que atiende a tus clientes 24/7. Tocalo para verlo.';
-        }
-        const hit = t ? PROJECTS_DATA.find((x) => normalizar(`${x.category} ${x.title}`).split(' ').some((w) => w.length > 4 && t.includes(w))) : undefined;
-        if (hit) {
-          ofrecer({ texto: `Ver ${hit.title.split(':')[0]}`, alHacer: () => verProyecto(hit.id) });
-          return `Tenemos **${hit.title}** (${hit.category}). Tocalo para verlo.`;
-        }
-        ofrecer({ texto: 'Ver Mostrador', alHacer: verMostrador });
-        PROJECTS_DATA.forEach((x) => ofrecer({ texto: `Ver ${x.title.split(':')[0]}`, alHacer: () => verProyecto(x.id) }));
-        return (
-          'Estos son los sistemas que ofrecemos:\n' +
-          '• **Mostrador**: un chatbot con IA que atiende a los clientes de tu negocio 24/7 con tu información (precios, horarios, productos).\n' +
-          '• **Punto de venta, gestión comercial, reservas de canchas y catálogo**: sistemas a medida con Golondrina Automatización integrada (en Productos).\n' +
-          'Elegí cuál querés ver.'
-        ) + (t ? '\nPara tu rubro todavía no tenemos uno publicado: lo armamos a medida.' : '');
       },
     }),
 

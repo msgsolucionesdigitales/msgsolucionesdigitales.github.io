@@ -10,7 +10,6 @@ import { BotonesRedes } from './Redes';
 const NAV_LINKS = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/productos', label: 'Productos' },
-  { href: '/proyectos', label: 'Sistemas' },
   { href: '/presupuesto', label: 'Precios' },
   { href: '/nosotros', label: 'Nosotros' },
   { href: '/blog', label: 'Blog' },

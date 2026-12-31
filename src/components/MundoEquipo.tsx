@@ -255,7 +255,7 @@ export const MundoEquipo: React.FC = () => {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs text-slate-500">Muy pronto vas a ver al resto del equipo, desde todo LATAM.</p>
+          <p className="mt-4 text-xs text-slate-500">Muy pronto vas a ver al resto del equipo.</p>
         </div>
       </div>
     </div>

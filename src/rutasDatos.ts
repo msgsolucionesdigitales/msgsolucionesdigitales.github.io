@@ -1,9 +1,9 @@
 // Rutas del sitio: datos puros, sin hooks, para que los usen también las páginas del servidor
 // (metadatos, sitemap, atajos). La navegación está en rutas.ts.
 
-export type Ruta = '/' | '/servicios' | '/productos' | '/proyectos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
+export type Ruta = '/' | '/servicios' | '/productos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
 
-export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/proyectos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
+export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
 
 // Una dirección que no existe. Antes se mostraba la portada y la URL pasaba a "/",
 // así que un link roto parecía andar y nadie se enteraba.
@@ -18,7 +18,9 @@ export const ATAJOS: Record<string, [Ruta, string]> = {
   '/golondrina-personal': ['/productos', 'golondrina-personal-demo'],
   '/equipos-3d': ['/productos', 'hardware-studio-3d'],
   '/chaja': ['/productos', 'hardware-studio-3d'],
-  '/mostrador': ['/productos', 'mostrador-demo'],
+  '/mostrador': ['/servicios', 'servicio-bots-whatsapp'],
+  // La sección Sistemas se retiró: quien llegue con la dirección vieja (Google, un link compartido) va a software a medida.
+  '/proyectos': ['/servicios', 'servicio-software-a-medida'],
   '/soporte': ['/', 'soporte'],
   '/combos': ['/presupuesto', 'combos'],
   '/precios': ['/presupuesto', ''],
