@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Users, Globe2 } from 'lucide-react';
 import { irA, navegar } from '../rutas';
-import { COLABORAR_FORM } from '../data/contact';
 import { RAZONES } from './inicio/Inicio';
 import { COLORES_CONTRASTE, tintaDe } from '../data/categorias';
 import { SERVICES } from './ServicesSection';
@@ -26,10 +25,8 @@ interface Metrica {
   ir: () => void;
 }
 const METRICAS: Metrica[] = [
-  { hasta: 32, escribir: String, dato: 'personas en el equipo', detalle: 'Trabajando en remoto desde toda LATAM.', accion: 'Sumate al equipo', ir: () => window.open(COLABORAR_FORM, '_blank', 'noopener') },
   { hasta: SERVICES.length, escribir: String, dato: 'servicios', detalle: 'De automatización a identidad de marca.', accion: 'Ver los servicios', ir: () => navegar('/servicios') },
   { hasta: 3, escribir: String, dato: 'productos propios', detalle: 'Golondrina Automatización, Golondrina Personal y CHAJÁ.', accion: 'Ver los productos', ir: () => navegar('/productos') },
-  { hasta: 5, escribir: String, dato: 'sistemas en demo', detalle: 'Para ver funcionando antes de decidir.', accion: 'Ver los sistemas', ir: () => navegar('/proyectos') },
   { hasta: 7, desde: 20, escribir: (n) => `${n}°`, dato: 'en la Challenge JAR 2026', detalle: 'XIII Jornadas Argentinas de Robótica, Rosario.', accion: 'Ver el video', ir: () => window.open('https://www.instagram.com/p/DglnOkuJHhO/', '_blank', 'noopener') },
   { hasta: 0, desde: 90, escribir: (n) => `$${n ? `${n}.000` : '0'}`, dato: 'el diagnóstico inicial', detalle: 'Primero entendemos tu problema. Sin costo.', accion: 'Ver detalles', ir: () => irA('servicio-analisis-qa', true) },
 ];
@@ -138,7 +135,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           <p id="nacimos-en-rosario" className="scroll-mt-28 text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
-            Somos una <strong className="text-white">startup colaborativa nacida en Rosario</strong>, con un <strong className="text-white">equipo remoto de 32 personas de toda LATAM</strong> que coopera en conjunto: ingenieros y distintos profesionales de desarrollo, testing, ux/ui y ciberseguridad, entre otros. Relevamos cómo trabaja cada negocio, definimos qué tiene que hacer el sistema y lo probamos antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
+            Somos una <strong className="text-white">startup colaborativa nacida en Rosario</strong>, con un <strong className="text-white">equipo remoto de toda LATAM</strong> que coopera en conjunto: ingenieros y distintos profesionales de desarrollo, testing, ux/ui y ciberseguridad, entre otros. Relevamos cómo trabaja cada negocio, definimos qué tiene que hacer el sistema y lo probamos antes de entregarlo, para que resuelva problemas reales y funcione desde el primer día.
           </p>
 
         </div>
@@ -146,7 +143,7 @@ export const AboutSection: React.FC = () => {
         {/* En números: solo datos que se pueden comprobar en este mismo sitio */}
         <div id="en-numeros" className="scroll-mt-28 mb-6">
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-amber-300 mb-3">En números</p>
-          <ul className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {METRICAS.map((m, i) => (
               <li key={m.dato}><TarjetaMetrica m={m} color={COLORES_CONTRASTE[i % COLORES_CONTRASTE.length]} /></li>
             ))}
