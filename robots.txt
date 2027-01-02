@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://msgsolucionesdigitales.com.ar/sitemap.xml
