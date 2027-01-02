@@ -108,6 +108,13 @@ export const PaginaServicioVista: React.FC<{ slug: string }> = ({ slug }) => {
           </section>
         </div>
 
+        {s.id === 'paginas-web' && (
+          <Link href="/paginas-web/" className={`mt-5 flex items-center justify-between gap-3 hover:border-cyan-500/50 ${TARJETA}`}>
+            <span><span className="block text-base font-bold text-white">Mirá páginas web que hicimos</span><span className="block mt-0.5 text-sm text-slate-400">Trabajos publicados y qué es el SEO</span></span>
+            <ArrowRight className="w-5 h-5 shrink-0 text-cyan-300" aria-hidden="true" />
+          </Link>
+        )}
+
         {precio && (
           <section id={`precio-${s.id}`} className={`mt-5 scroll-mt-28 ${TARJETA}`}>
             <h2 className="text-xl font-bold text-white">Precio de referencia</h2>

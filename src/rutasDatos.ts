@@ -1,9 +1,9 @@
 // Rutas del sitio: datos puros, sin hooks, para que los usen también las páginas del servidor
 // (metadatos, sitemap, atajos). La navegación está en rutas.ts.
 
-export type Ruta = '/' | '/servicios' | '/productos' | '/proyectos' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
+export type Ruta = '/' | '/servicios' | '/productos' | '/proyectos' | '/paginas-web' | '/presupuesto' | '/tecnologias' | '/nosotros' | '/contacto' | '/blog';
 
-export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/proyectos', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
+export const RUTAS: Ruta[] = ['/', '/servicios', '/productos', '/proyectos', '/paginas-web', '/presupuesto', '/tecnologias', '/nosotros', '/contacto', '/blog'];
 
 // Una dirección que no existe. Antes se mostraba la portada y la URL pasaba a "/",
 // así que un link roto parecía andar y nadie se enteraba.

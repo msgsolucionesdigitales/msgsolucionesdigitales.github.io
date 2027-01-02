@@ -792,7 +792,7 @@ export const Asistente: React.FC = () => {
       const id = t.seccion.replace(/^servicio-/, '');
       cerrarChat();
       irAPagina(hrefServicio(id), `precio-${id}`);
-    } else if ((t.id === 'armar-presupuesto' || t.id === 'ver-combos') && t.seccion) irA(t.seccion);
+    } else if ((t.id === 'armar-presupuesto' || t.id === 'ver-combos' || t.id === 'webs-realizadas') && t.seccion) irA(t.seccion);
     else void preguntar(t.boton, t);
   };
 

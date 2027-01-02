@@ -45,6 +45,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
     '/servicios': 'servicios',
     '/productos': 'productos',
     '/proyectos': 'proyectos',
+    '/paginas-web': 'servicios',
     '/contacto': 'contacto',
     '/presupuesto': 'facturacion',
     '/tecnologias': 'sobre-nosotros',

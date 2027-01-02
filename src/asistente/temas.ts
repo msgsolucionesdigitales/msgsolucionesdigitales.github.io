@@ -133,7 +133,7 @@ export const TEMAS: Tema[] = [
     seccion: 'servicio-paginas-web',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero consultar por una página web para mi negocio.',
     precioId: 'paginas-web',
-    relacionados: ['ecommerce', 'marketing', 'identidad', 'diagnostico'],
+    relacionados: ['webs-realizadas', 'ecommerce', 'identidad', 'diagnostico'],
   },
   {
     id: 'apps',
@@ -306,6 +306,16 @@ export const TEMAS: Tema[] = [
     seccion: 'facturacion',
     whatsapp: 'Hola MSG Soluciones Digitales, quiero pedir el diagnóstico inicial gratuito y un presupuesto.',
     relacionados: ['diagnostico'],
+  },
+  {
+    id: 'webs-realizadas',
+    boton: 'Ver páginas realizadas',
+    enGrilla: false,
+    patrones: [fr('paginas realizadas', 6), fr('webs realizadas', 6), fr('paginas que hicieron', 6), fr('webs que hicieron', 6), fr('que es el seo', 6), fr('que es seo', 6)],
+    respuesta: 'En la sección Páginas web podés ver las que hicimos, por qué conviene tener una y qué es el SEO: preparar tu página para que Google la entienda y la muestre cuando buscan lo que ofrecés.',
+    seccion: 'paginas-web-realizadas',
+    whatsapp: 'Hola MSG Soluciones Digitales, vi las páginas web que hicieron y quiero consultar por una para mi negocio.',
+    relacionados: ['web', 'diagnostico', 'persona'],
   },
   {
     id: 'armar-presupuesto',

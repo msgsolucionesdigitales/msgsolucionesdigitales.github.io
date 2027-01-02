@@ -4,7 +4,7 @@ import { IconoSoporte } from '../IconosMarca';
 // Menú de secciones móvil: en pantallas chicas se abre desde el botón de la cabecera.
 import { COLABORAR_FORM } from '../../data/contact';
 import React, { useEffect, useState } from 'react';
-import { Boxes, Calculator, Code2, FolderOpen, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
+import { Boxes, Calculator, Code2, FolderOpen, Globe, Headphones, Home, Layers, Mail, Newspaper, Package, Users, X } from 'lucide-react';
 import { abrirSoporte, irA, navegar, useRuta, type Ruta } from '../../rutas';
 import { TecnorosLogo } from '../TecnorosLogo';
 
@@ -25,6 +25,7 @@ export const SECCIONES: Seccion[] = [
   { texto: 'Servicios', ruta: '/servicios', icono: Layers },
   { texto: 'Productos', ruta: '/productos', icono: Package },
   { texto: 'Sistemas', ruta: '/proyectos', icono: FolderOpen },
+  { texto: 'Páginas web', ruta: '/paginas-web', icono: Globe },
   { texto: 'Combos', ruta: '/presupuesto', icono: Boxes, ancla: 'combos' },
   { texto: 'Precios', ruta: '/presupuesto', icono: Calculator, ancla: 'facturacion' },
   { texto: 'Nosotros', ruta: '/nosotros', icono: Users },
